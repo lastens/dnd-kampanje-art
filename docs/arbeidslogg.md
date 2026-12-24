@@ -4,6 +4,19 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 023 · Felix i vertshuset F1
+
+Fire innsendte [F1-varianter](../prompts/felix-c4.md) vurdert i visningsrekkefølge mot [Felix](../anchors/characters/felix-trekvart.jpg), dvergsmeden og C4-3. F1-2 er mitt valg for figurstil og positur. F1-1 ligger nærmest feltprofilen samlet.
+
+| Variant | Observasjon |
+| --- | --- |
+| 1 | Kompakt figur, tydelige bryn, kjent rustning og kappe. Mykere ansiktsmodellering og ekstra skjeggstubb. |
+| 2 | Tydelige skyggeflater i kappen, skarpt kinnskjegg og godt blikk over skulderen. Smalere ansikt og mer langstrakt figur. |
+| 3 | Godt samspill med ildstedet. Større hode i forhold til kroppen og rundere ansikt. |
+| 4 | Varmt og kaldt lys i rommet. Brun kappe, større øyne og mer fremtredende nese. |
+
+Ingen sikker målestokk for 86 cm. Neste anbefalte prøve beholder stil og personreferanse og plasserer Felix og benkens nærmeste bein på samme gulvfuge. Ingen nye bilder publisert eller ankre endret. Faktiske innstillinger og kostnad er ikke bekreftet.
+
 ## 2026-12-24 · 022 · C4-3 og Felix
 
 Lars valgte [C4-3](../anchors/style-boards/candidate-c4-3.webp) som kandidat til utendørs stilanker. Originalvedlegget er registrert uten endringer. [Felix i vertshuset](../prompts/felix-c4.md) er klar som stående prøve med C4-innstillingene. Ingen generering eller endring av aktive stilreferanser.
