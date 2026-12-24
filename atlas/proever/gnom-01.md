@@ -6,6 +6,10 @@
 
 [![Voksen kvinnelig gnom rett forfra og i høyrevendt profil](gnom-01.png)](gnom-01.png)
 
+[Mannlig gnom](gnom-02.md) · [Tidligere kvinneprofil](gnom-01-v1.png)
+
+Den nye varianten har større øyne og litt lengre ørespisser. Behold de voksne øyelokkene, kinnbeina og kjeven.
+
 ## Slik brukes referansen
 
 | Visning | Se etter |

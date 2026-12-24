@@ -4,6 +4,12 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 020 · Gnomprofiler og gnomebud C3
+
+Lars valgte mannsprofilen og ønsket litt større øyne og ører på begge gnomene. Oppdatert [kvinne](../atlas/proever/gnom-01.md) og [mann](../atlas/proever/gnom-02.md) med ChatGPT-bilder. Den tidligere kvinneprofilen er bevart.
+
+C3 er en privat sceneprøve med den justerte kvinneprofilen som personreferanse og dvergsmeden som stilreferanse. Hetten er nede. Senket blikk skjuler noe av øynene. Lyset er varmere enn i C2. Ingen OpenArt-kreditter brukt. Avventer vurdering av scenen.
+
 ## 2026-12-24 · 019 · Publisert G1 og tegnet mannlig gnom
 
 Lars godkjente offentlig publisering av [kvinnearket](../atlas/proever/gnom-01.md). Original PNG er lagt inn uten endringer. Laget en separat mannlig studie i ChatGPT-bilder med samme front- og sidevisning. Finwick ga rund nesetipp og markerte bryn, Brimop ga lett kroppsbygning og definert kjeve. Kontrollert øyehøyde, belte og grunnlinje visuelt. Mannsarket er privat og avventer vurdering. Ingen OpenArt-kreditter brukt.

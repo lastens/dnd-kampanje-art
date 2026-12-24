@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**Neste handling →** Bruk [gnomreferansen](../atlas/proever/gnom-01.md) når budet får tilbake utstyret ved elva.
+**Neste handling →** Vurder gnomebudet C3 mot [kvinneprofilen](../atlas/proever/gnom-01.md) og dvergsmeden. [Mannsprofilen](../atlas/proever/gnom-02.md) er også klar.
 
 ## Sluttproduktet ligger fast
 
