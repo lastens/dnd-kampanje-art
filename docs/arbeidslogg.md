@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 022 · C4-3 og Felix
+
+Lars valgte [C4-3](../anchors/style-boards/candidate-c4-3.webp) som kandidat til utendørs stilanker. Originalvedlegget er registrert uten endringer. [Felix i vertshuset](../prompts/felix-c4.md) er klar som stående prøve med C4-innstillingene. Ingen generering eller endring av aktive stilreferanser.
+
 ## 2026-12-24 · 021 · Gnomebudet C4 i Midjourney
 
 Fire innsendte bilder vurdert i visningsrekkefølge mot dvergsmeden og [kvinneprofilen](../atlas/proever/gnom-01.md). C4-3 er mitt stilvalg. C4-2 viser gnomtrekkene tydeligst.

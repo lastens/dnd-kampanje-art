@@ -3,6 +3,15 @@
   "xywh": "x, y, width, height in original pixels, top left origin",
   "anchors": [
     {
+      "id": "candidate-c4-3",
+      "title": "Gnomebudet C4-3",
+      "role": "Kandidat til stilanker",
+      "use": "Utendørs figurstil, tusjstrek i stoff, lær og metall. Ikke aktiv.",
+      "file": "anchors/style-boards/candidate-c4-3.webp",
+      "blob": "b7758387f2227fff3160580b49904301d83ca9cd",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/candidate-c4-3.webp"
+    },
+    {
       "id": "ashendir",
       "title": "Ashendir i felt",
       "role": "Identitet",

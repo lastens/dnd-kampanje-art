@@ -4,6 +4,12 @@
 
 Bruk vertshuset som visuell målestokk i nye stilprøver. For karakterer velger du helfigur og eventuelt et nærbilde av samme person. Legg til bare detaljene som er viktige for motivet. Klikk på bildet for direkte bildefil.
 
+## Kandidater til stilanker
+
+[<img src="style-boards/candidate-c4-3.webp" width="185" alt="C4-3 · Gnomebudet ved elva">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/candidate-c4-3.webp)
+
+**C4-3 · Gnomebudet** · Utendørs figurstil, skygger i stoff, lær og metall. Kandidaten er ikke aktiv. [Neste stilprøve med Felix](../prompts/felix-c4.md).
+
 ## Originaler
 
 | Bilde | Anker | Bruk |
