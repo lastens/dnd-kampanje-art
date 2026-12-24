@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**Neste handling → [B2 – kjør bare mynthandleren](neste-proeve.md).** Lars deler første serie. Assistenten vurderer, logger og velger ett neste steg. Ikke start flere parallelle prøveoppsett.
+**Neste handling → [G1 · voksen kvinnelig gnom](../atlas/proever/gnom-01.md).** Kjør én serie og vurder anatomien før budet får tilbake utstyret.
 
 ## Sluttproduktet ligger fast
 
@@ -18,7 +18,7 @@ Lars beskriver en situasjon i vanlig språk eller legger ved et eldre bilde. Lev
 ## Utgangspunkt
 
 - [x] [Vertshuset](../anchors/style-boards/style-anchor-02.png) gir strek og lys i miljøet. [Dvergsmeden](../anchors/style-boards/style-anchor-04.webp) er Lars’ foretrukne figurstil. De har hver sin rolle. Kombinasjonen må fortsatt prøves.
-- [x] [Første runde](../prompts/stilproever.md) ga tre ulike uttrykk. [B2 og C2](../prompts/stilproever-02.md) er klare, men det foreligger ingen vurderte resultater fra disse i loggen.
+- [x] [Første runde](../prompts/stilproever.md) og [B2 og C2](../prompts/stilproever-02.md) er vurdert i [arbeidsloggen](arbeidslogg.md), post 013–014.
 - [x] [Stilmanual](stilmanual.md), [raseatlas](../atlas/README.md) og [ankerbibliotek](../anchors/README.md) finnes. Bruk dem før nye bilder bestilles.
 - [ ] Gjentakbar stil, konvertering av eldre bilder, skiftbart utstyr og en ferdig scene med flere personer gjenstår.
 
@@ -37,7 +37,7 @@ Dette er vår anvendelse av Glibatrees publiserte metoder. Figurvalg, testrekkef
 
 ### 1. Få samme tegnestil på forskjellige personer
 
-**Nå** — [B2](neste-proeve.md) tester én endring fra B, dvergsmeden som ekstra stilbilde. Dersom resultatet består, bruk C2 som uavhengig prøve i regnvær. Ved uenighet om uttrykket peker Lars på ønsket variant. Assistenten beskriver forskjellen og oppdaterer loggen. Ta vare på avviste forsøk som vurderinger, ikke som stilbilder.
+**Nå** beholder vi stilreferansene fra C2 og tester gnomeanatomi i [G1](../atlas/proever/gnom-01.md). C2-1 kom nærmest i strek og skygge. Ingen C2-figur er godkjent som gnomreferanse.
 
 **Fast i malen** — Håndtegnet tusj, avsmalnende kontur, finere innerstreker, store skyggeflater, jordfarger og tydelig materialbehandling. Behold [prøverundens faktiske tekst og innstillinger](../prompts/stilproever-02.md) til en sammenligning gir grunn til å endre dem.
 
