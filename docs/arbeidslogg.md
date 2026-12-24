@@ -4,6 +4,21 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 009 · Visuell vurdering av prøve B
+
+**Status** Mynthandleren er vurdert mot dvergsmeden, vertshuset og [stilmanualen](stilmanual.md). Stiltreffet er sterkest mellom de to figurene. Ingen bilder publisert eller ankre endret.
+
+| Kontroll | Vurdering | Observasjon |
+| --- | --- | --- |
+| Silhuett og skala | Delvis vurdert | Hånd og mynt leses tydelig mot mørk bakgrunn. Utsnittet viser ikke hele kroppsbygningen. |
+| Strek | Mindre avvik | Konturer og kantede skyggeflater ligner smedens. Kinn, skjegg og hender har tettere skravering. Alder og nærmere utsnitt forklarer noe av forskjellen. |
+| Lys og farge | Bestått | Kjølig vindu, varmt lys på hud og dempede rødfarger passer vertshuset. Bakgrunnen har langt mykere kanter enn i hovedreferansen. |
+| Materialer | Bestått | Broderi, ring, skjegg og mynt skilles tydelig i forgrunnen. |
+| Motivtrohet | God med små avvik | Han gransker én mynt og holder den andre hånden over pungen. Skjegget er rufsete og jakken rødere enn beskrevet. |
+
+- Innsendt resultat. Modellinnstillinger og kredittbruk er ikke bekreftet.
+- Behold oppsettet til C. Se om landskapet får dybde gjennom enklere linjer og lavere kontrast eller gjennom kraftig uskarphet. Vurder bakgrunnen separat fra figurstilen.
+
 ## 2026-12-24 · 008 · Visuell vurdering av prøve A
 
 **Status** Ett innsendt bilde vurdert mot [dvergsmeden](../prompts/stilproever.md) og [stilmanualen](stilmanual.md). God kandidat til videre sammenligning. Ingen endring av aktive ankre.
