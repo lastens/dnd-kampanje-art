@@ -11,17 +11,15 @@ Erstatt hver URL-plassholder med en direkte bildelenke uten klammer. Behold rekk
 ## Stilreferanser for Midjourney
 
 <!-- sref-start -->
-https://github.com/lastens/dnd-kampanje-art/blob/main/anchors/style-boards/style-anchor-01.png?raw=true
-https://github.com/lastens/dnd-kampanje-art/blob/main/anchors/style-boards/style-anchor-02.png?raw=true
-https://github.com/lastens/dnd-kampanje-art/blob/main/anchors/style-boards/style-anchor-03.png?raw=true
+https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-01.png
+https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png
+https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-03.png
 <!-- sref-end -->
 
 ## Spillerkarakterer
 
 | Navn | Kjennetegn | Karakterreferanse |
 | --- | --- | --- |
-| Ashendir (Fighter) | Bueskytter med røde fletter og lærfrakk | https://github.com |
+| Ashendir (Fighter) | Småfolk, bueskytter med røde fletter og brun lærfrakk | https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-01.png |
 | [Karakter 2] | | [URL_PC_02] |
 | [Karakter 3] | | [URL_PC_03] |
-
-
