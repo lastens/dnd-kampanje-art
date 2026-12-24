@@ -33,6 +33,16 @@ A solitary adult male halfling shepherd pauses on a windswept heath, one hand re
 
 Kontroller voksen kjeve og hode mot halflingarkene. Se etter samme strek i ull og ansikt ute i dagslys.
 
+## M02b · Samme gjeter med tydeligere anatomi
+
+Bytt bare anatomibeskrivelsen fra M02. Behold de tre stilbildene. Bruk [feltprofilene](../atlas/proever/halflinger/README.md) til sammenligning etterpå. For nye NPC-er beskrives voksen alder, kropp og lemmer, ørefeste, øyne og kjeve ut fra raseatlaset før antrekket. Velg individuelle trekk separat.
+
+```text
+A solitary adult male halfling shepherd pauses on a windswept heath, one hand resting on an ashwood crook. Full figure, standing upright. A wiry middle-aged man in miniature, about five head lengths from crown to soles. Defined jaw, weathered cheekbones, narrow brown eyes beneath low brows, straight nose. Short ears lie close to the skull with just a slight point at the upper rim. Visible neck, lean shoulders, slim wrists, long shins and proportionate boots. A patched russet wool coat lifts in the wind. Pale morning sun catches the wet grass beneath slate clouds. Expressive hand-inked fantasy comic illustration, bold tapered black contours, angular cel-shaded shadows, broken interior ink lines, restrained crosshatching, beautifully observed material wear, muted earthy colors, rich atmospheric depth, warm highlights against cool shadows --ar 3:4 --v 7 --stylize 250 --sw 300 --sref https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-04.webp https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/candidate-c4-3.webp
+```
+
+Kontroller ørenes plassering, ansiktsform og forholdet mellom hode og kropp hver for seg. Ved samme avvik, sammenlign M02b med og uten C4-3 med lik seed i paret. Det tester om stilbildet bidrar til formen.
+
 ## M03 · Skogstrollet
 
 ```text

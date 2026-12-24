@@ -8,8 +8,9 @@ Dvergsmeden og vertshuset er målestokken. B2-4, C4-3 og F3-4 er tidligere kandi
 
 | Motiv | Status | Valgt variant / jobb | Begrunnelse |
 | --- | --- | --- | --- |
-| M01 · Kartbinderen | Klar til kjøring | – | – |
-| M02 · Halflingen på heia | Klar til kjøring | – | – |
+| M01 · Kartbinderen | Stilkandidat | M01-3 | God strek i hender og kinn. Alle fire viser flate kart, ingen tydelig innbinding. |
+| M02 · Halflingen på heia | 0 av 4 valgt | – | Store øyne og utstående ører. M02-3 har sterk strek, men avviker mest i øreform. |
+| M02b · Gjeter med revidert anatomi | Klar til kjøring | – | Samme stilreferanser som M02. |
 | M03 · Skogstrollet | Klar til kjøring | – | – |
 | M04 · Fergestedet | Klar til kjøring | – | – |
 | M05 · Låsen med revehodet | Klar til kjøring | – | – |
@@ -39,4 +40,4 @@ A weathered human woman working as a harbour pilot ties a thick rope around a bo
 
 Sammenlign hvor mange varianter i hver serie som treffer streken, materialene og lyset og fortsatt viser losen i kald tåke. Bruk samlingen videre bare hvis den hjelper på nye motiver. Registrer resultatet i [loggen](arbeidslogg.md).
 
-**Status** Ingen kandidater fra MB1 vurdert ennå. Moodboard og kontrollprøver gjenstår.
+**Status** M01 og M02 vurdert. M01-3 er foreslått, ikke godkjent. Moodboard og kontrollprøver gjenstår.

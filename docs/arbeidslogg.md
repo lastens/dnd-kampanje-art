@@ -4,6 +4,12 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 029 · M01 og M02
+
+Åtte innsendte varianter, nummerert innen hvert motiv. M01-3 har tydelig ansiktsmodellering og godt skille mellom pergament, hud og stoff. Kartet ligger flatt i alle fire. Ingen viser tydelig søm gjennom en bokrygg. M02-1 og 2 har store øyne, 3 svært brede ører og 4 runde kinn og kort underansikt. Ingen M02 valgt.
+
+Lars etterlyser mer presise rasebeskrivelser. [M02b](../prompts/moodboard-mb1.md) endrer anatomiteksten. Årsaken til avviket er uavklart. Ingen nye bilder publisert, ingen generering og ingen endringer av aktive stilankre.
+
 ## 2026-12-24 · 028 · Fast mal og første utvalg til moodboard
 
 [MB1](../prompts/moodboard-mb1.md) viderefører stilteksten og referansene fra F3 til fem nye motiv uten personreferanse. [Utvalgslisten](moodboard-mb1.md) inneholder kontrollparet med losen. I kontrollparet utelates stilvekt i begge forsøk fordi moodboards ikke støtter den. Oppdatert arbeidsplan og inngang fra forsiden. Første sammenligning er M01 og M02.

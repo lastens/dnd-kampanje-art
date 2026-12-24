@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**Neste handling →** Kjør M01 og M02 fra [den faste Midjourney-malen MB1](../prompts/moodboard-mb1.md). Sammenlign med dvergsmeden og vertshuset i [utvalgslisten](moodboard-mb1.md). Felix F3 er vurdert i loggpost 027.
+**Neste handling →** Kjør [M02b](../prompts/moodboard-mb1.md#m02b--samme-gjeter-med-tydeligere-anatomi) og sammenlign med [halflingene](../atlas/proever/halflinger/README.md). Behold stilinnstillingene.
 
 ## Sluttproduktet ligger fast
 
@@ -38,7 +38,8 @@ Dette er vår anvendelse av Glibatrees publiserte metoder. Figurvalg, testrekkef
 ### 1. Spikre tegnestilen i Midjourney
 
 - [x] Dokumenter [fast mal MB1](../prompts/moodboard-mb1.md) med samme stiltekst, tre stilreferanser og vekter som F3. Atlaset styrer anatomien. Felix og gnomene er sammenligningsgrunnlag.
-- [ ] Kjør kartbinderen og halflingen. Vurder strek og skygger i ulike lys. Hvis en feil går igjen, endre én ting i malen og gjenta de samme motivene.
+- [x] Vurdert M01 og M02. M01-3 er stilkandidat. Ingen gjeter er valgt.
+- [ ] Test anatomibeskrivelsen i M02b. Se [utvalgslisten](moodboard-mb1.md).
 - [ ] Prøv deretter skogstrollet, fergestedet og låsen. Kontroller om også andre materialer, utsnitt og miljøer kan stå på samme bokside.
 - [ ] Dokumenter hvilken versjon som virker før neste runde. Hold den installerte ferdigheten og produksjonsmalen uendret mens MB1 vurderes.
 
