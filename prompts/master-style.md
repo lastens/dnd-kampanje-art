@@ -20,7 +20,7 @@ https://github.com/lastens/dnd-kampanje-art/blob/main/anchors/style-boards/style
 
 | Navn | Kjennetegn | Karakterreferanse |
 | --- | --- | --- |
-| Ashandir (Ranger) | Bueskytter med røde fletter og lærfrakk | https://github.com |
+| Ashendir (Fighter) | Bueskytter med røde fletter og lærfrakk | https://github.com |
 | [Karakter 2] | | [URL_PC_02] |
 | [Karakter 3] | | [URL_PC_03] |
 
