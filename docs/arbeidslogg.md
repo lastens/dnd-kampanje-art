@@ -4,6 +4,21 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 014 · Gnomebudet C2
+
+**Status** Fire innsendte varianter av [C2](../prompts/stilproever-02.md) vurdert i vedleggsrekkefølge mot dvergsmeden, mynthandleren B2-4 og [raseatlaset](../atlas/ark/smaafolk.md#gnome). Lars opplever at figurene avviker fra kampanjens gnomer.
+
+| Variant | Tegnestil | Figurtrekk |
+| --- | --- | --- |
+| 1 | Nærmest. Klar skyggekant under hetten, markerte folder og korte tusjstreker på skinnet. | Ungt ansikt, lange vannrette ører og skjult hals. |
+| 2 | God slitasje på tøy og vesker. | Brede, hengende ører og store gule øyne dominerer. |
+| 3 | Nummer to. Tydelig strek i kappe og utstyr, mykere kinn. | Store øyne og liten hake gir et ungt preg. |
+| 4 | Tydelige stoffolder, jevnere modellering av ansiktet. | Runde kinn og svært store øyne gir det mest barnlige uttrykket. |
+
+C2-1 anbefales som stilprøve. Ingen godkjent som gnomreferanse. Ingen publisering av bilder, endring av ankre eller ny generering. Faktiske Midjourney-innstillinger, tidsbruk og opprinnelig kostnad er ukjent.
+
+**Neste prøve** Behold stilen. Kontroller først et voksent gnomeansikt i trekvart vinkel uten hette mot Finwick, Brimop og atlaset. Vurder øyne, nesevinger, ører, kjeve og synlig hals før budet settes tilbake ved elva.
+
 ## 2026-12-24 · 013 · Mynthandleren B2
 
 **Vurdering** Variant 2 og 4 er nærmest dvergsmedens tegnestil. Lars pekte på 4, som også er mitt førstevalg for strek og skyggeformer. Nummerering følger lenkerekkefølgen fra 1 til 4.
