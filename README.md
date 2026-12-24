@@ -1,6 +1,12 @@
 # dnd-kampanje-art
 Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
+## Kampanjens visuelle stil
+
+[Stilmanual med vertshuset som hovedreferanse](docs/stilmanual.md) · [Fire kopierbare Midjourney-prompter](prompts/stilproever.md) · [Framdrift](docs/arbeidsplan.md)
+
+Prøveutgave 1.0 beskriver nye NPC-er, stilkonvertering, utstyrsbytte og scener. Prøvene bruker vertshuset som eneste stilreferanse. Den aktive promptmalen er uendret.
+
 ## Ankerbibliotek
 
 [Åpne bildegalleriet](anchors/README.md) · [Seks Midjourney-prøver](anchors/midjourney.md) · [Ankerregister](anchors/index.json)

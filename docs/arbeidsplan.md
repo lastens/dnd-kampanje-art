@@ -1,10 +1,26 @@
-# Lokale bilderettelser for D&D-kampanjen
+# Arbeidsplan for Legacy-illustrasjoner
 
-**Første mål** er å rette Ashendirs ansikt og kunne dokumentere at resten av bildet er uendret. Deretter prøver vi samme metode på våpen og gruppescener. [Arbeidsloggen](arbeidslogg.md) viser siste resultat og neste oppgave.
+**Mål** Lars beskriver et motiv kort eller leverer et eldre bilde. Resultatet skal passe inn i samme tegnede verden, med gjenkjennelige personer og utstyr som kan byttes. [Stilmanualen](stilmanual.md) er grunnlaget for prøvene. [Arbeidsloggen](arbeidslogg.md) skiller fullført arbeid fra forslag.
+
+## Prioritert rekkefølge
+
+- [x] **Fase 1 · Stilmanual.** Dokumenter vertshuset som hovedreferanse. Beskriv strek, lys, materialer, farger og skillet mellom stil, identitet og utstyr.
+- [x] **Forbered bildetestene.** Lag [tre NPC-prompter og én stilkonvertering](../prompts/stilproever.md) med samme stiltekst og en protokoll. Første leveranse avsluttes her uten bildegenerering.
+- [ ] **Fase 2 · Nye NPC-er.** Prøv A–C fra hver sin korte beskrivelse. Krev tre forskjellige, lesbare personligheter, anatomiske særtrekk og samme tegneteknikk også ute i regn. Vurder alle fem kontrollpunkter i protokollen.
+- [ ] **Fase 3 · Eldre kampanjebilde.** Kjør D på den opprinnelige Ashendir-illustrasjonen. Kontroller samme person, gester, komposisjon og våpen. Juster stilen og gjenta berørte prøver ved felles avvik. Vent med utrulling til alle fire er vurdert og Lars har godkjent retningen.
+- [ ] **Fase 4 · Utskiftbart utstyr.** Bruk Felix i standard feltantrekk, bytt bare kappen og gå deretter tilbake til standard. Kontroller ansikt, 86 cm høyde, positur og resten av klærne i alle tre bilder. Prøv deretter Brombars armbrøst separat. Bruk teknisk trinn 1–3 nedenfor til kontroll.
+- [ ] **Fase 5 · Scener.** Begynn med [Felix i vertshuset](../anchors/midjourney.md#felix-blackwood-i-vertshuset). Kontroller skalaforhold, kontakt med gulvet, romlys og strek. Utvid til fem småfolk først når Felix passer inn. Følg teknisk trinn 4.
+- [ ] **Fase 6 · Gjentakbar produksjon.** Gjenta en kort bestilling for hver av de fire oppgavetypene. Dokumenter kildevalg, tidsbruk, antall rettelser og kostnad. Bruk teknisk trinn 5 før eventuell aktivering.
+
+**Neste oppgave** er å vurdere de fire bildene når prøvene faktisk er kjørt. Deretter avgjøres eventuelle endringer i [aktiv stilmal](../prompts/master-style.md) og ferdighet separat. V7-oppsettet er fortsatt i bruk der. Prøvene bruker Midjourney V9. Nano Banana Pro er planlagt for lokale rettelser.
+
+## Teknisk spor
+
+De fem trinnene under gjelder lokal bilderedigering. De kan utvikles parallelt med stilprøvene. Første tekniske test kan gjennomføres uten bildegenerering.
 
 Metoden er inspirert av [Glibatrees ImageRAG](https://glibatree.com/imagerag/). Vi samler utsnitt på et ark, redigerer dem og setter dem tilbake på registrerte koordinater. Første versjon skal kunne brukes med manuell overføring til og fra OpenArt. Ingen ekstern integrasjon eller abonnement er forutsatt.
 
-## Framdrift
+### Teknisk framdrift
 
 - [x] Registrer Ashendir-originalen, første stilprøve og det nye stilankeret i loggen.
 - [ ] 1. Test utsnitt og tilbakeføring uten bildegenerering.
@@ -13,7 +29,7 @@ Metoden er inspirert av [Glibatrees ImageRAG](https://glibatree.com/imagerag/). 
 - [ ] 4. Prøv en gruppescene med fem småfolk.
 - [ ] 5. Dokumenter gjentakbar bruk og ta stilling til aktivering.
 
-## 1. Første arbeidsøkt – teknisk test
+### 1. Utsnitt og tilbakeføring
 
 Bruk [Ashendir-originalen](../anchors/style-boards/style-anchor-01.png) som testfil. Den inneholder JPEG-data selv om navnet slutter på PNG. Les filformatet fra innholdet. La originalen stå urørt.
 
@@ -26,7 +42,7 @@ Bruk [Ashendir-originalen](../anchors/style-boards/style-anchor-01.png) som test
 
 **Ferdig når** uendret rundtur gir null endrede piksler, kontrollendringen havner på riktig sted, og alle feiltestene gir forventet avvisning. Loggfør faktiske målinger. Denne testen bruker ingen OpenArt-kreditter.
 
-## 2. Ashendir – identitet og stil
+### 2. Ashendir – identitet og stil
 
 | Rolle | Kilde | Det som skal bevares |
 | --- | --- | --- |
@@ -49,7 +65,7 @@ Edit only the eye area in the first portrait. Match the second portrait's eyelid
 
 **Ferdig når** ingen piksler utenfor masken er endret, overgangen er usynlig og øynene samsvarer med originalen uten nye personlige trekk fra Hobnas. Ved tvil beholdes status som prøve.
 
-## 3. Flere utsnitt og utstyr
+### 3. Flere utsnitt og utstyr
 
 Bruk to adskilte utsnitt først. Gi hvert felt en fast ID og en kant som hindrer sammenblanding. Test feltene i omvendt rekkefølge og avvis overlappende målmasker. Koble feltene til bilder med ID og kildekontroll. Gjenta pikseltesten fra trinn 1.
 
@@ -57,13 +73,13 @@ Bruk deretter Brombars armbrøst når en godkjent våpenreferanse foreligger. Ko
 
 **Ferdig når** alle utsnitt havner på riktig figur uten synlige skjøter eller endringer utenfor maskene.
 
-## 4. Gruppetesten
+### 4. Gruppetesten
 
 Bruk Ashendir, Brombar, Felix, Hobnas og Magna ved et leirbål. Hent godkjente høyder og personreferanser før komposisjon. Registrer plassering, dybde og fotpunkt for hver figur. Sammenlign høyder på samme dybdeplan. Lås bakgrunn, perspektiv og lysretning før ansiktene behandles.
 
 **Ferdig når** alle fem kan identifiseres uten navnelapper, utstyr og anatomiske særtrekk er riktige og pikseltesten består. Før avvik per figur. Gjenta bare berørte utsnitt.
 
-## 5. Beslutning om videre bruk
+### 5. Beslutning om videre bruk
 
 Sammenlign lokal rettelse og hel nygenerering på samme motiv. Før tidsbruk, bekreftet kredittbruk, forsøk, visuelle avvik og endrede piksler utenfor masken. Skill prisanslag fra belastning. Dokumenter hvilke steg som krever manuell kontroll.
 

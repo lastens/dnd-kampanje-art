@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 007 · Vertshuset som stilreferanse
+
+**Status** [Stilmanual 1.0](stilmanual.md) og [fire Midjourney-prompter](../prompts/stilproever.md) er utarbeidet. Ingen bilder er generert eller vurdert i denne runden. Ingen kreditter brukt.
+
+- Kontrollert vertshusbildet mot GitHub-versjonen. Hentet seks fargeprøver og brukt utsnitt av tre, stein, vindu og peis. Skilt personidentitet og utskiftbart utstyr fra felles tegnestil.
+- Lagt opp tre nye prøvefigurer med støtte i raseatlaset. Valgt originalen av Ashendir til stilkonvertering fordi vi kan sammenligne konkrete ansiktstrekk, klær, bue og håndgrep.
+- [Arbeidsplanen](arbeidsplan.md) prioriterer nå prøve A–D før videre karakterproduksjon. Beholdt tekniske tester for utsnitt og tilbakeføring. Aktiv stilmal, installert ferdighet, ankre og originalbilder er uendret.
+- Neste vurdering gjelder om alle tre NPC-ene oppleves som tegnet av samme illustratør, og om Ashendir fortsatt er gjenkjennelig. Noter avvik før eventuelt stilbytte.
+
 ## 2026-12-24 · 006 · Felix Blackwood i vertshuset
 
 **Status** [Feltprofil og åtte utsnitt](../anchors/README.md#felix-blackwood) klare. [Midjourney-prøven](../anchors/midjourney.md#felix-blackwood-i-vertshuset) er skrevet, men ikke generert.
