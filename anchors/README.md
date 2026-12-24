@@ -4,6 +4,12 @@
 
 Bruk vertshuset som visuell målestokk i nye stilprøver. For karakterer velger du helfigur og eventuelt et nærbilde av samme person. Legg til bare detaljene som er viktige for motivet. Klikk på bildet for direkte bildefil.
 
+## Halflinggjeteren · stilreferanse
+
+[<img src="style-boards/style-anchor-05.png" width="185" alt="Den første gjeteren på heia">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-05.png)
+
+Tusjstrek, lys, skyggeflater og materialer. Figuren er for langstrakt til å styre anatomien. Bruk raseatlaset og karakterarket. [Felix og de andre halflingene](../atlas/proever/halflinger/README.md).
+
 ## Kandidater til stilanker
 
 [<img src="style-boards/candidate-c4-3.webp" width="185" alt="C4-3 · Gnomebudet ved elva">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/candidate-c4-3.webp)

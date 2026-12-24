@@ -3,6 +3,15 @@
   "xywh": "x, y, width, height in original pixels, top left origin",
   "anchors": [
     {
+      "id": "halflinggjeter",
+      "title": "Halflinggjeteren på heia · første versjon",
+      "role": "Stilreferanse",
+      "use": "Tusjstrek, lys, skyggeflater og materialer. Figuren er for langstrakt til å styre anatomien. Bruk raseatlaset og karakterarket.",
+      "file": "anchors/style-boards/style-anchor-05.png",
+      "blob": "979eb26956a42a3c70de2d3399fcd93de0796f8b",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-05.png"
+    },
+    {
       "id": "candidate-c4-3",
       "title": "Gnomebudet C4-3",
       "role": "Kandidat til stilanker",

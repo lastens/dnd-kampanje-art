@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-25 · 031 · Halflinggjeteren som stilreferanse
+
+Lars valgte [første versjon](../anchors/style-boards/style-anchor-05.png) og vurderte stilen til 96 %. Original PNG er registrert i ankerbiblioteket. Den kortere varianten er ikke valgt. Første gjeter er for langstrakt som anatomisk modell. Neste prøve bruker [Felix’ feltprofil](../atlas/proever/halflinger/felix.webp) til ansikt, proporsjoner og antrekk i vertshuset.
+
 ## 2026-12-24 · 030 · M02b vurdert
 
 I visningsrekkefølge har 1 store hengende ører og store øyne, 2 et mer voksent ansikt med svært brede ører, 3 kraftig nese og vannrette ørespisser, 4 de mest diskrete ørene, men kort underansikt og korte bein. Tærne er synlige i 1, 3 og 4 selv om prompten ber om støvler. Ingen valgt til moodboardet.
