@@ -4,6 +4,19 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 027 · Felix F3 vurdert
+
+Fire [F3-varianter](../prompts/felix-f3.md) i visningsrekkefølge. Visuelt anslag fra hårtopp til såle delt på hårtopp til hake. [Trekvartprofilen](../atlas/proever/halflinger/felix-trekvart.jpg) ligger rundt fem hodehøyder. Hår, positur og perspektiv gir usikkerhet.
+
+| Variant | Ca. hodehøyder | Vurdering |
+| --- | --- | --- |
+| 1 | 5,4 | Godt smil og kinnskjegg. Lengre nese og hake i profil. |
+| 2 | 5,6 | Tydelig personlighet. Langstrakt kropp, spiss hake og overdrevet smil. |
+| 3 | 5,0 | Nærmest proporsjonene og de kantete skyggene. Strengt uttrykk. |
+| 4 | 5,3 | Beste helhet for Felix. Skjevt smil og gjenkjennelig lugg. |
+
+Hodet er bedre balansert enn i F2. Møblene ser små ut i forhold til Felix, og ulik dybde hindrer presis kontroll av 86 cm. Neste forslag er å beholde F3-stilen og bruke et menneskebord i samme dybde som målestokk. Ingen publisering av bilder, ankerendring eller ny generering.
+
 ## 2026-12-24 · 026 · Halflingprofiler og F3
 
 Lars ba om fire [OpenArt-profiler i raseatlaset](../atlas/proever/halflinger/README.md). Feltarkene for Felix, Hobnas, Brombar og Ashendir er lagt inn med fire vinkler hver. Registeret har individuelle høyder og filstier. Ingen endring av grunnrasens høydetabell.
