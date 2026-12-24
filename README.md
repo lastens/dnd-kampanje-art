@@ -1,11 +1,17 @@
 # dnd-kampanje-art
 Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
+## Start her
+
+**[Neste steg – mynthandleren B2](docs/neste-proeve.md)** · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste vurdering](docs/arbeidslogg.md)
+
+Vi bruker Glibatrees metoder for å stabilisere tegnestilen, gjenbruke figurer og sette sammen scener. Første ferdige scene er planlagt med Felix og Ashendir ved peisen.
+
 ## Kampanjens visuelle stil
 
 [Stilmanual med vertshuset som hovedreferanse](docs/stilmanual.md) · [Fire kopierbare Midjourney-prompter](prompts/stilproever.md) · [Framdrift](docs/arbeidsplan.md)
 
-Prøveutgave 1.0 beskriver nye NPC-er, stilkonvertering, utstyrsbytte og scener. Prøvene bruker vertshuset som eneste stilreferanse. Den aktive promptmalen er uendret.
+Prøveutgave 1.0 beskriver nye NPC-er, stilkonvertering, utstyrsbytte og scener. Første runde brukte bare vertshuset. Andre runde kombinerer vertshuset og dvergsmeden. Den aktive promptmalen er uendret.
 
 ## Ankerbibliotek
 

@@ -1,22 +1,89 @@
-# Arbeidsplan for Legacy-illustrasjoner
+# Legacy · Fra én setning til ferdig kampanjebilde
 
-**Mål** Lars beskriver et motiv kort eller leverer et eldre bilde. Resultatet skal passe inn i samme tegnede verden, med gjenkjennelige personer og utstyr som kan byttes. [Stilmanualen](stilmanual.md) er grunnlaget for prøvene. [Arbeidsloggen](arbeidslogg.md) skiller fullført arbeid fra forslag.
+**Neste handling → [B2 – kjør bare mynthandleren](neste-proeve.md).** Lars deler første serie. Assistenten vurderer, logger og velger ett neste steg. Ikke start flere parallelle prøveoppsett.
 
-## Prioritert rekkefølge
+## Sluttproduktet ligger fast
 
-- [x] **Fase 1 · Stilmanual.** Dokumenter vertshuset som hovedreferanse. Beskriv strek, lys, materialer, farger og skillet mellom stil, identitet og utstyr.
-- [x] **Forbered bildetestene.** Lag [tre NPC-prompter og én stilkonvertering](../prompts/stilproever.md) med samme stiltekst og en protokoll. Første leveranse avsluttes her uten bildegenerering.
-- [ ] **Fase 2 · Nye NPC-er.** Prøv A–C fra hver sin korte beskrivelse. Krev tre forskjellige, lesbare personligheter, anatomiske særtrekk og samme tegneteknikk også ute i regn. Vurder alle fem kontrollpunkter i protokollen.
-- [ ] **Fase 3 · Eldre kampanjebilde.** Kjør D på den opprinnelige Ashendir-illustrasjonen. Kontroller samme person, gester, komposisjon og våpen. Juster stilen og gjenta berørte prøver ved felles avvik. Vent med utrulling til alle fire er vurdert og Lars har godkjent retningen.
-- [ ] **Fase 4 · Utskiftbart utstyr.** Bruk Felix i standard feltantrekk, bytt bare kappen og gå deretter tilbake til standard. Kontroller ansikt, 86 cm høyde, positur og resten av klærne i alle tre bilder. Prøv deretter Brombars armbrøst separat. Bruk teknisk trinn 1–3 nedenfor til kontroll.
-- [ ] **Fase 5 · Scener.** Begynn med [Felix i vertshuset](../anchors/midjourney.md#felix-blackwood-i-vertshuset). Kontroller skalaforhold, kontakt med gulvet, romlys og strek. Utvid til fem småfolk først når Felix passer inn. Følg teknisk trinn 4.
-- [ ] **Fase 6 · Gjentakbar produksjon.** Gjenta en kort bestilling for hver av de fire oppgavetypene. Dokumenter kildevalg, tidsbruk, antall rettelser og kostnad. Bruk teknisk trinn 5 før eventuell aktivering.
+Lars beskriver en situasjon i vanlig språk eller legger ved et eldre bilde. Leveransen er en brukbar kampanjeillustrasjon. Prompt, modellvalg, filnavn og kontroll av referanser er produksjonsarbeid. Målet er at Lars bare trenger å beskrive motivet og ta stilling til reelle kunstneriske valg.
 
-**Neste oppgave** er å vurdere de fire bildene når prøvene faktisk er kjørt. Deretter avgjøres eventuelle endringer i [aktiv stilmal](../prompts/master-style.md) og ferdighet separat. V7-oppsettet er fortsatt i bruk der. Prøvene bruker Midjourney V9. Nano Banana Pro er planlagt for lokale rettelser.
+| Lars skriver | Hva systemet må klare | Slik viser vi at det virker |
+| --- | --- | --- |
+| «Felix og Ashendir diskuterer ved peisen.» | Hente personer og standardutstyr, plassere dem i riktig skala og lys | Begge gjenkjennes uten navnelapp. De ser på hverandre, og rommet stemmer med vertshuset. |
+| «Gi Felix blå reisekappe i denne scenen.» | Endre plagg og nødvendige kontaktflater | Ansikt, kropp og øvrig utstyr er bevart. Neste ordinære scene bruker standardkappen igjen. |
+| «En mistenksom mynthandler med dyr smak.» | Lage en ny NPC ut fra én setning | Figuren har en lesbar handling og egen identitet. Ingen tekniske spørsmål til Lars. |
+| «Tegn dette gamle bildet i kampanjens stil.» | Overføre tegnestilen og bevare innholdet | Samme personer, handling, kamera og utstyr kan pekes ut før og etter. |
+
+**Dette teller som ferdig** når vi har vist alle fire bestillingene med godkjente bilder og deretter gjentatt dem med nye beskrivelser uten at Lars må velge ankernavn eller modellparametere. Registrer antall forsøk og tidsbruk, særlig for NPC-er. Dagens ferdighet leverer tekst. Bildeproduksjon og eventuell automatisering må verifiseres separat.
+
+## Utgangspunkt
+
+- [x] [Vertshuset](../anchors/style-boards/style-anchor-02.png) gir strek og lys i miljøet. [Dvergsmeden](../anchors/style-boards/style-anchor-04.webp) er Lars’ foretrukne figurstil. De har hver sin rolle. Kombinasjonen må fortsatt prøves.
+- [x] [Første runde](../prompts/stilproever.md) ga tre ulike uttrykk. [B2 og C2](../prompts/stilproever-02.md) er klare, men det foreligger ingen vurderte resultater fra disse i loggen.
+- [x] [Stilmanual](stilmanual.md), [raseatlas](../atlas/README.md) og [ankerbibliotek](../anchors/README.md) finnes. Bruk dem før nye bilder bestilles.
+- [ ] Gjentakbar stil, konvertering av eldre bilder, skiftbart utstyr og en ferdig scene med flere personer gjenstår.
+
+## Hva vi henter fra Glibatree
+
+Dette er vår anvendelse av Glibatrees publiserte metoder. Figurvalg, testrekkefølge og godkjenningskriterier er våre egne.
+
+| Kilde | Bruk i Legacy |
+| --- | --- |
+| [How Midjourney PROs Make Any Style Consistent](https://www.youtube.com/watch?v=BeOl7JwCL7g) | Beskriv visuelle kjennetegn presist. Lag én repeterbar mal der utvalgte felt byttes. |
+| [How to make a consistent style for all my characters?](https://www.youtube.com/watch?v=cGjHUhZv7-E) | Prøv og juster malen. Bygg deretter en referansesamling med utvalgte resultater. |
+| [Karaktermetoden](https://glibatree.com/proven-consistent-character-method/) og [videoen](https://www.youtube.com/watch?v=5ISpGjtDijk) | Ansikt og helfigur hører sammen. Hent brukbare stillbilder fra bevegelse ved behov. Se 11:51 for oppdeling, 14:43 for stillbilder og 17:22 for lag. |
+| [ImageRAG](https://glibatree.com/imagerag/) og [video fra 25:34](https://www.youtube.com/watch?v=5ISpGjtDijk&t=1534s) | Samle utsnitt, korriger detaljer og før dem tilbake med kontroll av plasseringen. |
+
+## Arbeidsrekkefølge
+
+### 1. Få samme tegnestil på forskjellige personer
+
+**Nå** — [B2](neste-proeve.md) tester én endring fra B, dvergsmeden som ekstra stilbilde. Dersom resultatet består, bruk C2 som uavhengig prøve i regnvær. Ved uenighet om uttrykket peker Lars på ønsket variant. Assistenten beskriver forskjellen og oppdaterer loggen. Ta vare på avviste forsøk som vurderinger, ikke som stilbilder.
+
+**Fast i malen** — Håndtegnet tusj, avsmalnende kontur, finere innerstreker, store skyggeflater, jordfarger og tydelig materialbehandling. Behold [prøverundens faktiske tekst og innstillinger](../prompts/stilproever-02.md) til en sammenligning gir grunn til å endre dem.
+
+**Variabelt** — Person og anatomi → handling og uttrykk → klær og rekvisitter → utsnitt og målestokk → miljø og lyskilder. Hent galleri og atlas etter behov. Hold bakgrunn, kamera og person uendret når en enkelt stilendring skal vurderes.
+
+**Videre når** Lars mener smeden, handleren og budet kan stå på samme bokside. Det skal gjelde både i liten størrelse og ved sammenligning av ansikter. Hvis bare bakgrunnen spriker, gjør neste justering i miljøbeskrivelsen.
+
+### 2. Bygg en liten samling som tåler et nytt motiv
+
+Velg godkjente resultater fra trinn 1 og vertshuset. Legg høyest én representativ variant per motiv i første moodboard. Hold avviste bilder, våpenstudier og alternative stiler utenfor. Kontroller at ikke én ansiktsform, ett plagg eller ildlys går igjen som et utilsiktet krav.
+
+Prøv en ny bestilling som aldri inngikk i utvalget. Bruk «En værbitt kvinnelig los knyter et tau på brygga i kald morgentåke.» Sammenlign fast mal med og uten moodboard på samme motiv og øvrige innstillinger. Hvis samlingen gir dårligere treff, behold den enklere løsningen. Et moodboard er et forsøk, ikke en forutsetning.
+
+**Videre når** et nytt motiv kan lages fra én setning med samme uttrykk og uten ekstra stilvalg fra Lars. Før resultatet som en versjonert kandidat med konkret mal, kildefiler og innstillinger.
+
+### 3. Konverter én kjent figur og etabler en personreferanse
+
+Bruk [Ashendir-originalen](../anchors/style-boards/style-anchor-01.png). Bruk motivet fra [prøve D](../prompts/stilproever.md) med den valgte stilen fra trinn 2. Bevar ansiktsform, alder, fletter, grep, bue og kameravinkel. Sammenlign med originalen side om side. Bare et godkjent resultat kan bli nytt personark.
+
+Lag deretter et ark med forstørret ansikt og helfigur fra samme godkjente versjon. Del opp i separate bilder. Behold standardutstyr og mål i karakterregisteret. For Felix finnes det allerede [fire vinkler](../anchors/characters/felix-felt.webp). Bruk dem. Ved en manglende vinkel kan en kort, kontrollert bevegelse gi stillbilder. Forkast alle bilder der øyne, høyde, hender eller utstyr endres.
+
+**Videre når** Ashendir er gjenkjennelig både i original komposisjon og i én annen positur, og minst én eldre illustrasjon er godkjent i ny stil.
+
+### 4. Bygg den første ferdige scenen i lag
+
+Bruk vertshuset som bakgrunn. Sett inn Felix i trekvart ved benken, deretter Ashendir. Gjenbruk [Felix-oppsettet](../anchors/midjourney.md#felix-blackwood-i-vertshuset) som komposisjonsbeskrivelse. Tilpass til sist godkjente stil. Lagre bakgrunn, figurer og ferdig scene separat. En rask montasje i riktig målestokk skal vise om plasseringen fungerer før detaljarbeid.
+
+Felix er 86 cm. Ved samme dybde som et sete på 45 cm skal han være omtrent 1,9 setehøyder. Kontroller blikk, føtter, overlapp og skygger. Rett bare avvikende deler. Gå tilbake til siste gode montasje hvis neste redigering endrer identiteten.
+
+**Videre når** diskusjonen ved peisen er leselig uten tekst og begge figurene er godkjent i samme bilde. Denne scenen er første ferdige kampanjebilde.
+
+### 5. Vis at utstyr kan skiftes uten å miste personen
+
+Bytt Felix’ kappe i en kopi av scenen. Behold standardversjonen urørt. Kontroller at neste vanlige bestilling henter standardutstyret. Gjenta med Brombars armbrøst når våpenreferansen er klar. Bruk teknisk trinn 1–3 nedenfor for å verifisere lokal tilbakeføring. En instruks i en prompt er ingen garanti for uendrede piksler.
+
+**Videre når** bare tillatt område er endret, og både standard- og sceneversjon kan hentes frem. Utvid deretter til de fem småfolkene etter teknisk trinn 4.
+
+### 6. Gjør arbeidsflyten enkel å bruke
+
+Gjenta de fire bestillingstypene øverst med nye situasjoner. Assistenten velger kilder, bygger prompt og klargjør kontroll. Lars beskriver, kjører eventuelle manuelle Midjourney-jobber og godkjenner retning og varige karakterendringer. Ved manglende verktøytilgang oppgis det nøyaktig hvilket manuelt steg som gjenstår.
+
+Lagre godkjente kildeversjoner, utstyrsvalg, resultat, avvik, pris og antall forsøk. Marker ukjent der data mangler. Beslutning om aktivering tas separat. Inntil da beholdes [aktiv stilmal](../prompts/master-style.md), personreferanser og installert ferdighet. Nye offentlige bilder krever avklart publisering.
 
 ## Teknisk spor
 
-De fem trinnene under gjelder lokal bilderedigering. De kan utvikles parallelt med stilprøvene. Første tekniske test kan gjennomføres uten bildegenerering.
+Bruk dette ved faktiske lokale rettelser. Utviklingen kan vente til behovet oppstår. Trinnene nedenfor er egne tekniske tester.
 
 Metoden er inspirert av [Glibatrees ImageRAG](https://glibatree.com/imagerag/). Vi samler utsnitt på et ark, redigerer dem og setter dem tilbake på registrerte koordinater. Første versjon skal kunne brukes med manuell overføring til og fra OpenArt. Ingen ekstern integrasjon eller abonnement er forutsatt.
 

@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 012 · Samlet plan etter Glibatrees metoder
+
+**Status** Retningen er fast. [Arbeidsplanen](arbeidsplan.md) samler fire leveranser i én rekkefølge og knytter dem til Glibatrees egne metodebeskrivelser. Første ferdige scene er planlagt med Felix og Ashendir ved peisen.
+
+- Neste prøve er bare [mynthandleren B2](neste-proeve.md). Bruk eksisterende serie hvis den finnes. Teksten og parametrene er beholdt fra forrige plan. C2 avventer vurderingen.
+- Avklar stilen før moodboard, nye vinkler og større grupper. Bruk eksisterende personark før eventuell video. Lokale feil behandles separat fra felles stilavvik.
+- Ingen bilder generert, ingen kreditter brukt og ingen nye bilder publisert. Det foreligger ingen ny godkjenning. Aktiv stilmal, ferdighet og tekniske kontrollinstrukser er bevart.
+
 ## 2026-12-24 · 011 · Dvergsmeden som figurstil
 
 Lars foretrekker prøven av dvergsmeden og har gitt tillatelse til å publisere den. [Originalen](../anchors/style-boards/style-anchor-04.webp) er registrert som stilreferanse for [B2 og C2](../prompts/stilproever-02.md).
