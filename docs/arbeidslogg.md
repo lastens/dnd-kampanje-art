@@ -4,6 +4,12 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 015 · Første anatomiprøve for gnom
+
+**Status** [G1](../atlas/proever/gnom-01.md) er klar for Midjourney etter bestilling fra Lars. Sammenlignet Finwick og Brimop med atlasprofilen og D&D 3.5. Beholdt C2-stil og parametere, fjernet miljø og utstyr. Kortere ørespisser prøves uten å endre raseprofilen.
+
+Ingen generering, kredittbruk eller publisering av personbilder i denne økten. Neste steg er å vurdere ansikt, gnomtrekk, kropp og tegnestil hver for seg i første serie.
+
 ## 2026-12-24 · 014 · Gnomebudet C2
 
 **Status** Fire innsendte varianter av [C2](../prompts/stilproever-02.md) vurdert i vedleggsrekkefølge mot dvergsmeden, mynthandleren B2-4 og [raseatlaset](../atlas/ark/smaafolk.md#gnome). Lars opplever at figurene avviker fra kampanjens gnomer.
