@@ -43,6 +43,24 @@ A solitary adult male halfling shepherd pauses on a windswept heath, one hand re
 
 Kontroller ørenes plassering, ansiktsform og forholdet mellom hode og kropp hver for seg. Ved samme avvik, sammenlign M02b med og uten C4-3 med lik seed i paret. Det tester om stilbildet bidrar til formen.
 
+## M02c · Kontroll av gnomebudet som stilreferanse
+
+De fire M02b-bildene er vurdert i [utvalgslisten](../docs/moodboard-mb1.md). Bruk samme seed i begge jobber. Hvis originaljobben har en kjent seed, kan den brukes i B i stedet for 37219, med den opprinnelige M02b-jobben som A. Ellers kjøres begge linjene under. Sammenlign alle fire varianter per serie. Dette er en utforskende prøve.
+
+**A · Med C4-3**
+
+```text
+A solitary adult male halfling shepherd pauses on a windswept heath, one hand resting on an ashwood crook. Full figure, standing upright. A wiry middle-aged man in miniature, about five head lengths from crown to soles. Defined jaw, weathered cheekbones, narrow brown eyes beneath low brows, straight nose. Short ears lie close to the skull with just a slight point at the upper rim. Visible neck, lean shoulders, slim wrists, long shins and proportionate boots. A patched russet wool coat lifts in the wind. Pale morning sun catches the wet grass beneath slate clouds. Expressive hand-inked fantasy comic illustration, bold tapered black contours, angular cel-shaded shadows, broken interior ink lines, restrained crosshatching, beautifully observed material wear, muted earthy colors, rich atmospheric depth, warm highlights against cool shadows --ar 3:4 --v 7 --stylize 250 --sw 300 --sref https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-04.webp https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/candidate-c4-3.webp --seed 37219
+```
+
+**B · Uten C4-3**
+
+```text
+A solitary adult male halfling shepherd pauses on a windswept heath, one hand resting on an ashwood crook. Full figure, standing upright. A wiry middle-aged man in miniature, about five head lengths from crown to soles. Defined jaw, weathered cheekbones, narrow brown eyes beneath low brows, straight nose. Short ears lie close to the skull with just a slight point at the upper rim. Visible neck, lean shoulders, slim wrists, long shins and proportionate boots. A patched russet wool coat lifts in the wind. Pale morning sun catches the wet grass beneath slate clouds. Expressive hand-inked fantasy comic illustration, bold tapered black contours, angular cel-shaded shadows, broken interior ink lines, restrained crosshatching, beautifully observed material wear, muted earthy colors, rich atmospheric depth, warm highlights against cool shadows --ar 3:4 --v 7 --stylize 250 --sw 300 --sref https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-04.webp https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png --seed 37219
+```
+
+Vurder ørelengde og -vinkel, synlige voksenproporsjoner og øyestørrelse før strek og lys. Hvis begge seriene avviker, prøv deretter en annen kroppsbeskrivelse uten «in miniature». Hold det forsøket separat.
+
 ## M03 · Skogstrollet
 
 ```text

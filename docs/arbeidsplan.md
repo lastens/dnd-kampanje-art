@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**Neste handling →** Kjør [M02b](../prompts/moodboard-mb1.md#m02b--samme-gjeter-med-tydeligere-anatomi) og sammenlign med [halflingene](../atlas/proever/halflinger/README.md). Behold stilinnstillingene.
+**Neste handling →** Sammenlign [M02c med og uten C4-3](../prompts/moodboard-mb1.md#m02c--kontroll-av-gnomebudet-som-stilreferanse) mot [feltprofilene](../atlas/proever/halflinger/README.md).
 
 ## Sluttproduktet ligger fast
 
@@ -39,7 +39,8 @@ Dette er vår anvendelse av Glibatrees publiserte metoder. Figurvalg, testrekkef
 
 - [x] Dokumenter [fast mal MB1](../prompts/moodboard-mb1.md) med samme stiltekst, tre stilreferanser og vekter som F3. Atlaset styrer anatomien. Felix og gnomene er sammenligningsgrunnlag.
 - [x] Vurdert M01 og M02. M01-3 er stilkandidat. Ingen gjeter er valgt.
-- [ ] Test anatomibeskrivelsen i M02b. Se [utvalgslisten](moodboard-mb1.md).
+- [x] M02b vurdert. Ingen av de fire gjeterne er valgt.
+- [ ] Prøv M02c før flere endringer i anatomiteksten.
 - [ ] Prøv deretter skogstrollet, fergestedet og låsen. Kontroller om også andre materialer, utsnitt og miljøer kan stå på samme bokside.
 - [ ] Dokumenter hvilken versjon som virker før neste runde. Hold den installerte ferdigheten og produksjonsmalen uendret mens MB1 vurderes.
 

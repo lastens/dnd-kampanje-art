@@ -4,6 +4,12 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 030 · M02b vurdert
+
+I visningsrekkefølge har 1 store hengende ører og store øyne, 2 et mer voksent ansikt med svært brede ører, 3 kraftig nese og vannrette ørespisser, 4 de mest diskrete ørene, men kort underansikt og korte bein. Tærne er synlige i 1, 3 og 4 selv om prompten ber om støvler. Ingen valgt til moodboardet.
+
+Neste kontroll er M02c med og uten C4-3. Vi kjenner ikke originaljobbens seed. Årsaken er fortsatt uavklart. Ingen generering eller publisering av bilder.
+
 ## 2026-12-24 · 029 · M01 og M02
 
 Åtte innsendte varianter, nummerert innen hvert motiv. M01-3 har tydelig ansiktsmodellering og godt skille mellom pergament, hud og stoff. Kartet ligger flatt i alle fire. Ingen viser tydelig søm gjennom en bokrygg. M02-1 og 2 har store øyne, 3 svært brede ører og 4 runde kinn og kort underansikt. Ingen M02 valgt.
