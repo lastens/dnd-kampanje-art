@@ -1,0 +1,3693 @@
+{
+  "schema_version": 2,
+  "scope": "28 oppføringer fra de reviderte 5.5-utgivelsene Player’s Handbook (2024), Eberron, Lorwyn, Ravenloft og D&D Beyond Drops, supplert med 20 varianter og eldre raser. Inkluderer alle sju grunnrasene fra PHB 3.5. Avgrenset til kampanjens utvalg av eldre kilder. Tredjepartsutgivelser, Warcraft og testmateriale er utelatt.",
+  "rules": [
+    "Mål en oppreist voksen fra anatomisk isse til fotsåle eller klauv. Utelat sko, hår, horn, vinger, hale, antenner og flammer. Masse gjelder uten utstyr.",
+    "Følg eksplisitte rettelser og individuelle mål, deretter godkjent basis og målestokk, lokale varianter, 3.5 og til slutt 5.5 ved manglende eller uforenlige data. En raseprofil endrer aldri en etablert figur.",
+    "3.5_dice_table gir terningenes yttergrenser og forventningsverdi. Intervallene er ikke biologiske grenser. Bruk profilen som passer individet.",
+    "illustration_default_cm og illustration_default_mass_kg er avrundede arbeidsverdier for en anonym voksen. En kildebeskrivelse, analogi eller intervallmidte kan ligge til grunn. Ikke avled proporsjoner fra BMI.",
+    "Hold utgavenes tall atskilt. Bruk fallback_small bare ved et eksplisitt valg av Small. null betyr at en verdi mangler.",
+    "body_build og anatomy beskriver illustrasjonsvalg. Slå opp nærmeste spesifikke profil med ID eller alias. Bruk grunnprofilen hvis varianten er ukjent.",
+    "visual_references peker på bilder hos kildene. Når relation er parent, viser katalogbildene grunnrasen. Se også særskilte studier i studies. Bruk profilens egne mål.",
+    "Tallfellow har en nedre grense. Tegnehøyden er et avrundet eksempel ved denne grensen."
+  ],
+  "unit_conversions": {
+    "inch_cm": 2.54,
+    "lb_kg": 0.45359237
+  },
+  "sources": {
+    "srd35": {
+      "edition": "3.5",
+      "title": "System Reference Document – Description, Random Height and Weight",
+      "url": "https://www.d20srd.org/srd/description.htm"
+    },
+    "phb35": {
+      "edition": "3.5",
+      "title": "Player’s Handbook 3.5 (2003), kapittel 2 · Physical Description",
+      "url": null
+    },
+    "faerun35": {
+      "edition": "3.5",
+      "title": "Player’s Guide to Faerûn (2004) · tabell 1–13, Random Height and Weight",
+      "url": null
+    },
+    "stone35": {
+      "edition": "3.5",
+      "title": "Races of Stone (2004), goliath, s. 54, Physical Description",
+      "url": null
+    },
+    "dragon35": {
+      "edition": "3.5",
+      "title": "Races of the Dragon (2006), Dragonborn of Bahamut, Height and Weight",
+      "url": null
+    },
+    "phb24": {
+      "edition": "5.5 / 2024",
+      "title": "Player’s Handbook (2024) · Character Origins, ni åpne artsbeskrivelser",
+      "url": "https://www.dndbeyond.com/sources/dnd/br-2024/character-origins",
+      "scope": "https://www.dndbeyond.com/posts/1783-the-10-species-in-the-2024-players-handbook"
+    },
+    "aasimar24": {
+      "edition": "5.5 / 2024",
+      "title": "Player’s Handbook (2024), Aasimar",
+      "url": "https://roll20.net/compendium/dnd5e/Races%3AAasimar?expansion=32231"
+    },
+    "eberron35": {
+      "edition": "3.5",
+      "title": "Eberron Campaign Setting (2004), s. 27, Random Height and Weight",
+      "url": null
+    },
+    "eberron25": {
+      "edition": "5.5 / 2025",
+      "title": "Eberron: Forge of the Artificer · de fem reviderte oppføringene",
+      "url": "https://www.dndbeyond.com/posts/2017-how-eberron-forge-of-the-artificer-reimagines"
+    },
+    "orc35": {
+      "edition": "3.5",
+      "title": "SRD – Orc",
+      "url": "https://www.d20srd.org/srd/monsters/orc.htm"
+    },
+    "gnome35": {
+      "edition": "3.5",
+      "title": "SRD · Gnome, Deep Gnome og Forest Gnome",
+      "url": "https://www.d20srd.org/srd/monsters/gnome.htm"
+    },
+    "goblin35": {
+      "edition": "3.5",
+      "title": "SRD – Goblin",
+      "url": "https://www.d20srd.org/srd/monsters/goblin.htm"
+    },
+    "hobgoblin35": {
+      "edition": "3.5",
+      "title": "Monster Manual V (2007), Hobgoblin, Typical Physical Characteristics",
+      "url": null
+    },
+    "bugbear35": {
+      "edition": "3.5",
+      "title": "Monster Manual v.3.5, s. 29, Bugbear",
+      "url": null
+    },
+    "kobold35": {
+      "edition": "3.5",
+      "title": "SRD – Kobold",
+      "url": "https://www.d20srd.org/srd/monsters/kobold.htm"
+    },
+    "legacy": {
+      "edition": "Kampanje",
+      "title": "Raseregister, visuelle sammenligninger",
+      "url": null
+    },
+    "catalog55": {
+      "edition": "5.5",
+      "title": "D&D Beyond – artskatalog, utvalg kontrollert 24.12.2026",
+      "url": "https://www.dndbeyond.com/species"
+    },
+    "ravenloft26": {
+      "edition": "5.5 / 2026",
+      "title": "Ravenloft: The Horrors Within – offisiell liste",
+      "url": "https://www.dndbeyond.com/posts/2179-organized-play-update-ravenloft-the-horrors-within"
+    },
+    "libris35": {
+      "edition": "3.5",
+      "title": "Libris Mortis, Half-vampire template (størrelsen endres ikke)",
+      "url": null
+    },
+    "duskling35": {
+      "edition": "3.5",
+      "title": "Magic of Incarnum, Table 1–4 og rasens fysiske beskrivelse",
+      "url": null
+    },
+    "bariaur35": {
+      "edition": "3.5",
+      "title": "Book of Exalted Deeds · Bariaur (sekundæroppslag)",
+      "url": null,
+      "note": "Høyden er anslått fra en sekundærkilde som sammenligner med mennesker."
+    },
+    "bariaur55": {
+      "edition": "5.5 / 2026",
+      "title": "D&D Beyond Drops, Bariaur (sekundær gjengivelse av mål)",
+      "url": null
+    },
+    "duskling55": {
+      "edition": "5.5 / 2026",
+      "title": "D&D Beyond Drops, Duskling (sekundær gjengivelse)",
+      "url": null
+    },
+    "lorwyn25": {
+      "edition": "5.5 / 2025",
+      "title": "Lorwyn: First Light · artsvarianter og rettelser",
+      "url": "https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/232520-lorwyn-first-light-issues-and-support-thread"
+    },
+    "boggart55": {
+      "edition": "5.5",
+      "title": "Boggart · Lorwyn: First Light (sekundæroppslag)",
+      "url": null
+    },
+    "faerie55": {
+      "edition": "5.5",
+      "title": "Lorwyn-faerie · Lorwyn: First Light (sekundæroppslag)",
+      "url": null
+    },
+    "flamekin55": {
+      "edition": "5.5",
+      "title": "Flamekin · Lorwyn: First Light (sekundæroppslag)",
+      "url": null
+    },
+    "rimekin55": {
+      "edition": "5.5",
+      "title": "Rimekin · Lorwyn: First Light (sekundæroppslag)",
+      "url": null
+    },
+    "lorwyn_changeling55": {
+      "edition": "5.5",
+      "title": "Lorwyn Changeling · Lorwyn: First Light (sekundæroppslag)",
+      "url": null
+    },
+    "dhampir55": {
+      "edition": "5.5",
+      "title": "Dhampir · Ravenloft: The Horrors Within (sekundæroppslag)",
+      "url": null
+    },
+    "lupin55": {
+      "edition": "5.5",
+      "title": "Lupin · Ravenloft: The Horrors Within (sekundæroppslag)",
+      "url": null
+    },
+    "reborn55": {
+      "edition": "5.5",
+      "title": "Reborn · Ravenloft: The Horrors Within (sekundæroppslag)",
+      "url": null
+    },
+    "hexblood55": {
+      "edition": "5.5",
+      "title": "Hexblood · Ravenloft: The Horrors Within (sekundæroppslag)",
+      "url": null
+    },
+    "khoravar55": {
+      "edition": "5.5",
+      "title": "Khoravar / Eberron-halvalv · Eberron: Forge of the Artificer (sekundæroppslag)",
+      "url": null
+    },
+    "shifter55": {
+      "edition": "5.5",
+      "title": "Shifter · Eberron: Forge of the Artificer (sekundæroppslag)",
+      "url": null
+    },
+    "warforged55": {
+      "edition": "5.5",
+      "title": "Warforged · Eberron: Forge of the Artificer (sekundæroppslag)",
+      "url": null
+    },
+    "changeling55": {
+      "edition": "5.5 / 2025",
+      "title": "Eberron: Forge of the Artificer, s. 42 (sekundær gjengivelse)",
+      "url": null
+    },
+    "kalashtar55": {
+      "edition": "5.5 / 2025",
+      "title": "Eberron: Forge of the Artificer · Kalashtar (sekundæroppslag)",
+      "url": null
+    },
+    "halfling35": {
+      "edition": "3.5",
+      "title": "SRD – Halfling, Tallfellow",
+      "url": "https://www.d20srd.org/srd/monsters/halfling.htm"
+    },
+    "frcs30": {
+      "edition": "3.0 · kun bilde",
+      "title": "Forgotten Realms Campaign Setting (2001), s. 11 · Matt Wilson, dverger og gnomer med menneske som referanse",
+      "url": null
+    }
+  },
+  "updated": "2026-12-24",
+  "groups": {
+    "smaafolk": {
+      "title": "Småfolk og dverg",
+      "ids": [
+        "halfling",
+        "gnome",
+        "svirfneblin",
+        "dwarf"
+      ]
+    },
+    "grunnformer": {
+      "title": "Menneske, alv og blandet opphav",
+      "ids": [
+        "human",
+        "elf",
+        "half_elf",
+        "half_orc"
+      ]
+    },
+    "dverger": {
+      "title": "Dvergvarianter og skoggnom",
+      "ids": [
+        "gold_dwarf",
+        "shield_dwarf",
+        "duergar",
+        "forest_gnome"
+      ]
+    },
+    "alver": {
+      "title": "Alver i Faerûn",
+      "ids": [
+        "high_elf",
+        "wood_elf",
+        "drow",
+        "lythari"
+      ]
+    },
+    "ork-og-drage": {
+      "title": "Ork, goliath, dragefødt og kobold",
+      "ids": [
+        "orc",
+        "goliath",
+        "dragonborn",
+        "kobold"
+      ]
+    },
+    "goblinoider": {
+      "title": "Goblinoider",
+      "ids": [
+        "goblin",
+        "hobgoblin",
+        "bugbear",
+        "boggart"
+      ]
+    },
+    "arv": {
+      "title": "Aasimar, tiefling, bariaur og duskling",
+      "ids": [
+        "aasimar",
+        "tiefling",
+        "bariaur",
+        "duskling"
+      ]
+    },
+    "eberron": {
+      "title": "Fire folk fra Eberron",
+      "ids": [
+        "changeling",
+        "kalashtar",
+        "khoravar",
+        "shifter"
+      ]
+    },
+    "genasi": {
+      "title": "Genasi",
+      "ids": [
+        "air_genasi",
+        "earth_genasi",
+        "fire_genasi",
+        "water_genasi"
+      ]
+    },
+    "ravenloft": {
+      "title": "Ravenloft",
+      "ids": [
+        "dhampir",
+        "hexblood",
+        "reborn",
+        "lupin"
+      ]
+    },
+    "varianter": {
+      "title": "Tallfellow og folk fra Lorwyn",
+      "ids": [
+        "tallfellow",
+        "kithkin",
+        "lorwyn_elf",
+        "faerie"
+      ]
+    },
+    "kroppsformer": {
+      "title": "Konstruksjon, formskifte og elementer",
+      "ids": [
+        "warforged",
+        "lorwyn_changeling",
+        "flamekin",
+        "rimekin"
+      ]
+    }
+  },
+  "core_35": [
+    "human",
+    "halfling",
+    "gnome",
+    "half_orc",
+    "dwarf",
+    "half_elf",
+    "elf"
+  ],
+  "studies": {
+    "halflings-1": {
+      "title": "Halfling · hode og skalle",
+      "page": "https://www.toddlockwood.com/halflings-1/",
+      "thumbnail": "https://images.squarespace-cdn.com/content/v1/592dff77e6f2e11e077a7dd4/1497552640044-QMXJHTT21IVJINOP1RLF/halflings.jpg?format=500w",
+      "artist": "Todd Lockwood",
+      "credit": "© Wizards of the Coast"
+    },
+    "gnomes": {
+      "title": "Gnom · hode og skalle",
+      "page": "https://www.toddlockwood.com/gnomes/",
+      "thumbnail": "https://images.squarespace-cdn.com/content/v1/592dff77e6f2e11e077a7dd4/1497552536856-KI08Z40TT8SZ4EXG12C1/gnomes.jpg?format=500w",
+      "artist": "Todd Lockwood",
+      "credit": "© Wizards of the Coast"
+    },
+    "dwarves": {
+      "title": "Dverg · hode og skalle",
+      "page": "https://www.toddlockwood.com/dwarves/",
+      "thumbnail": "https://images.squarespace-cdn.com/content/v1/592dff77e6f2e11e077a7dd4/1497552464591-9X7SINHPZ13714K48U30/image-asset.jpeg?format=500w",
+      "artist": "Todd Lockwood",
+      "credit": "© Wizards of the Coast"
+    },
+    "female-demikind": {
+      "title": "Kroppsbygning · kvinner",
+      "page": "https://www.toddlockwood.com/female-demikind/",
+      "thumbnail": "https://images.squarespace-cdn.com/content/v1/592dff77e6f2e11e077a7dd4/1512518209352-M8749RC5L974SED3OMVZ/female_demikind.jpg?format=500w",
+      "artist": "Todd Lockwood",
+      "credit": "© Wizards of the Coast"
+    },
+    "male-demikind": {
+      "title": "Kroppsbygning · menn",
+      "page": "https://www.toddlockwood.com/male-demikind/",
+      "thumbnail": "https://images.squarespace-cdn.com/content/v1/592dff77e6f2e11e077a7dd4/1497552763091-OBMM8SDH2Q8TDWJ7GDM9/halflings.jpg?format=500w",
+      "artist": "Todd Lockwood",
+      "credit": "© Wizards of the Coast"
+    },
+    "human-to-orc": {
+      "title": "Fra menneske til ork",
+      "page": "https://www.toddlockwood.com/human-to-orc/",
+      "thumbnail": "https://images.squarespace-cdn.com/content/v1/592dff77e6f2e11e077a7dd4/1497551275419-4XBVSAW3M8N2AL78D0Q9/degrees_orcdom.jpg?format=500w",
+      "artist": "Todd Lockwood",
+      "credit": "© Wizards of the Coast"
+    },
+    "half-orcs": {
+      "title": "Halvork · hodevariasjoner",
+      "page": "https://www.toddlockwood.com/half-orcs/",
+      "thumbnail": "https://images.squarespace-cdn.com/content/v1/592dff77e6f2e11e077a7dd4/1497551141105-4QESCFI6AVPMYO5TJW1Y/degrees_orcdom.jpg?format=500w",
+      "artist": "Todd Lockwood",
+      "credit": "© Wizards of the Coast"
+    },
+    "elves": {
+      "title": "Alver i Faerûn",
+      "page": "https://www.toddlockwood.com/elves/",
+      "thumbnail": "https://images.squarespace-cdn.com/content/v1/592dff77e6f2e11e077a7dd4/1497299260255-385NMW301IH1OLM7QL73/sengal.jpg?format=500w",
+      "artist": "Todd Lockwood",
+      "credit": "© Wizards of the Coast"
+    },
+    "halflings": {
+      "title": "Halflinger, halvork og halvalver",
+      "page": "https://www.toddlockwood.com/halflings/",
+      "thumbnail": "https://images.squarespace-cdn.com/content/v1/592dff77e6f2e11e077a7dd4/1497299932416-R9ESD9APKDXLH4LFD2V4/sengal.jpg?format=500w",
+      "artist": "Todd Lockwood",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_changeling": {
+      "title": "Changeling · ulike skikkelser",
+      "page": "https://www.dndbeyond.com/posts/2017-how-eberron-forge-of-the-artificer-reimagines",
+      "thumbnail": "https://www.dndbeyond.com/attachments/12/197/changeling.jpg",
+      "artist": "D&D Beyond",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_kalashtar": {
+      "title": "Kalashtar · ansikt i profil",
+      "page": "https://www.dndbeyond.com/posts/2017-how-eberron-forge-of-the-artificer-reimagines",
+      "thumbnail": "https://www.dndbeyond.com/attachments/12/193/kalashtar.jpg",
+      "artist": "D&D Beyond",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_khoravar": {
+      "title": "Khoravar · hode og overkropp",
+      "page": "https://www.dndbeyond.com/posts/2017-how-eberron-forge-of-the-artificer-reimagines",
+      "thumbnail": "https://www.dndbeyond.com/attachments/12/194/khoravar.jpg",
+      "artist": "D&D Beyond",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_shifter": {
+      "title": "Shifter · hender, ansikt og holdning",
+      "page": "https://www.dndbeyond.com/posts/2017-how-eberron-forge-of-the-artificer-reimagines",
+      "thumbnail": "https://www.dndbeyond.com/attachments/12/196/shifter.jpg",
+      "artist": "D&D Beyond",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_warforged": {
+      "title": "Warforged · ledd og kroppsplater",
+      "page": "https://www.dndbeyond.com/posts/2017-how-eberron-forge-of-the-artificer-reimagines",
+      "thumbnail": "https://www.dndbeyond.com/attachments/12/195/warforged.jpg",
+      "artist": "D&D Beyond",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_goliath": {
+      "title": "Goliather · skuldre, rygg og armer",
+      "page": "https://www.dndbeyond.com/posts/1783-the-10-species-in-the-2024-players-handbook",
+      "thumbnail": "https://www.dndbeyond.com/attachments/11/470/335283_goliath_hinchel-or.jpg",
+      "artist": "Hinchel Or",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_tiefling": {
+      "title": "Tieflinger · variasjon i hodeform og horn",
+      "page": "https://www.dndbeyond.com/posts/1783-the-10-species-in-the-2024-players-handbook",
+      "thumbnail": "https://www.dndbeyond.com/attachments/11/469/335286_tiefling-opener_clint-cearley.jpg",
+      "artist": "Clint Cearley",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_kithkin": {
+      "title": "Kithkin · to ansikter i profil",
+      "page": "https://magic.wizards.com/en/news/magic-story/planeswalkers-guide-to-lorwyn-eclipsed",
+      "thumbnail": "https://media.wizards.com/2025/images/daily/biUZ1kHCoH.jpg",
+      "artist": "Sam Guay",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_boggart": {
+      "title": "Boggart · snuter og ører",
+      "page": "https://magic.wizards.com/en/news/magic-story/planeswalkers-guide-to-lorwyn-eclipsed",
+      "thumbnail": "https://media.wizards.com/2025/images/daily/U3Vf0uuPoM.jpg",
+      "artist": "Iris Compiet",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_lorwyn_elf": {
+      "title": "Lorwyn-alver · horn og ansiktsprofil",
+      "page": "https://magic.wizards.com/en/news/magic-story/planeswalkers-guide-to-lorwyn-eclipsed",
+      "thumbnail": "https://media.wizards.com/2025/images/daily/eXlXo1UwvX.jpg",
+      "artist": "Sam Guay",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_flamekin": {
+      "title": "Flamekin og rimekin · varm og kald ild",
+      "page": "https://magic.wizards.com/en/news/magic-story/planeswalkers-guide-to-lorwyn-eclipsed",
+      "thumbnail": "https://media.wizards.com/2025/images/daily/KTzox8KTRt.jpg",
+      "artist": "Iris Compiet",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_faerie": {
+      "title": "Faerie · vinger og ledd",
+      "page": "https://magic.wizards.com/en/news/magic-story/planeswalkers-guide-to-lorwyn-eclipsed",
+      "thumbnail": "https://media.wizards.com/2025/images/daily/M84Omrw9C2.jpg",
+      "artist": "Omar Rayyan",
+      "credit": "© Wizards of the Coast"
+    },
+    "art_lorwyn_changeling": {
+      "title": "Lorwyn Changeling · fugleskikkelse",
+      "page": "https://magic.wizards.com/en/news/magic-story/planeswalkers-guide-to-lorwyn-eclipsed",
+      "thumbnail": "https://media.wizards.com/2025/images/daily/ki9QoIxJUi.jpg",
+      "artist": "Ilse Gort",
+      "credit": "© Wizards of the Coast"
+    },
+    "form_svirfneblin": {
+      "page": "https://www.dndbeyond.com/monsters/17211-deep-gnome-svirfneblin",
+      "thumbnail": "https://www.dndbeyond.com/avatars/thumbnails/9/112/1000/1000/636323610009818415.jpeg",
+      "artist": "D&D Beyond · eldre monsterillustrasjon",
+      "credit": "© Wizards of the Coast",
+      "title": "Dypgnom · helfigur"
+    },
+    "form_duergar": {
+      "page": "https://www.dndbeyond.com/monsters/16850-duergar",
+      "thumbnail": "https://www.dndbeyond.com/avatars/thumbnails/30782/763/1000/1000/638061975214164210.png",
+      "artist": "D&D Beyond · eldre monsterillustrasjon",
+      "credit": "© Wizards of the Coast",
+      "title": "Duergar · helfigur"
+    },
+    "form_bugbear": {
+      "page": "https://www.dndbeyond.com/monsters/16817-bugbear",
+      "thumbnail": "https://www.dndbeyond.com/avatars/thumbnails/31312/871/1000/1000/638084425511165687.png",
+      "artist": "D&D Beyond · eldre monsterillustrasjon",
+      "credit": "© Wizards of the Coast",
+      "title": "Bugbear · helfigur"
+    },
+    "form_hobgoblin": {
+      "page": "https://www.dndbeyond.com/monsters/16925-hobgoblin",
+      "thumbnail": "https://www.dndbeyond.com/avatars/thumbnails/30788/731/1000/1000/638062180460224402.png",
+      "artist": "D&D Beyond · eldre monsterillustrasjon",
+      "credit": "© Wizards of the Coast",
+      "title": "Hobgoblin · helfigur"
+    },
+    "form_goblin": {
+      "page": "https://www.dndbeyond.com/monsters/16907-goblin",
+      "thumbnail": "https://www.dndbeyond.com/avatars/thumbnails/30783/955/1000/1000/638062024584880857.png",
+      "artist": "D&D Beyond · eldre monsterillustrasjon",
+      "credit": "© Wizards of the Coast",
+      "title": "Goblin · helfigur"
+    },
+    "form_orc": {
+      "page": "https://www.dndbeyond.com/monsters/16972-orc",
+      "thumbnail": "https://www.dndbeyond.com/avatars/thumbnails/30834/160/1000/1000/638063882785865067.png",
+      "artist": "D&D Beyond · eldre monsterillustrasjon",
+      "credit": "© Wizards of the Coast",
+      "title": "Ork · helfigur"
+    },
+    "form_kobold": {
+      "page": "https://www.dndbeyond.com/monsters/16939-kobold",
+      "thumbnail": "https://www.dndbeyond.com/avatars/thumbnails/30832/207/1000/1000/638063832924455756.png",
+      "artist": "D&D Beyond · eldre monsterillustrasjon",
+      "credit": "© Wizards of the Coast",
+      "title": "Kobold · helfigur"
+    },
+    "form_drow": {
+      "page": "https://www.dndbeyond.com/monsters/17133-drow",
+      "thumbnail": "https://www.dndbeyond.com/avatars/thumbnails/16/501/1000/1000/636376310726273495.jpeg",
+      "artist": "D&D Beyond · eldre monsterillustrasjon",
+      "credit": "© Wizards of the Coast",
+      "title": "Drow · ansikt og hår"
+    }
+  },
+  "catalog_images": {
+    "aasimar": {
+      "page": "https://www.dndbeyond.com/species/1751434-aasimar",
+      "head": "https://www.dndbeyond.com/avatars/43940/407/638607447894976032.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/43940/408/340/340/638607447895916115.png"
+    },
+    "dragonborn": {
+      "page": "https://www.dndbeyond.com/species/1751435-dragonborn",
+      "head": "https://www.dndbeyond.com/avatars/43940/434/638607448650206891.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/43940/435/340/340/638607448651696917.png"
+    },
+    "dwarf": {
+      "page": "https://www.dndbeyond.com/species/1751436-dwarf",
+      "head": "https://www.dndbeyond.com/avatars/43940/450/638607448979027418.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/43940/451/340/340/638607448980217343.png"
+    },
+    "elf": {
+      "page": "https://www.dndbeyond.com/species/1751437-elf",
+      "head": "https://www.dndbeyond.com/avatars/43940/468/638607449396397760.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/43940/469/340/340/638607449397487719.png"
+    },
+    "gnome": {
+      "page": "https://www.dndbeyond.com/species/1751438-gnome",
+      "head": "https://www.dndbeyond.com/avatars/43940/481/638607449735178095.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/43940/482/340/340/638607449736508079.png"
+    },
+    "goliath": {
+      "page": "https://www.dndbeyond.com/species/1751439-goliath",
+      "head": "https://www.dndbeyond.com/avatars/43940/489/638607450041758398.png",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/43940/490/340/340/638607450043098406.png"
+    },
+    "halfling": {
+      "page": "https://www.dndbeyond.com/species/1751440-halfling",
+      "head": "https://www.dndbeyond.com/avatars/43940/519/638607450550577748.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/43940/520/340/340/638607450551607741.png"
+    },
+    "human": {
+      "page": "https://www.dndbeyond.com/species/1751441-human",
+      "head": "https://www.dndbeyond.com/avatars/43940/544/638607451216364998.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/43940/545/340/340/638607451217645102.png"
+    },
+    "orc": {
+      "page": "https://www.dndbeyond.com/species/1751442-orc",
+      "head": "https://www.dndbeyond.com/avatars/43940/566/638607451596013399.png",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/43940/567/340/340/638607451596983406.png"
+    },
+    "tiefling": {
+      "page": "https://www.dndbeyond.com/species/1751443-tiefling",
+      "head": "https://www.dndbeyond.com/avatars/43940/585/638607451955402370.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/43940/586/340/340/638607451956352471.png"
+    },
+    "dhampir": {
+      "page": "https://www.dndbeyond.com/species/2038805-dhampir",
+      "head": "https://www.dndbeyond.com/avatars/56970/974/639160147724195966.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/56970/975/340/340/639160147726316096.png"
+    },
+    "hexblood": {
+      "page": "https://www.dndbeyond.com/species/2161358-hexblood",
+      "head": "https://www.dndbeyond.com/avatars/56892/803/639156777331573772.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/56892/802/340/340/639156777330481834.png"
+    },
+    "lupin": {
+      "page": "https://www.dndbeyond.com/species/2161359-lupin",
+      "head": "https://www.dndbeyond.com/avatars/56892/807/639156777335785826.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/56892/806/340/340/639156777334849929.png"
+    },
+    "reborn": {
+      "page": "https://www.dndbeyond.com/species/2161360-reborn",
+      "head": "https://www.dndbeyond.com/avatars/56892/811/639156777340777890.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/56892/810/340/340/639156777339378231.png"
+    },
+    "boggart": {
+      "page": "https://www.dndbeyond.com/species/2043668-boggart",
+      "head": "https://www.dndbeyond.com/avatars/52848/833/638989936712579066.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52848/832/340/340/638989936711639715.png"
+    },
+    "faerie": {
+      "page": "https://www.dndbeyond.com/species/2043669-faerie",
+      "head": "https://www.dndbeyond.com/avatars/52848/837/638989936716319761.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52848/836/340/340/638989936715071699.png"
+    },
+    "flamekin": {
+      "page": "https://www.dndbeyond.com/species/2043670-flamekin",
+      "head": "https://www.dndbeyond.com/avatars/52848/840/638989936720066090.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52848/839/340/340/638989936718818681.png"
+    },
+    "kithkin": {
+      "page": "https://www.dndbeyond.com/species/2043671-kithkin",
+      "head": "https://www.dndbeyond.com/avatars/52848/843/638989936723495852.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52848/842/340/340/638989936722559821.png"
+    },
+    "lorwyn_changeling": {
+      "page": "https://www.dndbeyond.com/species/2043672-lorwyn-changeling",
+      "head": "https://www.dndbeyond.com/avatars/52848/846/638989936727554508.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52848/845/340/340/638989936726771946.png"
+    },
+    "lorwyn_elf": {
+      "page": "https://www.dndbeyond.com/species/2043673-lorwyn-shadowmoor-elf",
+      "head": "https://www.dndbeyond.com/avatars/52848/849/638989936730983977.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52848/848/340/340/638989936729893567.png"
+    },
+    "rimekin": {
+      "page": "https://www.dndbeyond.com/species/2043674-rimekin",
+      "head": "https://www.dndbeyond.com/avatars/52848/852/638989936735043102.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52848/851/340/340/638989936733950032.png"
+    },
+    "changeling": {
+      "page": "https://www.dndbeyond.com/species/2048551-changeling",
+      "head": "https://www.dndbeyond.com/avatars/52994/766/638996059004124042.png",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52994/765/340/340/638996059003032033.png"
+    },
+    "kalashtar": {
+      "page": "https://www.dndbeyond.com/species/2048552-kalashtar",
+      "head": "https://www.dndbeyond.com/avatars/52994/769/638996059009272107.png",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52994/768/340/340/638996059008181029.png"
+    },
+    "khoravar": {
+      "page": "https://www.dndbeyond.com/species/2048553-khoravar",
+      "head": "https://www.dndbeyond.com/avatars/52994/773/638996059013328134.png",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52994/772/340/340/638996059011924152.png"
+    },
+    "shifter": {
+      "page": "https://www.dndbeyond.com/species/2048554-shifter",
+      "head": "https://www.dndbeyond.com/avatars/52994/776/638996059018476220.png",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52994/775/340/340/638996059017540274.png"
+    },
+    "warforged": {
+      "page": "https://www.dndbeyond.com/species/2048555-warforged",
+      "head": "https://www.dndbeyond.com/avatars/52994/779/638996059023468397.png",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/52994/778/340/340/638996059022064405.png"
+    },
+    "bariaur": {
+      "page": "https://www.dndbeyond.com/species/2237881-bariaur",
+      "head": "https://www.dndbeyond.com/avatars/59789/913/639292418779892685.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/59837/475/340/340/639295056338938679.png"
+    },
+    "duskling": {
+      "page": "https://www.dndbeyond.com/species/2209617-duskling",
+      "head": "https://www.dndbeyond.com/avatars/58709/734/639240585366942014.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/58709/735/340/340/639240585368232920.png"
+    },
+    "air_genasi": {
+      "page": "https://www.dndbeyond.com/species/1026379-air-genasi",
+      "head": "https://www.dndbeyond.com/avatars/25746/812/637880558248575148.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/25746/811/340/340/637880558247164967.png"
+    },
+    "bugbear": {
+      "page": "https://www.dndbeyond.com/species/1026380-bugbear",
+      "head": "https://www.dndbeyond.com/avatars/25746/815/637880558252955628.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/25746/814/340/340/637880558251875529.png"
+    },
+    "svirfneblin": {
+      "page": "https://www.dndbeyond.com/species/1026383-deep-gnome",
+      "head": "https://www.dndbeyond.com/avatars/25746/824/637880558270597408.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/25746/823/340/340/637880558268426976.png"
+    },
+    "duergar": {
+      "page": "https://www.dndbeyond.com/species/1026384-duergar",
+      "head": "https://www.dndbeyond.com/avatars/25746/827/637880558274797460.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/25746/826/340/340/637880558273447145.png"
+    },
+    "earth_genasi": {
+      "page": "https://www.dndbeyond.com/species/1026385-earth-genasi",
+      "head": "https://www.dndbeyond.com/avatars/25746/830/637880558279698025.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/25746/829/340/340/637880558277457736.png"
+    },
+    "fire_genasi": {
+      "page": "https://www.dndbeyond.com/species/1026388-fire-genasi",
+      "head": "https://www.dndbeyond.com/avatars/25746/840/637880558294769327.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/25746/839/340/340/637880558293339379.png"
+    },
+    "goblin": {
+      "page": "https://www.dndbeyond.com/species/1026391-goblin",
+      "head": "https://www.dndbeyond.com/avatars/25746/849/637880558309250733.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/25746/848/340/340/637880558308320616.png"
+    },
+    "hobgoblin": {
+      "page": "https://www.dndbeyond.com/species/1026393-hobgoblin",
+      "head": "https://www.dndbeyond.com/avatars/25746/855/637880558318621581.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/25746/854/340/340/637880558317251137.png"
+    },
+    "kobold": {
+      "page": "https://www.dndbeyond.com/species/1026395-kobold",
+      "head": "https://www.dndbeyond.com/avatars/25746/861/637880558326872299.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/25746/860/340/340/637880558325912164.png"
+    },
+    "water_genasi": {
+      "page": "https://www.dndbeyond.com/species/1026406-water-genasi",
+      "head": "https://www.dndbeyond.com/avatars/25746/894/637880558384507542.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/25746/893/340/340/637880558382857579.png"
+    },
+    "half_elf": {
+      "page": "https://www.dndbeyond.com/species/20-half-elf",
+      "head": "https://www.dndbeyond.com/avatars/9/381/636327459940259125.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/4808/241/340/340/636771215841402193.png"
+    },
+    "half_orc": {
+      "page": "https://www.dndbeyond.com/species/2-half-orc",
+      "head": "https://www.dndbeyond.com/avatars/9/385/636327460616726799.jpeg",
+      "figure_detail": "https://www.dndbeyond.com/avatars/thumbnails/4808/245/340/340/636771216332458941.png"
+    }
+  },
+  "races": {
+    "human": {
+      "name": "Menneske",
+      "scope": "PHB2024",
+      "aliases": [
+        "human",
+        "menneske"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "srd35",
+        "phb35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 152.4,
+              "expected": 175.3,
+              "max": 198.1
+            },
+            "mass_kg": {
+              "min": 56.2,
+              "expected": 79.4,
+              "max": 127.0
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 162.6,
+              "max": 185.4
+            },
+            "mass_kg": {
+              "min": 40.4,
+              "expected": 63.5,
+              "max": 111.1
+            }
+          }
+        }
+      },
+      "body_build": "Normal voksen menneskeanatomi. Stor individuell variasjon i lemmer, brystkasse, bekken, muskulatur og hode. Referanse, ikke en idealisert kropp.",
+      "illustration_default_cm": 169,
+      "illustration_default_mass_kg": 71.5,
+      "rules_2024_height_cm": {
+        "Medium": [
+          121.9,
+          213.4
+        ],
+        "Small": [
+          61.0,
+          121.9
+        ]
+      },
+      "fallback_small": {
+        "source_id": "phb24",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null,
+        "note": "Kun hvis eksplisitt Small, ikke skaler en vanlig voksen mekanisk."
+      },
+      "comparison_source_id": "phb24",
+      "anatomy": {
+        "front": "La avrundede ører ramme inn ansiktet og gi kjeven en tydelig vinkel under kinnbeina.",
+        "profile": "Vis overgangen fra panne til neserot og la haken tre fram under underleppen.",
+        "silhouette": "Tegn en avslappet voksen med synlig hals, lett skrånende skuldre og vekten fordelt på begge føtter.",
+        "distinction": "Sammenlign med halvalven ved å se på den runde ørekanten og bredden over kjeven."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "human",
+        "relation": "own",
+        "studies": [
+          "human-to-orc",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "I anatomigruppen står mennesket ytterst til venstre."
+      }
+    },
+    "dwarf": {
+      "name": "Dverg",
+      "scope": "PHB2024",
+      "aliases": [
+        "dwarf",
+        "dverg",
+        "dverger"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "srd35",
+        "phb35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 119.4,
+              "expected": 127.0,
+              "max": 134.6
+            },
+            "mass_kg": {
+              "min": 60.8,
+              "expected": 74.8,
+              "max": 102.5
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 114.3,
+              "expected": 121.9,
+              "max": 129.5
+            },
+            "mass_kg": {
+              "min": 47.2,
+              "expected": 61.2,
+              "max": 88.9
+            }
+          }
+        }
+      },
+      "body_build": "Bred, dyp brystkasse, tung skulderlinje og solid bekken. Relativt korte, robuste lemmer. Kroppsmassen ligger nær menneskets til tross for kortere høyde. Skjegg vanlig, men individet bestemmer.",
+      "illustration_default_cm": 124,
+      "illustration_default_mass_kg": 68.0,
+      "rules_2024_height_cm": [
+        121.9,
+        152.4
+      ],
+      "comparison_source_id": "phb24",
+      "anatomy": {
+        "front": "Sett en bred neserygg mellom markerte kinnbein og la kjeven beholde bredden ned mot haken.",
+        "profile": "Tegn kjevevinkelen under øret og den korte, kraftige nakken før du legger på eventuelt skjegg.",
+        "silhouette": "Bygg en dyp brystkasse over et bredt bekken med korte, kraftige lår og underarmer.",
+        "distinction": "Brystkassen fyller langt mer av silhuetten enn hos en gnom, også når hodene tegnes like store."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "dwarf",
+        "relation": "own",
+        "studies": [
+          "dwarves",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "I anatomigruppen står dvergen som nummer fem fra venstre."
+      },
+      "legacy_typical_height_cm": [
+        122,
+        137
+      ]
+    },
+    "elf": {
+      "name": "Alv",
+      "scope": "PHB2024",
+      "aliases": [
+        "elf",
+        "alv",
+        "elver",
+        "alver"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "srd35",
+        "phb35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 152.4,
+              "max": 165.1
+            },
+            "mass_kg": {
+              "min": 39.5,
+              "expected": 49.7,
+              "max": 71.2
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 152.4,
+              "max": 165.1
+            },
+            "mass_kg": {
+              "min": 37.2,
+              "expected": 47.4,
+              "max": 68.9
+            }
+          }
+        }
+      },
+      "body_build": "Lett, slank og smalbygd, finere ansiktstrekk, lange elegante linjer relativt til egen høyde. Ikke nødvendigvis høyere enn mennesker. Ikke menneske med påmonterte ører. Ingen skjegg eller bart som kampanjestandard.",
+      "illustration_default_cm": 152,
+      "illustration_default_mass_kg": 48.5,
+      "rules_2024_height_cm": [
+        152.4,
+        182.9
+      ],
+      "comparison_source_id": "phb24",
+      "anatomy": {
+        "front": "La kinnbeina stå fram over en smal kjeve og før ørenes ytterkant opp mot en fin spiss.",
+        "profile": "La ørespissen peke skrått bakover og tegn en lett hake med tydelig overgang til halsen.",
+        "silhouette": "Hold brystkasse og bekken smale og før de lange linjene i armene ut til håndleddene.",
+        "distinction": "Sammenlignet med halvalven er både kjeven og overkroppen smalere."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "elf",
+        "relation": "own",
+        "studies": [
+          "elves",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "I anatomigruppen står alven ytterst til høyre."
+      }
+    },
+    "gnome": {
+      "name": "Gnom / overflategnom",
+      "scope": "PHB2024",
+      "aliases": [
+        "gnome",
+        "gnom",
+        "overflategnom",
+        "rock gnome",
+        "steingnom",
+        "gnomer"
+      ],
+      "game_size_5_5": "Small",
+      "size_source_ids": [
+        "srd35",
+        "phb35",
+        "gnome35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 96.5,
+              "expected": 104.1,
+              "max": 111.8
+            },
+            "mass_kg": {
+              "min": 19.1,
+              "expected": 20.4,
+              "max": 21.8
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 91.4,
+              "expected": 99.1,
+              "max": 106.7
+            },
+            "mass_kg": {
+              "min": 16.8,
+              "expected": 18.1,
+              "max": 19.5
+            }
+          }
+        }
+      },
+      "body_build": "Liten og kompakt voksen med bredere nese, mer utstående ører og noe større øyne enn en halfling. I kampanjen tegnes hodet omtrent 5–10 % større enn hos en halfling ved samme tegnede kroppshøyde.",
+      "illustration_default_cm": 102,
+      "illustration_default_mass_kg": 19.2,
+      "rules_2024_height_cm": [
+        91.4,
+        121.9
+      ],
+      "comparison_source_id": "phb24",
+      "anatomy": {
+        "front": "Tegn brede nesevinger, utstående ører og god plass til øynene under brynene.",
+        "profile": "La den avrundede nesetippen og den utstående ørekanten bryte hodekonturen hver sin vei.",
+        "silhouette": "Balanser et forholdsvis stort hode over en lett, kompakt kropp med synlig hals og smale håndledd.",
+        "distinction": "Ved lik kroppshøyde har gnomen større hode, bredere nese og mer utstående ører enn halflingen."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "gnome",
+        "relation": "own",
+        "studies": [
+          "gnomes",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "I anatomigruppen står gnomen som nummer tre fra venstre."
+      },
+      "legacy_typical_height_cm": [
+        91,
+        107
+      ],
+      "appearance_sources": [
+        "frcs30"
+      ]
+    },
+    "halfling": {
+      "name": "Halfling / småfolk",
+      "scope": "PHB2024",
+      "aliases": [
+        "halfling",
+        "småfolk",
+        "hin",
+        "lightfoot",
+        "stout",
+        "strongheart",
+        "halflinger",
+        "halflings",
+        "småfolket"
+      ],
+      "game_size_5_5": "Small",
+      "size_source_ids": [
+        "srd35",
+        "phb35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 86.4,
+              "expected": 94.0,
+              "max": 101.6
+            },
+            "mass_kg": {
+              "min": 14.5,
+              "expected": 15.9,
+              "max": 17.2
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 81.3,
+              "expected": 88.9,
+              "max": 96.5
+            },
+            "mass_kg": {
+              "min": 12.2,
+              "expected": 13.6,
+              "max": 15.0
+            }
+          }
+        }
+      },
+      "body_build": "Lettbygd voksen med synlig hals og svakt spisse ører. Behold naturlige proporsjoner i hender, føtter og lemmer. La antrekket avgjøre om figuren går barbeint.",
+      "illustration_default_cm": 91,
+      "illustration_default_mass_kg": 14.8,
+      "rules_2024_height_cm": [
+        61.0,
+        91.4
+      ],
+      "comparison_source_id": "phb24",
+      "anatomy": {
+        "front": "Tegn en tydelig voksen kjeve, øyne av vanlig størrelse og en liten spiss øverst på hvert øre.",
+        "profile": "La øret ligge tett ved hodet slik at bare den øvre spissen bryter den runde ørekanten.",
+        "silhouette": "Gi den lette kroppen en synlig hals, slanke håndledd og føtter i balanse med leggene.",
+        "distinction": "Det mindre hodet og de mer diskrete ørene skiller halflingen fra gnomen."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "halfling",
+        "relation": "own",
+        "studies": [
+          "halflings-1",
+          "halflings",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "I anatomigruppen står halflingen som nummer to fra venstre."
+      },
+      "legacy_typical_height_cm": [
+        61,
+        91
+      ],
+      "legacy_local_exception_max_cm": 107
+    },
+    "goliath": {
+      "name": "Goliath",
+      "scope": "PHB2024",
+      "aliases": [
+        "goliath",
+        "goliat"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "stone35"
+      ],
+      "size_data": {
+        "type": "typical_description",
+        "height_cm": {
+          "typical_range": [
+            213.4,
+            243.8
+          ],
+          "illustration_default": 229
+        },
+        "mass_kg": {
+          "typical_range": [
+            127.0,
+            154.2
+          ],
+          "illustration_default": 140.6
+        }
+      },
+      "body_build": "Stor, tung, muskuløs voksen med brede skuldre, markerte kjeve- og brynpartier, kraftig skjelett og lang rekkevidde. 3.5-grunnform har gråmarmorert hud og små steinaktige hudpartier. Nesten lik typisk størrelse mellom kjønn. Kjempearv og individuelle farger etter 5.5/karakter.",
+      "illustration_default_cm": 229,
+      "illustration_default_mass_kg": 140.6,
+      "rules_2024_height_cm": [
+        213.4,
+        243.8
+      ],
+      "comparison_source_id": "phb24",
+      "anatomy": {
+        "front": "Bygg ansiktet rundt kraftige brynbuer og en bred kjeve med grå marmorering over kinnene.",
+        "profile": "Vis brynbeinet foran øyehulen og la den markerte kjeven møte en tykk nakke.",
+        "silhouette": "Gi de brede skuldrene lange, tunge armer og støtt vekten på kraftige lår og legger.",
+        "distinction": "Steinaktige hudpartier og lang rekkevidde skiller denne kroppen fra orkens."
+      },
+      "basis": "3.5 · typisk intervall",
+      "visual_references": {
+        "catalog_id": "goliath",
+        "relation": "own",
+        "studies": [
+          "art_goliath"
+        ]
+      }
+    },
+    "orc": {
+      "name": "Ork",
+      "scope": "PHB2024",
+      "aliases": [
+        "orc",
+        "ork",
+        "orcish"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "orc35"
+      ],
+      "size_data": {
+        "type": "source_reference_point",
+        "height_cm": {
+          "typical_range": null,
+          "illustration_default": 185
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": 95.3
+        }
+      },
+      "body_build": "Høy, bred og kraftig med robust nakke, bryst, kjeve og sterke lemmer. Tydelige nedre hjørnetenner, spisse ører. 3.5-eksemplet er en voksen mann litt over 183 cm. Kvinner beskrives som litt mindre. Ingen obligatorisk krumbøyd holdning.",
+      "illustration_default_cm": 185,
+      "illustration_default_mass_kg": 95.3,
+      "rules_2024_height_cm": [
+        182.9,
+        213.4
+      ],
+      "size_note": "185 cm er en avrundet illustrasjonsverdi for kildens omtrentlige høyde. Kilden gir ikke et intervall. 2024-intervallet kan brukes for øvrig variasjon.",
+      "comparison_source_id": "phb24",
+      "anatomy": {
+        "front": "La de nedre hjørnetennene stikke opp ved munnvikene og tegn spisse ører over en kraftig kjeve.",
+        "profile": "Før underkjeven fram og vis hvordan hjørnetannen passerer foran overleppen.",
+        "silhouette": "Sett hodet oppreist på en robust nakke over en bred brystkasse og tunge, muskuløse lemmer.",
+        "distinction": "Gjør kjevepartiet og overgangen fra nakke til skuldre kraftigere enn hos halvorken."
+      },
+      "basis": "3.5 · beskrivelse",
+      "visual_references": {
+        "catalog_id": "orc",
+        "relation": "own",
+        "studies": [
+          "form_orc",
+          "human-to-orc",
+          "half-orcs"
+        ],
+        "note": "Den eldre orkefiguren viser en foroverlent positur. La rygg og nakke rette seg ut i nøytral stilling."
+      }
+    },
+    "aasimar": {
+      "name": "Aasimar",
+      "scope": "PHB2024",
+      "aliases": [
+        "aasimar"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 152.4,
+              "expected": 175.3,
+              "max": 198.1
+            },
+            "mass_kg": {
+              "min": 56.2,
+              "expected": 79.4,
+              "max": 127.0
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 162.6,
+              "max": 185.4
+            },
+            "mass_kg": {
+              "min": 40.4,
+              "expected": 63.5,
+              "max": 111.1
+            }
+          }
+        }
+      },
+      "body_build": "Menneskelik voksen grunnform for den 3.5-typiske humanoide aasimaren. Legg til individuelle himmelske trekk (øyne, metallisk glød, hudtone), ikke endre skjelett uten grunn. Ved annen dokumentert avstamning, bruk dens kroppsbygning.",
+      "illustration_default_cm": 169,
+      "illustration_default_mass_kg": 71.5,
+      "rules_2024_height_cm": {
+        "Medium": [
+          121.9,
+          213.4
+        ],
+        "Small": [
+          61.0,
+          121.9
+        ]
+      },
+      "fallback_small": {
+        "source_id": "aasimar24",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "appearance_sources": [
+        "aasimar24"
+      ],
+      "comparison_source_id": "aasimar24",
+      "anatomy": {
+        "front": "Gi et menneskelig ansikt et svakt metallisk skjær i irisene og over kinnbeina.",
+        "profile": "Behold den menneskelige neseryggen og legg et smalt lys langs kinnbeinet under øyet.",
+        "silhouette": "Bruk brystkasse, bekken og lemmer fra den valgte avstamningen, her et voksent menneske.",
+        "distinction": "Det himmelske preget kan ligge helt i øynene og huden selv når silhuetten er menneskelig."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "aasimar",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "tiefling": {
+      "name": "Tiefling",
+      "scope": "PHB2024",
+      "aliases": [
+        "tiefling",
+        "infernal",
+        "abyssal",
+        "chthonic"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 152.4,
+              "expected": 175.3,
+              "max": 198.1
+            },
+            "mass_kg": {
+              "min": 56.2,
+              "expected": 79.4,
+              "max": 127.0
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 162.6,
+              "max": 185.4
+            },
+            "mass_kg": {
+              "min": 40.4,
+              "expected": 63.5,
+              "max": 111.1
+            }
+          }
+        }
+      },
+      "body_build": "Menneskelik voksen grunnform i 3.5. Fiendiske kjennetegn avhenger av individuell arv. Horn, hale, klør, pels eller kjevetrekk kan variere. Ikke gi alle samme horn, hale eller kroppsmasse. Horn og hale inngår ikke i ståhøyden.",
+      "illustration_default_cm": 169,
+      "illustration_default_mass_kg": 71.5,
+      "rules_2024_height_cm": {
+        "Medium": [
+          121.9,
+          213.4
+        ],
+        "Small": [
+          91.4,
+          121.9
+        ]
+      },
+      "fallback_small": {
+        "source_id": "phb24",
+        "height_cm": [
+          91.4,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "appearance_sources": [
+        "phb24"
+      ],
+      "comparison_source_id": "phb24",
+      "anatomy": {
+        "front": "Plasser eventuelle horn slik at festene følger pannens krumning på hver side av brynene.",
+        "profile": "Vis hvor hornet springer ut av skallen og hvordan buen går klar av øret.",
+        "silhouette": "La en eventuell hale springe ut ved korsbeinet og følg den menneskelige grunnformen i hofter og bein.",
+        "distinction": "En tiefling med horn kan ha helt menneskelig nese og kjeve, mens en dragefødt har snute."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "tiefling",
+        "relation": "own",
+        "studies": [
+          "art_tiefling"
+        ]
+      }
+    },
+    "dragonborn": {
+      "name": "Dragonborn / dragefødt",
+      "scope": "PHB2024",
+      "aliases": [
+        "dragonborn",
+        "dragefødt",
+        "dragefødt humanoid"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "phb24"
+      ],
+      "size_data": {
+        "type": "5.5_source_range",
+        "height_cm": {
+          "typical_range": [
+            152.4,
+            213.4
+          ],
+          "illustration_default": 183
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Oppreist, drageaktig voksen med kraftig beinbygning, skjelldekket kropp, drageformet hode og snute. Horn og farge etter opphav og individ. Ikke menneske i drakemaske. Ikke legg til permanent hale eller vinger uten karakterreferanse.",
+      "illustration_default_cm": 183,
+      "illustration_default_mass_kg": null,
+      "size_note": "3.5 Dragonborn of Bahamut var en forvandlet grunnrase, ikke samme artsstandard som 2024. 3.5 kan derfor ikke levere en felles høyde/masse for moderne dragefødte. 183 cm er intervallmidten, ikke et målt gjennomsnitt.",
+      "excluded_source_id": "dragon35",
+      "anatomy": {
+        "front": "La skjelldekte bryn ramme inn øynene på hver side av en bred snute med tydelige nesebor.",
+        "profile": "Før både overkjeven og underkjeven fram fra skallen og trekk munnspalten tilbake mot øyet.",
+        "silhouette": "La skjellene følge en kraftig hals, en bred brystkasse og solide bein i oppreist stilling.",
+        "distinction": "Den dragefødte har langt tyngre brystparti enn kobolden og balanserer normalt uten hale."
+      },
+      "basis": "5.5 · høydeintervall",
+      "visual_references": {
+        "catalog_id": "dragonborn",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "drow": {
+      "name": "Drow / mørkalv",
+      "scope": "variant",
+      "aliases": [
+        "drow",
+        "mørkalv",
+        "dark elf"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 152.4,
+              "max": 165.1
+            },
+            "mass_kg": {
+              "min": 39.5,
+              "expected": 49.7,
+              "max": 71.2
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 152.4,
+              "max": 165.1
+            },
+            "mass_kg": {
+              "min": 37.2,
+              "expected": 47.4,
+              "max": 68.9
+            }
+          }
+        }
+      },
+      "body_build": "Smal, lett alvisk anatomisk grunnform, mørk hud og oftest lyst hår. Øre- og ansiktsform klart alvisk. Ikke generisk høy og muskuløs menneskekropp.",
+      "illustration_default_cm": 152,
+      "illustration_default_mass_kg": 48.5,
+      "parent": "elf",
+      "anatomy": {
+        "front": "La det lyse håret ramme inn mørk hud, høye kinnbein og en smal alvekjeve.",
+        "profile": "Vis den spisse ørekanten mot det lyse håret og hold neseryggen og haken fine.",
+        "silhouette": "Bygg en lett alvekropp med smalt bryst, slanke underarmer og tydelige ankler.",
+        "distinction": "Hud og hår skiller drowen fra andre alver med samme grunnform."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "elf",
+        "relation": "parent",
+        "studies": [
+          "form_drow",
+          "elves",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Første bilde viser en drow. Gruppebildet viser drowen mellom månealven og villalven. De øvrige alvene gir et sammenligningsgrunnlag."
+      }
+    },
+    "high_elf": {
+      "name": "Høyalv / sol- og månealv",
+      "scope": "variant",
+      "aliases": [
+        "high elf",
+        "høyalv",
+        "sun elf",
+        "solalv",
+        "moon elf",
+        "månealv"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 152.4,
+              "expected": 175.3,
+              "max": 198.1
+            },
+            "mass_kg": {
+              "min": 42.6,
+              "expected": 65.8,
+              "max": 113.4
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 162.6,
+              "max": 185.4
+            },
+            "mass_kg": {
+              "min": 33.6,
+              "expected": 56.7,
+              "max": 104.3
+            }
+          }
+        }
+      },
+      "body_build": "Slank og finlemmet. Bruk høyere Faerûn-sol-/månealvmål der slektslinjen er kjent. Finere ansiktstrekk. Ikke overdriv lang hals eller ører.",
+      "illustration_default_cm": 169,
+      "illustration_default_mass_kg": 61.2,
+      "parent": "elf",
+      "size_note": "Her brukes målene for sol- og månealver i Faerûn. Bruk profilen for alv hvis avstamningen er ukjent.",
+      "anatomy": {
+        "front": "Tegn en smal neserygg, fint avgrensede kinnbein og spisse ører som ligger nær hodet.",
+        "profile": "Trekk ørespissen skrått bakover og behold en naturlig avstand mellom kjeven og skulderen.",
+        "silhouette": "La en smal brystkasse gå over i en lett midje og tegn slanke legger og underarmer.",
+        "distinction": "Ved samme høyde er underarmene og leggene spinklere enn hos skogalven."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "elf",
+        "relation": "parent",
+        "studies": [
+          "elves",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "I alverekken står solalven først og månealven som nummer tre."
+      }
+    },
+    "wood_elf": {
+      "name": "Skogalv / villalv",
+      "scope": "variant",
+      "aliases": [
+        "wood elf",
+        "skogalv",
+        "wild elf",
+        "villalv"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 152.4,
+              "expected": 175.3,
+              "max": 198.1
+            },
+            "mass_kg": {
+              "min": 47.2,
+              "expected": 70.3,
+              "max": 117.9
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 162.6,
+              "max": 185.4
+            },
+            "mass_kg": {
+              "min": 38.1,
+              "expected": 61.2,
+              "max": 108.9
+            }
+          }
+        }
+      },
+      "body_build": "Alvisk slankhet med noe mer funksjonell muskulatur og robuste legger/underarmer enn sol- og månealver. Samme artsgrunnform.",
+      "illustration_default_cm": 169,
+      "illustration_default_mass_kg": 65.8,
+      "parent": "elf",
+      "anatomy": {
+        "front": "Tegn skrå kinnbein og en smal, tydelig hake mellom de spisse alveørene.",
+        "profile": "La den fine kjevelinjen møte en senete hals og hold ørespissen synlig bak tinningen.",
+        "silhouette": "Tegn tydelige muskelbuker i legger og underarmer innenfor en ellers slank alvesilhuett.",
+        "distinction": "Forskjellen fra høyalven ligger særlig i lemmene, mens ørene kan ha samme form."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "elf",
+        "relation": "parent",
+        "studies": [
+          "elves",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Skogalven står som nummer to i alverekken, villalven ytterst til høyre."
+      }
+    },
+    "forest_gnome": {
+      "name": "Skoggnom",
+      "scope": "variant",
+      "aliases": [
+        "forest gnome",
+        "skoggnom"
+      ],
+      "game_size_5_5": "Small",
+      "size_source_ids": [
+        "gnome35"
+      ],
+      "size_data": {
+        "type": "typical_description",
+        "height_cm": {
+          "typical_range": [
+            61.0,
+            76.2
+          ],
+          "illustration_default": 69
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "En særlig liten, voksen gnom med bred nese, utstående ører og hud i grågrønne toner eller barkfarger.",
+      "illustration_default_cm": 69,
+      "illustration_default_mass_kg": null,
+      "parent": "gnome",
+      "size_note": "SRD 3.5 beskriver 2–2½ fot som vanlig høyde. 2024 gir 3–4 fot for gnomer samlet. 3.5 har forrang for denne linjen.",
+      "anatomy": {
+        "front": "Gi den grågrønne huden varme skygger rundt en bred nese og utstående gnomører.",
+        "profile": "Tegn en rund nesetipp over en tydelig voksen hake og la den ytre ørekanten stå godt ut.",
+        "silhouette": "Behold den voksne gnomens lette, kompakte kropp og tydelige ledd selv ved svært liten høyde.",
+        "distinction": "Ved felles målestokk er skoggnomen vesentlig lavere enn den vanlige overflategnomen."
+      },
+      "basis": "3.5 · typisk intervall",
+      "visual_references": {
+        "catalog_id": "gnome",
+        "relation": "parent",
+        "studies": [
+          "gnomes",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Gnomens hode er felles referanse. Farge og mål følger skoggnomens egen beskrivelse."
+      }
+    },
+    "svirfneblin": {
+      "name": "Dypgnom / svirfneblin",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "svirfneblin",
+        "deep gnome",
+        "dypgnom",
+        "svirf",
+        "sviftneblin"
+      ],
+      "game_size_5_5": "Small",
+      "size_source_ids": [
+        "faerun35",
+        "gnome35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 91.4,
+              "expected": 99.1,
+              "max": 106.7
+            },
+            "mass_kg": {
+              "min": 19.1,
+              "expected": 20.4,
+              "max": 21.8
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 86.4,
+              "expected": 94.0,
+              "max": 101.6
+            },
+            "mass_kg": {
+              "min": 16.8,
+              "expected": 18.1,
+              "max": 19.5
+            }
+          }
+        }
+      },
+      "body_build": "Senete, kompakt og nesten fettfri. Hard grå/brungrå steinaktig hud, mørke øyne, større gnomører og markert nese. Ikke dvergebred og ikke en miniatyrdrow. Voksne menn vanligvis skallede og skjeggløse, ikke et tvungent trekk.",
+      "illustration_default_cm": 97,
+      "illustration_default_mass_kg": 19.2,
+      "parent": "gnome",
+      "game_size_note": "Størrelseskategori som illustrasjonsorientering fra tidligere kompatibel utgave, ikke påstand om at rasen er revidert i en ny 5.5-utgivelse.",
+      "anatomy": {
+        "front": "Plasser mørke øyne over kantete grå kinn og la en bred nese og store ører dominere ansiktet.",
+        "profile": "Marker neseryggen, gropen under kinnbeinet og den skarpe kjevevinkelen foran øret.",
+        "silhouette": "Tegn en kompakt, senete kropp med synlige sener ved håndledd og ankler og lite fylde rundt midjen.",
+        "distinction": "Dypgnomen har større ører i forhold til hodet og smalere brystkasse enn grådvergen."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "svirfneblin",
+        "relation": "own",
+        "studies": [
+          "form_svirfneblin",
+          "gnomes",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Se på brystbredden, neseformen og hvordan ørene står ut fra hodet. Kraniestudien gjelder gnomens grunnform."
+      },
+      "appearance_sources": [
+        "frcs30"
+      ]
+    },
+    "gold_dwarf": {
+      "name": "Gulldverg",
+      "scope": "variant",
+      "aliases": [
+        "gold dwarf",
+        "gulldverg",
+        "hill dwarf"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 119.4,
+              "expected": 127.0,
+              "max": 134.6
+            },
+            "mass_kg": {
+              "min": 60.8,
+              "expected": 74.8,
+              "max": 102.5
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 114.3,
+              "expected": 121.9,
+              "max": 129.5
+            },
+            "mass_kg": {
+              "min": 47.2,
+              "expected": 61.2,
+              "max": 88.9
+            }
+          }
+        }
+      },
+      "body_build": "Robust, kort og kompakt dvergeanatomi. Brede skuldre og dyp brystkasse.",
+      "illustration_default_cm": 124,
+      "illustration_default_mass_kg": 68.0,
+      "parent": "dwarf",
+      "anatomy": {
+        "front": "Tegn et bredt ansikt med markerte kinn, kraftige nesevinger og en bred kjeve.",
+        "profile": "La kinn og hake fylle ut profilen og plasser hodet tett over den tykke nakken.",
+        "silhouette": "Samle massen rundt en dyp brystkasse, brede skuldre og et solid bekken på korte bein.",
+        "distinction": "Ved felles målestokk virker gulldvergen lavere og mer kompakt enn skjolddvergen."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "dwarf",
+        "relation": "parent",
+        "studies": [
+          "dwarves",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Referansen gjelder dvergens grunnform. Målene er hentet fra gulldvergens egen tabell."
+      },
+      "appearance_sources": [
+        "frcs30"
+      ]
+    },
+    "shield_dwarf": {
+      "name": "Skjolddverg",
+      "scope": "variant",
+      "aliases": [
+        "shield dwarf",
+        "skjolddverg",
+        "mountain dwarf"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 132.1,
+              "expected": 139.7,
+              "max": 147.3
+            },
+            "mass_kg": {
+              "min": 67.6,
+              "expected": 81.6,
+              "max": 109.3
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 127.0,
+              "expected": 134.6,
+              "max": 142.2
+            },
+            "mass_kg": {
+              "min": 51.7,
+              "expected": 65.8,
+              "max": 93.4
+            }
+          }
+        }
+      },
+      "body_build": "Solid, tung og bred dverg. Skjelettet kan være høyere enn en gulldvergs, men fortsatt kort og kompakt relativt til mennesker.",
+      "illustration_default_cm": 137,
+      "illustration_default_mass_kg": 73.7,
+      "parent": "dwarf",
+      "anatomy": {
+        "front": "Gi ansiktet en bred underkjeve, tydelige brynbuer og en kraftig neserygg.",
+        "profile": "Trekk en fast linje fra haken til kjevevinkelen og la nakken gå bredt ned i skulderen.",
+        "silhouette": "Behold dvergens brede bryst og kraftige ledd når du gir overkroppen og beina mer lengde.",
+        "distinction": "Skjolddvergen rager litt høyere enn gulldvergen, men har samme tunge skulderlinje."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "dwarf",
+        "relation": "parent",
+        "studies": [
+          "dwarves",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Referansen gjelder dvergens grunnform. Målene er hentet fra skjolddvergens egen tabell."
+      },
+      "appearance_sources": [
+        "frcs30"
+      ]
+    },
+    "duergar": {
+      "name": "Duergar / grådverg",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "duergar",
+        "gray dwarf",
+        "grey dwarf",
+        "grådverg",
+        "grå dverg"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 119.4,
+              "expected": 127.0,
+              "max": 134.6
+            },
+            "mass_kg": {
+              "min": 51.7,
+              "expected": 65.8,
+              "max": 93.4
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 114.3,
+              "expected": 121.9,
+              "max": 129.5
+            },
+            "mass_kg": {
+              "min": 38.1,
+              "expected": 52.2,
+              "max": 79.8
+            }
+          }
+        }
+      },
+      "body_build": "Dvergeskjelett med mindre masse enn vanlig dverg. Senete, flate skyggeformer og grå hud. Ikke dypgnom.",
+      "illustration_default_cm": 124,
+      "illustration_default_mass_kg": 59.0,
+      "parent": "dwarf",
+      "game_size_note": "Størrelseskategori som illustrasjonsorientering fra tidligere kompatibel utgave, ikke påstand om at rasen er revidert i en ny 5.5-utgivelse.",
+      "anatomy": {
+        "front": "Marker kinnbeina med flate skygger i grå hud og behold bredden mellom kjevevinklene.",
+        "profile": "Vis gropen under kinnbeinet over en kraftig kjeve og en kort, senete nakke.",
+        "silhouette": "Legg mindre muskelvolum over dvergens brede skjelett og la albuene og knærne tre tydelig fram.",
+        "distinction": "Grådvergen har bredere skuldre og en dypere brystkasse enn den grå dypgnomen."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "duergar",
+        "relation": "own",
+        "studies": [
+          "form_duergar",
+          "dwarves",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Skjegg og rustning skjuler mye av kroppen. Bruk dvergens kraniestudie for kjevebredden og den egne beskrivelsen for volum."
+      },
+      "appearance_sources": [
+        "frcs30"
+      ]
+    },
+    "changeling": {
+      "name": "Changeling",
+      "scope": "Eberron2025",
+      "aliases": [
+        "changeling",
+        "eberron changeling",
+        "changeling fra eberron"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "eberron35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "unisex": {
+            "height_cm": {
+              "min": 160.0,
+              "expected": 167.6,
+              "max": 175.3
+            },
+            "mass_kg": {
+              "min": 54.0,
+              "expected": 63.5,
+              "max": 81.2
+            }
+          }
+        }
+      },
+      "body_build": "Naturlig form: slank, lys, glatte ansiktstrekk og diskret mimikk. Ved formskifte: tegn valgt form, skala og identitet fra denne, ikke naturlig form.",
+      "illustration_default_cm": 168,
+      "illustration_default_mass_kg": 63.5,
+      "fallback_small": {
+        "source_id": "changeling55",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "rules_2025_height_cm": {
+        "Medium": [
+          121.9,
+          213.4
+        ],
+        "Small": [
+          61.0,
+          121.9
+        ]
+      },
+      "comparison_source_id": "changeling55",
+      "anatomy": {
+        "front": "Bruk myke overganger mellom panne, bryn og kinn i et lyst ansikt med rolig mimikk.",
+        "profile": "Tegn en jevn linje fra neserot til nesetipp og en myk bue fra hake til kjevevinkel.",
+        "silhouette": "Gi den naturlige formen en slank overkropp, smale skuldre og lette lemmer.",
+        "distinction": "Den glatte huden skiller denne formen fra Lorwyn-varianten med store øyne og tentakkelliknende pels."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "changeling",
+        "relation": "own",
+        "studies": [
+          "art_changeling"
+        ],
+        "note": "Portrettet viser én skikkelse. Bruk den beskrevne grunnformen når skikkelse ikke er valgt."
+      }
+    },
+    "kalashtar": {
+      "name": "Kalashtar",
+      "scope": "Eberron2025",
+      "aliases": [
+        "kalashtar"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "eberron35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 167.6,
+              "expected": 180.3,
+              "max": 193.0
+            },
+            "mass_kg": {
+              "min": 62.1,
+              "expected": 72.3,
+              "max": 93.9
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 162.6,
+              "expected": 175.3,
+              "max": 188.0
+            },
+            "mass_kg": {
+              "min": 48.5,
+              "expected": 58.7,
+              "max": 80.3
+            }
+          }
+        }
+      },
+      "body_build": "Menneskelik, ofte høyere og mer harmonisk/slank grunnform. Subtile individuelle uttrykk. Bind ikke kropp til magisk aura.",
+      "illustration_default_cm": 178,
+      "illustration_default_mass_kg": 65.5,
+      "rules_2025_height_cm": [
+        182.9,
+        213.4
+      ],
+      "comparison_source_id": "kalashtar55",
+      "anatomy": {
+        "front": "La små forskjeller i brynenes høyde og munnvikenes vinkel gi liv til et rolig menneskelig ansikt.",
+        "profile": "Tegn en avrundet ørekant, tydelig neserot og en lett hake over en slank hals.",
+        "silhouette": "Bruk en høyreist menneskekropp med slank brystkasse, avslappede skuldre og lange bein.",
+        "distinction": "Kalashtar kan ligne mennesker så tett at ansikt og silhuett alene ikke skiller dem sikkert."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "kalashtar",
+        "relation": "own",
+        "studies": [
+          "art_kalashtar"
+        ]
+      }
+    },
+    "khoravar": {
+      "name": "Khoravar / Eberron-halvalv",
+      "scope": "Eberron2025",
+      "aliases": [
+        "khoravar",
+        "eberron-halvalv"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "srd35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 144.8,
+              "expected": 162.6,
+              "max": 180.3
+            },
+            "mass_kg": {
+              "min": 47.2,
+              "expected": 65.8,
+              "max": 103.4
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 157.5,
+              "max": 175.3
+            },
+            "mass_kg": {
+              "min": 38.1,
+              "expected": 56.7,
+              "max": 94.3
+            }
+          }
+        }
+      },
+      "body_build": "Mellom menneske og alv i skjelett og trekk. Lett spisse ører, mindre markert enn alver, menneskelig variasjon.",
+      "illustration_default_cm": 160,
+      "illustration_default_mass_kg": 61.2,
+      "size_note": "3.5-halvalv brukes som anatomisk analog fordi Khoravar ble egen spillbar kategori i 2025. Ikke en bekreftet separat Khoravar-tabell. Individuell høyde går foran.",
+      "appearance_sources": [
+        "eberron25"
+      ],
+      "rules_2025_height_cm": {
+        "Medium": [
+          121.9,
+          182.9
+        ],
+        "Small": [
+          61.0,
+          121.9
+        ]
+      },
+      "fallback_small": {
+        "source_id": "khoravar55",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "comparison_source_id": "khoravar55",
+      "anatomy": {
+        "front": "La en lett spiss ørekant stikke fram på hver side av et ansikt med menneskelig kinnfylde.",
+        "profile": "Avslutt ørets øvre bue i en kort spiss bakover og behold en tydelig menneskelig hake.",
+        "silhouette": "Kombiner slanke lemmer med en noe fyldigere brystkasse og bredere skuldre enn hos en alv.",
+        "distinction": "Khoravar og andre halvalver kan ha samme kroppsform, så opphavet må framgå av beskrivelsen."
+      },
+      "basis": "3.5 · analogi",
+      "size_analogue": "half_elf",
+      "visual_references": {
+        "catalog_id": "khoravar",
+        "relation": "own",
+        "studies": [
+          "art_khoravar",
+          "halflings",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Halvalver er brukt til å sammenligne kroppsvolum."
+      }
+    },
+    "shifter": {
+      "name": "Shifter",
+      "scope": "Eberron2025",
+      "aliases": [
+        "shifter",
+        "weretouched"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "eberron35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 144.8,
+              "expected": 162.6,
+              "max": 180.3
+            },
+            "mass_kg": {
+              "min": 47.2,
+              "expected": 65.8,
+              "max": 103.4
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 157.5,
+              "max": 175.3
+            },
+            "mass_kg": {
+              "min": 40.4,
+              "expected": 59.0,
+              "max": 96.6
+            }
+          }
+        }
+      },
+      "body_build": "Menneskelik voksen grunnform med artsspesifikke dyretrekk i ansikt, kroppshår og lemmer. Variasjon etter avstamning. Skiftet form skal ikke automatisk endre totalhøyden.",
+      "illustration_default_cm": 160,
+      "illustration_default_mass_kg": 62.4,
+      "fallback_small": {
+        "source_id": "shifter55",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "rules_2025_height_cm": {
+        "Medium": [
+          121.9,
+          213.4
+        ],
+        "Small": [
+          61.0,
+          121.9
+        ]
+      },
+      "comparison_source_id": "shifter55",
+      "anatomy": {
+        "front": "La øreform, nese og hårvekst langs kinnene vise trekk fra samme dyr i et menneskelignende ansikt.",
+        "profile": "Marker dyrepreget i nesetippen og ørekanten innenfor en overveiende menneskelig profil.",
+        "silhouette": "La dyretrekk prege underarmer, hender og legger mens rygg og hofter beholder en oppreist menneskeform.",
+        "distinction": "Hos en ulvepreget shifter kan snuten være langt mindre utviklet enn hos en lupin."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "shifter",
+        "relation": "own",
+        "studies": [
+          "art_shifter"
+        ],
+        "note": "Her ser du kattetrekk. En ulvepreget variant vil ha en annen øreform og nese."
+      }
+    },
+    "warforged": {
+      "name": "Warforged",
+      "scope": "Eberron2025",
+      "aliases": [
+        "warforged"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "eberron35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "unisex": {
+            "height_cm": {
+              "min": 182.9,
+              "expected": 195.6,
+              "max": 208.3
+            },
+            "mass_kg": {
+              "min": 126.1,
+              "expected": 135.2,
+              "max": 144.2
+            }
+          }
+        }
+      },
+      "body_build": "Tung konstruert humanoid med tre/stein/metall, artikulerte ledd, forsterkede skuldre og tydelig mekanisk konstruksjon. Ikke vanlig menneskelig massefordeling.",
+      "illustration_default_cm": 196,
+      "illustration_default_mass_kg": 135.2,
+      "size_note": "Tabellen for Eberron bruker fire pund per ekstra tomme for denne konstruksjonen.",
+      "rules_2025_height_cm": {
+        "Medium": [
+          182.9,
+          243.8
+        ],
+        "Small": [
+          91.4,
+          121.9
+        ]
+      },
+      "fallback_small": {
+        "source_id": "warforged55",
+        "height_cm": [
+          91.4,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "comparison_source_id": "warforged55",
+      "anatomy": {
+        "front": "La skjøtene mellom panneplate, kinnplater og kjevestykke ramme inn øyeåpningene.",
+        "profile": "Vis platetykkelsen ved brynet og hvordan kjevestykket går klar av leddet i halsen.",
+        "silhouette": "Bygg brede skuldre og en tung brystkasse av overlappende plater med synlige ledd ved albuer og knær.",
+        "distinction": "Sammenlignet med et menneske i rustning er skjøtene ved hals og håndledd en del av selve kroppen."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "warforged",
+        "relation": "own",
+        "studies": [
+          "art_warforged"
+        ]
+      }
+    },
+    "half_elf": {
+      "name": "Halvalv",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "half-elf",
+        "half elf",
+        "halvalv"
+      ],
+      "game_size_5_5": null,
+      "size_source_ids": [
+        "srd35",
+        "phb35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 144.8,
+              "expected": 162.6,
+              "max": 180.3
+            },
+            "mass_kg": {
+              "min": 47.2,
+              "expected": 65.8,
+              "max": 103.4
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 157.5,
+              "max": 175.3
+            },
+            "mass_kg": {
+              "min": 38.1,
+              "expected": 56.7,
+              "max": 94.3
+            }
+          }
+        }
+      },
+      "body_build": "Lett kroppsbygning med mer volum over bryst og hofter enn hos 3.5-alven. Trekkene varierer med avstamningen.",
+      "illustration_default_cm": 160,
+      "illustration_default_mass_kg": 61.2,
+      "anatomy": {
+        "front": "Kombiner fine kinnbein med en noe bredere hake enn hos alven og små spisser på ørene.",
+        "profile": "La øret smalne forsiktig bakover og behold fylde i kinnet mellom nesen og kjevevinkelen.",
+        "silhouette": "Plasser en lett, smidig overkropp over et bekken med mer bredde enn hos den slanke alven.",
+        "distinction": "Ørespissen er tydeligere enn hos mennesket og mer diskret enn hos alven."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "half_elf",
+        "relation": "own",
+        "studies": [
+          "halflings",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "I anatomigruppen står halvalven ved siden av alven, som nummer seks."
+      }
+    },
+    "half_orc": {
+      "name": "Halvork",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "half-orc",
+        "half orc",
+        "halvork",
+        "halv-ork"
+      ],
+      "game_size_5_5": null,
+      "size_source_ids": [
+        "srd35",
+        "phb35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 152.4,
+              "expected": 180.3,
+              "max": 208.3
+            },
+            "mass_kg": {
+              "min": 69.9,
+              "expected": 109.3,
+              "max": 198.7
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 167.6,
+              "max": 195.6
+            },
+            "mass_kg": {
+              "min": 51.7,
+              "expected": 91.2,
+              "max": 180.5
+            }
+          }
+        }
+      },
+      "body_build": "Mer robust kjeve, skulderlinje, bryst, armer og bein enn typisk menneske. Humanoide proporsjoner og individuelle orketrekk. Ikke bare redusert ork.",
+      "illustration_default_cm": 174,
+      "illustration_default_mass_kg": 100.2,
+      "anatomy": {
+        "front": "La kjeven beholde bredden fra ørene ned mot haken, med små nedre hjørnetenner synlige ved leppen.",
+        "profile": "Tegn en tydelig kjevevinkel under øret og la underleppen ligge litt foran overleppen.",
+        "silhouette": "Bygg kraftige overarmer og lår rundt en bred brystkasse og et menneskelignende bekken.",
+        "distinction": "Gi halvorken mindre fremspring i kjeven og en tydeligere overgang fra hals til skulder enn orken."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "half_orc",
+        "relation": "own",
+        "studies": [
+          "half-orcs",
+          "human-to-orc",
+          "halflings",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "I anatomigruppen står halvorken i midten."
+      }
+    },
+    "goblin": {
+      "name": "Goblin",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "goblin",
+        "gobliner",
+        "gobbelin"
+      ],
+      "game_size_5_5": "Small",
+      "size_source_ids": [
+        "goblin35"
+      ],
+      "size_data": {
+        "type": "typical_description",
+        "height_cm": {
+          "typical_range": [
+            91.4,
+            106.7
+          ],
+          "illustration_default": 99
+        },
+        "mass_kg": {
+          "typical_range": [
+            18.1,
+            20.4
+          ],
+          "illustration_default": 19.3
+        }
+      },
+      "body_build": "Liten, voksen humanoid med lange spisse ører, bredere ansikt og relativt slank, smidig kropp. Tydelig annet hode og silhuett enn gnom/halfling. Ikke barn. Hudfarge gul–oransje–rød i 3.5, kampanje kan avvike.",
+      "illustration_default_cm": 99,
+      "illustration_default_mass_kg": 19.3,
+      "game_size_note": "Størrelseskategori som illustrasjonsorientering fra tidligere kompatibel utgave, ikke påstand om at rasen er revidert i en ny 5.5-utgivelse.",
+      "anatomy": {
+        "front": "Trekk lange, spisse ører ut til sidene fra et bredt ansikt med markerte kinnbein.",
+        "profile": "Vis den lave neseryggen og la ørespissen strekke seg godt bak bakhodet.",
+        "silhouette": "Hold brystkassen smal og la albuer, knær og ankler tre tydelig frem på de spinkle lemmene.",
+        "distinction": "Goblinens ører strekker seg lenger ut fra hodet enn gnomens, mens nesen tar mindre plass."
+      },
+      "basis": "3.5 · typisk intervall",
+      "visual_references": {
+        "catalog_id": "goblin",
+        "relation": "own",
+        "studies": [
+          "form_goblin"
+        ]
+      }
+    },
+    "hobgoblin": {
+      "name": "Hobgoblin",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "hobgoblin",
+        "hobgoblins",
+        "hobgobliner"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "hobgoblin35"
+      ],
+      "size_data": {
+        "type": "source_reference_point",
+        "height_cm": {
+          "typical_range": null,
+          "illustration_default": 200
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": 113.4
+        }
+      },
+      "body_build": "Høy, kraftfull men atletisk, flat nese, oransje/rødbrun hud og markert goblinoid ansikt. Rett oppreist holdning.",
+      "illustration_default_cm": 200,
+      "illustration_default_mass_kg": 113.4,
+      "size_note": "Monster Manual V beskriver ofte over 6½ fot og omtrent 250 lb. 200 cm er avrundet illustrasjonsverdi, ikke et dokumentert gjennomsnitt.",
+      "game_size_note": "Størrelseskategori som illustrasjonsorientering fra tidligere kompatibel utgave, ikke påstand om at rasen er revidert i en ny 5.5-utgivelse.",
+      "anatomy": {
+        "front": "Plasser en bred, flat nese mellom markerte kinnbein i et rødbrunt ansikt.",
+        "profile": "La neseroten ligge dypt under brynet og nesetippen bare så vidt foran overleppen.",
+        "silhouette": "La hodet hvile rett over en høy, atletisk kropp med brede skuldre og lange bein.",
+        "distinction": "Gi hobgoblinen kortere armer i forhold til høyden og mindre fremskutt kjeve enn en bugbear."
+      },
+      "basis": "3.5 · beskrivelse",
+      "visual_references": {
+        "catalog_id": "hobgoblin",
+        "relation": "own",
+        "studies": [
+          "form_hobgoblin"
+        ]
+      }
+    },
+    "bugbear": {
+      "name": "Bugbear",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "bugbear"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "bugbear35"
+      ],
+      "size_data": {
+        "type": "source_reference_point",
+        "height_cm": {
+          "typical_range": null,
+          "illustration_default": 213
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": 136.1
+        }
+      },
+      "body_build": "Stor, hårete goblinoid, muskuløs og kraftig med forholdsvis lange armer, brede skuldre, store kjever og bjørnelignende nese. Ikke en ekte bjørn.",
+      "illustration_default_cm": 213,
+      "illustration_default_mass_kg": 136.1,
+      "game_size_note": "Størrelseskategori som illustrasjonsorientering fra tidligere kompatibel utgave, ikke påstand om at rasen er revidert i en ny 5.5-utgivelse.",
+      "anatomy": {
+        "front": "Sett en stor, bjørnelignende nese over en bred munn og la kinnpelsen ramme inn kjeven.",
+        "profile": "Tegn en kraftig kjeve under den korte, fremskutte nesen og vis øret gjennom pelsen.",
+        "silhouette": "La lange, muskuløse armer henge tungt fra brede skuldre med hendene langt ned på lårene.",
+        "distinction": "Den korte snuten og de spisse ørene skiller ansiktet fra et bjørnehode."
+      },
+      "basis": "3.5 · beskrivelse",
+      "visual_references": {
+        "catalog_id": "bugbear",
+        "relation": "own",
+        "studies": [
+          "form_bugbear"
+        ]
+      }
+    },
+    "kobold": {
+      "name": "Kobold",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "kobold"
+      ],
+      "game_size_5_5": "Small",
+      "size_source_ids": [
+        "kobold35"
+      ],
+      "size_data": {
+        "type": "typical_description",
+        "height_cm": {
+          "typical_range": [
+            61.0,
+            76.2
+          ],
+          "illustration_default": 69
+        },
+        "mass_kg": {
+          "typical_range": [
+            15.9,
+            20.4
+          ],
+          "illustration_default": 18.1
+        }
+      },
+      "body_build": "Svært liten reptilhumanoid, skjell, tydelig reptilskalle, klør og hale. Voksen anatomi. Hale påvirker balansen, men teller ikke i ståhøyden.",
+      "illustration_default_cm": 69,
+      "illustration_default_mass_kg": 18.1,
+      "game_size_note": "Størrelseskategori som illustrasjonsorientering fra tidligere kompatibel utgave, ikke påstand om at rasen er revidert i en ny 5.5-utgivelse.",
+      "anatomy": {
+        "front": "La skjellradene over øynene følge hodeformen inn mot en smal reptilsnute.",
+        "profile": "Vis en kileformet skalle med lang munnspalte og nesebor nær snutespissen.",
+        "silhouette": "La den lette kroppen hvile på kloføttene og før halen bakover som motvekt til hodet.",
+        "distinction": "Den lange halen og den smale brystkassen skiller kobolden fra en kraftig dragonborn."
+      },
+      "basis": "3.5 · typisk intervall",
+      "visual_references": {
+        "catalog_id": "kobold",
+        "relation": "own",
+        "studies": [
+          "form_kobold"
+        ]
+      }
+    },
+    "air_genasi": {
+      "name": "Luftgenasi",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "air genasi",
+        "luftgenasi"
+      ],
+      "game_size_5_5": null,
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 152.4,
+              "expected": 175.3,
+              "max": 198.1
+            },
+            "mass_kg": {
+              "min": 55.3,
+              "expected": 71.9,
+              "max": 108.9
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 162.6,
+              "max": 185.4
+            },
+            "mass_kg": {
+              "min": 39.5,
+              "expected": 56.0,
+              "max": 93.0
+            }
+          }
+        }
+      },
+      "body_build": "Menneskelik, lettere kroppsmasse og smidige linjer. Lufttrekk uten nødvendigvis synlig vind.",
+      "illustration_default_cm": 169,
+      "illustration_default_mass_kg": 64.0,
+      "anatomy": {
+        "front": "La lyse, fine hårlokker løfte seg fra tinningene og gi god plass rundt øynene.",
+        "profile": "Vis en lett kjevelinje og en løs hårlokk som buer opp fra nakken.",
+        "silhouette": "Trekk lange, myke linjer fra en lett skulderbue gjennom smidige armer og håndledd.",
+        "distinction": "Luftgenasiens hår løfter seg i fine strå der vanngenasiens faller i tunge bølger."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "air_genasi",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "earth_genasi": {
+      "name": "Jordgenasi",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "earth genasi",
+        "jordgenasi"
+      ],
+      "game_size_5_5": null,
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 152.4,
+              "expected": 175.3,
+              "max": 198.1
+            },
+            "mass_kg": {
+              "min": 56.2,
+              "expected": 89.4,
+              "max": 163.3
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 162.6,
+              "max": 185.4
+            },
+            "mass_kg": {
+              "min": 40.4,
+              "expected": 73.5,
+              "max": 147.4
+            }
+          }
+        }
+      },
+      "body_build": "Menneskelik grunnform med tettere, tyngre, robust kroppsmasse. Steinaktige materialtrekk kan forekomme.",
+      "illustration_default_cm": 169,
+      "illustration_default_mass_kg": 81.5,
+      "anatomy": {
+        "front": "Tegn brede kinnbein med små steinaktige flater som følger retningen mot kjevevinkelen.",
+        "profile": "La en kantet brynrygg og en solid hake ramme inn en menneskelig neseprofil.",
+        "silhouette": "Fordel tyngden over en dyp brystkasse, et stødig bekken og kraftige legger.",
+        "distinction": "La huden folde seg over albuer og knær der en flamekin har tydelige skjøter mellom steinpartiene."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "earth_genasi",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "fire_genasi": {
+      "name": "Ildgenasi",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "fire genasi",
+        "ildgenasi"
+      ],
+      "game_size_5_5": null,
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 152.4,
+              "expected": 180.3,
+              "max": 208.3
+            },
+            "mass_kg": {
+              "min": 56.2,
+              "expected": 83.9,
+              "max": 141.5
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 167.6,
+              "max": 195.6
+            },
+            "mass_kg": {
+              "min": 40.4,
+              "expected": 68.0,
+              "max": 125.6
+            }
+          }
+        }
+      },
+      "body_build": "Menneskelik grunnform. Ildpreg på hår, hud eller øyne etter individ, uten automatisk flammeeffekt.",
+      "illustration_default_cm": 174,
+      "illustration_default_mass_kg": 76.0,
+      "anatomy": {
+        "front": "Legg en varm glød i iris og kobberrøde striper i håret rundt pannen.",
+        "profile": "Følg tinningen med korte, lyse hårstrå og behold en menneskelig linje fra nese til hake.",
+        "silhouette": "Vis naturlige overganger mellom skuldre, brystkasse og armer under varmtonet hud.",
+        "distinction": "Hos ildgenasien ligger ildpreget i hår og øyne, mens en flamekin har en synlig steinkropp."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "fire_genasi",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "water_genasi": {
+      "name": "Vanngenasi",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "water genasi",
+        "vanngenasi"
+      ],
+      "game_size_5_5": null,
+      "size_source_ids": [
+        "faerun35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 152.4,
+              "expected": 170.2,
+              "max": 188.0
+            },
+            "mass_kg": {
+              "min": 56.2,
+              "expected": 74.8,
+              "max": 112.5
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 157.5,
+              "max": 175.3
+            },
+            "mass_kg": {
+              "min": 40.4,
+              "expected": 59.0,
+              "max": 96.6
+            }
+          }
+        }
+      },
+      "body_build": "Menneskelik grunnform, naturlige lemmer og individuelle vannpreg. Ikke automatisk gjeller eller fiskehale.",
+      "illustration_default_cm": 164,
+      "illustration_default_mass_kg": 66.9,
+      "anatomy": {
+        "front": "La blågrønne fargetoner følge kinnbeina og samle håret i brede, bølgende lokker.",
+        "profile": "Før en tung hårlokk bak øret slik at kjevevinkelen og halsen er synlige.",
+        "silhouette": "Behold menneskelige hofter, knær og føtter og la armene henge avslappet langs kroppen.",
+        "distinction": "De samlede, nedadgående hårlokkene gir et annet omriss enn luftgenasiens lette hårstrå."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "water_genasi",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "lythari": {
+      "name": "Lythari (humanoidform)",
+      "scope": "Legacy og bakoverkompatible raser",
+      "aliases": [
+        "lythari",
+        "lythari / alvisk humanoidform"
+      ],
+      "game_size_5_5": null,
+      "size_source_ids": [
+        "srd35",
+        "legacy"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 152.4,
+              "max": 165.1
+            },
+            "mass_kg": {
+              "min": 39.5,
+              "expected": 49.7,
+              "max": 71.2
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 152.4,
+              "max": 165.1
+            },
+            "mass_kg": {
+              "min": 37.2,
+              "expected": 47.4,
+              "max": 68.9
+            }
+          }
+        }
+      },
+      "body_build": "Bruk alvisk voksenanatomi i humanoidform og individuell referanse. Ulveform skal ikke plasseres på humanoid høydeark.",
+      "illustration_default_cm": 152,
+      "illustration_default_mass_kg": 48.5,
+      "size_note": "I humanoid form brukes alv som sammenligningsgrunnlag. Det finnes ingen egen verifisert måltabell for lythari her.",
+      "parent": "elf",
+      "anatomy": {
+        "front": "La smale kinn og fine kjevelinjer lede blikket opp mot de spisse alveørene.",
+        "profile": "Tegn et alvisk ansikt med kort avstand fra nesebasen til leppen og ørespissen vendt bakover.",
+        "silhouette": "Bruk smale skuldre, en lett brystkasse og lange linjer gjennom underarmer og legger i humanoid form.",
+        "distinction": "En lythari i alveform kan ligne en skogalv og mangler lupinens ulvesnute og pels."
+      },
+      "basis": "3.5 · analogi",
+      "size_analogue": "elf",
+      "visual_references": {
+        "catalog_id": "elf",
+        "relation": "parent",
+        "studies": [
+          "elves",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Alveskikkelsen er sammenligningsgrunnlag. Gruppen viser ingen bekreftet lythari."
+      }
+    },
+    "dhampir": {
+      "name": "Dhampir",
+      "scope": "Ravenloft2026",
+      "aliases": [
+        "dhampir"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "libris35",
+        "dhampir55"
+      ],
+      "size_data": {
+        "type": "5.5_source_range",
+        "height_cm": {
+          "typical_range": [
+            121.9,
+            213.4
+          ],
+          "illustration_default": 168
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Bruk grunnrasens voksne skjelett og volum. Vampyrpreg i øyne, hud og hoggtenner etter individ. Ikke automatisk smal eller utmagret.",
+      "illustration_default_cm": 168,
+      "illustration_default_mass_kg": null,
+      "standard_size_note": "3.5 half-vampire er en sammenlignbar template der størrelsen beholdes. Bruk grunnrasens mål. Ingen verifisert universell dhampir-masse.",
+      "base_species_priority": true,
+      "rules_2026_height_cm": {
+        "Medium": [
+          121.9,
+          213.4
+        ],
+        "Small": [
+          61.0,
+          121.9
+        ]
+      },
+      "fallback_small": {
+        "source_id": "dhampir55",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "anatomy": {
+        "front": "Behold den opprinnelige ansiktsbredden og la spissene av de øvre hjørnetennene synes mellom leppene.",
+        "profile": "Vis den nærmeste hoggtannen like bak overleppen uten å skyve kjeven frem.",
+        "silhouette": "Bevar grunnrasens brystdybde, muskelvolum og forhold mellom overkropp og bein.",
+        "distinction": "Hos denne dhampiren røper hoggtennene opphavet selv når kroppsformen er lik grunnrasens."
+      },
+      "basis": "Grunnrase, ellers 5.5",
+      "visual_references": {
+        "catalog_id": "dhampir",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "hexblood": {
+      "name": "Hexblood",
+      "scope": "Ravenloft2026",
+      "aliases": [
+        "hexblood"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "hexblood55"
+      ],
+      "size_data": {
+        "type": "5.5_source_range",
+        "height_cm": {
+          "typical_range": [
+            121.9,
+            213.4
+          ],
+          "illustration_default": 168
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Bruk opprinnelig humanoid grunnform der kjent, med individuelle hekse-/feytrekk. Form og størrelse på kropp, hode og lemmer skal være konsistente.",
+      "illustration_default_cm": 168,
+      "illustration_default_mass_kg": null,
+      "standard_size_note": "Ingen direkte sammenlignbar 3.5-artsstandard verifisert. 5.5-størrelse og kjent tidligere anatomi brukes.",
+      "base_species_priority": true,
+      "rules_2026_height_cm": {
+        "Medium": [
+          121.9,
+          213.4
+        ],
+        "Small": [
+          61.0,
+          121.9
+        ]
+      },
+      "fallback_small": {
+        "source_id": "hexblood55",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "anatomy": {
+        "front": "La en kvistliknende krans følge pannen og vokse ut ved tinningene over de opprinnelige ansiktstrekkene.",
+        "profile": "Vis hvor kransen møter huden foran øret og hvordan den buer rundt bakhodet.",
+        "silhouette": "Behold grunnrasens skulderbredde, hofter og lemlengder under det særpregede hodeomrisset.",
+        "distinction": "Den sammenhengende kransen skiller denne hexblooden fra en tiefling med to separate horn."
+      },
+      "basis": "Grunnrase, ellers 5.5",
+      "visual_references": {
+        "catalog_id": "hexblood",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "reborn": {
+      "name": "Reborn",
+      "scope": "Ravenloft2026",
+      "aliases": [
+        "reborn"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "reborn55"
+      ],
+      "size_data": {
+        "type": "5.5_source_range",
+        "height_cm": {
+          "typical_range": [
+            121.9,
+            213.4
+          ],
+          "illustration_default": 168
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Behold opprinnelig skjelett hvis kjent. Ved konstruert kropp dokumenter faktiske deler, ledd og materialer. Arr og gjenopplivning endrer ikke automatisk kroppsformen.",
+      "illustration_default_cm": 168,
+      "illustration_default_mass_kg": null,
+      "standard_size_note": "Ingen entydig 3.5-rase for denne 5.5-formen. Grunnrasens faktiske mål eller 5.5-intervall, robusthet etter opprinnelse.",
+      "base_species_priority": true,
+      "rules_2026_height_cm": {
+        "Medium": [
+          121.9,
+          213.4
+        ],
+        "Small": [
+          61.0,
+          121.9
+        ]
+      },
+      "fallback_small": {
+        "source_id": "reborn55",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "anatomy": {
+        "front": "La en tynn arrlinje krysse det ene kinnbeinet uten å endre ansiktets opprinnelige bredde.",
+        "profile": "Før arret rundt kjevevinkelen og vis hvor det ender under øret.",
+        "silhouette": "Behold det opprinnelige skjelettet og marker eventuelle sammenføyninger der kroppsdelene faktisk møtes.",
+        "distinction": "Hos denne gjenopplivede kroppen følger arrene huden, mens en warforged har mekaniske ledd og plater."
+      },
+      "basis": "Grunnrase, ellers 5.5",
+      "visual_references": {
+        "catalog_id": "reborn",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "lupin": {
+      "name": "Lupin",
+      "scope": "Ravenloft2026",
+      "aliases": [
+        "lupin"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "lupin55"
+      ],
+      "size_data": {
+        "type": "5.5_source_range",
+        "height_cm": {
+          "typical_range": [
+            121.9,
+            213.4
+          ],
+          "illustration_default": 168
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Voksen oppreist ulvehybrid med pels, snute, ører og klør. Tydelig humanoid kroppsbygning, fjern ikke opphavets individuelle høyde, og unngå full ulveform.",
+      "illustration_default_cm": 168,
+      "illustration_default_mass_kg": null,
+      "standard_size_note": "3.5 Lupin (Dragon #325) var en egen hundelignende rase, ikke den identiske permanente varulvehybriden i Ravenloft. Bruk 5.5-størrelse og kjent grunnrasemål.",
+      "base_species_priority": true,
+      "rules_2026_height_cm": {
+        "Medium": [
+          121.9,
+          213.4
+        ],
+        "Small": [
+          61.0,
+          121.9
+        ]
+      },
+      "fallback_small": {
+        "source_id": "lupin55",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "anatomy": {
+        "front": "Plasser høye ulveører over en pelskledd panne og en bred, mørk nese ytterst på snuten.",
+        "profile": "Vis overgangen fra panne til lang ulvesnute og la underkjeven følge snuten fremover.",
+        "silhouette": "Balanser ulvehodet over en oppreist overkropp med frie armer og tydelige klør på hendene.",
+        "distinction": "Ulvesnuten og de høyt plasserte ørene skiller lupinen fra en lythari i humanoid form."
+      },
+      "basis": "Grunnrase, ellers 5.5",
+      "visual_references": {
+        "catalog_id": "lupin",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "boggart": {
+      "name": "Boggart",
+      "scope": "Lorwyn2025",
+      "aliases": [
+        "boggart"
+      ],
+      "game_size_5_5": "Small",
+      "size_source_ids": [
+        "boggart55"
+      ],
+      "size_data": {
+        "type": "5.5_source_range",
+        "height_cm": {
+          "typical_range": [
+            61.0,
+            121.9
+          ],
+          "illustration_default": 91
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Kort, tettbygd goblinoid med dyrelignende snute og individuelle trekk som horn, pels eller bust. Ikke vanlig goblinmodell.",
+      "illustration_default_cm": 91,
+      "illustration_default_mass_kg": null,
+      "size_note": "Bruk Lorwyns egne mål. Et lignende navn i 3.5 gir ikke grunnlag for å overføre høyden.",
+      "anatomy": {
+        "front": "Gi ansiktet en bred, kort snute med tydelige nesebor og en kam av bust mellom ørene.",
+        "profile": "La snuten stikke tydelig frem fra kinnet og vende svakt opp ytterst.",
+        "silhouette": "Samle kroppsmassen i en kort, dyp brystkasse og kraftige lår med liten avstand mellom ribbein og hofter.",
+        "distinction": "En boggart har her en mer fremskutt snute og en tettere kropp enn en goblin."
+      },
+      "basis": "5.5 · høydeintervall",
+      "visual_references": {
+        "catalog_id": "boggart",
+        "relation": "own",
+        "studies": [
+          "art_boggart"
+        ]
+      }
+    },
+    "faerie": {
+      "name": "Lorwyn-faerie",
+      "scope": "Lorwyn2025",
+      "aliases": [
+        "faerie",
+        "lorwyn-faerie"
+      ],
+      "game_size_5_5": "Small",
+      "size_source_ids": [
+        "faerie55"
+      ],
+      "size_data": {
+        "type": "5.5_source_range",
+        "height_cm": {
+          "typical_range": [
+            61.0,
+            121.9
+          ],
+          "illustration_default": 91
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Insektpreget, delvis humanoid kropp med antenner, mørke øyne, kitin, insektbein og vinger. Mål ståhøyde uten antenner og vinger.",
+      "illustration_default_cm": 91,
+      "illustration_default_mass_kg": null,
+      "size_note": "Bruk Lorwyns egne mål. Et lignende navn i 3.5 gir ikke grunnlag for å overføre høyden.",
+      "anatomy": {
+        "front": "Plasser antennefestene over store, mørke øyne og ram inn kinnene med fine kitinplater.",
+        "profile": "Vis øyets buede overflate og hvor antennen springer ut fra skallen foran issen.",
+        "silhouette": "La vingene vokse ut fra øvre rygg og tegn tydelige knekk i de leddelte insektbeina.",
+        "distinction": "Kitin og leddelte bein skiller denne Lorwyn-faerien fra en liten alv med vinger."
+      },
+      "basis": "5.5 · høydeintervall",
+      "visual_references": {
+        "catalog_id": "faerie",
+        "relation": "own",
+        "studies": [
+          "art_faerie"
+        ]
+      }
+    },
+    "flamekin": {
+      "name": "Flamekin",
+      "scope": "Lorwyn2025",
+      "aliases": [
+        "flamekin"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "flamekin55"
+      ],
+      "size_data": {
+        "type": "5.5_source_range",
+        "height_cm": {
+          "typical_range": [
+            121.9,
+            213.4
+          ],
+          "illustration_default": 168
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Oppreist stein- og ildkropp. Steinpartier og magiske flammer er andre materialer enn kjøtt. Mål fysisk kropp uten flammer.",
+      "illustration_default_cm": 168,
+      "illustration_default_mass_kg": null,
+      "size_note": "Bruk Lorwyns egne mål. Et lignende navn i 3.5 gir ikke grunnlag for å overføre høyden.",
+      "fallback_small": {
+        "source_id": "flamekin55",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "anatomy": {
+        "front": "Bygg bryn og kinn av mørke steinflater med varm glød i sprekkene rundt øynene.",
+        "profile": "Vis steinens øvre kant ved issen før flammene stiger opp og bakover.",
+        "silhouette": "La kraftige steinpartier danne skuldre og bryst med smalere, glødende åpninger ved leddene.",
+        "distinction": "Ravgul og oransje ild skiller denne figuren fra en rimekin med samme fysiske grunnform."
+      },
+      "basis": "5.5 · høydeintervall",
+      "visual_references": {
+        "catalog_id": "flamekin",
+        "relation": "own",
+        "studies": [
+          "art_flamekin"
+        ]
+      }
+    },
+    "rimekin": {
+      "name": "Rimekin",
+      "scope": "Lorwyn2025",
+      "aliases": [
+        "rimekin"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "rimekin55"
+      ],
+      "size_data": {
+        "type": "5.5_source_range",
+        "height_cm": {
+          "typical_range": [
+            121.9,
+            213.4
+          ],
+          "illustration_default": 168
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Samme steinpregede grunnform som flamekin, men kalde frost-/isaktige flammer. Mål fysisk kropp, ikke flammehøyde.",
+      "illustration_default_cm": 168,
+      "illustration_default_mass_kg": null,
+      "size_note": "Bruk Lorwyns egne mål. Et lignende navn i 3.5 gir ikke grunnlag for å overføre høyden.",
+      "fallback_small": {
+        "source_id": "rimekin55",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "anatomy": {
+        "front": "Følg kantene av steinbryn og kinn med blåhvitt rim og legg et kjølig lys i øyehulene.",
+        "profile": "La isblå flammer stige fra en tydelig steinisse og trekk en smal rimkant langs kjeven.",
+        "silhouette": "Bygg skuldre, bryst og lemmer av de samme steinvolumene som hos flamekin.",
+        "distinction": "Blåhvit frostild og rim langs steinkantene skiller en rimekin fra en varmt glødende flamekin."
+      },
+      "basis": "5.5 · høydeintervall",
+      "visual_references": {
+        "catalog_id": "rimekin",
+        "relation": "own",
+        "studies": [
+          "art_flamekin"
+        ]
+      }
+    },
+    "lorwyn_changeling": {
+      "name": "Lorwyn Changeling",
+      "scope": "Lorwyn2025",
+      "aliases": [
+        "lorwyn_changeling",
+        "lorwyn changeling"
+      ],
+      "game_size_5_5": "Medium/Small",
+      "size_source_ids": [
+        "lorwyn_changeling55"
+      ],
+      "size_data": {
+        "type": "5.5_source_range",
+        "height_cm": {
+          "typical_range": [
+            121.9,
+            213.4
+          ],
+          "illustration_default": 168
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Fleksibel grunnform, blågrønne toner, tentakkelliknende pels og store øyne som består gjennom formskifte. Ikke samme anatomi som Eberron-changeling. Tegn valgt to- eller firbeinte form.",
+      "illustration_default_cm": 168,
+      "illustration_default_mass_kg": null,
+      "size_note": "Bruk Lorwyns egne mål. Et lignende navn i 3.5 gir ikke grunnlag for å overføre høyden.",
+      "fallback_small": {
+        "source_id": "lorwyn_changeling55",
+        "height_cm": [
+          61.0,
+          121.9
+        ],
+        "mass_kg": null
+      },
+      "anatomy": {
+        "front": "La store øyne dominere et blågrønt ansikt med myke, tentakkellignende hårstrå langs kinnene.",
+        "profile": "Tegn et stort, buet øye og la de tykke hårstråene henge fritt bak kjeven.",
+        "silhouette": "Vis her en myk, tobeint form med lange hårstrå som bryter omrisset rundt skuldre og armer.",
+        "distinction": "De store øynene og den blågrønne pelsen skiller Lorwyn-formen fra en changeling fra Eberron i naturlig form."
+      },
+      "basis": "5.5 · høydeintervall",
+      "visual_references": {
+        "catalog_id": "lorwyn_changeling",
+        "relation": "own",
+        "studies": [
+          "art_lorwyn_changeling"
+        ]
+      }
+    },
+    "kithkin": {
+      "name": "Kithkin",
+      "scope": "Lorwyn2025",
+      "aliases": [
+        "kithkin"
+      ],
+      "game_size_5_5": "Small",
+      "size_source_ids": [
+        "srd35",
+        "lorwyn25"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 86.4,
+              "expected": 94.0,
+              "max": 101.6
+            },
+            "mass_kg": {
+              "min": 14.5,
+              "expected": 15.9,
+              "max": 17.2
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 81.3,
+              "expected": 88.9,
+              "max": 96.5
+            },
+            "mass_kg": {
+              "min": 12.2,
+              "expected": 13.6,
+              "max": 15.0
+            }
+          }
+        }
+      },
+      "body_build": "Bruk halflings små voksne grunnproporsjoner. Tilpass eget ansikt og Lorwyn/Shadowmoor-trekk. Gi figuren egne trekk.",
+      "illustration_default_cm": 91,
+      "illustration_default_mass_kg": 14.8,
+      "rules_2024_height_cm": [
+        61.0,
+        91.4
+      ],
+      "comparison_source_id": "phb24",
+      "parent": "halfling",
+      "size_note": "Offisiell tilpasning bruker PHB-grunnrasens trekk. 3.5-grunnrasens mål brukes som illustrasjonsanalog, ikke dokumentert egen Lorwyn-tabell.",
+      "anatomy": {
+        "front": "Tegn brede kinnbein, en kort nese og kraftige bryn over store, lyse øyne.",
+        "profile": "La nesetippen vende litt opp og tegn et kort, avrundet øre over en tydelig kjevevinkel.",
+        "silhouette": "Behold halflingens lette voksenkropp med synlig hals, smale håndledd og velformede legger.",
+        "distinction": "La øynene fylle mer av ansiktet enn hos en halfling, mens kroppen beholder den samme lette bygningen."
+      },
+      "basis": "3.5 · analogi",
+      "size_analogue": "halfling",
+      "visual_references": {
+        "catalog_id": "kithkin",
+        "relation": "own",
+        "studies": [
+          "art_kithkin",
+          "halflings-1",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Profilene viser ulike uttrykk i Lorwyn og Shadowmoor. Bruk halflingen som støtte for proporsjonene."
+      }
+    },
+    "lorwyn_elf": {
+      "name": "Lorwyn-alv",
+      "scope": "Lorwyn2025",
+      "aliases": [
+        "lorwyn elf",
+        "lorwyn-shadowmoor elf",
+        "shadowmoor elf",
+        "lorwyn-alv"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "srd35",
+        "lorwyn25"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 152.4,
+              "max": 165.1
+            },
+            "mass_kg": {
+              "min": 39.5,
+              "expected": 49.7,
+              "max": 71.2
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 139.7,
+              "expected": 152.4,
+              "max": 165.1
+            },
+            "mass_kg": {
+              "min": 37.2,
+              "expected": 47.4,
+              "max": 68.9
+            }
+          }
+        }
+      },
+      "body_build": "Slank alvisk overkropp, svarte øyne, buede horn, spisse ører og bein med klauver. Mål fra bakken til issen, uten horn.",
+      "illustration_default_cm": 152,
+      "illustration_default_mass_kg": 48.5,
+      "rules_2024_height_cm": [
+        152.4,
+        182.9
+      ],
+      "comparison_source_id": "phb24",
+      "parent": "elf",
+      "size_note": "Offisiell tilpasning bruker PHB-grunnrasens trekk. 3.5-grunnrasens mål brukes som illustrasjonsanalog, ikke dokumentert egen Lorwyn-tabell.",
+      "anatomy": {
+        "front": "La buede horn ramme inn svarte øyne og hold de spisse ørene tydelig synlige under hornfestene.",
+        "profile": "Følg hornets bue fra skallen og la ørespissen tegne en egen linje nedenfor.",
+        "silhouette": "Sett en slank alvisk overkropp over to bein med markerte haser og klauver.",
+        "distinction": "Horn og klauver skiller Lorwyn-alven fra en vanlig skogalv."
+      },
+      "basis": "3.5 · analogi",
+      "size_analogue": "elf",
+      "visual_references": {
+        "catalog_id": "lorwyn_elf",
+        "relation": "own",
+        "studies": [
+          "art_lorwyn_elf",
+          "elves",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Bruk alverekken til å sammenligne overkroppen. Horn og klauver følger Lorwyn."
+      }
+    },
+    "bariaur": {
+      "name": "Bariaur",
+      "scope": "D&D Beyond Drops 2026",
+      "aliases": [
+        "bariaur"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "bariaur35",
+        "bariaur55"
+      ],
+      "size_data": {
+        "type": "source_reference_point",
+        "height_cm": {
+          "typical_range": null,
+          "illustration_default": 184
+        },
+        "mass_kg": {
+          "typical_range": null,
+          "illustration_default": null
+        }
+      },
+      "body_build": "Muskuløs humanoid overkropp på en firbeint sauekropp med klauver. Hornene kan være kraftig buet. Mål fra bakken til issen uten horn.",
+      "illustration_default_cm": 184,
+      "illustration_default_mass_kg": null,
+      "size_note": "En sekundærkilde til 3.5 angir omtrent en halv fot høyere enn menneske (15,2 cm), ca. 136 kg for mann og 118 kg for kvinne. 184 cm er en illustrasjonsverdi basert på menneskets databaseverdi + 15 cm, ikke offisielt gjennomsnitt.",
+      "rules_2026_height_cm": [
+        152.4,
+        213.4
+      ],
+      "reference_mass_kg": {
+        "male": 136.1,
+        "female": 117.9
+      },
+      "anatomy": {
+        "front": "La kraftige værhorn bue utover på hver side av et menneskelignende ansikt med markert kjeve.",
+        "profile": "Vis hornets spiral rundt øret og hold nesen og haken synlige foran buen.",
+        "silhouette": "La en muskuløs overkropp reise seg over forbeina på en kompakt, firbeint sauekropp med klauver.",
+        "distinction": "Den korte, dype dyrekroppen og klauvene skiller en bariaur fra en kentaur med hestekropp og hover."
+      },
+      "basis": "3.5 · relativ høyde",
+      "visual_references": {
+        "catalog_id": "bariaur",
+        "relation": "own",
+        "studies": [],
+        "note": "Utsnittet viser overkroppen. Den firbeinte underkroppen må følge artsbeskrivelsen."
+      }
+    },
+    "duskling": {
+      "name": "Duskling",
+      "scope": "D&D Beyond Drops 2026",
+      "aliases": [
+        "duskling"
+      ],
+      "game_size_5_5": "Medium",
+      "size_source_ids": [
+        "duskling35"
+      ],
+      "size_data": {
+        "type": "3.5_dice_table",
+        "profiles": {
+          "male": {
+            "height_cm": {
+              "min": 142.2,
+              "expected": 149.9,
+              "max": 157.5
+            },
+            "mass_kg": {
+              "min": 47.2,
+              "expected": 56.7,
+              "max": 74.4
+            }
+          },
+          "female": {
+            "height_cm": {
+              "min": 137.2,
+              "expected": 144.8,
+              "max": 152.4
+            },
+            "mass_kg": {
+              "min": 42.6,
+              "expected": 52.2,
+              "max": 69.9
+            }
+          }
+        }
+      },
+      "body_build": "Kort, senet og menneskelignende fey med blågrå hud og blått, grått eller svart hår.",
+      "illustration_default_cm": 147,
+      "illustration_default_mass_kg": 54.4,
+      "comparison_source_id": "duskling55",
+      "anatomy": {
+        "front": "La mørkeblått hår ramme inn et blågrått ansikt med tydelige kinnbein og smal hake.",
+        "profile": "Tegn en kort, rett neserygg og en skarp overgang fra kjeven til den senete halsen.",
+        "silhouette": "Gi den korte, menneskelignende kroppen smale ledd og tydelige sener langs underarmer og legger.",
+        "distinction": "Det menneskelignende ansiktet og de slanke lemmene skiller en duskling fra en grå, kompakt dypgnom."
+      },
+      "basis": "3.5 · terningtabell",
+      "visual_references": {
+        "catalog_id": "duskling",
+        "relation": "own",
+        "studies": []
+      }
+    },
+    "tallfellow": {
+      "name": "Tallfellow",
+      "scope": "variant",
+      "parent": "halfling",
+      "aliases": [
+        "tallfellow",
+        "tallfellow halfling",
+        "tallfellow-halfling"
+      ],
+      "game_size_5_5": null,
+      "size_source_ids": [
+        "halfling35"
+      ],
+      "size_data": {
+        "type": "source_reference_point",
+        "height_cm": {
+          "min": 121.9,
+          "typical_range": null,
+          "illustration_default": 122
+        },
+        "mass_kg": {
+          "typical_range": [
+            13.6,
+            15.9
+          ],
+          "illustration_default": 14.7
+        }
+      },
+      "body_build": "Høy og svært lett halfling. Behold de beskjedne ørespissene og la den lave kroppsvekten synes i brystkasse, midje og lemmer.",
+      "illustration_default_cm": 122,
+      "illustration_default_mass_kg": 14.7,
+      "size_note": "3.5 oppgir minst fire fot og 30–35 pund. 122 cm er et eksempel ved nedre grense. Kilden oppgir ingen øvre grense.",
+      "anatomy": {
+        "front": "La et smalt voksent ansikt ha små, lett spisse ører og øyne av naturlig størrelse.",
+        "profile": "Hold den korte ørespissen nær hodet og la kjeven møte en slank hals.",
+        "silhouette": "Vis en smal brystkasse og tynne lemmer med mer lengde enn hos en vanlig halfling.",
+        "distinction": "En tallfellow kan være like høy som en dverg, men veier bare en brøkdel så mye."
+      },
+      "basis": "3.5 · nedre grense",
+      "visual_references": {
+        "catalog_id": "halfling",
+        "relation": "parent",
+        "studies": [
+          "halflings-1",
+          "halflings",
+          "female-demikind",
+          "male-demikind"
+        ],
+        "note": "Bruk halflingens hode som grunnform. Figuren i gruppen er ikke målsatt som tallfellow."
+      }
+    }
+  }
+}

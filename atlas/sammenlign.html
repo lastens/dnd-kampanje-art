@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="nb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Raseatlas · Sammenlign to profiler</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202e2e;--muted:#596360;--paper:#faf7ef;--rule:#cdc6b5;--teal:#1e605a;--copper:#8c4023}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;border-top:5px solid var(--teal)}
+main,footer{max-width:1100px;margin:auto;padding:26px clamp(16px,4vw,46px)}
+nav,header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+nav,.cap,dt{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700}
+nav{color:var(--teal);border-bottom:1px solid var(--rule);padding-bottom:14px}
+a{color:var(--teal);text-underline-offset:.16em}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,56px);margin:22px 0 12px}
+h2{font-size:clamp(24px,3vw,34px);overflow-wrap:anywhere}
+p{margin:6px 0 12px}small,footer,.quiet,figcaption{font-size:14px;color:var(--muted)}
+figcaption{min-height:1.5em}#plates{margin-top:25px}#plates img{height:auto;width:100%}#plates .compare{margin-top:12px}#plates h2{min-height:0}
+#summary{font:italic clamp(18px,2.5vw,25px)/1.3 Georgia,serif;padding:6px 0 18px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:clamp(15px,4vw,50px)}
+article{border-top:3px solid var(--accent);padding-top:15px;min-width:0}
+article:first-child{--accent:var(--teal)}
+article:nth-child(2){--accent:var(--copper)}
+.cap,dt{color:var(--accent);margin:10px 0 5px}
+input,button,select{border:1px solid #999987;border-radius:4px;background:#fffcf7;color:var(--ink);font:inherit;padding:9px}
+button,select{cursor:pointer}
+button:hover,select:hover{background:#f3ecdc}
+input,select{width:100%;min-width:0}
+select{margin-top:5px;margin-bottom:12px}
+button{font-size:14px;padding:9px 14px}
+:focus-visible{outline:3px solid #b87535;outline-offset:2px}
+.pics{display:grid;grid-template-columns:2fr 3fr;align-items:stretch;gap:8px;margin:14px 0 6px}
+.pics a{display:flex;align-items:center;background:#ece6d8;justify-content:center;height:clamp(125px,20vw,235px);overflow:hidden}
+img{max-width:100%;height:100%;object-fit:contain;color:var(--teal);font-size:12px}
+.pics a:first-child img{object-fit:cover;width:100%}
+.pics.shared a:first-child img{object-fit:contain}
+.track{border-bottom:1px solid var(--rule);background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#c9c4b6 calc(20% - 1px) 20%);height:15px}
+.fill{height:11px;background:var(--accent)}
+.numbers{font-family:Georgia,serif;font-size:clamp(21px,3vw,30px);margin-top:16px}
+dd{margin:0 0 12px}
+dl{margin:0}
+dt{border-top:1px solid var(--rule);padding-top:11px}
+details{margin:12px 0 0;border-top:1px solid var(--rule);padding-top:12px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+ul{padding-left:18px}
+footer{padding-top:0}
+#load{border-left:3px solid var(--copper);padding-left:14px}
+[hidden]{display:none!important}
+@media(max-width:650px){
+ main{padding:16px 12px}body{font-size:14px}nav,dt,.cap{font-size:10px}
+ .pics{grid-template-columns:1fr;gap:4px}
+ .pics a{height:36vw}.pics a:first-child img{object-fit:contain}
+ .compare{gap:14px}button{padding:8px;font-size:12px}
+ small,figcaption,.quiet{font-size:12px}input,select{font-size:16px;padding:7px 4px}
+ h2{min-height:2.25em;font-size:21px}h1{font-size:32px}dd,a,small,figcaption{overflow-wrap:anywhere}figcaption{min-height:3em}#plates .compare{display:block}
+}
+@media print{nav,button,label,select,input,#load{display:none}body{background:white}.pics a{height:145px}}
+</style>
+<main>
+<nav><span>Legacy &nbsp; / &nbsp; Raseatlas</span><a href="https://github.com/lastens/dnd-kampanje-art/tree/main/atlas">Alle oppslag</a></nav>
+<header><h1>Sammenlign to raser</h1><button id="reset" hidden>Tilbakestill</button></header>
+<div id="summary" role="status">Henter raseregisteret …</div>
+<section id="load" hidden>
+<p>Kunne ikke hente registeret. Velg en lokal kopi av <a href="https://github.com/lastens/dnd-kampanje-art/blob/main/atlas/Raseregister.json">Raseregister.json</a>.</p>
+<input id="file" type="file" accept=".json" aria-label="Velg lokalt raseregister">
+</section>
+<div id="pair" class="compare"></div>
+<section id="plates" hidden>
+<h2>Kroppsbygning i tredje utgave</h2>
+<p id="order" class="quiet"></p>
+<div id="bodies" class="compare"></div>
+<small>Todd Lockwood · © Wizards of the Coast</small>
+</section>
+</main>
+<footer>
+<p>Høydestrekene har samme skala fra 0 til 250 cm. Hvert felt er 50 cm. Bildene er utsnitt med ulik målestokk. Trykk på et bilde for å åpne kilden.</p>
+<p>Tegneeksemplene gjelder anonyme voksne. Individuelle mål har forrang. <a href="https://github.com/lastens/dnd-kampanje-art/blob/main/atlas/kilder.md">Kilder og bildekreditering</a></p>
+</footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const base='https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/atlas/';
+const fmt=value=>value.toLocaleString('nb-NO',{maximumFractionDigits:1});
+const norm=s=>s.toLowerCase().replaceAll('aa','a').replaceAll('ø','o').replaceAll('æ','ae').normalize('NFD').replace(/[^a-z0-9]/g,'');
+function make(tag,text,cls){
+  const n=document.createElement(tag);
+  if(text!=null)n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+}
+function safe(src){
+  const u=new URL(src);
+  if(u.protocol!=='https:')throw Error('Ugyldig kilde');
+  return u.href;
+}
+function link(text,url){
+  const a=make('a',text);
+  a.href=safe(url);a.target='_blank';a.rel='noreferrer';return a;
+}
+function image(src,title,url){
+  const a=link('',url),img=make('img');
+  img.alt=title;img.src=safe(src);a.title=title;
+  img.onerror=()=>a.replaceChildren(make('span','Åpne '+title.toLowerCase()+''));
+  a.append(img);return a;
+}
+function start(db){
+  const rows=db.races;
+  if(!rows?.halfling || !rows?.gnome || !db.catalog_images)throw Error('Ukjent format');
+  const keys=Object.keys(rows).sort((a,b)=>rows[a].name.localeCompare(rows[b].name,'nb'));
+  const keyName=k=>rows[k].name.split(' / ')[0].split(' (')[0];
+  const original=['halfling','gnome'];
+  let picked=location.hash.slice(1).split(',');
+  if(picked.length!==2||!picked.every(k=>keys.includes(k)))picked=original.slice();
+  const choosers=[];
+  el('pair').replaceChildren();
+  const bodies=el('bodies');
+  bodies.replaceChildren();
+  for(const id of ['female-demikind','male-demikind']){
+    const art=db.studies[id];
+    bodies.append(image(art.thumbnail,art.title,art.page));
+  }
+  el('order').textContent='Fra venstre på begge ark · '+db.core_35.map(keyName).join(' · ');
+  function diff(){
+    const [a,b]=picked;
+    const d=rows[a].illustration_default_cm-rows[b].illustration_default_cm;
+    el('summary').textContent=d===0?'Tegneeksemplene er like høye.':
+      'Høydeforskjellen i tegneeksemplene er '+fmt(Math.abs(d))+' cm.';
+    el('plates').hidden=!picked.some(k=>db.core_35.includes(k));
+    location.replace('#'+picked.join(','));
+  }
+  function view(k){
+    const row=rows[k],ref=row.visual_references,art=db.catalog_images[ref.catalog_id];
+    const group=Object.keys(db.groups).find(s=>db.groups[s].ids.includes(k));
+    const area=make('div'),pics=make('div',null,'pics');
+    area.append(make('h2',keyName(k)));
+    const first=db.studies[ref.studies[0]];
+    if(ref.relation==='parent'){
+      pics.classList.add('shared');pics.append(image(first.thumbnail,first.title,first.page));
+      const second=db.studies[ref.studies[1]];
+      pics.append(second?image(second.thumbnail,second.title,second.page):image(art.head,'Grunnrase',art.page));
+    }else{
+      pics.append(image(art.head,'Portrett',art.page));
+      pics.append(first?image(first.thumbnail,first.title,first.page):image(art.figure_detail,'Figurutsnitt',art.page));
+    }
+    area.append(pics,make('figcaption',ref.relation==='parent'?'Sammenligningsbilder · '+keyName(ref.catalog_id):'D&D Beyond'+(first && !first.artist.startsWith('D&D Beyond')?' · '+first.artist:'')));
+    const val=row.illustration_default_cm,mass=row.illustration_default_mass_kg;
+    const track=make('div',null,'track'),fill=make('div',null,'fill');
+    fill.style.width=Math.min(100,val/2.5)+'%';track.append(fill);
+    area.append(make('div',fmt(val)+' cm'+(mass?' · '+fmt(mass)+' kg':''),'numbers'),track,make('small',row.basis+(mass?'':' · ukjent masse')));
+    const dl=make('dl');
+    for(const [field,title] of [['front','Hode forfra'],['profile','Sideprofil'],['silhouette','Kropp'],['distinction','Kjennetegn']]){
+      dl.append(make('dt',title),make('dd',row.anatomy[field]));
+    }
+    area.append(dl);
+    const extra=make('details');
+    extra.append(make('summary','Mål og bilder'),make('p',row.body_build));
+    if(ref.note)extra.append(make('p',ref.note));
+    if(row.size_note||row.standard_size_note)extra.append(make('p',row.size_note||row.standard_size_note));
+    for(const [gender,m] of Object.entries(row.size_data.profiles||{})){
+      const label={female:'Kvinne',male:'Mann',unisex:'Felles'}[gender];
+      extra.append(make('p',label+' · '+fmt(m.height_cm.expected)+' cm og '+fmt(m.mass_kg.expected)+' kg i snitt etter terningtabellen.'));
+    }
+    const list=make('ul');
+    for(const id of ref.studies){
+      const study=db.studies[id],li=make('li');
+      li.append(link(study.title,study.page));list.append(li);
+    }
+    extra.append(list,link('Hele profilen','https://github.com/lastens/dnd-kampanje-art/blob/main/atlas/ark/'+group+'.md#'+k));
+    area.append(extra);
+    return area;
+  }
+  for(let i=0;i<2;i++){
+    const card=make('article'),search=make('input'),select=make('select'),content=make('div');
+    const label=make('label',i?'Høyre profil':'Venstre profil','cap');
+    search.id='filter'+i;search.type='search';search.placeholder='Søk på navn';label.htmlFor=search.id;
+    select.setAttribute('aria-label',i?'Velg høyre rase':'Velg venstre rase');
+    function update(){
+      if(!select.value)return;
+      picked[i]=select.value;content.replaceChildren(view(picked[i]));diff();
+    }
+    function filter(){
+      const q=norm(search.value);
+      const result=keys.filter(k=>[k,rows[k].name,...rows[k].aliases].some(s=>norm(s).includes(q)));
+      const exact=result.find(k=>[k,...rows[k].aliases].some(s=>norm(s)===q));
+      select.replaceChildren(...result.map(k=>new Option(rows[k].name,k)));
+      if(!result.length){select.add(new Option('Ingen treff',''));return;}
+      select.value=exact||(result.includes(picked[i])?picked[i]:result[0]);update();
+    }
+    search.addEventListener('input',filter);select.addEventListener('change',update);
+    choosers.push(()=>{search.value='';picked[i]=original[i];filter()});
+    card.append(label,search,select,content);el('pair').append(card);filter();
+  }
+  el('reset').hidden=false;el('reset').onclick=()=>choosers.forEach(fn=>fn());
+  el('load').hidden=true;
+}
+function fail(){el('load').hidden=false;el('summary').textContent='Velg register for å fortsette.'}
+el('file').onchange=async e=>{try{start(JSON.parse(await e.target.files[0].text()))}catch{fail()}};
+fetch(location.protocol==='file:'?base+'Raseregister.json':'./Raseregister.json')
+  .then(r=>{if(!r.ok)throw Error();return r.json()}).then(start).catch(fail);
+</script>
+</html>

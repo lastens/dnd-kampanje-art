@@ -4,6 +4,17 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 004 · Raseatlas med bilder og anatomiske kjennetegn
+
+**Status** [Raseatlaset](../atlas/README.md) er kontrollert lokalt. Referansene er eksempler for anonyme voksne. Ingen ny karakter eller stilreferanse er godkjent.
+
+- Utvidet det eksisterende registeret fra 47 til 48 profiler. Tallfellow fikk egen oppføring fordi 3.5 oppgir en nedre høydegrense på fire fot. De 47 opprinnelige målesettene er bevart. Personopplysninger og individuelle unntak er utelatt fra den offentlige utgaven.
+- Lagt inn [grunnrasene i 3.5](../atlas/phb-35.md), 12 oppslag, søk med alias og sammenligning av to profiler. Kildene er oppført i [kildelisten](../atlas/kilder.md). 40 portretter, 40 figurutsnitt og 30 supplerende bilder ble åpnet og gjennomgått. Bildene vises fra kildenes nettsteder. Åtte varianter bruker katalogbilder av grunnrasen, og enkelte har egne tilleggsillustrasjoner.
+- Kontrollert 84 høyde- og masseverdier mot 3.5 SRD, 384 interne lenker og samsvar mellom JSON og 15 Markdown-sider. Testet alle 48 valg samt søk og nullstilling i Chromium med lokale kopier av bilde- og registerdata. Kontrollert visningen ved 390 og 1140 pikslers bredde.
+- Første nettleserstart feilet fordi Chromium manglet i testmiljøet. Testene ble kjørt med en separat Chromium-installasjon. Ett verktøygenerert anker i kodeblokken ga feilvarsel i første lenketest. Etter avgrensning til atlasets egne ankre besto kontrollen.
+- Ingen bildegenerering eller bruk av OpenArt-kreditter. Egne tegnede ark per rase og eventuell godkjenning gjenstår. Enkelte kilder viser bare deler av kroppen. Ingen endring i stilmal, karakterark, installerte instrukser eller fremdrift for lokale bilderettelser.
+- Neste arbeid med atlaset er å vurdere egne visninger forfra og i profil for rasene som mangler fullstendige studier. Skill generiske eksempler fra personreferanser.
+
 ## 2026-12-24 · 003 · Arbeidsplan opprettet
 
 **Status** Klar for teknisk test. Utgangspunktet er [prosjektversjonen før arbeidsplanen](https://github.com/lastens/dnd-kampanje-art/tree/f611b6e966bb1169ca2b66d8b7a4fb59aaee50bd).

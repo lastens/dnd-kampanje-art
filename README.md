@@ -1,6 +1,12 @@
 # dnd-kampanje-art
 Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
+## Raseatlas
+
+[Åpne de 48 profilene](atlas/README.md) · [Hoder og anatomi fra tredje utgave](atlas/phb-35.md) · [Småfolk og dverg](atlas/ark/smaafolk.md) · [Raseregister.json](atlas/Raseregister.json)
+
+Bruk atlaset som tegnereferanse for voksne figurer. Hver profil har bilder, kjennetegn for hode og kropp, høyde, eventuelle massedata og kilder. Individuelle mål og godkjente karakterark har forrang. Atlaset er et eget oppslagsverk og endrer ikke den aktive stilmalen.
+
 ## Lokal bilderedigering
 
 [Arbeidsplan og testinstrukser](docs/arbeidsplan.md) · [Arbeidslogg](docs/arbeidslogg.md) · [Instrukser for prosjektarbeid](AGENTS.md)
