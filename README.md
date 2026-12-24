@@ -3,7 +3,7 @@ Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Start her
 
-**[Neste steg – mynthandleren B2](docs/neste-proeve.md)** · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste vurdering](docs/arbeidslogg.md)
+**[Neste steg – MB1 og fem Midjourney-prompter](prompts/moodboard-mb1.md)** · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste vurdering](docs/arbeidslogg.md)
 
 Vi bruker Glibatrees metoder for å stabilisere tegnestilen, gjenbruke figurer og sette sammen scener. Første ferdige scene er planlagt med Felix og Ashendir ved peisen.
 
@@ -11,7 +11,7 @@ Vi bruker Glibatrees metoder for å stabilisere tegnestilen, gjenbruke figurer o
 
 [Stilmanual med vertshuset som hovedreferanse](docs/stilmanual.md) · [Fire kopierbare Midjourney-prompter](prompts/stilproever.md) · [Framdrift](docs/arbeidsplan.md)
 
-Prøveutgave 1.0 beskriver nye NPC-er, stilkonvertering, utstyrsbytte og scener. Første runde brukte bare vertshuset. Andre runde kombinerer vertshuset og dvergsmeden. Den aktive promptmalen er uendret.
+Prøveutgave 1.0 beskriver nye NPC-er, stilkonvertering, utstyrsbytte og scener. Første runde brukte bare vertshuset. Andre runde kombinerer vertshuset og dvergsmeden. [MB1](prompts/moodboard-mb1.md) bruker også gnomebudet C4-3. Se [utvalg og kontroll](docs/moodboard-mb1.md). Produksjonsmalen er uendret.
 
 ## Ankerbibliotek
 

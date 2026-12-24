@@ -4,6 +4,12 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 028 · Fast mal og første utvalg til moodboard
+
+[MB1](../prompts/moodboard-mb1.md) viderefører stilteksten og referansene fra F3 til fem nye motiv uten personreferanse. [Utvalgslisten](moodboard-mb1.md) inneholder kontrollparet med losen. I kontrollparet utelates stilvekt i begge forsøk fordi moodboards ikke støtter den. Oppdatert arbeidsplan og inngang fra forsiden. Første sammenligning er M01 og M02.
+
+Bare tekst og dokumentasjon. Ingen generering, kredittbruk eller opprettelse av moodboard. Produksjonsmal og installert ferdighet er uendret.
+
 ## 2026-12-24 · 027 · Felix F3 vurdert
 
 Fire [F3-varianter](../prompts/felix-f3.md) i visningsrekkefølge. Visuelt anslag fra hårtopp til såle delt på hårtopp til hake. [Trekvartprofilen](../atlas/proever/halflinger/felix-trekvart.jpg) ligger rundt fem hodehøyder. Hår, positur og perspektiv gir usikkerhet.

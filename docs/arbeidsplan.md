@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**Neste handling →** [F3 · Felix i vertshuset](../prompts/felix-f3.md). Sammenlign proporsjonene med [OpenArt-profilene](../atlas/proever/halflinger/README.md) før stilvekten endres.
+**Neste handling →** Kjør M01 og M02 fra [den faste Midjourney-malen MB1](../prompts/moodboard-mb1.md). Sammenlign med dvergsmeden og vertshuset i [utvalgslisten](moodboard-mb1.md). Felix F3 er vurdert i loggpost 027.
 
 ## Sluttproduktet ligger fast
 
@@ -17,7 +17,7 @@ Lars beskriver en situasjon i vanlig språk eller legger ved et eldre bilde. Lev
 
 ## Utgangspunkt
 
-- [x] [Vertshuset](../anchors/style-boards/style-anchor-02.png) gir strek og lys i miljøet. [Dvergsmeden](../anchors/style-boards/style-anchor-04.webp) er Lars’ foretrukne figurstil. De har hver sin rolle. Kombinasjonen må fortsatt prøves.
+- [x] [Vertshuset](../anchors/style-boards/style-anchor-02.png) gir strek og lys i miljøet. [Dvergsmeden](../anchors/style-boards/style-anchor-04.webp) er Lars’ foretrukne figurstil. De har hver sin rolle. Begge er brukt i B2 og C2. C4-3 er tredje prøvereferanse i F2, F3 og MB1.
 - [x] [Første runde](../prompts/stilproever.md) og [B2 og C2](../prompts/stilproever-02.md) er vurdert i [arbeidsloggen](arbeidslogg.md), post 013–014.
 - [x] [Stilmanual](stilmanual.md), [raseatlas](../atlas/README.md) og [ankerbibliotek](../anchors/README.md) finnes. Bruk dem før nye bilder bestilles.
 - [ ] Gjentakbar stil, konvertering av eldre bilder, skiftbart utstyr og en ferdig scene med flere personer gjenstår.
@@ -35,23 +35,24 @@ Dette er vår anvendelse av Glibatrees publiserte metoder. Figurvalg, testrekkef
 
 ## Arbeidsrekkefølge
 
-### 1. Få samme tegnestil på forskjellige personer
+### 1. Spikre tegnestilen i Midjourney
 
-**G1** er gjennomført. G1-2 med større ører er valgt som referanse for en voksen kvinnelig gnom. C2-1 er kun en stilprøve.
+- [x] Dokumenter [fast mal MB1](../prompts/moodboard-mb1.md) med samme stiltekst, tre stilreferanser og vekter som F3. Atlaset styrer anatomien. Felix og gnomene er sammenligningsgrunnlag.
+- [ ] Kjør kartbinderen og halflingen. Vurder strek og skygger i ulike lys. Hvis en feil går igjen, endre én ting i malen og gjenta de samme motivene.
+- [ ] Prøv deretter skogstrollet, fergestedet og låsen. Kontroller om også andre materialer, utsnitt og miljøer kan stå på samme bokside.
+- [ ] Dokumenter hvilken versjon som virker før neste runde. Hold den installerte ferdigheten og produksjonsmalen uendret mens MB1 vurderes.
 
-**Fast i malen** — Håndtegnet tusj, avsmalnende kontur, finere innerstreker, store skyggeflater, jordfarger og tydelig materialbehandling. Behold [prøverundens faktiske tekst og innstillinger](../prompts/stilproever-02.md) til en sammenligning gir grunn til å endre dem.
+### 2. Bygg og prøv Legacy – Forgotten Chains
 
-**Variabelt** — Person og anatomi → handling og uttrykk → klær og rekvisitter → utsnitt og målestokk → miljø og lyskilder. Hent galleri og atlas etter behov. Hold bakgrunn, kamera og person uendret når en enkelt stilendring skal vurderes.
+- [ ] Før valgene i [utvalgslisten](moodboard-mb1.md). Ta med høyst én variant per motiv. Bygg gradvis mot 15–25 gode enkeltbilder, med variasjon i lys og motiver.
+- [ ] Opprett moodboardet i Midjourney etter utvalget. Dokumenter kode og versjon.
+- [ ] Kjør kontrollparet med losen på brygga. Hold både losen og varianter av denne prøven utenfor moodboardet. Fjern stilvekt fra begge kontrollene. Bare den ene bruker moodboardet.
 
-**Videre når** Lars mener smeden, handleren og budet kan stå på samme bokside. Det skal gjelde både i liten størrelse og ved sammenligning av ansikter. Hvis bare bakgrunnen spriker, gjør neste justering i miljøbeskrivelsen.
+**Videre når** nye motiver følger stilen uten at Lars må velge innstillinger. Behold den enklere malen dersom moodboardet ikke gir jevnere treff.
 
-### 2. Bygg en liten samling som tåler et nytt motiv
+### Arbeidsdeling etter stilprøven
 
-Velg godkjente resultater fra trinn 1 og vertshuset. Legg høyest én representativ variant per motiv i første moodboard. Hold avviste bilder, våpenstudier og alternative stiler utenfor. Kontroller at ikke én ansiktsform, ett plagg eller ildlys går igjen som et utilsiktet krav.
-
-Prøv en ny bestilling som aldri inngikk i utvalget. Bruk «En værbitt kvinnelig los knyter et tau på brygga i kald morgentåke.» Sammenlign fast mal med og uten moodboard på samme motiv og øvrige innstillinger. Hvis samlingen gir dårligere treff, behold den enklere løsningen. Et moodboard er et forsøk, ikke en forutsetning.
-
-**Videre når** et nytt motiv kan lages fra én setning med samme uttrykk og uten ekstra stilvalg fra Lars. Før resultatet som en versjonert kandidat med konkret mal, kildefiler og innstillinger.
+Midjourney gir separate karakterillustrasjoner og miljøer. Godkjente originaler, raseatlas og utstyr styrer identiteten. Sett målestokken i en montasje. Bruk deretter Nano Banana Pro til å integrere figurene, tilpasse lys og rette lokale detaljer. Første gruppescene er fortsatt Felix og Ashendir ved peisen.
 
 ### 3. Konverter én kjent figur og etabler en personreferanse
 
