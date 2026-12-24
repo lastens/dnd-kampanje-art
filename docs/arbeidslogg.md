@@ -4,6 +4,19 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 013 · Mynthandleren B2
+
+**Vurdering** Variant 2 og 4 er nærmest dvergsmedens tegnestil. Lars pekte på 4, som også er mitt førstevalg for strek og skyggeformer. Nummerering følger lenkerekkefølgen fra 1 til 4.
+
+| Variant | Strek og skygger | Egen identitet | Stoff, mynt og rom | Avvik |
+| --- | --- | --- | --- | --- |
+| 1 | Delvis | Ja | Ja, rommet er mykt | Mange smale fargeoverganger i skjegget og tettere modellering i ansiktet. |
+| 2 | Ja | Ja | Ja, bakgrunnen er dempet | Tydelige skyggeflater på kinn og hånd. Mer ornamentikk enn hos smeden. |
+| 3 | Delvis | Ja | Ja | Runde lokker og mykere kinn. Mest leselig rom av de fire. |
+| 4 | Ja | Ja | Ja, bakgrunnen er myk | Store skyggeflater og korte streker ved leddene. Øynene ser lukket ut, så mistanken er mindre tydelig. |
+
+To av fire når den foreslåtte grensen. Sammenligningen med første B tyder på bedre stiltreff, men isolerer ikke effekten av referansene. Faktisk oppsett og kostnad er ikke bekreftet. Anbefalt neste steg er [C2 uten endringer](../prompts/stilproever-02.md). Ingen bilder er publisert og ingen aktive ankre er endret.
+
 ## 2026-12-24 · 012 · Samlet plan etter Glibatrees metoder
 
 **Status** Retningen er fast. [Arbeidsplanen](arbeidsplan.md) samler fire leveranser i én rekkefølge og knytter dem til Glibatrees egne metodebeskrivelser. Første ferdige scene er planlagt med Felix og Ashendir ved peisen.
