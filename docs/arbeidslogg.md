@@ -4,6 +4,19 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 024 · Felix F2 sammenlignet med F1
+
+Vurdert fire bilder i innsendt rekkefølge. F2-prompten la til [C4-3](../anchors/style-boards/candidate-c4-3.webp) som tredje stilreferanse i [F1](../prompts/felix-c4.md). Faktiske innstillinger og startfrø er ikke bekreftet.
+
+| Variant | Observasjon |
+| --- | --- |
+| F2-1 | Godt smil og kjent kappe, men rundere kinn og skjeggstubb langs kjeven. |
+| F2-2 | Tydelig hevet bryn og kinnskjegg. Myke kinn og nytt rustrødt hetteparti. |
+| F2-3 | God materialtegning i nagler og underarmsbeskytter. Bredere nese og overdrevet glis. |
+| F2-4 | Nærmest samlet med korte kinnstreker, kantete skygger og gjenkjennelig hårlugg. Stort hode og større øyne enn på feltprofilen. |
+
+F2 er jevnere i positur og kappefarge. Ingen klar forbedring i ansikt og materialer gjennom hele serien. Benkene virker lave i forhold til Felix. Dybdeforskjeller hindrer sikker høydemåling. Anbefaler fortsatt kandidatstatus for C4-3 og en ny sammenligning med samme startfrø i begge oppsett. Ingen publisering av nye bilder eller endring av aktive ankre.
+
 ## 2026-12-24 · 023 · Felix i vertshuset F1
 
 Fire innsendte [F1-varianter](../prompts/felix-c4.md) vurdert i visningsrekkefølge mot [Felix](../anchors/characters/felix-trekvart.jpg), dvergsmeden og C4-3. F1-2 er mitt valg for figurstil og positur. F1-1 ligger nærmest feltprofilen samlet.
