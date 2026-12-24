@@ -4,6 +4,12 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 026 · Halflingprofiler og F3
+
+Lars ba om fire [OpenArt-profiler i raseatlaset](../atlas/proever/halflinger/README.md). Feltarkene for Felix, Hobnas, Brombar og Ashendir er lagt inn med fire vinkler hver. Registeret har individuelle høyder og filstier. Ingen endring av grunnrasens høydetabell.
+
+[F3](../prompts/felix-f3.md) beholder stilreferansene og vektene fra F2. Mer presis anatomi, felles gulvfuge og separat trekvartbilde fra feltpakken. Prompten er klar. Ingen bildegenerering eller kredittbruk.
+
 ## 2026-12-24 · 025 · Proporsjoner før stilvekt
 
 Lars presiserer at halflinger skal ha mer menneskelige voksenproporsjoner. Litt større hode, øyne, nese og ører kjennetegner gnomene. Dette følger [raseatlaset](../atlas/ark/smaafolk.md#halfling).

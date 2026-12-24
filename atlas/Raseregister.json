@@ -1128,7 +1128,30 @@
           "female-demikind",
           "male-demikind"
         ],
-        "note": "I anatomigruppen står halflingen som nummer to fra venstre."
+        "note": "I anatomigruppen står halflingen som nummer to fra venstre. [Fire OpenArt-profiler i feltantrekk](../proever/halflinger/README.md) · [Felix](../proever/halflinger/felix.webp) · [Hobnas](../proever/halflinger/hobnas.webp) · [Brombar](../proever/halflinger/brombar.webp) · [Ashendir](../proever/halflinger/ashendir.webp)",
+        "campaign_profiles": [
+          {
+            "name": "Felix Blackwood",
+            "height_cm": 86,
+            "file": "atlas/proever/halflinger/felix.webp",
+            "three_quarter": "atlas/proever/halflinger/felix-trekvart.jpg"
+          },
+          {
+            "name": "Hobnas of Moonwood",
+            "height_cm": 89,
+            "file": "atlas/proever/halflinger/hobnas.webp"
+          },
+          {
+            "name": "Brombar Blaze",
+            "height_cm": 91,
+            "file": "atlas/proever/halflinger/brombar.webp"
+          },
+          {
+            "name": "Ashendir",
+            "height_cm": 94,
+            "file": "atlas/proever/halflinger/ashendir.webp"
+          }
+        ]
       },
       "legacy_typical_height_cm": [
         61,

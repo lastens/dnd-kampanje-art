@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**Neste handling →** Vurder gnomebudet C3 mot [kvinneprofilen](../atlas/proever/gnom-01.md) og dvergsmeden. [Mannsprofilen](../atlas/proever/gnom-02.md) er også klar.
+**Neste handling →** [F3 · Felix i vertshuset](../prompts/felix-f3.md). Sammenlign proporsjonene med [OpenArt-profilene](../atlas/proever/halflinger/README.md) før stilvekten endres.
 
 ## Sluttproduktet ligger fast
 

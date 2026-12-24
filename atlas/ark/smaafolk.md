@@ -28,7 +28,7 @@ småfolk · hin · lightfoot · stout · strongheart · halflinger · halflings 
 Portrett og figurutsnitt fra [D&D Beyond](https://www.dndbeyond.com/species/1751440-halfling). [Halfling · hode og skalle](https://www.toddlockwood.com/halflings-1/) · [Halflinger, halvork og halvalver](https://www.toddlockwood.com/halflings/) · [Kroppsbygning · kvinner](https://www.toddlockwood.com/female-demikind/) · [Kroppsbygning · menn](https://www.toddlockwood.com/male-demikind/)  
 Supplerende illustrasjoner · Todd Lockwood.
 
-> I anatomigruppen står halflingen som nummer to fra venstre.
+> I anatomigruppen står halflingen som nummer to fra venstre. [Fire OpenArt-profiler i feltantrekk](../proever/halflinger/README.md) · [Felix](../proever/halflinger/felix.webp) · [Hobnas](../proever/halflinger/hobnas.webp) · [Brombar](../proever/halflinger/brombar.webp) · [Ashendir](../proever/halflinger/ashendir.webp)
 
 | Kjennetegn | Veiledning for tegning |
 | --- | --- |
