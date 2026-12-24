@@ -4,7 +4,7 @@
 
 **Kampanjereferanse** Lars valgte G1-2 og godkjente trekvartbildet med litt større ører. Profilarket viser samme kvinne forfra og fra hennes venstre side, med nesen mot høyre i bildet.
 
-Profilarket oppbevares separat fra det offentlige registeret.
+[![Voksen kvinnelig gnom rett forfra og i høyrevendt profil](gnom-01.png)](gnom-01.png)
 
 ## Slik brukes referansen
 

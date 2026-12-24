@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 019 · Publisert G1 og tegnet mannlig gnom
+
+Lars godkjente offentlig publisering av [kvinnearket](../atlas/proever/gnom-01.md). Original PNG er lagt inn uten endringer. Laget en separat mannlig studie i ChatGPT-bilder med samme front- og sidevisning. Finwick ga rund nesetipp og markerte bryn, Brimop ga lett kroppsbygning og definert kjeve. Kontrollert øyehøyde, belte og grunnlinje visuelt. Mannsarket er privat og avventer vurdering. Ingen OpenArt-kreditter brukt.
+
 ## 2026-12-24 · 018 · Kvinnelig gnom forfra og fra siden
 
 Lars godkjente G1-2 med større ører. Laget [to helfigurer](../atlas/proever/gnom-01.md) på ett ark i ChatGPT-bilder, 1254 × 1254 piksler. Kontrollert grunnlinje, øyehøyde, hake og belte visuelt. Den nye skjorten har tydeligere knapper og beltet avviker litt. Trekvartbildet er fortsatt personreferansen. Ingen endring av rasens høydetabell eller kampanjens stilankre. Ingen OpenArt-kreditter brukt.
