@@ -1,0 +1,50 @@
+# Ankerbibliotek
+
+[Prøv fem motivoppsett](midjourney.md) · [Maskinlesbart register](index.json) · [Raseatlas](../atlas/README.md) · [Aktiv stilmal](../prompts/master-style.md)
+
+Bruk vertshuset som visuell målestokk i nye stilprøver. For karakterer velger du helfigur og eventuelt et nærbilde av samme person. Legg til bare detaljene som er viktige for motivet. Klikk på bildet for direkte bildefil.
+
+## Originaler
+
+| Bilde | Anker | Bruk |
+| --- | --- | --- |
+| [<img src="style-boards/style-anchor-01.png" width="158" alt="Ashendir i felt">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-01.png) | **Ashendir i felt**<br>`ashendir` | Ansikt, kropp og utstyr i helfigur. Fighter. [Fil](style-boards/style-anchor-01.png) |
+| [<img src="style-boards/style-anchor-02.png" width="158" alt="Vertshuset">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png) | **Vertshuset**<br>`vertshus` | Hovedmål for kampanjens strek, lys og palett. [Fil](style-boards/style-anchor-02.png) |
+| [<img src="style-boards/style-anchor-03.png" width="158" alt="Blå flammelykt">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-03.png) | **Blå flammelykt**<br>`lykt` | Form, størrelse på detaljer og materialkontrast. [Fil](style-boards/style-anchor-03.png) |
+
+## Ashendir – ansikt, klær og våpen
+
+| Bilde | Anker | Bruk |
+| --- | --- | --- |
+| [<img src="characters/ashendir-hode.jpg" width="158" alt="Ashendir · ansikt">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/ashendir-hode.jpg) | **Ashendir · ansikt**<br>`ashendir-hode` | Øyne, alder, munn, hårfeste og ører. [Fil](characters/ashendir-hode.jpg) |
+| [<img src="outfits/ashendir-bryst.jpg" width="158" alt="Brystplate og remmer">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/outfits/ashendir-bryst.jpg) | **Brystplate og remmer**<br>`ashendir-bryst` | Kryssremmer, nagler og metall under lærfrakken. [Fil](outfits/ashendir-bryst.jpg) |
+| [<img src="outfits/ashendir-stovler.jpg" width="158" alt="Feltstøvler">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/outfits/ashendir-stovler.jpg) | **Feltstøvler**<br>`ashendir-stovler` | Skaft, oppbrett og såler. [Fil](outfits/ashendir-stovler.jpg) |
+| [<img src="weapons/ashendir-bue.jpg" width="55" alt="Langbue">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/weapons/ashendir-bue.jpg) | **Langbue**<br>`ashendir-bue` | Bueprofil, streng og lengde mot kroppen. Ikke et målfast våpenark. [Fil](weapons/ashendir-bue.jpg) |
+| [<img src="weapons/ashendir-grep.jpg" width="158" alt="Venstre hånd og buegrep">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/weapons/ashendir-grep.jpg) | **Venstre hånd og buegrep**<br>`ashendir-grep` | Plassering av fingre, grep, håndledd og buestreng. [Fil](weapons/ashendir-grep.jpg) |
+| [<img src="weapons/ashendir-kogger.jpg" width="158" alt="Kogger og piler">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/weapons/ashendir-kogger.jpg) | **Kogger og piler**<br>`ashendir-kogger` | Fjær, pilskaft og plassering bak skulderen. [Fil](weapons/ashendir-kogger.jpg) |
+
+## Miljø, materialer og lys
+
+| Bilde | Anker | Bruk |
+| --- | --- | --- |
+| [<img src="lighting/peis.jpg" width="158" alt="Peislys">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/lighting/peis.jpg) | **Peislys**<br>`peis` | Varmt lysfall over stein, tre og metall. [Fil](lighting/peis.jpg) |
+| [<img src="lighting/vindu.jpg" width="158" alt="Vinduslys">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/lighting/vindu.jpg) | **Vinduslys**<br>`vindu` | Kjølig dagslys over disken og steinbuen. [Fil](lighting/vindu.jpg) |
+| [<img src="materials/treverk.jpg" width="158" alt="Bord og benker">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/materials/treverk.jpg) | **Bord og benker**<br>`treverk` | Tynne årringer, ujevne bordkanter og slagskygger. [Fil](materials/treverk.jpg) |
+| [<img src="materials/murverk.jpg" width="158" alt="Hugget stein">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/materials/murverk.jpg) | **Hugget stein**<br>`murverk` | Varierende fuger, brudd og kontur rundt dør. [Fil](materials/murverk.jpg) |
+| [<img src="materials/metall.jpg" width="158" alt="Gravert metall">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/materials/metall.jpg) | **Gravert metall**<br>`metall` | Smal kantrefleks, patina og graverte linjer. [Fil](materials/metall.jpg) |
+| [<img src="lighting/magi.jpg" width="158" alt="Magisk lys">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/lighting/magi.jpg) | **Magisk lys**<br>`magi` | Blått lys gjennom glass. Bruk bare ved tilsvarende effekt. [Fil](lighting/magi.jpg) |
+
+## Utvid biblioteket
+
+De tolv utsnittene kommer fra de tre originalene. De viser detaljer i eksisterende bilder og har ingen selvstendig godkjenning som nye karakterdesign. Koordinater, kildeversjon og fil-ID ligger i registeret. Første original har JPEG-innhold med PNG-navn. Ved innlastingsfeil kan du åpne bildet og laste det opp som JPEG.
+
+| Prioritet | Motiv | Neste bilder | Kontroll |
+| --- | --- | --- | --- |
+| 1 | Felix i vertshuset | Hel figur, ansikt, kordegrep og to slirer | Samme linjevekt som miljøet. Én slire ved hver hofte. |
+| 2 | Brombar | Basis, feltantrekk, armbrøst, øks og boltkogger hver for seg | Kroppsbygning, kolbevinkel, bue og bæring under kappen |
+| 3 | Hobnas | Ansikt, hår og stoff i samme skala som Ashendir | Skill personlig mimikk og fregner fra strek og skygge |
+| 4 | Magna | Hel figur, hudtone, venstre hånd og føtter | Fire fingre på venstre hånd og filler rundt føttene |
+| 5 | Ashendir | Profil, trekvart, rygg og frittstående bue | Bevar ansikt, lengde og grep mellom vinkler |
+| 6 | Utendørsscener | Skog, elvebredd, gate og overskyet dagslys | Samme strek og materialer uten vertshusets innelys |
+
+Bruk bare publiserbare kilder. Legg original og utsnitt i hver sin fil. Før opp stabil ID, rolle, bruksområde, filsti, direkte lenke og Git-blob i registeret. Registrer også kilde og pikselutsnitt for avledede bilder. Kontroller at lenkene viser rett motiv, og at utsnittet inneholder hele detaljen. Oppdater galleriet og loggen. Nye rader aktiveres ikke automatisk i ferdigheten.

@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 005 · Ankerbibliotek og Midjourney-prøver
+
+**Status** [Galleri](../anchors/README.md) med tre originaler og tolv tekniske utsnitt. [Fem testoppsett](../anchors/midjourney.md) for manuell bruk.
+
+- Kontrollerte Git-filidentitet og dimensjoner for originalene. Inspiserte utsnittene visuelt og utvidet bueutsnittet til begge ender var med. Registrerte kildekoordinater i [index.json](../anchors/index.json).
+- Vertshuset er stilmål i sceneprøvene. Ingen endring i aktiv stilmal, personreferanser, atlas eller installert ferdighet. Ingen nye upubliserte originaler er lagt ut.
+- Inntil fire Edit-bilder per oppsett. Ingen bildegenerering, ingen kreditter brukt. Midjourney-resultatene er ikke vurdert.
+- Neste prøve er Ashendir i vertshuset med sammenligning av strek, skala, ansikt og grep. Felix er første prioritet for nye publiserbare karakterreferanser. Teknisk test i arbeidsplanen står fremdeles åpen.
+
 ## 2026-12-24 · 004 · Raseatlas med bilder og anatomiske kjennetegn
 
 **Status** [Raseatlaset](../atlas/README.md) er kontrollert lokalt. Referansene er eksempler for anonyme voksne. Ingen ny karakter eller stilreferanse er godkjent.

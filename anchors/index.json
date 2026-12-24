@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "xywh": "x, y, width, height in original pixels, top left origin",
+  "anchors": [
+    {
+      "id": "ashendir",
+      "title": "Ashendir i felt",
+      "role": "Identitet",
+      "use": "Ansikt, kropp og utstyr i helfigur. Fighter.",
+      "file": "anchors/style-boards/style-anchor-01.png",
+      "blob": "1cada2fd93f5ce905668ad57419ecd9cec6e3cfb",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-01.png"
+    },
+    {
+      "id": "vertshus",
+      "title": "Vertshuset",
+      "role": "Stil",
+      "use": "Hovedmål for kampanjens strek, lys og palett.",
+      "file": "anchors/style-boards/style-anchor-02.png",
+      "blob": "d7c98f36ae6e683a2ee9fcf2f09854d2ed93bfa3",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png"
+    },
+    {
+      "id": "lykt",
+      "title": "Blå flammelykt",
+      "role": "Gjenstand",
+      "use": "Form, størrelse på detaljer og materialkontrast.",
+      "file": "anchors/style-boards/style-anchor-03.png",
+      "blob": "1156225258eaef1da4302b2f6bf224bcfe9d4ffc",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-03.png"
+    },
+    {
+      "id": "ashendir-hode",
+      "title": "Ashendir · ansikt",
+      "role": "Identitet",
+      "use": "Øyne, alder, munn, hårfeste og ører.",
+      "file": "anchors/characters/ashendir-hode.jpg",
+      "source": "anchors/style-boards/style-anchor-01.png",
+      "blob": "c3743b71fde17178cbb2ebb195589123bd6ace4a",
+      "xywh": [
+        1380,
+        0,
+        1280,
+        1280
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/ashendir-hode.jpg",
+      "sourceBlob": "1cada2fd93f5ce905668ad57419ecd9cec6e3cfb"
+    },
+    {
+      "id": "ashendir-bryst",
+      "title": "Brystplate og remmer",
+      "role": "Antrekk",
+      "use": "Kryssremmer, nagler og metall under lærfrakken.",
+      "file": "anchors/outfits/ashendir-bryst.jpg",
+      "source": "anchors/style-boards/style-anchor-01.png",
+      "blob": "af7b69bf698e605f3d87ff26df8d791d7baf868d",
+      "xywh": [
+        1380,
+        800,
+        1330,
+        1450
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/outfits/ashendir-bryst.jpg",
+      "sourceBlob": "1cada2fd93f5ce905668ad57419ecd9cec6e3cfb"
+    },
+    {
+      "id": "ashendir-stovler",
+      "title": "Feltstøvler",
+      "role": "Antrekk",
+      "use": "Skaft, oppbrett og såler.",
+      "file": "anchors/outfits/ashendir-stovler.jpg",
+      "source": "anchors/style-boards/style-anchor-01.png",
+      "blob": "ac10f0c1e7e37611cca321829ffa93c733994162",
+      "xywh": [
+        1200,
+        2870,
+        1750,
+        1180
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/outfits/ashendir-stovler.jpg",
+      "sourceBlob": "1cada2fd93f5ce905668ad57419ecd9cec6e3cfb"
+    },
+    {
+      "id": "ashendir-bue",
+      "title": "Langbue",
+      "role": "Våpen",
+      "use": "Bueprofil, streng og lengde mot kroppen. Ikke et målfast våpenark.",
+      "file": "anchors/weapons/ashendir-bue.jpg",
+      "source": "anchors/style-boards/style-anchor-01.png",
+      "blob": "dfd1103c83c6df40acbba898e8176f723c203808",
+      "xywh": [
+        2370,
+        140,
+        1050,
+        3820
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/weapons/ashendir-bue.jpg",
+      "sourceBlob": "1cada2fd93f5ce905668ad57419ecd9cec6e3cfb"
+    },
+    {
+      "id": "ashendir-grep",
+      "title": "Venstre hånd og buegrep",
+      "role": "Grep",
+      "use": "Plassering av fingre, grep, håndledd og buestreng.",
+      "file": "anchors/weapons/ashendir-grep.jpg",
+      "source": "anchors/style-boards/style-anchor-01.png",
+      "blob": "c4e6b5329382dbeb7039100377cc0d929d864be1",
+      "xywh": [
+        2490,
+        1470,
+        900,
+        900
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/weapons/ashendir-grep.jpg",
+      "sourceBlob": "1cada2fd93f5ce905668ad57419ecd9cec6e3cfb"
+    },
+    {
+      "id": "ashendir-kogger",
+      "title": "Kogger og piler",
+      "role": "Utstyr",
+      "use": "Fjær, pilskaft og plassering bak skulderen.",
+      "file": "anchors/weapons/ashendir-kogger.jpg",
+      "source": "anchors/style-boards/style-anchor-01.png",
+      "blob": "570dba9908de166395e38e92fdc057b6a7d92506",
+      "xywh": [
+        970,
+        240,
+        780,
+        950
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/weapons/ashendir-kogger.jpg",
+      "sourceBlob": "1cada2fd93f5ce905668ad57419ecd9cec6e3cfb"
+    },
+    {
+      "id": "peis",
+      "title": "Peislys",
+      "role": "Lys",
+      "use": "Varmt lysfall over stein, tre og metall.",
+      "file": "anchors/lighting/peis.jpg",
+      "source": "anchors/style-boards/style-anchor-02.png",
+      "blob": "a3d73b33caee5312385128a80081b1aaffaa7326",
+      "xywh": [
+        995,
+        285,
+        455,
+        420
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/lighting/peis.jpg",
+      "sourceBlob": "d7c98f36ae6e683a2ee9fcf2f09854d2ed93bfa3"
+    },
+    {
+      "id": "vindu",
+      "title": "Vinduslys",
+      "role": "Lys",
+      "use": "Kjølig dagslys over disken og steinbuen.",
+      "file": "anchors/lighting/vindu.jpg",
+      "source": "anchors/style-boards/style-anchor-02.png",
+      "blob": "cdeeee542438d16094d40785b6842538c706ed6b",
+      "xywh": [
+        200,
+        226,
+        430,
+        390
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/lighting/vindu.jpg",
+      "sourceBlob": "d7c98f36ae6e683a2ee9fcf2f09854d2ed93bfa3"
+    },
+    {
+      "id": "treverk",
+      "title": "Bord og benker",
+      "role": "Materiale",
+      "use": "Tynne årringer, ujevne bordkanter og slagskygger.",
+      "file": "anchors/materials/treverk.jpg",
+      "source": "anchors/style-boards/style-anchor-02.png",
+      "blob": "e1814135b9df7832f4ce65885ef3c60b7460e725",
+      "xywh": [
+        525,
+        438,
+        555,
+        310
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/materials/treverk.jpg",
+      "sourceBlob": "d7c98f36ae6e683a2ee9fcf2f09854d2ed93bfa3"
+    },
+    {
+      "id": "murverk",
+      "title": "Hugget stein",
+      "role": "Materiale",
+      "use": "Varierende fuger, brudd og kontur rundt dør.",
+      "file": "anchors/materials/murverk.jpg",
+      "source": "anchors/style-boards/style-anchor-02.png",
+      "blob": "6cc3c41d8fa817c335203c3d6e8e73b6694bfc24",
+      "xywh": [
+        820,
+        290,
+        190,
+        265
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/materials/murverk.jpg",
+      "sourceBlob": "d7c98f36ae6e683a2ee9fcf2f09854d2ed93bfa3"
+    },
+    {
+      "id": "metall",
+      "title": "Gravert metall",
+      "role": "Materiale",
+      "use": "Smal kantrefleks, patina og graverte linjer.",
+      "file": "anchors/materials/metall.jpg",
+      "source": "anchors/style-boards/style-anchor-03.png",
+      "blob": "ffaa809dcbdce1f68715c13cf787170b2cb8b351",
+      "xywh": [
+        1460,
+        945,
+        1200,
+        870
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/materials/metall.jpg",
+      "sourceBlob": "1156225258eaef1da4302b2f6bf224bcfe9d4ffc"
+    },
+    {
+      "id": "magi",
+      "title": "Magisk lys",
+      "role": "Lys",
+      "use": "Blått lys gjennom glass. Bruk bare ved tilsvarende effekt.",
+      "file": "anchors/lighting/magi.jpg",
+      "source": "anchors/style-boards/style-anchor-03.png",
+      "blob": "0c2bffae0eb94280c59507ba998879b593d0aaaa",
+      "xywh": [
+        1420,
+        1600,
+        1250,
+        1450
+      ],
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/lighting/magi.jpg",
+      "sourceBlob": "1156225258eaef1da4302b2f6bf224bcfe9d4ffc"
+    }
+  ],
+  "experimentalSets": [
+    {
+      "title": "Ashendir i vertshuset",
+      "ar": "16:9",
+      "edit": [
+        "vertshus",
+        "ashendir",
+        "ashendir-hode"
+      ],
+      "style": [
+        "vertshus"
+      ],
+      "prompt": "Keep the tavern layout from image 1. Place the adult halfling archer from image 2 at the end of the bench nearest the fireplace. Preserve the facial features from image 3. Match the ink line weight of the surrounding scene, warm firelight on his right side and cool window light on the opposite side. Keep both feet planted and cast a contact shadow."
+    },
+    {
+      "title": "Ashendir i felt",
+      "ar": "3:4",
+      "edit": [
+        "ashendir",
+        "ashendir-hode",
+        "ashendir-bryst"
+      ],
+      "style": [
+        "vertshus"
+      ],
+      "prompt": "Show the same adult halfling fighter from image 1 in a full-length frontal view on a plain light grey background. Keep the face from image 2 and the crossed straps and rivets from image 3. Preserve his compact build, two red braids, boots and complete bow. Use fine interior ink lines and controlled flat shadows."
+    },
+    {
+      "title": "Kontroll av buegrep",
+      "ar": "1:1",
+      "edit": [
+        "ashendir",
+        "ashendir-bue",
+        "ashendir-grep"
+      ],
+      "style": [
+        "ashendir"
+      ],
+      "prompt": "Keep the composition of image 1. Match the continuous wooden stave and single bowstring in image 2. Refine only the grip of the archer's left hand on the viewer's right using image 3, keeping the string clear of the fingers."
+    },
+    {
+      "title": "Tomt vertshus",
+      "ar": "16:9",
+      "edit": [
+        "vertshus"
+      ],
+      "style": [
+        "vertshus"
+      ],
+      "prompt": "Keep the vaulted bar, stone hearth, and placement of the tables. Empty scene, no characters. Emphasize fine black ink contours and warm pools of light against cool blue daylight."
+    },
+    {
+      "title": "Lykt på vertshusbordet",
+      "ar": "16:9",
+      "edit": [
+        "vertshus",
+        "lykt",
+        "metall"
+      ],
+      "style": [
+        "vertshus"
+      ],
+      "prompt": "Keep the room from image 1. Place the lantern from image 2 on the foreground table, preserving the engraved details from image 3. Add a restrained cool reflection on the wood. Keep the fire warm and the room empty."
+    }
+  ]
+}

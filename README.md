@@ -1,6 +1,12 @@
 # dnd-kampanje-art
 Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
+## Ankerbibliotek
+
+[Åpne bildegalleriet](anchors/README.md) · [Fem Midjourney-prøver](anchors/midjourney.md) · [Ankerregister](anchors/index.json)
+
+Biblioteket gir manuelle valg for hvert motiv. Den installerte ferdigheten følger fortsatt den aktive stilmalen.
+
 ## Raseatlas
 
 [Åpne de 48 profilene](atlas/README.md) · [Hoder og anatomi fra tredje utgave](atlas/phb-35.md) · [Småfolk og dverg](atlas/ark/smaafolk.md) · [Raseregister.json](atlas/Raseregister.json)
@@ -20,7 +26,7 @@ Den installerte ferdigheten leser malen ved hver motivbestilling. Ved utilgjenge
 ## Bilder
 
 - [Stilbilder](anchors/style-boards) brukes samlet i Midjourney.
-- [Karakterer](anchors/characters), [våpen](anchors/weapons) og [antrekk](anchors/outfits) er mapper for godkjente referanser.
+- [Karakterer](anchors/characters), [våpen](anchors/weapons) og [antrekk](anchors/outfits) samler referanser og tekniske utsnitt.
 - [NPC-er](campaign-assets/npcs), [steder](campaign-assets/locations) og [gjenstander](campaign-assets/items) samler kampanjebilder.
 
 Bildene er offentlige. Bare lenker i stilmalen brukes automatisk.
