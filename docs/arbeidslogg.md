@@ -4,6 +4,19 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 016 · G1 vurdert mot Finwick, Brimop og dvergsmeden
+
+**Status** Fire innsendte [G1-varianter](../atlas/proever/gnom-01.md) vurdert i visningsrekkefølge. G1-1 er anbefalt for videre prøve. Ingen godkjent som raseanker.
+
+| Variant | Anatomi | Tegnestil |
+| --- | --- | --- |
+| 1 | Best samlet. Rundere nesetipp, bredt ørefeste og lett kropp. Halsen virker lang. | Tydelige skyggeflater under kjeven og i foldene. Lysere og renere enn smeden. |
+| 2 | Klarest middelaldrende. Markert kjeve, men smalere hode i forhold til skuldrene. | Korte ansiktsstreker og gode stoffskygger. |
+| 3 | Smal nese og langstrakt silhuett gir et mer alvisk preg. | Blankere høylys på kinn og hake. |
+| 4 | Kompakt silhuett, men mindre utstående ører og smalere nesetipp enn ønsket. | Gode konturer og dyp skygge under haken. |
+
+Alle løfter haken, og synsvinkelen virker lav. Foreslått kontroll er G1-1 rett forfra med vannrett blikk, synlige ører og samme klær. Absolutt høyde kan ikke leses av bildene. Ingen ny generering, publisering av bilder eller endring av ankre. Faktiske innstillinger og opprinnelig kostnad er ukjent.
+
 ## 2026-12-24 · 015 · Første anatomiprøve for gnom
 
 **Status** [G1](../atlas/proever/gnom-01.md) er klar for Midjourney etter bestilling fra Lars. Sammenlignet Finwick og Brimop med atlasprofilen og D&D 3.5. Beholdt C2-stil og parametere, fjernet miljø og utstyr. Kortere ørespisser prøves uten å endre raseprofilen.
