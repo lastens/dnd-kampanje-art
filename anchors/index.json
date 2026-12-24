@@ -232,9 +232,167 @@
       ],
       "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/lighting/magi.jpg",
       "sourceBlob": "1156225258eaef1da4302b2f6bf224bcfe9d4ffc"
+    },
+    {
+      "id": "felix-felt",
+      "title": "Felix · Feltprofil 01 D",
+      "role": "Kilde",
+      "use": "Alle fire vinkler. Bruk enkeltutsnittene til scener.",
+      "file": "anchors/characters/felix-felt.webp",
+      "blob": "b0bcdfe1662a816c0bdf9ebf6d4c91d34bc79333",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-felt.webp"
+    },
+    {
+      "id": "felix-front",
+      "title": "Felix · Rett forfra",
+      "role": "Identitet",
+      "use": "Kroppsbygning og proporsjoner.",
+      "file": "anchors/characters/felix-front.jpg",
+      "blob": "1a2ae7c32a65977afdb3d7d7362b5f00eb685edc",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-front.jpg",
+      "source": "anchors/characters/felix-felt.webp",
+      "sourceBlob": "b0bcdfe1662a816c0bdf9ebf6d4c91d34bc79333",
+      "xywh": [
+        48,
+        350,
+        496,
+        1056
+      ]
+    },
+    {
+      "id": "felix-trekvart",
+      "title": "Felix · Skrått forfra",
+      "role": "Identitet",
+      "use": "Primær helfigur til vertshusscenen.",
+      "file": "anchors/characters/felix-trekvart.jpg",
+      "blob": "904e9e8e48d611e9e94f3246ff1b9a853414ebab",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-trekvart.jpg",
+      "source": "anchors/characters/felix-felt.webp",
+      "sourceBlob": "b0bcdfe1662a816c0bdf9ebf6d4c91d34bc79333",
+      "xywh": [
+        546,
+        350,
+        480,
+        1056
+      ]
+    },
+    {
+      "id": "felix-profil",
+      "title": "Felix · Fra siden",
+      "role": "Identitet",
+      "use": "Profil, skulder og kappens fall.",
+      "file": "anchors/characters/felix-profil.jpg",
+      "blob": "d9fb67be16e9e72ac74e7d9e2868c907163b3c6b",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-profil.jpg",
+      "source": "anchors/characters/felix-felt.webp",
+      "sourceBlob": "b0bcdfe1662a816c0bdf9ebf6d4c91d34bc79333",
+      "xywh": [
+        1045,
+        350,
+        440,
+        1056
+      ]
+    },
+    {
+      "id": "felix-rygg",
+      "title": "Felix · Bakfra",
+      "role": "Antrekk",
+      "use": "Hette, kappe og støvler.",
+      "file": "anchors/characters/felix-rygg.jpg",
+      "blob": "4743e595c9a9fc83fd1ac0d1b993ef85ccbdb734",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-rygg.jpg",
+      "source": "anchors/characters/felix-felt.webp",
+      "sourceBlob": "b0bcdfe1662a816c0bdf9ebf6d4c91d34bc79333",
+      "xywh": [
+        1500,
+        350,
+        504,
+        1056
+      ]
+    },
+    {
+      "id": "felix-ansikt",
+      "title": "Felix · Ansikt forfra",
+      "role": "Identitet",
+      "use": "Smil, øyne, ørespisser og kinnskjegg.",
+      "file": "anchors/characters/felix-ansikt.jpg",
+      "blob": "58ebbf145ab5a5ed047701b6dc31978ef39dbac1",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-ansikt.jpg",
+      "source": "anchors/characters/felix-felt.webp",
+      "sourceBlob": "b0bcdfe1662a816c0bdf9ebf6d4c91d34bc79333",
+      "xywh": [
+        170,
+        350,
+        264,
+        264
+      ]
+    },
+    {
+      "id": "felix-ansikt-trekvart",
+      "title": "Felix · Ansikt i trekvart",
+      "role": "Identitet",
+      "use": "Hevet bryn og skjevt smil. Samme vinkel som scenefiguren.",
+      "file": "anchors/characters/felix-ansikt-trekvart.jpg",
+      "blob": "c2187b68fb93f07768daf3fd85fd04e5d9c48c12",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-ansikt-trekvart.jpg",
+      "source": "anchors/characters/felix-felt.webp",
+      "sourceBlob": "b0bcdfe1662a816c0bdf9ebf6d4c91d34bc79333",
+      "xywh": [
+        658,
+        350,
+        264,
+        264
+      ]
+    },
+    {
+      "id": "felix-laerrustning",
+      "title": "Felix · Lærrustning",
+      "role": "Antrekk",
+      "use": "To spenner, nagler, skulderplater, hette og underarmsvern.",
+      "file": "anchors/outfits/felix-laerrustning.jpg",
+      "blob": "a2a1db18267418ba318d40e3a87021dead978f7e",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/outfits/felix-laerrustning.jpg",
+      "source": "anchors/characters/felix-felt.webp",
+      "sourceBlob": "b0bcdfe1662a816c0bdf9ebf6d4c91d34bc79333",
+      "xywh": [
+        117,
+        545,
+        364,
+        390
+      ]
+    },
+    {
+      "id": "felix-stovler",
+      "title": "Felix · Støvler",
+      "role": "Antrekk",
+      "use": "Oppbrett, snitt og såler.",
+      "file": "anchors/outfits/felix-stovler.jpg",
+      "blob": "b7d1700b1173e8c9facf458d3146f6b7f43b8ab0",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/outfits/felix-stovler.jpg",
+      "source": "anchors/characters/felix-felt.webp",
+      "sourceBlob": "b0bcdfe1662a816c0bdf9ebf6d4c91d34bc79333",
+      "xywh": [
+        113,
+        1060,
+        358,
+        338
+      ]
     }
   ],
   "experimentalSets": [
+    {
+      "title": "Felix Blackwood i vertshuset",
+      "ar": "16:9",
+      "edit": [
+        "vertshus",
+        "felix-trekvart",
+        "felix-ansikt-trekvart"
+      ],
+      "style": [
+        "vertshus"
+      ],
+      "prompt": "Preserve the wide tavern in image 1, including the stone arch, blue window, tables and fireplace. Add just one person: Felix Blackwood, an adult male halfling, 86 cm tall, standing on the flagstones at the left end of the foreground bench. The seat reaches his hips. Show him head to toe, turned slightly toward the fire, glancing back with a crooked, mischievous smile. Match the compact build and outfit in image 2 and the face in image 3: tousled dark hair, pointed ears, neat sideburns and expressive brows. Keep his studded brown leather armor, dark hooded cloak, tan trousers and cuffed boots. Empty hands, unarmed. Draw him with the tavern's fine black ink contours, muted earth colors and restrained cel shading. Amber light from the right, cool window light from the left, contact shadows under both boots."
+    },
     {
       "title": "Ashendir i vertshuset",
       "ar": "16:9",

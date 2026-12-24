@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 006 · Felix Blackwood i vertshuset
+
+**Status** [Feltprofil og åtte utsnitt](../anchors/README.md#felix-blackwood) klare. [Midjourney-prøven](../anchors/midjourney.md#felix-blackwood-i-vertshuset) er skrevet, men ikke generert.
+
+- Profilark 01 D, 2048 × 1711. Fire helfigurer, to ansikter, rustning og støvler. Visuell kontroll av alle utsnitt. Kilde, koordinater og filidentitet i registeret.
+- Første scene bruker vertshuset som miljø og stil, samt Felix i trekvart i helfigur og nærbilde. Feltprofilen viser ingen våpen. Aktiv stilmal og ferdighet er uendret.
+- Ingen generering eller kredittbruk. Kontroller etter første prøve at Felix vises én gang, er 86 cm i scenens målestokk og beholder kinnskjegg, ansikt og antrekk.
+
 ## 2026-12-24 · 005 · Ankerbibliotek og Midjourney-prøver
 
 **Status** [Galleri](../anchors/README.md) med tre originaler og tolv tekniske utsnitt. [Fem testoppsett](../anchors/midjourney.md) for manuell bruk.

@@ -1,6 +1,6 @@
 # Ankerbibliotek
 
-[Prøv fem motivoppsett](midjourney.md) · [Maskinlesbart register](index.json) · [Raseatlas](../atlas/README.md) · [Aktiv stilmal](../prompts/master-style.md)
+[Prøv seks motivoppsett](midjourney.md) · [Maskinlesbart register](index.json) · [Raseatlas](../atlas/README.md) · [Aktiv stilmal](../prompts/master-style.md)
 
 Bruk vertshuset som visuell målestokk i nye stilprøver. For karakterer velger du helfigur og eventuelt et nærbilde av samme person. Legg til bare detaljene som er viktige for motivet. Klikk på bildet for direkte bildefil.
 
@@ -11,6 +11,22 @@ Bruk vertshuset som visuell målestokk i nye stilprøver. For karakterer velger 
 | [<img src="style-boards/style-anchor-01.png" width="158" alt="Ashendir i felt">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-01.png) | **Ashendir i felt**<br>`ashendir` | Ansikt, kropp og utstyr i helfigur. Fighter. [Fil](style-boards/style-anchor-01.png) |
 | [<img src="style-boards/style-anchor-02.png" width="158" alt="Vertshuset">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png) | **Vertshuset**<br>`vertshus` | Hovedmål for kampanjens strek, lys og palett. [Fil](style-boards/style-anchor-02.png) |
 | [<img src="style-boards/style-anchor-03.png" width="158" alt="Blå flammelykt">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-03.png) | **Blå flammelykt**<br>`lykt` | Form, størrelse på detaljer og materialkontrast. [Fil](style-boards/style-anchor-03.png) |
+
+## Felix Blackwood
+
+Voksen halfling, 86 cm. Feltantrekk uten våpen fra profilark 01 D. [Prøv Felix i vertshuset](midjourney.md#felix-blackwood-i-vertshuset).
+
+| Bilde | Anker | Bruk |
+| --- | --- | --- |
+| [<img src="characters/felix-felt.webp" width="138" alt="Felix · Feltprofil 01 D">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-felt.webp) | Felix · Feltprofil 01 D<br>`felix-felt` | Alle fire vinkler. Bruk enkeltutsnittene til scener. |
+| [<img src="characters/felix-front.jpg" width="138" alt="Felix · Rett forfra">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-front.jpg) | Felix · Rett forfra<br>`felix-front` | Kroppsbygning og proporsjoner. |
+| [<img src="characters/felix-trekvart.jpg" width="138" alt="Felix · Skrått forfra">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-trekvart.jpg) | Felix · Skrått forfra<br>`felix-trekvart` | Primær helfigur til vertshusscenen. |
+| [<img src="characters/felix-profil.jpg" width="138" alt="Felix · Fra siden">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-profil.jpg) | Felix · Fra siden<br>`felix-profil` | Profil, skulder og kappens fall. |
+| [<img src="characters/felix-rygg.jpg" width="138" alt="Felix · Bakfra">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-rygg.jpg) | Felix · Bakfra<br>`felix-rygg` | Hette, kappe og støvler. |
+| [<img src="characters/felix-ansikt.jpg" width="138" alt="Felix · Ansikt forfra">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-ansikt.jpg) | Felix · Ansikt forfra<br>`felix-ansikt` | Smil, øyne, ørespisser og kinnskjegg. |
+| [<img src="characters/felix-ansikt-trekvart.jpg" width="138" alt="Felix · Ansikt i trekvart">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-ansikt-trekvart.jpg) | Felix · Ansikt i trekvart<br>`felix-ansikt-trekvart` | Hevet bryn og skjevt smil. Samme vinkel som scenefiguren. |
+| [<img src="outfits/felix-laerrustning.jpg" width="138" alt="Felix · Lærrustning">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/outfits/felix-laerrustning.jpg) | Felix · Lærrustning<br>`felix-laerrustning` | To spenner, nagler, skulderplater, hette og underarmsvern. |
+| [<img src="outfits/felix-stovler.jpg" width="138" alt="Felix · Støvler">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/outfits/felix-stovler.jpg) | Felix · Støvler<br>`felix-stovler` | Oppbrett, snitt og såler. |
 
 ## Ashendir – ansikt, klær og våpen
 
@@ -36,11 +52,11 @@ Bruk vertshuset som visuell målestokk i nye stilprøver. For karakterer velger 
 
 ## Utvid biblioteket
 
-De tolv utsnittene kommer fra de tre originalene. De viser detaljer i eksisterende bilder og har ingen selvstendig godkjenning som nye karakterdesign. Koordinater, kildeversjon og fil-ID ligger i registeret. Første original har JPEG-innhold med PNG-navn. Ved innlastingsfeil kan du åpne bildet og laste det opp som JPEG.
+De 20 utsnittene kommer fra fire originaler. De viser detaljer i eksisterende bilder og har ingen selvstendig godkjenning som nye karakterdesign. Koordinater, kildeversjon og fil-ID ligger i registeret. Første original har JPEG-innhold med PNG-navn. Ved innlastingsfeil kan du åpne bildet og laste det opp som JPEG.
 
 | Prioritet | Motiv | Neste bilder | Kontroll |
 | --- | --- | --- | --- |
-| 1 | Felix i vertshuset | Hel figur, ansikt, kordegrep og to slirer | Samme linjevekt som miljøet. Én slire ved hver hofte. |
+| 1 | Felix i vertshuset | Kordegrep og to slirer i egen våpenprøve | Samme linjevekt som miljøet. Én slire ved hver hofte. |
 | 2 | Brombar | Basis, feltantrekk, armbrøst, øks og boltkogger hver for seg | Kroppsbygning, kolbevinkel, bue og bæring under kappen |
 | 3 | Hobnas | Ansikt, hår og stoff i samme skala som Ashendir | Skill personlig mimikk og fregner fra strek og skygge |
 | 4 | Magna | Hel figur, hudtone, venstre hånd og føtter | Fire fingre på venstre hånd og filler rundt føttene |

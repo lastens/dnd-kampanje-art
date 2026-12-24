@@ -3,7 +3,7 @@ Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Ankerbibliotek
 
-[Åpne bildegalleriet](anchors/README.md) · [Fem Midjourney-prøver](anchors/midjourney.md) · [Ankerregister](anchors/index.json)
+[Åpne bildegalleriet](anchors/README.md) · [Seks Midjourney-prøver](anchors/midjourney.md) · [Ankerregister](anchors/index.json)
 
 Biblioteket gir manuelle valg for hvert motiv. Den installerte ferdigheten følger fortsatt den aktive stilmalen.
 

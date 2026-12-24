@@ -1,4 +1,4 @@
-# Fem Midjourney-prøver
+# Seks Midjourney-prøver
 
 [Til biblioteket](README.md) · [Edit Model](https://docs.midjourney.com/hc/en-us/articles/48495453462797-Edit-Model) · [Style Reference](https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference) · [Versjoner](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version)
 
@@ -7,6 +7,16 @@ Disse er testforslag. Ingen av promptene er kjørt i Midjourney. I Discord bruke
 V9 bruker den oppdaterte V8.2-modellen for redigering. Velg opptil fire Edit-bilder. Bruk gjerne ett stilbilde først. Ved flere stilbilder blandes uttrykkene. I V7 kan én Omni Reference brukes i stedet for Edit. Unngå å blande V7- og V9-syntaks i samme jobb.
 
 Kontroller identitet, skala, grep og bueender mot kildene. Ved feil i våpenet kan et separat utsnitt gå til Nano Banana Pro. En tekstinstruks alene låser ingen piksler. [Plan for lokal kontroll](../docs/arbeidsplan.md).
+
+## Felix Blackwood i vertshuset
+
+**Edit** – 1. [Vertshuset](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png) · 2. [Felix · Skrått forfra](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-trekvart.jpg) · 3. [Felix · Ansikt i trekvart](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-ansikt-trekvart.jpg)
+
+**Style Reference** – [Vertshuset](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png). Bruk én figur. Benkesetet skal nå omtrent til hoften.
+
+```text
+Preserve the wide tavern in image 1, including the stone arch, blue window, tables and fireplace. Add just one person: Felix Blackwood, an adult male halfling, 86 cm tall, standing on the flagstones at the left end of the foreground bench. The seat reaches his hips. Show him head to toe, turned slightly toward the fire, glancing back with a crooked, mischievous smile. Match the compact build and outfit in image 2 and the face in image 3: tousled dark hair, pointed ears, neat sideburns and expressive brows. Keep his studded brown leather armor, dark hooded cloak, tan trousers and cuffed boots. Empty hands, unarmed. Draw him with the tavern's fine black ink contours, muted earth colors and restrained cel shading. Amber light from the right, cool window light from the left, contact shadows under both boots. --ar 16:9 --v 9 --sw 150 --stylize 250 --sref https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png --edit https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-trekvart.jpg https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/characters/felix-ansikt-trekvart.jpg
+```
 
 ## Ashendir i vertshuset
 
