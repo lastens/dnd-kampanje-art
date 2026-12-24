@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 025 · Proporsjoner før stilvekt
+
+Lars presiserer at halflinger skal ha mer menneskelige voksenproporsjoner. Litt større hode, øyne, nese og ører kjennetegner gnomene. Dette følger [raseatlaset](../atlas/ark/smaafolk.md#halfling).
+
+Ved visuell sammenligning fra hårtopp til hake relativt til helfiguren har [Felix i trekvart](../anchors/characters/felix-trekvart.jpg) omtrent fem hodehøyder, F2-4 knapt fire. Hår og vinkel påvirker anslaget. F2-4 er ikke en anatomisk referanse. F2-1 ligger nærmest i serien.
+
+Neste anbefaling er å beholde stilvekten på 300 og presisere proporsjonene i motivteksten. Sammenlign ved samme tegnede høyde. Ingen ny generering eller endring av ankre.
+
 ## 2026-12-24 · 024 · Felix F2 sammenlignet med F1
 
 Vurdert fire bilder i innsendt rekkefølge. F2-prompten la til [C4-3](../anchors/style-boards/candidate-c4-3.webp) som tredje stilreferanse i [F1](../prompts/felix-c4.md). Faktiske innstillinger og startfrø er ikke bekreftet.
