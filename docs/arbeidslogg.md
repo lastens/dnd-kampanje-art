@@ -4,6 +4,21 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 008 · Visuell vurdering av prøve A
+
+**Status** Ett innsendt bilde vurdert mot [dvergsmeden](../prompts/stilproever.md) og [stilmanualen](stilmanual.md). God kandidat til videre sammenligning. Ingen endring av aktive ankre.
+
+| Kontroll | Vurdering | Observasjon |
+| --- | --- | --- |
+| Silhuett og skala | Bestått visuelt | Bred overkropp, korte bein og kraftige støvler gir tydelig dvergsilhuett. Eksakt høyde er ikke målt. |
+| Strek | Bestått | Tydelige ytterkanter og fine, avbrutte streker på skjorte, dør og mur. Bakrommet er mykere enn i vertshuset. |
+| Lys og farge | Bestått | Varm smie og kjølig dagslys på steinen gir dybde. |
+| Materialer | Bestått | Skarpe metallreflekser, slitte lærkanter og myke stoffolder leses separat. |
+| Motivtrohet | Avvik | Redskapet ender i en krok. Et separat hengsel i tangkjeftene er ikke tydelig. Kinnmerket ligner mer et kutt enn et gammelt brannarr. |
+
+- Oppsettet i prøve A er planlagt for Midjourney V9. Faktiske parametere og kredittbruk er ikke bekreftet. Bildet er ikke publisert her.
+- Behold felles stiltekst til B og C. Vurder deretter om bakgrunnens detaljnivå bør justeres på tvers av motivene. Ved ny A-prøve, presiser hengslets to plater, bolthull og ledd samt arrets uregelmessige, tilhelede overflate.
+
 ## 2026-12-24 · 007 · Vertshuset som stilreferanse
 
 **Status** [Stilmanual 1.0](stilmanual.md) og [fire Midjourney-prompter](../prompts/stilproever.md) er utarbeidet. Ingen bilder er generert eller vurdert i denne runden. Ingen kreditter brukt.
