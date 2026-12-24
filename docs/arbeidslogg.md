@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 017 · G1-2 valgt for videre arbeid
+
+Lars foretrekker G1-2 og ønsker 5–10 % større ører. Dette erstatter anbefalingen av G1-1 i post 016. Laget en privat prøve med ChatGPT-bilder med mål om ca. 8 % forstørrelse rundt ørefestet. Synlig øre stikker litt lenger ut. Det andre er skjult. Nøyaktig prosent er ikke målt. Små endringer i strek, ansikt og stoffolder gjør at originalen beholdes som utgangspunkt. Ingen nye bilder publisert eller raseankre godkjent.
+
 ## 2026-12-24 · 016 · G1 vurdert mot Finwick, Brimop og dvergsmeden
 
 **Status** Fire innsendte [G1-varianter](../atlas/proever/gnom-01.md) vurdert i visningsrekkefølge. G1-1 er anbefalt for videre prøve. Ingen godkjent som raseanker.
