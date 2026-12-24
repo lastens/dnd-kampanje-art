@@ -377,6 +377,15 @@
         358,
         338
       ]
+    },
+    {
+      "id": "dvergsmed",
+      "title": "Dvergsmeden",
+      "role": "Stil",
+      "use": "Valgt figurstil til B2 og C2 sammen med vertshuset. Bruk strek og skygger, ikke personlige kjennetegn.",
+      "file": "anchors/style-boards/style-anchor-04.webp",
+      "blob": "f36f3b237259afca2b5a2fe1383933186f5b537e",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-04.webp"
     }
   ],
   "experimentalSets": [
@@ -455,6 +464,26 @@
         "vertshus"
       ],
       "prompt": "Keep the room from image 1. Place the lantern from image 2 on the foreground table, preserving the engraved details from image 3. Add a restrained cool reflection on the wood. Keep the fire warm and the room empty."
+    },
+    {
+      "title": "B2 · Mynthandleren",
+      "ar": "3:4",
+      "edit": [],
+      "style": [
+        "vertshus",
+        "dvergsmed"
+      ],
+      "prompt": "An aging, portly human merchant with a neatly trimmed copper-red beard and an expensive plum wool doublet sits at a wooden tavern table. He squints at a single silver coin pinched between thumb and forefinger, one eyebrow lifted, his other hand covering a leather purse. Waist-up view with both hands clearly visible. Cool light through a leaded window catches the coin, warm lamplight grazes the embroidered cuffs. Hand-inked 2D fantasy comic illustration, expressive tapered black contours, finer broken interior lines, broad muted earth-tone color shapes, restrained cel shadows, sparse material-specific hatching, clear silhouettes, light and contact shadows grounded in the scene, small accents of saturated color."
+    },
+    {
+      "title": "C2 · Gnomebudet",
+      "ar": "3:4",
+      "edit": [],
+      "style": [
+        "vertshus",
+        "dvergsmed"
+      ],
+      "prompt": "An adult female gnome courier on a muddy riverbank after rain, full figure beside a weathered mooring post. A broad nose, prominent ears, a proportionally large head and fine lines around alert eyes. She checks the unbroken red wax seal on a letter beneath the edge of her moss-green rain cape. Wet reeds bend in the wind, a ferry recedes across the river. Overcast daylight, soft cool shadows, subdued reflections on wet timber. Hand-inked 2D fantasy comic illustration, expressive tapered black contours, finer broken interior lines, broad muted earth-tone color shapes, restrained cel shadows, sparse material-specific hatching, clear silhouettes, light and contact shadows grounded in the scene, small accents of saturated color."
     }
   ]
 }

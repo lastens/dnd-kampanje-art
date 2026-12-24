@@ -11,6 +11,7 @@ Bruk vertshuset som visuell målestokk i nye stilprøver. For karakterer velger 
 | [<img src="style-boards/style-anchor-01.png" width="158" alt="Ashendir i felt">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-01.png) | **Ashendir i felt**<br>`ashendir` | Ansikt, kropp og utstyr i helfigur. Fighter. [Fil](style-boards/style-anchor-01.png) |
 | [<img src="style-boards/style-anchor-02.png" width="158" alt="Vertshuset">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-02.png) | **Vertshuset**<br>`vertshus` | Hovedmål for kampanjens strek, lys og palett. [Fil](style-boards/style-anchor-02.png) |
 | [<img src="style-boards/style-anchor-03.png" width="158" alt="Blå flammelykt">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-03.png) | **Blå flammelykt**<br>`lykt` | Form, størrelse på detaljer og materialkontrast. [Fil](style-boards/style-anchor-03.png) |
+| [<img src="style-boards/style-anchor-04.webp" width="158" alt="Dvergsmeden">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-04.webp) | **Dvergsmeden**<br>`dvergsmed` | Foretrukket figurstil sammen med vertshuset i [B2 og C2](../prompts/stilproever-02.md). |
 
 ## Felix Blackwood
 

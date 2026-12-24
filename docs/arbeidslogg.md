@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 011 · Dvergsmeden som figurstil
+
+Lars foretrekker prøven av dvergsmeden og har gitt tillatelse til å publisere den. [Originalen](../anchors/style-boards/style-anchor-04.webp) er registrert som stilreferanse for [B2 og C2](../prompts/stilproever-02.md).
+
+- Samme motivbeskrivelser, V9, 3:4, stilvekt 150 og stylize 250. Dvergsmeden er lagt til ved siden av vertshuset med lik relativ vekt.
+- Ingen nye bilder generert eller kreditter brukt. Aktiv stilmal og installert ferdighet er uendret. Neste vurdering gjelder ansikt, skravering og skyggeformer i begge prøver samt om personlige kjennetegn fra smeden følger med.
+
 ## 2026-12-24 · 010 · Elvebudet og ny vurdering av A–C
 
 **Status** Lars opplever at prøvene spriker i stil. Samlet stiltest er ikke bestått. Ingen av de tre er valgt som stilanker. [Vertshuset](../anchors/style-boards/style-anchor-02.png) er fortsatt hovedreferanse.

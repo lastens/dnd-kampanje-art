@@ -2,7 +2,7 @@
 
 [Stilmanual](../docs/stilmanual.md) · [Arbeidsplan](../docs/arbeidsplan.md) · [Vertshuset](../anchors/style-boards/style-anchor-02.png)
 
-**Status** Fire ferdige prompter. Ingen bildegenerering er startet. NPC-ene er forslag til prøvefigurer.
+**Runde 1** A–C er vurdert. [Prøv B2 og C2 med vertshuset og dvergsmeden](stilproever-02.md). NPC-ene er forslag til prøvefigurer.
 
 I Discord velger du `/imagine` og limer inn én hel kodeblokk i promptfeltet. På Midjourney-nettsiden legger du vertshuset under **Style Reference** på alle fire. For D legger du i tillegg Ashendir under **Edit Model**. Ved manuell plassering av bildene bruker du bare delen av prompten før `--sref`. Kjøring i Midjourney bruker av abonnementet.
 
