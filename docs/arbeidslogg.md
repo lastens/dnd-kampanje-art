@@ -4,6 +4,19 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 021 · Gnomebudet C4 i Midjourney
+
+Fire innsendte bilder vurdert i visningsrekkefølge mot dvergsmeden og [kvinneprofilen](../atlas/proever/gnom-01.md). C4-3 er mitt stilvalg. C4-2 viser gnomtrekkene tydeligst.
+
+| Variant | Strek og lys | Gnomtrekk |
+| --- | --- | --- |
+| 1 | God strek i treverk og kappe. | Smal profil, langbeint silhuett. |
+| 2 | Store svarte felt i stolpen, markerte skygger på klærne. | Kompakt, rund nesetipp og store øyne. Spissere hake enn på arket. |
+| 3 | Nærmest smeden i skyggeflater, hånd, lær og metall. | God voksen profil, men smalere øyne og brattere ørespisser. |
+| 4 | Tydelige folder, finere strek på hendene. | Voksent ansikt og store ører. Foroverbøyd positur gjør proporsjonene usikre. |
+
+Alle viser utbrettet papir. Neste anbefalte prøve beholder stil og referanser og endrer bare beskrivelsen av den lukkede konvolutten. Faktiske parametere og kostnad er ikke kontrollert. Ingen nye bilder publisert eller ankre endret.
+
 ## 2026-12-24 · 020 · Gnomprofiler og gnomebud C3
 
 Lars valgte mannsprofilen og ønsket litt større øyne og ører på begge gnomene. Oppdatert [kvinne](../atlas/proever/gnom-01.md) og [mann](../atlas/proever/gnom-02.md) med ChatGPT-bilder. Den tidligere kvinneprofilen er bevart.
