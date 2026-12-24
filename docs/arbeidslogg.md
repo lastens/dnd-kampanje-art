@@ -4,6 +4,16 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 010 · Elvebudet og ny vurdering av A–C
+
+**Status** Lars opplever at prøvene spriker i stil. Samlet stiltest er ikke bestått. Ingen av de tre er valgt som stilanker. [Vertshuset](../anchors/style-boards/style-anchor-02.png) er fortsatt hovedreferanse.
+
+- **Korrigering av 008 og 009.** Vurderingen la for stor vekt på fargepalett og lys. Smeden har brede, kantede skyggeflater. Mynthandleren har tett skravering i hud og skjegg. Budets ansikt har store øyne og myke toneoverganger. Ulik alder, rase og bildeutsnitt gjør det vanskelig å isolere årsaken.
+- **C, silhuett og motiv.** Kappe, brev, rødt segl og elvebredd er leselige. Figuren virker yngre enn den voksne gnomen i bestillingen. Høyden kan ikke måles sikkert.
+- **C, strek, lys og materialer.** Kjølig utelys fungerer. Pålen og metallbåndene har tydelig strek. Siv, ferge og himmel er langt mykere enn rommet i hovedreferansen. I vertshuset er selv flaskene bak disken tegnet med leselige konturer.
+- **Anbefalt kontrollprøve.** Behold samme vertshus, utsnitt, plassering og lys. Prøv én figur om gangen med samme relative detaljnivå. Bruk et godkjent ansiktseksempel for å styre figurtegningen før flere motiver produseres.
+- Kun visuell vurdering av innsendt bilde. Faktiske modellinnstillinger og kostnad er ukjent. Ingen bilder publisert eller stilinnstillinger endret.
+
 ## 2026-12-24 · 009 · Visuell vurdering av prøve B
 
 **Status** Mynthandleren er vurdert mot dvergsmeden, vertshuset og [stilmanualen](stilmanual.md). Stiltreffet er sterkest mellom de to figurene. Ingen bilder publisert eller ankre endret.
