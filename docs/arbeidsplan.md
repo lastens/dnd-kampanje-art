@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**Neste handling → [G1 · voksen kvinnelig gnom](../atlas/proever/gnom-01.md).** Kjør én serie og vurder anatomien før budet får tilbake utstyret.
+**Neste handling →** Bruk [gnomreferansen](../atlas/proever/gnom-01.md) når budet får tilbake utstyret ved elva.
 
 ## Sluttproduktet ligger fast
 
@@ -37,7 +37,7 @@ Dette er vår anvendelse av Glibatrees publiserte metoder. Figurvalg, testrekkef
 
 ### 1. Få samme tegnestil på forskjellige personer
 
-**Nå** beholder vi stilreferansene fra C2 og tester gnomeanatomi i [G1](../atlas/proever/gnom-01.md). C2-1 kom nærmest i strek og skygge. Ingen C2-figur er godkjent som gnomreferanse.
+**G1** er gjennomført. G1-2 med større ører er valgt som referanse for en voksen kvinnelig gnom. C2-1 er kun en stilprøve.
 
 **Fast i malen** — Håndtegnet tusj, avsmalnende kontur, finere innerstreker, store skyggeflater, jordfarger og tydelig materialbehandling. Behold [prøverundens faktiske tekst og innstillinger](../prompts/stilproever-02.md) til en sammenligning gir grunn til å endre dem.
 

@@ -72,7 +72,7 @@ gnom · overflategnom · rock gnome · steingnom · gnomer
 Portrett og figurutsnitt fra [D&D Beyond](https://www.dndbeyond.com/species/1751438-gnome). [Gnom · hode og skalle](https://www.toddlockwood.com/gnomes/) · [Kroppsbygning · kvinner](https://www.toddlockwood.com/female-demikind/) · [Kroppsbygning · menn](https://www.toddlockwood.com/male-demikind/)  
 Supplerende illustrasjoner · Todd Lockwood.
 
-> I anatomigruppen står gnomen som nummer tre fra venstre.
+> I anatomigruppen står gnomen som nummer tre fra venstre. [Kampanjereferanse · voksen kvinnelig gnom forfra og fra siden](../proever/gnom-01.md).
 
 | Kjennetegn | Veiledning for tegning |
 | --- | --- |

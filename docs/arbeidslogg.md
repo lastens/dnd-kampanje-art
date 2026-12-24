@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-24 · 018 · Kvinnelig gnom forfra og fra siden
+
+Lars godkjente G1-2 med større ører. Laget [to helfigurer](../atlas/proever/gnom-01.md) på ett ark i ChatGPT-bilder, 1254 × 1254 piksler. Kontrollert grunnlinje, øyehøyde, hake og belte visuelt. Den nye skjorten har tydeligere knapper og beltet avviker litt. Trekvartbildet er fortsatt personreferansen. Ingen endring av rasens høydetabell eller kampanjens stilankre. Ingen OpenArt-kreditter brukt.
+
 ## 2026-12-24 · 017 · G1-2 valgt for videre arbeid
 
 Lars foretrekker G1-2 og ønsker 5–10 % større ører. Dette erstatter anbefalingen av G1-1 i post 016. Laget en privat prøve med ChatGPT-bilder med mål om ca. 8 % forstørrelse rundt ørefestet. Synlig øre stikker litt lenger ut. Det andre er skjult. Nøyaktig prosent er ikke målt. Små endringer i strek, ansikt og stoffolder gjør at originalen beholdes som utgangspunkt. Ingen nye bilder publisert eller raseankre godkjent.
