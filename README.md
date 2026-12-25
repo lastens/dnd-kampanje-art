@@ -3,7 +3,7 @@ Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Start her
 
-**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [Fri stilbygger](studio/stilbygger.md) · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg-038.md)
+**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [Fri stilbygger](studio/stilbygger.md) · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg-039.md)
 
 Åpne **Stilbygger → Ny stil**. Beskriv stilen med egne ord, legg til inspirasjon hvis du vil, eller skriv stilordene direkte. Prøv samme oppskrift på fire tilfeldige figurer eller egne motiver. Samle favoritter til et moodboard når uttrykket fungerer. Mine stiler viser tidligere utkast. Du finner bildeblanding og den faste A/B-prøven under **Flere valg**.
 

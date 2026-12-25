@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 const read = file => readFileSync(new URL(file,import.meta.url),'utf8');
-const {suggest,compile,fromIdea,axisOptions} = runInNewContext(read('style-engine.js') + '\nStyleEngine');
+const {suggest,compile,fromIdea,axisOptions,promptText,savedLine} = runInNewContext(read('style-engine.js') + '\nStyleEngine');
 const demo = 'Håndtegnet fantasytegneserie i tusj. Avsmalnende konturer, brutte innerstreker og kantede skygger. Dempede jordfarger, varme høylys og kjølige skygger. Naturlige proporsjoner for hver rase.';
 const standard = compile(suggest(demo));
 assert.equal(standard.required.join(', '),JSON.parse(read('style.json')).suffix);
@@ -103,4 +103,22 @@ assert.match(text,/burnt sienna and ultramarine/);
 assert.match(text,/mother of pearl/);
 assert.doesNotMatch(text,/ink/i);
 assert.doesNotMatch(JSON.stringify(fromIdea('https://example.invalid/a, <b>sfumato</b> --v 9')),/example|--|[<>]/);
+const trait='Noe som gjør karakterenes særtrekk tydelige';
+for(const goal of ['Tegneserie i fantasy-stil','Fantasy tegneserie–stil','Fantasytegneseriestil',
+                    'Tegneserie i fantasystil','Fantasy comic book‑stil','Tegneserie i D&D-stil']){
+ const form=fromIdea(goal+'. '+trait), words=compile(form).required.join(', ');
+ assert.match(words,/Comic book illustration/);
+ assert.match(words,/fantasy/);
+ assert.match(words,/distinctive facial features/);
+ assert.doesNotMatch(words,/stil|særtrekk|Noe|\s-/);
+ assert.equal(form.unmatched.length,0);
+}
+const unknown=fromIdea('Tusj, med rare ord vi ikke kjenner');
+assert.ok(unknown.unmatched.length);
+assert.equal(compile(unknown).required.join(', '),'Pen and ink drawing');
+assert.equal(promptText('Chest-up, three-quarter, cel-shaded, -stil, -ink'),'Chest-up, three-quarter, cel-shaded, ink');
+const end=' --ar 1:1 --v 9 --sd --stylize 100';
+assert.equal(savedLine('Three-quarter view. Comic book illustration, fantasy, -stil, '+trait+end),
+ 'Three-quarter view. Comic book illustration, fantasy, clearly defined, distinctive facial features'+end);
+assert.equal(savedLine('Three-quarter view.'+end),'Three-quarter view.'+end);
 console.log('Stilmotor kontrollert med', goals.length, 'mål og fem trinn på', ids.size, 'ulike skalaer.');

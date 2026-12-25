@@ -85,6 +85,27 @@ const StyleEngine = (() => {
     .replace(/<[^>]*>|[<>]|(?:[a-z]+:\/\/|www\.|\/\/)\S*|(?:javascript|data):\S*|--[^,;\n]*/gi,' ')
     .replace(/\s+/g,' ').trim();
   const unique = list => [...new Map(list.filter(Boolean).map(s=>[s.toLowerCase(),s])).values()];
+  const features = 'clearly defined, distinctive facial features';
+  const distinctive = /\b(?:(?:noe\s+)?(?:som\s+)?(?:gjør|gjer|fremhever?|framhever?|fremhev|framhev|vektlegg(?:er)?)\s+)?(?:tydelige?\s+)?(?:(?:karakter|figur|person)(?:en|ene)?s?\s+)?(?:særtrekk(?:ene)?|ansiktstrekk(?:ene)?)(?:\s+tydelige?)?\b/gi;
+  const withoutSuffix = s => s
+    .replace(/[-‐‑‒–—−]\s*stil(?:en)?\b/gi,'')
+    .replace(/\b(fantasy|tegneserie|tusj|akvarell|manga|anime|comic|tegnefilm)stil(?:en)?\b/gi,'$1');
+
+  // Midjourney tolker også én frittstående bindestrek foran et ord som et
+  // parameter. Behold bindestreker inne i ord som «three-quarter» og «cel-shaded».
+  function promptText(value) {
+    return withoutSuffix(clean(value).normalize('NFC')).replace(distinctive,features)
+      .replace(/(^|[\s,;])[-‐‑‒–—−]+\s*/g,'$1')
+      .replace(/,\s*(?:,\s*)+/g,', ').replace(/^[,. ]+|[,. ]+$/g,'').trim();
+  }
+
+  // Les eldre, ferdig formaterte linjer uten å tolke parameterne på nytt.
+  function savedLine(line) {
+    const at=line.indexOf(' --ar ');
+    if(at<0)return line;
+    const body=line.slice(0,at);
+    return promptText(body)+(body.endsWith('.')?'.':'')+line.slice(at);
+  }
 
   // Små, konkrete tillegg som ikke dekkes av en egen skyveknapp.
   const terms = [
@@ -241,6 +262,7 @@ const StyleEngine = (() => {
     [/filmkorn|film grain/,'grain',2]
   ];
   const freeTerms = [
+    [/d&d|dungeons (?:and|&) dragons/,'fantasy'],
     [/svart[ -]?(?:og )?hvit\w*|sort[ -]?(?:og )?hvit\w*|black[ -]and[ -]white|monokrom\w*|monochrome/,'black and white'],
     [/mork fantasy|dark fantasy/,'dark fantasy'], [/fantasi|fantasy/,'fantasy'],
     [/kritt|chalk/,'chalk'], [/glodende monstre/,'glowing patterns'],
@@ -254,8 +276,17 @@ const StyleEngine = (() => {
   ];
   // Vanlige småord fjernes bare ytterst, slik at f.eks. «mother of pearl»
   // kan beholdes som en sammenhengende frase.
-  const filler = /^(?:jeg|vil|ha|onsker|gjerne|meg|en|et|med|og|i|pa|av|til|som|stil|uttrykk|the|an|a|and|with|in|of|style|-)$/;
+  const filler = /^(?:jeg|vil|ha|onsker|gjerne|meg|en|et|med|og|i|pa|av|til|som|stil|uttrykk|the|an|a|and|with|in|of|style|[-‐‑‒–—−])$/;
   const bound = re=>new RegExp('\\b(?:'+re.source+')\\b');
+  // Godta kjente frie engelske fagord. Andre rester krever et eksplisitt valg.
+  const artWords=new Set([
+    ...Object.values(scales).flatMap(x=>x.words),...media.map(x=>x[1]),...terms.map(x=>x[1]),
+    'and of the in with a on mother pearl ultramarine burnt raw sienna umber ochre cobalt viridian crimson',
+    'red orange yellow green blue indigo violet purple pink white ivory black grey gray pale deep sepia',
+    'copper silver gold bronze charcoal graphite silverpoint scumbling sfumato copperpoint etching engraving',
+    'ink line linework lines drawing brushwork fine clean crisp textured paper grain pen wash washes print'
+  ].join(' ').toLowerCase().split(/[^a-z]+/).filter(Boolean));
+  const knownEnglish=s=>/^[a-z]+(?:[ -][a-z]+)*$/i.test(s)&&s.toLowerCase().split(/[ -]/).every(t=>artWords.has(t));
 
   function axisOptions(ids=Object.keys(scales)) {
     return ids.map(id=>{
@@ -265,13 +296,13 @@ const StyleEngine = (() => {
   }
 
   function fromIdea(goal='') {
-    const parts = String(goal??'').normalize('NFC').split(/[,;\n.!?]+(?=\s|$)|[,;\n]|\s+(?=(?:uten|ikke|unngå|avoid|without|no|not)(?:\s|$))/i).map(clean).filter(Boolean);
-    const form = {free:true, medium:'', axes:[], keywords:[], unmatched:[]};
+    const parts = withoutSuffix(String(goal??'').normalize('NFC')).split(/[,;\n.!?]+(?=\s|$)|[,;\n]|\s+(?=(?:uten|ikke|unngå|avoid|without|no|not)(?:\s|$))/i).map(clean).filter(Boolean);
+    const form = {free:true, ideaVersion:2, medium:'', axes:[], keywords:[], unmatched:[]};
     if (!parts.length) return form;
     const axes = new Map();
     let family = 'graphic';
     for (const part of parts) {
-      let rest = part, key = normalize(part.replace(/æ/gi,'e'));
+      let rest = part;
       // Erstatt bare treffet. Behold både skrivemåte og rekkefølge på frie uttrykk.
       function take(re) {
         const match = key.match(re);
@@ -282,10 +313,12 @@ const StyleEngine = (() => {
         return true;
       }
       // Negasjoner skal ikke tolkes som ønsker om det motsatte.
-      if (/^(uten|ikke|unnga|avoid|without|no|not)\b/.test(key)) {
+      if (/^(uten|ikke|unnga|avoid|without|no|not)\b/.test(normalize(part))) {
         form.unmatched.push(part);
         continue;
       }
+      rest=rest.replace(distinctive,()=>{form.keywords.push(features);return ' '});
+      let key=normalize(rest.replace(/æ/gi,'e'));
       for (const [pattern,id,value,en,no] of hints) {
         if (axes.has(id) || !take(bound(pattern))) continue;
         const {label,left,right,words} = scales[id];
@@ -296,22 +329,19 @@ const StyleEngine = (() => {
       // Ord for en teknikk kan inngå i et lengre medienavn (f.eks. tegneserie).
       if (take(/karikatur\w*/)) form.keywords.push('caricature');
       for (const [pattern,english,,group] of media) {
-        if (!take(new RegExp('(?:'+pattern.source+')\\w*(?: book illustration| illustration)?'))) continue;
+        if (!take(new RegExp('(?:'+pattern.source+')\\w*(?: book(?: illustration)?| illustration)?'))) continue;
         if (!form.medium) {form.medium = english; family = group}
         else if (form.medium !== english) form.keywords.push(english);
       }
       for (const [pattern,english] of freeTerms) {
         if (take(bound(pattern))) form.keywords.push(english);
       }
-      const words = rest.trim().split(/\s+/);
+      const words = rest.replace(/(^|\s)[-‐‑‒–—−]+|[-‐‑‒–—−]+(?=\s|$)/g,' ').trim().split(/\s+/);
       let start=0,end=words.length;
       while(start<end && filler.test(normalize(words[start]))) start++;
       while(end>start && filler.test(normalize(words[end-1]))) end--;
       const extra = words.slice(start,end).join(' ');
-      if(extra) {
-        form.unmatched.push(extra);
-        form.keywords.push(extra);
-      }
+      if(extra) (knownEnglish(extra)?form.keywords:form.unmatched).push(extra);
     }
     for(const axis of axisOptions(profiles[family]))if(!axes.has(axis.id))axes.set(axis.id,axis);
     form.axes = [...axes.values()];
@@ -351,5 +381,5 @@ const StyleEngine = (() => {
     ];
     return {description,required,optional,rules};
   }
-  return {suggest,fromIdea,axisOptions,compile};
+  return {suggest,fromIdea,axisOptions,compile,promptText,savedLine};
 })();

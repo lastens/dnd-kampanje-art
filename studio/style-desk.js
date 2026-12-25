@@ -165,12 +165,22 @@ const StyleDesk=(()=>{
     mini('Fjern regel',()=>{a.rules.splice(i,1);p.rule=-1;W.show()}),!r.text)).join('')+
     button('Legg til regel',()=>{a.rules.push({name:'Egen regel',text:''});W.show();$('.desk-rules details').open=true}))
  }
+ function unresolved(p){
+  const terms=p.form.unmatched||[];
+  if(p.fromChat||!terms.length)return '';
+  return '<div class="stack tight">'+note('Disse uttrykkene er utelatt fra prompten. Oversett dem i feltet over, eller velg uttrykk som allerede er på engelsk.')+
+   terms.map(t=>line('<span>'+esc(t)+'</span>',mini('Bruk som engelsk',()=>{
+    const term=StyleEngine.promptText(t);
+    if(term&&!p.art.required.includes(term))p.art.required.push(term);
+    p.form.unmatched=p.form.unmatched.filter(x=>x!==t);W.show()
+   }))).join('')+'</div>'
+ }
  function recipe(p){
   const a=p.art,pics=W.inspiration();
   return lead('Lag din egen stiloppskrift','Stilordene følger alle motivene. La navn, klær og handling vente til prøvetegningen.')+
    '<div class="desk-grid"><section class="panel stack">'+
     W.area('Faste stilord på engelsk · ett per linje','required',a.required.join('\n'),Math.min(9,Math.max(4,a.required.length+1)),'Skriv et uttrykk og trykk Enter for å legge til flere.')+
-    (p.form.unmatched?.length&&!p.fromChat?note('Sjekk disse uttrykkene. De ble ikke oversatt automatisk. '+p.form.unmatched.join(' · ')):'')+
+    unresolved(p)+
     '<div class="desk-rules">'+rules(p)+'</div>'+
     '<div class="desk-preview"><span class="kicker">Felles stiltekst</span><pre id="stylepreview">'+esc(W.tags(W.tpl()))+'</pre></div>'+
     button('Prøv på fire motiver',()=>go(2),'primary')+

@@ -144,4 +144,40 @@ W.change('preset','custom',false,true);F.go(2);
 W.change('cs.0','An arch over a stream',false,true);
 assert.match(W.prompts()[0],/^An arch over a stream\. Embossed copper --ar/);
 assert.ok(W.prompts().slice(1).every(x=>!x));
+// En gammel økt med rester fra en sammensatt stilidé må kunne fortsette
+// med samme portretter, også etter at et utkast er blitt tatt i bruk.
+F.newStyle();
+const trait='Noe som gjør karakterenes særtrekk tydelige';
+W.change('goal','Tegneserie i fantasy-stil. '+trait,false,true);
+await F.propose();F.go(2);four();
+const desired=tags();
+assert.match(desired,/distinctive facial features/);
+const cards=copy(W.current().cards);
+const suffix=' --ar 1:1 --v 9 --sd --stylize 100';
+for(const line of W.prompts()){
+ assert.ok(line.endsWith(suffix));
+ assert.doesNotMatch(line.split(' --ar ')[0],/(^|\s)-|særtrekk|karakterenes/);
+ assert.match(line,/Chest-up portrait, three-quarter view/);
+}
+const legacy=W.current();
+delete legacy.form.ideaVersion;
+legacy.form.unmatched=['-stil',trait];
+legacy.form.keywords=['fantasy',...legacy.form.unmatched];
+legacy.art.required=['Comic book illustration',...legacy.form.keywords,'extra crosshatching'];
+const oldRound=W.snapshot('Tidligere forsøk',false);
+oldRound.lines[0]='A high elf. Comic book illustration, fantasy, -stil, '+trait+suffix;
+W.activate();reload();
+assert.deepEqual(copy(W.current().cards),cards);
+assert.equal(tags(),desired+', extra crosshatching');
+assert.equal(W.tags(W.live()),tags());
+assert.ok(W.prompts().every(line=>line.includes(desired)));
+assert.ok(W.current().rounds.at(-1).lines[0].includes('-stil'));
+assert.doesNotMatch(W.historyUI(),/<pre>[^<]*(?:-stil|særtrekk)/);
+F.go(0);await F.propose();assert.equal(tags(),desired+', extra crosshatching');
+W.change('required','cel-shaded\n-stil\n-ink',false,true);
+assert.equal(tags(),'cel-shaded, ink');
+F.newStyle();W.change('goal','Tusj, dette forstår vi foreløpig ikke',false,true);
+await F.propose();
+assert.match(F.pageHTML(),/Bruk som engelsk/);
+assert.equal(tags(),'Pen and ink drawing');
 console.log('Stilbygger OK · tom start, idé, stilord, fire motiver, favoritt, referanse og migrering');

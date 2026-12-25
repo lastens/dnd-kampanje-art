@@ -16,7 +16,11 @@ Skriv hva du ønsker at alle bildene skal ha til felles. Trykk **Lag stilforslag
 
 Les **Felles stiltekst**. Dette er uttrykket som går igjen i promptene. Rediger de engelske stilordene direkte eller åpne **Finjuster med skyveknapper**. Dra i en skyveknapp for å bruke egenskapen. Fjern avkrysningen for å ta den ut. Under **Valgfrie ord og regler** kan du legge til egne regler for utsnitt eller gjenbruk.
 
-Tekstforslaget bygger på lokale ordregler. Sjekk merkede uttrykk og oversett dem ved behov. Bildeanalysen måler farger. For vurdering av strek, skyggeformer og materialer bruker du bildearket i chatten. Lim inn JSON-delen av svaret via **Lim inn stilforslag fra chatten** mens samme bilder vises.
+Tekstforslaget bygger på lokale ordregler. Uttrykk som verktøyet ikke kjenner igjen, vises under stilordene og holdes utenfor prompten. Velg **Bruk som engelsk** for uttrykk som allerede er på engelsk. Ellers kan du skrive en oversettelse i feltet over eller be om hjelp i chatten.
+
+Hvis en tidligere jobb feilet med «Unrecognized parameter(s)» ved `-stil`, last inn verkstedet på nytt i samme nettleser. Kopier prompten på nytt fra **Prøvetegning**. Du kan beholde motivene. En ny innsending av den gamle teksten i Midjourney vil gjenta feilen.
+
+Bildeanalysen måler farger. For vurdering av strek, skyggeformer og materialer bruker du bildearket i chatten. Lim inn JSON-delen av svaret via **Lim inn stilforslag fra chatten** mens samme bilder vises.
 
 Et inspirasjonsbilde brukes først som direkte stilreferanse når du velger det under **Bruk bilder som stilreferanse**. Du må da også velge bildet i [Styles hos Midjourney](https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference).
 
