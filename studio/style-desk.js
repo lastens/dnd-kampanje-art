@@ -75,7 +75,7 @@ const StyleDesk=(()=>{
  function assets(){
   const seen=new Set(W.inspiration().map(x=>x.key));
   const choices=[...(D.local.examples||[]).map((a,i)=>({name:a.name,key:'example:'+i})),
-   ...W.styles().flatMap(q=>q.pics.filter(x=>x.star||x.role==='inspiration')),
+   ...W.styles().flatMap(q=>q.pics.filter(x=>!x.holdout&&(x.star||x.role==='inspiration'))),
    ...S.refs.map((id,i)=>({key:'anchor:'+id,name:refNames[i]}))].filter(x=>{
     if(seen.has(x.key)||!W.urlFor(x.key))return false;
     seen.add(x.key);return true
@@ -201,7 +201,7 @@ const StyleDesk=(()=>{
     button('Legg til regel',()=>{a.rules.push({name:'Egen regel',text:''});W.show();$('.desk-rules details').open=true}))
  }
  function unresolved(p){
-  const terms=p.form.unmatched||[];
+  const terms=(p.form.unmatched||[]).filter(t=>!/^bakgrunn i raser$/i.test(t)||! /d\s*&\s*d[- ‐‑–]+ras/i.test(p.goal));
   if(p.fromChat||!terms.length)return '';
   return '<div class="stack tight">'+note('Disse uttrykkene er utelatt fra prompten. Oversett dem i feltet over, eller velg uttrykk som allerede er på engelsk.')+
    terms.map(t=>line('<span>'+esc(t)+'</span>',mini('Bruk som engelsk',()=>{
@@ -213,7 +213,7 @@ const StyleDesk=(()=>{
  function recipe(p){
   const a=p.art,pics=W.inspiration();
   if(StyleAnalysis.current(p.proposal))return StyleAnalysis.preview(p.proposal);
-  return lead('Lag din egen stiloppskrift','Stilordene følger alle motivene. La navn, klær og handling vente til prøvetegningen.')+
+  return (pics.length?'<a class="btn" href="#sjekk">Sammenlign i stilvelgeren</a>':'')+lead('Lag din egen stiloppskrift','Stilordene følger alle motivene. La navn, klær og handling vente til prøvetegningen.')+
    StyleAnalysis.summary(p)+
    '<div class="desk-grid"><section class="panel stack">'+
     W.area(p.wide?'Stilord før fargevalg · ett per linje':'Faste stilord på engelsk · ett per linje','required',a.required.join('\n'),Math.min(9,Math.max(4,a.required.length+1)),'Skriv et uttrykk og trykk Enter for å legge til flere.')+
@@ -279,7 +279,7 @@ const StyleDesk=(()=>{
    '<div class="between desk-actions">'+button('Lagre runde',()=>{W.snapshot();W.show()})+button('Til utvalget',()=>go(3),'primary')+'</div>'+W.historyUI()
  }
  function results(p){
-  return lead('Velg bildene som hører sammen','Samle de beste resultatene på tvers av motiver. Du kan bruke stiloppskriften direkte eller bygge et moodboard av favorittene.')+
+  return (W.inspiration().length?'<a class="btn" href="#sjekk">Se utsnitt i stilvelgeren</a>':'')+lead('Velg bildene som hører sammen','Samle de beste resultatene på tvers av motiver. Du kan bruke stiloppskriften direkte eller bygge et moodboard av favorittene.')+
     W.board()
  }
  function go(i){
@@ -314,5 +314,5 @@ const StyleDesk=(()=>{
   const el=e.target;
   if(el.dataset?.enable!==undefined)toggleAxis(+el.dataset.enable,el.checked)
  });
- return {pageHTML,open,startTrial,newStyle,go,propose,toggleAxis,addInspirations,removeInspo}
+ return {resetMode:()=>{mode='free'},pageHTML,open,startTrial,newStyle,go,propose,toggleAxis,addInspirations,removeInspo}
 })();

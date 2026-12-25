@@ -166,9 +166,18 @@ const Workshop=(()=>{
  }
  function useStyle(s){p=s;filter='all';roundFilter=compareId='';expanded=false;show(p.stage,true)}
  const go=i=>show(i,true);
+ // Åpne et eget utkast uten å endre forrige stil eller aktiv oppskrift.
+ function project(key,make){
+  let q=state.styles.find(s=>s.projectKey===key);
+  if(!q){
+   q=Object.assign(fresh(),make(),{projectKey:key});
+   state.styles.push(q)
+  }
+  state.openEdition=1;p=q;filter='all';roundFilter=compareId='';expanded=false;persist();return p
+ }
  function addStyle(copy=false){
   if(copy){
-   const q=clone(p);q.id=uid();q.name+=' · Kopi';q.stage=1;state.styles.push(q);useStyle(q)
+   const q=clone(p);q.id=uid();delete q.projectKey;q.name+=' · Kopi';q.stage=1;state.styles.push(q);useStyle(q)
   }else{const q=fresh();state.styles.push(q);useStyle(q)}
  }
  // Originalordene forblir urørt når paletten slås av og på.
@@ -242,13 +251,13 @@ const Workshop=(()=>{
  }
  const sourceLabel=s=>(srefOf(s)?(s.mode==='refs'?'Stilbilder og stilkode ':'Stilkode ')+srefOf(s):modes[s.mode]||'Stilblanding');
  function activeName(){const s=live();return s?'V9 · '+esc(s.name)+' · '+esc(sourceLabel(s)):''}
- function brief(s,edit=false,builder=false){
+ function brief(s,edit=false,builder=false,channel=pref.channel){
   if(s.mode==='blend')return StyleGuide.activeBrief(s,edit);
-  const web=pref.channel!=='discord'||edit||!canDiscord(s);
+  const web=channel!=='discord'||edit||!canDiscord(s);
   let desc=s.mode==='board'?'Koden '+esc(s.board)+' følger hver prompt. Fjern gamle stilbilder og andre profiler i Midjourney.':
    s.mode==='refs'?(web?'Velg de låste bildene i <b>Styles → Uploads</b> med lik vekt.':'Stilbildene følger med i Discord-linjen.'):'Bruk kun teksten. Fjern tidligere stilbilder og personlige profiler.';
   if(web&&!edit)desc+=' La Attachments stå tomt.';
-  if(!canDiscord(s)&&!edit)desc='Velg '+(s.locked.length===1?'bildet':'bildene med lik vekt')+' i Midjourney under <b>Styles → Uploads</b>. La Attachments stå tomt. Kun teksten kopieres.';
+  if(!canDiscord(s)&&!edit)desc='Velg '+(s.locked.length===1?'bildet':'bildene med lik vekt')+' i Midjourney under <b>Styles → Uploads</b>. La Attachments stå tomt. Bildene legges til separat.';
   if(srefOf(s))desc+=' Stilkode <b>'+esc(srefOf(s))+'</b> følger prompten. Ikke legg til samme kode i Styles.';
   const thumbs=s.locked.map((k,i)=>{
    const url=urlFor(k),title=titleFor(k);
@@ -283,7 +292,7 @@ const Workshop=(()=>{
  const anchors=()=>p.showAnchors?S.refs.map((a,i)=>({key:'anchor:'+a,name:refNames[i],role:'inspiration'})):[];
  const uniqueImages=xs=>[...new Map(xs.map(x=>[x.key,x])).values()];
  const inspiration=()=>uniqueImages([...anchors(),...p.pics.filter(x=>x.role==='inspiration')]);
- const choices=()=>uniqueImages([...inspiration(),...p.pics.filter(x=>x.role==='result'&&(x.star||p.locked.includes(x.key)))]);
+ const choices=()=>uniqueImages([...inspiration(),...p.pics.filter(x=>x.role==='result'&&!x.holdout&&(x.star||p.locked.includes(x.key)))]);
  function removePic(item){
   const k=item.key;
   if(p.showAnchors&&pathFor(k)){
@@ -295,7 +304,7 @@ const Workshop=(()=>{
   if(!p.pics.some(x=>x.key===k))p.locked=p.locked.filter(x=>x!==k);
   if(!p.locked.length&&p.mode==='refs')p.mode='text';
   const retained=q=>q.pics.some(x=>x.key===k)||q.rounds.some(r=>r.template?.locked?.includes(k)||r.data?.vision?.rows?.some(x=>x.key===k))||
-   q.vision?.rows?.some(x=>x.key===k)||q.lab?.runs?.some(r=>r.target===k||r.refs?.includes(k));
+   q.vision?.rows?.some(x=>x.key===k)||q.lab?.target===k||q.lab?.runs?.some(r=>r.target===k||r.refs?.includes(k)||r.groups?.some(g=>g.keys.includes(k)));
   if(k.startsWith('builder:')&&!state.styles.some(retained)&&!live()?.locked?.includes(k))StyleFiles.remove(k);
   show()
  }
@@ -518,7 +527,7 @@ const Workshop=(()=>{
    button('Lim inn fire motiver',()=>{$('dialog').close();importDialog()})+'</div>')
  }
  function board(){
-  const pics=p.pics.filter(x=>x.role==='result'),favs=pics.filter(x=>x.star),shown=pics.filter(x=>(!roundFilter||x.round===roundFilter)&&(filter==='all'||(filter==='favs'?x.star:p.locked.includes(x.key))));
+  const pics=p.pics.filter(x=>x.role==='result'),favs=pics.filter(x=>x.star&&!x.holdout),shown=pics.filter(x=>(!roundFilter||x.round===roundFilter)&&(filter==='all'||(filter==='favs'?x.star:p.locked.includes(x.key))));
   const analysis=shown.length?StyleAnalysis.board(shown):null;
   return '<div class="split"><section class="stack"><div class="between"><h2>Resultatbilder · '+pics.length+'</h2>'+pick('Legg til bilder','result')+'</div>'+sheetTools('result')+
    '<div class="row">'+sel('Vis bilder','filter',{all:'Alle bilder',favs:'Favoritter ('+favs.length+')',refs:'Låste resultater'},filter)+sel('Fra runde','round',{'':'Alle runder',...Object.fromEntries(p.rounds.map(r=>[r.id,'Runde '+r.n+' · '+r.label]))},roundFilter)+'</div>'+
@@ -701,7 +710,7 @@ const Workshop=(()=>{
   if(persist())return true;
   state.live=previous;return false
  }
- return {modesOfTrial,trialFormats,layered,paletteControl,codeControl,validSref,parseSref,exportStyle,drawHint,sheetTools,importPictures,enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
+ return {project,startBlank:()=>{state.openEdition=1;p=fresh();filter='all';roundFilter=compareId='';expanded=false;state.styles.push(p);persist()},modesOfTrial,trialFormats,layered,paletteControl,codeControl,validSref,parseSref,exportStyle,drawHint,sheetTools,importPictures,enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
    ctrl,sel,area,drawUI,modeUI,applySection,importDialog,reviewTools,inspiration,cardTitle,requestIdeas,refresh,toggleLock,batchEntries,
    clearFilters:()=>{filter='all';roundFilter='';compareId=''},pageHTML,live,activeName,brief,assemble,canDiscord,useBlend,newGroup,jobsFor,rowText,
    current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}

@@ -79,11 +79,12 @@ const StyleSheet=(()=>{
   return files
  }
  function choose(img,file,detected,role,target,extra){
-  const dialog=$('dialog'),result=role==='result';
+  const lab=['goal','batch','compare'].includes(role);
+  const dialog=$('dialog'),result=lab||role==='result';
   const record={grid:detected,selected:new Set(),best:[],revision:0,exporting:false};
   const width=img.naturalWidth,height=img.naturalHeight;
   const count=result?0:Workshop.inspiration().length;
-  const intro=result?'Legg valgte tegninger i resultatene.':count?'Valgte ruter analyseres sammen med '+count+' '+(count===1?'bilde du allerede har valgt.':'bilder du allerede har valgt.'):'Valgte tegninger blir grunnlag for stilforslaget.';
+  const intro=lab?(role==='batch'?'Ta med alle fire bilder fra samme kjøring.':role==='goal'?'Velg én tegning som stilmål.':'Velg tegningene du vil sammenligne.'):result?'Legg valgte tegninger i resultatene.':count?'Valgte ruter analyseres sammen med '+count+' '+(count===1?'bilde du allerede har valgt.':'bilder du allerede har valgt.'):'Valgte tegninger blir grunnlag for stilforslaget.';
   const markup='<div class="sheet stack">'+
    '<p>'+intro+' Kontroller rammene før import. Alle ruter er valgt fra start.</p>'+
    '<details class="desk-fold sheet-edit"'+(!detected||detected.mixed?' open':'')+'><summary>Se og juster rammene</summary>'+
@@ -155,6 +156,7 @@ const StyleSheet=(()=>{
    grid.boxes.forEach((b,i)=>crop(img,b,300,cells.children[i].querySelector('canvas')));
    const evidence=find('.sheet-evidence');
    display();best.disabled=true;why.textContent='';evidence.hidden=true;
+   if(lab){best.style.display='none';info.textContent='';return}
    const profiles=[];
    for(const [i,b] of grid.boxes.entries()){
     info.textContent='KI vurderer rute '+(i+1)+' av '+grid.boxes.length+' …';

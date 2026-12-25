@@ -71,7 +71,7 @@ const img=(p)=>D.local.paths?.includes(p)?p:raw+p;
 const textOnly=s=>s.replace(/--[a-zA-Z]+\b/g,'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();
 const note=s=>'<p class="tips small">'+esc(s)+'</p>';
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const names={stil:'Stilbygger',atlas:'Raseatlas',figur:'Karakterer',utstyr:'Arsenal',scene:'Scener',tips:'V9 i praksis'};
+const names={stilvelger:'Stilvelger',stil:'Stilbygger',atlas:'Raseatlas',figur:'Karakterer',utstyr:'Arsenal',scene:'Scener',tips:'V9 i praksis'};
 const angles={front:'Forfra',three:'Trekvart',side:'Profil',back:'Bakfra',face:'Ansikt',detail:'Detalj',sheet:'Feltark'};
 const en={front:'direct front view',three:'three-quarter view',side:'strict side profile',back:'direct rear view',face:'tight facial study',detail:'close study of construction and surface finish',sheet:'reference sheet'};
 let page,tid,current={},ops=[],cache={},db,trial='ash',race='halfling',charId='ashendir',itemId='brombar-heavy-crossbow';
@@ -370,9 +370,10 @@ function rerender(){
 }
 function render(){
  if(page!==location.hash.slice(1)){hd=false;thinking=false}
- ops=[];current={};page=location.hash==='#prove'?'prove':Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'stil';
- $('.nav').innerHTML=Object.entries(names).map(([k,n])=>'<a '+(page===k||(page==='prove'&&k==='stil')?'class="on" aria-current="page"':'')+' href="#'+k+'">'+n+'</a>').join('');
- $('main').innerHTML=({stil:StyleDesk.pageHTML,prove:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();
+ ops=[];current={};page=location.hash==='#sjekk'||(!location.hash&&D.local.selection)?'stilvelger':location.hash==='#prove'?'prove':Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'stil';
+ $('.nav').innerHTML=Object.entries(names).map(([k,n])=>'<a '+(page===k||(page==='prove'&&k==='stil')?'class="on" aria-current="page"':'')+' href="#'+(k==='stilvelger'&&page==='stil'&&D.local.selection&&!Workshop.current().lab?.preset?'sjekk':k)+'">'+n+'</a>').join('');
+ $('main').innerHTML=({stilvelger:StyleLab.pageHTML,stil:StyleDesk.pageHTML,prove:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();
+ if(page==='stilvelger')StyleLab.hydrate();
  const need=page==='figur'?[charId]:page==='scene'?scene.cast.map(x=>x.id):page==='utstyr'?[asset(itemId).owner]:[];
  for(const id of need)if(D.crops[id]&&!D.local.views?.[id]?.front&&!cropStore[ownKey(id,'three')]&&!loading.has(id)){
   loading.add(id);sliceSheet(character(id)).then(()=>{if(page==='figur'||page==='scene'||page==='utstyr')rerender()}).catch(()=>toast('Kunne ikke hente feltark. Sjekk tilkoblingen.'))

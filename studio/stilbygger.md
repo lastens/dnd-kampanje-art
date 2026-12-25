@@ -4,6 +4,21 @@
 
 Arbeidsmåten bygger på [Glibatrees demonstrasjon av ImageRAG](https://youtu.be/cGjHUhZv7-E). Du lager en felles stiltekst, prøver den på forskjellige motiver og samler de beste resultatene. Legacy har sin egen lokale implementasjon. Ingen konto hos ImageRAG er nødvendig.
 
+## Stilvelger
+
+- **Stilmål** er tegningen du vil sammenligne mot. **Stilbilder** er referansene du velger i Midjourney. Å bytte mål endrer ikke hvilke bilder du bruker i prompten.
+- Legg til resultater enkeltvis eller som bildeark. Du kan justere utsnittene før import. Trykk på en miniatyr for å se utsnitt i samme størrelse.
+- Den [lokale bildemodellen](vision/README.md) måler mørke streker, skyggekanter og struktur i opptil ni utsnitt per bilde. Fargeforskjeller vises separat. En liten skjermbilderute kan miste de tynneste strekene. Da kan målingen bli **Uklart**. Én justering vises bare hvis avviket er tydelig.
+- **Behold** legger resultatet i **Favoritter**. ZIP-filen inneholder valgte bilder i formatet de ble lagret i. En rute fra et skjermbilde har oppløsningen fra skjermbildet.
+
+### Sammenlign samme motiv med og uten stilkode
+
+1. Velg mål og oppskrift. Åpne **A/B-prøve**, velg motiv, stilbilder og én numerisk stilkode. Trykk **Klargjør A og B**. Endrer du oppsettet senere, bruk **Ny A/B-prøve**. De tidligere rundene blir liggende i nedtrekkslisten.
+2. Kopier A og B hver for seg. Behold samme stilbilder, frø, format, stilvekt og stylize i begge. I nettversjonen må bildene legges i **Styles → Uploads**. Bare B får koden i teksten. La andre profiler og vedlegg stå av.
+3. Legg inn alle fire resultater fra hver kjøring. Se på strek og skygger, og kontroller om det fortsatt er lett å skille materialene fra hverandre. Bruk **Oppsett** på hver side til å bekrefte hva som ble brukt, eller noter endringene. Ukjente innstillinger, gjentatte bilder og for svake målinger gir ingen vinner.
+4. Treffer minst tre av fire i B på alle tre trekkene og flere enn i A, kan B gå videre. A beholdes ved likt antall gode treff. Svake eller sprikende resultater kan gi **Ingen går videre** eller **Ingen klar vinner**. Tydelige materialer må bekreftes manuelt. Jevnhet måles mellom bildene i hver serie, uavhengig av stilmålet.
+5. Med kartmotivet som utgangspunkt får du kontrollbilder for en hjulreparasjon, en samtale ved ildstedet og et vertshus. Fergemannen er en separat kontroll og holdes utenfor stiltavlens ZIP-fil. Du kan også bruke oppskriften direkte. **Bruk i verkstedet → Aktiver stilen** endrer nye prompter i atlas, karakterer, arsenal og scener i denne nettleseren.
+
 ## 1. [Stilidé](https://youtu.be/cGjHUhZv7-E?t=45)
 
 1. Trykk **Velg bilder** eller **Fra biblioteket** og velg én eller flere tegninger. Start gjerne med to eller tre. Du kan skrive et mål i **Din idé** eller la feltet stå tomt.

@@ -317,6 +317,7 @@ const StyleEngine = (() => {
         form.unmatched.push(part);
         continue;
       }
+      rest=rest.replace(/\b(?:med\s+)?(?:utgangspunkt|bakgrunn)\s+i\s+d\s*&\s*d[- ‐‑–]*ras(?:er|ene)\b/gi,' ');
       rest=rest.replace(distinctive,()=>{form.keywords.push(features);return ' '});
       let key=normalize(rest.replace(/æ/gi,'e'));
       if(take(bound(/(?:bred(?:ere)?|variert|rikere|storre) (?:farge)?palett|flere farger|mer fargevariasjon|(?:broad(?:er)?|wide(?:r)?|varied) (?:colou?r )?palette/)))form.wide=true;

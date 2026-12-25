@@ -1,8 +1,14 @@
 # Legacy-verkstedet · Midjourney V9
 
-[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-045.md)
+[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-046.md)
 
 Åpne HTML-filen i nettleseren. Tekst og oppslag er innebygd. Bilder fra GitHub og eksterne gallerier krever nett. Du kan gjøre alt i verkstedet uten installasjon. Midjourney og Nano Banana Pro kjøres separat.
+
+## Sammenlign med et stilmål
+
+Velg **Stilvelger** og legg inn én tegning som viser uttrykket du vil ha. Du kan også åpne et utkast i **Stilbygger → Oppskrift → Sammenlign i stilvelgeren**. Se like store utsnitt, forskjeller i strek og skygge og en egen vurdering av paletten. **Ny stil** åpner et tomt utkast. Tidligere arbeid ligger under **Mine stiler**.
+
+[A/B-prøven](stilbygger.md#sammenlign-samme-motiv-med-og-uten-stilkode) lagrer hver prøve med motiv, frø, bilder og innstillinger. **Bruk i verkstedet** viser hva du er i ferd med å ta i bruk. Bare en bekreftet aktivering bytter stil i de andre verktøyene.
 
 ## Lag en egen stil
 
@@ -73,6 +79,9 @@ node studio/test-vision.mjs
 node studio/test-consistency.mjs
 node studio/test-grid.mjs studio/Legacy.html
 node studio/test-sheet.mjs studio/Legacy.html
+node studio/test-lab.mjs studio/Legacy.html
+node studio/test-regions.mjs studio/Legacy.html
+node studio/test-verdict.mjs studio/Legacy.html
 node studio/vision/test-model.cjs
 ```
 

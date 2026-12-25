@@ -18,6 +18,7 @@ const StyleFiles=(()=>{
  }
  async function decode(url){
   const image=new Image();
+  if(/^https?:/i.test(url)&&new URL(url).origin!==location.origin)image.crossOrigin='anonymous';
   image.src=url;
   await image.decode();
   if(!image.naturalWidth||!image.naturalHeight)throw Error('Uleselig bilde');
