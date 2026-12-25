@@ -41,6 +41,7 @@ const StyleLab=(()=>{
   }
   const p=P();
   p.lab??={tab:'goal',runs:[]};
+  if(!p.lab.simpleReady){p.lab.simpleReady=true;p.lab.tab='simple';W.persist()}
   if(!p.lab.target)p.lab.target=W.inspiration()[0]?.key||p.pics[0]?.key||'';
   return p
  }
@@ -55,7 +56,7 @@ const StyleLab=(()=>{
   refresh()
  }
  const starred=k=>P().pics.some(x=>x.role==='result'&&x.key===k&&x.star);
- const heart=k=>button(starred(k)?'♥ Valgt':'♡ Behold',()=>addStar(k),starred(k)?'lab-star selected':'lab-star');
+ const heart=k=>(!entry(k)?.holdout&&!baseStyle().locked.includes(k)&&L().tab!=='simple'?small('Vurder for Min stil',()=>propose(k)):'')+button(starred(k)?'♥ Valgt':'♡ Behold',()=>addStar(k),starred(k)?'lab-star selected':'lab-star');
  const references=()=>W.inspiration().map(x=>x.key);
  function setTarget(k){
   if(!url(k))return toast('Bildet er ikke tilgjengelig.');
@@ -250,14 +251,49 @@ const StyleLab=(()=>{
    (items.length>free.length?note('Fergemannen er utelatt fra ZIP-filen som siste kontrollmotiv.'):'')+
    '<p>Favoritter lagres i denne nettleseren. Bare du kan aktivere en ny stil.</p>'
  }
+ function baseStyle(){
+  const l=L(),s=W.tpl();
+  if(l.saved?.length)return l.saved.at(-1);
+  const k=isPreset()?key(d.target):target();
+  return {...s,name:'Min tegnestil',mode:'refs',locked:k?[k]:[],required:[],optional:[],description:'',board:'',sref:'',sw:100,stylize:100}
+ }
+ function commitStyle(s){
+  if(!s.locked.length||s.locked.some(k=>!url(k)))return toast('En referanse mangler. Ingen endring.');
+  const l=L(),old=l.saved||[],previous=W.live();
+  const versions=old.length?old.slice():[baseStyle()];
+  if(previous&&!old.length)l.previous=previous;
+  if(JSON.stringify(versions.at(-1).locked)!==JSON.stringify(s.locked))versions.push(copyOf(s));
+  l.saved=versions;l.pending='';l.tab='simple';
+  if(!W.useBlend(s)){l.saved=old;return}
+  refresh();toast('Aktiv stil oppdatert i hele verkstedet.')
+ }
+ function propose(k){
+  if(!url(k)||entry(k)?.holdout)return;
+  L().pending=k;refresh('simple');document.querySelector('[data-insight]')?.scrollIntoView?.({block:'center'})
+ }
+ function simple(){
+  const l=L(),s=baseStyle(),refs=s.locked,k=l.pending;
+  if(!refs.length)return empty();
+  const active=JSON.stringify(W.live())===JSON.stringify(s);
+  const candidates=[...new Set([...(isPreset()?[key(d.second),key(d.example),key(d.control)]:[]),...P().pics.filter(x=>!x.holdout).map(x=>x.key)])].filter(a=>url(a)&&!refs.includes(a));
+  const m=motifs()[l.scene||0],line=prompt(s,m,'');
+  const pending=k&&url(k)&&!refs.includes(k);
+  return '<section class="lab-hero"><div class="lab-pair solo">'+sample(refs[0])+'</div><div class="stack lab-call"><span class="kicker">'+(active?'Aktiv i verkstedet':'Forslag')+' · Versjon '+(l.saved?.length||1)+'</span><h2>'+esc(name(refs[0]))+'</h2><p>Dette bildet styrer streken. Nye bilder sammenlignes med det før du velger hva som skal bli med.</p>'+
+   (refs.length>1?'<div class="lab-strip">'+refs.slice(1).map(a=>'<figure>'+sample(a)+small('Ta ut',()=>commitStyle({...s,locked:refs.filter(i=>i!==a)}))+'</figure>').join('')+'</div>':'')+
+   '<div class="row">'+picker('Legg til bilde','develop',false)+(active?'':button('Bruk denne stilen',()=>commitStyle(s),'primary'))+'</div>'+
+   fold('Velg fra biblioteket ('+candidates.length+')','<div class="lab-mini">'+candidates.map(a=>'<figure>'+sample(a,'',()=>propose(a))+'<figcaption>'+esc(name(a))+'</figcaption></figure>').join('')+'</div>')+'</div></section>'+
+   (pending?'<section class="panel stack"><div class="between"><h2>Hva tilfører '+esc(name(k))+'?</h2>'+small('Legg til side',()=>{l.pending='';refresh()})+'</div><p data-insight>Analyserer bildet …</p>'+detail(k,refs[0])+'<p>Oppdatering legger hele bildet til som stilreferanse og aktiverer den nye versjonen. Midjourney bruker alle bildene sammen.</p>'+button('Oppdater stil',()=>commitStyle({...s,locked:[...refs,k]}),'primary')+'</section>':'')+
+   '<section class="panel stack"><div class="between"><h2>Prøv stilen</h2>'+button(icon('save')+' Hent stilbilder ('+refs.length+')',()=>StyleFiles.zip(refs.map(a=>({name:name(a),url:url(a)})),'Min-stil'))+'</div><p>Legg kun disse bildene i Styles → Uploads i Midjourney. Kopier deretter prompten. Bildene følger ikke med teksten.</p><div class="lab-switch">'+['Karakter','Handling','Scene','Landskap'].map((label,i)=>button(label,()=>{l.scene=i;refresh()},(l.scene||0)===i?'selected':'')).join('')+'</div><pre>'+esc(line)+'</pre><div class="row">'+button('Kopier prompt',()=>copy(line),'primary')+picker('Vurder resultat','develop',false)+'</div></section>'+
+   fold('Tidligere versjoner',(l.saved||[]).slice(0,-1).map((v,i)=>'<div class="between">'+esc('V'+(i+1)+' · '+v.locked.map(name).join(', '))+button('Gjenopprett',()=>commitStyle(v))+'</div>').join('')+(l.previous?button('Aktiver tidligere verkstedstil',()=>{W.useBlend(l.previous);refresh()}):'')+'<small>Stiler og egne bilder lagres i denne nettleseren.</small>')
+ }
  function pageHTML(){
   const p=init(),l=L();
-  const tabs={goal:'Stilmål',...(isPreset()?{study:d.series}:{}),ab:'A/B-prøve',library:'Favoritter'};
+  const tabs={simple:'Min stil',goal:'Sammenlign',...(isPreset()?{study:d.series}:{}),ab:'A/B-prøve',library:'Favoritter'};
   const tab=Object.hasOwn(tabs,l.tab)?l.tab:'goal';
   return '<div class="desk lab"><div class="between desk-head"><h1>Stilvelger</h1><div class="row">'+
     (d&&!isPreset()?'<a href="#stilvelger">Åpne stilforslaget</a>':'')+small('Rediger stil',()=>editor(p.art.required.length?1:0))+button('Ny stil',()=>{W.startBlank();StyleDesk.resetMode();location.hash='stil'})+'</div></div>'+
     '<div class="desk-nav lab-nav">'+Object.entries(tabs).map(([k,t])=>button(esc(t),()=>refresh(k,true),k===tab?'here':'')).join('')+'</div>'+
-    '<div class="stack lab-content">'+({goal,study,ab,library})[tab]()+'</div></div>'
+    '<div class="stack lab-content">'+({simple,goal,study,ab,library})[tab]()+'</div></div>'
  }
  function read(k){
   const src=url(k);
@@ -342,6 +378,12 @@ const StyleLab=(()=>{
  function hydrate(){
   const id=++seq,valid=()=>seq===id&&page==='stilvelger';
   readPreset(P(),valid);
+  const l=L(),out=$('[data-insight]');
+  if(l.tab==='simple'&&out&&l.pending){
+   measure(l.pending,baseStyle().locked[0]).then(v=>{
+    if(valid())out.textContent=v.same?'Dette ser ut som samme bilde. Behold dagens stil.':v.verdict==='Treff'?'Strek, skygger og detaljnivå passer. Jeg foreslår å ta bildet med.':v.verdict==='Uklart'?'For lite grunnlag. Jeg ville ventet med å legge det til.':v.summary+' Jeg ville beholdt dagens stil.'
+   }).catch(()=>{if(valid())out.textContent='Bildet kunne ikke vurderes.'})
+  }
   for(const el of document.querySelectorAll('[data-rating]')){
    const {rating:k,goal}=el.dataset;
    measure(k,goal).then(v=>{if(valid())el.textContent=lowRes(k)||lowRes(goal)?'Lite utsnitt':resultText(v)})
@@ -387,12 +429,12 @@ const StyleLab=(()=>{
      p.vision={version:StyleVision.version,rows,target:{...proposed.target,wide:true},choices:{},goal:p.goal,wide:true,overrides:{},signature:p.sourceSignature};
      p.name=p.name||'Min stil';p.mode='refs';p.locked=[k]
     }
-    l.target=k;l.tab='goal'
-   }else l.inspect=k;
+    l.target=k;l.tab='simple'
+   }else if(role==='develop'){l.pending=k;l.tab='simple'}else l.inspect=k;
    if(g){g.keys.push(...pics.map(a=>a.key));g.actual='unknown';g.materials='unknown'}
    p.pics.push(...pics);
    if(!W.persist()){for(const key of Object.keys(p))delete p[key];Object.assign(p,old);render();return}
-   added=[];render()
+   added=[];render();if(role==='develop')document.querySelector('[data-insight]')?.scrollIntoView?.({block:'center'})
   }catch{toast('Kunne ikke legge til bildene. Prøv PNG, JPG eller WebP.')}
   finally{uploading=false;await Promise.all(added.map(a=>StyleFiles.remove(a.key)))}
  }

@@ -58,6 +58,7 @@ const active=()=>current().runs.find(x=>x.id===current().active);
 assert.equal(W.live(),null);
 assert.ok(env.page().includes('Stilvelger'));
 if(d){
+ assert.ok(env.page().includes('Legg til bilde'));current().tab='goal';env.render();
  assert.equal(current().target,'example:'+d.target);
  assert.deepEqual(clone(W.tpl().locked),[d.target,d.second].map(x=>'example:'+x));
  assert.ok(!W.tpl().sref);
@@ -91,7 +92,7 @@ if(d){
  assert.ok(!current().target);
  await L.importFiles(files(),'target');
  assert.ok(current().target&&W.tpl().locked[0]===current().target);
- assert.ok(W.tpl().required.length)
+ assert.ok(W.tpl().required.length);current().tab='goal';env.render()
 }
 const original=current().target,first=clone(W.tpl().locked);
 await L.importFiles(files(),'compare');
@@ -180,7 +181,7 @@ assert.equal(W.live(),null);
 env.location.hash='#sjekk';env.render();
 assert.ok(!current().target&&!W.tpl().locked.length);
 await L.importFiles(files(),'target');
-const goal=current().target;
+const goal=current().target;current().tab='goal';env.render();
 env.click('Bruk i verkstedet');
 assert.equal(W.live(),null);
 env.dialog('Aktiver stilen');
@@ -188,3 +189,13 @@ assert.deepEqual(clone(W.live().locked),[goal]);
 env.click('Ny stil');
 assert.deepEqual(clone(W.live().locked),[goal]);
 console.log('OK · Stilvelger, mål og kilder, separate runder, bekreftelser, fire kontroller, favoritter, historikk og fri start');
+
+env.location.hash='#sjekk';env.render();
+await L.importFiles(files(),'target');
+const firstKey=current().target;
+await L.importFiles(files(),'develop');
+env.click('Oppdater stil');
+assert.equal(W.live().locked.length,2);
+assert.equal(W.live().locked[0],firstKey);
+env.click('Gjenopprett');
+assert.deepEqual(clone(W.live().locked),[firstKey]);
