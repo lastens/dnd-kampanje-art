@@ -26,6 +26,16 @@ function pattern(k){
  return V.extract(rgba,144,144)
 }
 const samples=[pattern(1),pattern(2),pattern(3)];
+// En lys papirfarge alene skal ikke gjøre grå skravering til en okerpalett.
+const drawing=new Uint8ClampedArray(96*96*4);
+for(let i=0;i<96*96;i++){
+ const v=i%6<2?28:218;
+ drawing.set([v+8,v+4,v-12,255],i*4)
+}
+const tinted=V.extract(drawing,96,96);
+assert.match(V.describe(tinted).palette[0],/Gråtoner med svakt fargeskjær/);
+assert.match(V.describe(samples[0]).palette[0],/Svart, hvitt/);
+assert.ok(V.gap(tinted,samples[0],'palette')<V.gap(tinted,samples[1],'palette'));
 assert.throws(()=>V.extract(new Uint8ClampedArray(128*128*4),128,128),/variasjon/);
 assert.throws(()=>V.extract([],20,17),/lite/);
 assert.notDeepEqual(samples[0],samples[2]);

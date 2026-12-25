@@ -38,13 +38,15 @@ const StyleVision=(()=>{
  function extract(data,w,h){
   if(Math.min(w,h)<32)throw Error('Bildet er for lite. Velg minst 32 piksler på den korteste siden.');
   const bins=new Map(),hist=colors.map(()=>0);
-  let y=0,y2=0,dark=0,bright=0,sat=0,n=0,local=0,rich=0;
+  let y=0,y2=0,dark=0,bright=0,sat=0,n=0,local=0,rich=0,rg=0,yb=0,chroma2=0;
   const lum=new Float32Array(w*h);
   for(let j=0,i=0;i<data.length;i+=4,j++){
    const r=data[i],g=data[i+1],b=data[i+2],hi=Math.max(r,g,b),d=hi-Math.min(r,g,b);
    const v=lum[j]=.213*r+.715*g+.072*b;
    y+=v;y2+=v*v;n++;dark+=v<46;bright+=v>198;
    sat+=d;
+   const a=r-g,c=(r+g)/2-b;
+   rg+=a;yb+=c;chroma2+=a*a+c*c;
    if(d>=17&&v>16&&v<240)hist[family(r,g,b,hi,d)]+=Math.sqrt(d/76);
    const k=(r>>5)*64+(g>>5)*8+(b>>5);
    if(!bins.has(k))bins.set(k,[0,0,0,0]);
@@ -52,6 +54,10 @@ const StyleVision=(()=>{
   }
   const contrast=Math.sqrt(Math.max(0,y2/n-(y/n)**2));
   if(contrast<2.5&&bins.size<3)throw Error('Bildet har nesten ingen synlig variasjon. Velg en tegning med tydelige former.');
+  // En svak, jevn papirtone gir fargeutslag selv om selve streken er grå.
+  // Se etter spredning langs rød–grønn og gul–blå før vi navngir paletten.
+  const chromaVariance=chroma2/n-(rg/n)**2-(yb/n)**2;
+  if(chromaVariance<36&&sat/n<30)hist.fill(0);
   // Små detaljvariasjoner telles særskilt fra store fargeskiller.
   for(let i=w+1;i<n-w-1;i++){
    if(i%w===0||i%w===w-1)continue;
@@ -102,7 +108,8 @@ const StyleVision=(()=>{
  function colorText(a){
   const sorted=a.hist.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
   const hits=sorted.filter(x=>x.v>=Math.max(.012,sorted[0].v*.17)).slice(0,3);
-  if(a.sat<.055||!hits.length)return ['Svart, hvitt og gråtoner','monochrome grayscale values'];
+  if(a.sat<.055)return ['Svart, hvitt og gråtoner','monochrome grayscale values'];
+  if(!hits.length)return ['Gråtoner med svakt fargeskjær','near-monochrome values with a subtle tint'];
   const names=hits.map(x=>colors[x.i]);
   const [no,en]=a.sat<.26?['Dempet','muted']:a.sat>.6?['Mettet','saturated']:['Avstemt','balanced'];
   const accent=names.length>1&&sorted[0].v>1.9*sorted[1].v;
@@ -133,7 +140,11 @@ const StyleVision=(()=>{
    case 'shade':return distance(a,b,'hard');
    case 'surface':return .82*distance(a,b,'texture')+.18*distance(a,b,'fine');
    case 'light':return .36*distance(a,b,'value')+.38*distance(a,b,'contrast')+.13*(distance(a,b,'dark')+distance(a,b,'bright'));
-   case 'palette':return .45*distance(a,b,'sat')+.55*clamp(a.hist.reduce((s,x,i)=>s+Math.abs(x-b.hist[i]),0));
+   case 'palette':{
+    const base=.45*distance(a,b,'sat')+.55*clamp(a.hist.reduce((s,x,i)=>s+Math.abs(x-b.hist[i]),0));
+    const colored=x=>x.sat>=.055&&x.hist.some(v=>v>=.012);
+    return colored(a)===colored(b)?base:.35+.65*base
+   }
   }
  }
  // Hvert bilde veier likt. Gi tydelige konturer og variert overflate litt ekstra rom

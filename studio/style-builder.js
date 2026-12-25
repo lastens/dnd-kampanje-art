@@ -209,8 +209,8 @@ const Workshop=(()=>{
     '<div class="steps">'+names.map((n,i)=>button('<span>'+num(i+1)+'</span>'+n,()=>go(i),i===p.stage?'chosen':'')).join('')+'</div>'+
     '<div class="between subnav"><div class="row">'+(s?'<span class="small">Aktiv i verkstedet · <b class="gold">'+esc(s.name)+'</b></span>'+smallBtn('Gå tilbake til S1',()=>{state.live=null;show()}):dashed('S1 er i bruk i resten av verkstedet.'))+'</div><div class="row"><a href="#prove">Fast A/B-prøve</a>'+link('https://youtu.be/cGjHUhZv7-E?t='+[45,138,228,570][p.stage],'Vis i videoen ↗')+'</div></div>'
  }
- function pick(label,role,card=-1){
-  return '<label class="pick">'+icon('plus')+esc(label)+'<input type="file" accept="image/png,image/jpeg,image/webp" multiple data-wupload="'+role+'" data-card="'+card+'"></label>'
+ function pick(label,role,card=-1,manual=false){
+  return '<label class="pick">'+icon('plus')+esc(label)+'<input type="file" accept="image/png,image/jpeg,image/webp" '+(manual?'data-sheet="manual"':'multiple')+' data-wupload="'+role+'" data-card="'+card+'"></label>'
  }
  const anchors=()=>p.showAnchors?S.refs.map((a,i)=>({key:'anchor:'+a,name:refNames[i],role:'inspiration'})):[];
  const uniqueImages=xs=>[...new Map(xs.map(x=>[x.key,x])).values()];
@@ -298,7 +298,7 @@ const Workshop=(()=>{
   Object.assign(p,{withClasses:true,vision:null,proposal:null,palette:null,sourceSignature:'',fromChat:false},clone(a.data));
   if(p.vision){
    const results=p.pics.filter(x=>x.role!=='inspiration');
-   p.pics=[...p.vision.rows.map(({key,name})=>({key,name,role:'inspiration'})),...results];
+   p.pics=[...p.vision.rows.map(({key,name,tile})=>({key,name,tile,role:'inspiration'})),...results];
    p.showAnchors=false
   }
   repairDraft(p);pref.channel=a.channel;save();compareId='';go(p.cards.length?2:1)
@@ -428,10 +428,10 @@ const Workshop=(()=>{
  function board(){
   const pics=p.pics.filter(x=>x.role==='result'),favs=pics.filter(x=>x.star),shown=pics.filter(x=>(!roundFilter||x.round===roundFilter)&&(filter==='all'||(filter==='favs'?x.star:p.locked.includes(x.key))));
   const analysis=shown.length?StyleAnalysis.board(shown):null;
-  return '<div class="split"><section class="stack"><div class="between"><h2>Resultatbilder · '+pics.length+'</h2>'+pick('Legg til bilder','result')+'</div>'+
+  return '<div class="split"><section class="stack"><div class="between"><h2>Resultatbilder · '+pics.length+'</h2>'+pick('Legg til bilder','result')+'</div>'+sheetTools('result')+
    '<div class="row">'+sel('Vis bilder','filter',{all:'Alle bilder',favs:'Favoritter ('+favs.length+')',refs:'Låste resultater'},filter)+sel('Fra runde','round',{'':'Alle runder',...Object.fromEntries(p.rounds.map(r=>[r.id,'Runde '+r.n+' · '+r.label]))},roundFilter)+'</div>'+
    (shown.length?analysis.intro+'<div class="gallery results">'+shown.map((x,i)=>pic(x,false,analysis.score(x,i))).join('')+'</div>':
-    '<div class="panel stack empty"><h3>'+(pics.length?'Ingen bilder i dette utvalget':'Her samler du resultatene')+'</h3><p>Legg inn enkeltbilder fra Midjourney. Trykk på hjertet for å ta med et bilde i tavlen. Lås et bilde hvis du vil bruke det som stilreferanse i neste runde.</p>'+button('Se de fire promptene',()=>go(2))+'</div>')+
+    '<div class="panel stack empty"><h3>'+(pics.length?'Ingen bilder i dette utvalget':'Her samler du resultatene')+'</h3><p>Legg inn enkeltbilder eller et bildeark fra Midjourney. Trykk på hjertet for å ta med et bilde i tavlen. Lås et bilde hvis du vil bruke det som stilreferanse i neste runde.</p>'+button('Se de fire promptene',()=>go(2))+'</div>')+
    (shown.length?reviewTools(shown,'result'):'')+
    area('Vurdering og neste justering','memo',p.memo,3)+
    '<div class="row">'+button('Juster stilord',()=>go(1))+button('Gjenta motivene',()=>go(2))+'</div></section>'+
@@ -519,24 +519,72 @@ const Workshop=(()=>{
   const el=e.target;
   if(el.dataset.wf){change(el.dataset.wf,el.value,el.checked,true);return}
   if(!el.dataset.wupload||!el.files?.length)return;
-  if(busy)return toast('Vent til forrige opplasting er ferdig.');
-  busy=true;const q=p,role=el.dataset.wupload,i=+el.dataset.card,total=el.files.length,
-   r=role==='result'?((p.stage===3&&p.rounds.find(x=>x.id===roundFilter))||snapshot('Prøverunde',false)):null;
-  try{
-   const added=await StyleFiles.add(el.files);
-   added.forEach((a,j)=>q.pics.push({...a,name:r?'R'+r.n+' · '+(i>=0?cardTitle(r.data,r.data.cards[i])+' · ':'')+a.name:a.name,role,round:r?.id,card:i,star:false}));
-   if(!added.length)return;const ok=persist();
-   if(p===q&&page==='stil'){if(role==='result'){if(p.stage!==3)roundFilter='';filter='all'}render()}
-   if(ok&&added.length===total)toast(added.length+(added.length===1?' bilde lagt til':' bilder lagt til')+(r?' · Runde '+r.n:'')+(db?'':' · bare i denne økten'))
-  }finally{busy=false;el.value=''}
+  const files=Array.from(el.files);el.value='';
+  await importPictures(files,el.dataset.wupload,+el.dataset.card,el.dataset.sheet==='manual')
  });
+ // Bare bildefiler som brukeren selv limer inn i et synlig bildefelt.
+ document.addEventListener('paste',e=>{
+  if(page!=='stil'||$('dialog').open||e.target.closest?.('input,textarea,[contenteditable]'))return;
+  const role=p.stage===0?'inspiration':p.stage===3?'result':null;
+  if(!role||!$('[data-wupload="'+role+'"]'))return;
+  const files=Array.from(e.clipboardData?.files||[]).filter(f=>/^image\/(png|jpeg|webp)$/.test(f.type));
+  if(files.length){e.preventDefault();importPictures(files,role)}
+ });
+ async function importPictures(files,role,i=-1,manual=false){
+  if(busy)return toast('Vent til forrige opplasting er ferdig.');
+  busy=true;
+  const q=p,stage=p.stage,isResult=role==='result',filterId=roundFilter;
+  const prior=isResult&&stage===3&&q.rounds.find(x=>x.id===filterId);
+  const target=isResult?(prior?.data?.vision||q.vision)?.target:null;
+  const active=()=>p===q&&page==='stil'&&p.stage===stage&&(!isResult||roundFilter===filterId);
+  try{
+   const selected=await StyleSheet.prepare(files,role,target,manual);
+   if(!selected||!active())return;
+   const added=await StyleFiles.add(selected.files);
+   if(!added.length)return;
+   if(!active()||(selected.split&&added.length!==selected.files.length)){
+    await Promise.all(added.map(x=>StyleFiles.remove(x.key)));
+    return toast('Importen ble avbrutt. Ingen nye bilder ble lagt til.')
+   }
+   const r=isResult?(prior||snapshot('Prøverunde',false)):null;
+   const items=added.map((a,j)=>({...a,name:r?'R'+r.n+' · '+(i>=0&&r.data.cards[i]?cardTitle(r.data,r.data.cards[i])+' · ':'')+a.name:a.name,
+    role,round:r?.id,card:i,star:false,...(selected.tiles[j]?{tile:selected.tiles[j]}:{})}));
+   q.pics.push(...items);
+   if(!persist()){
+    q.pics.splice(-items.length);await Promise.all(items.map(x=>StyleFiles.remove(x.key)));
+    return
+   }
+   if(isResult){if(stage!==3)roundFilter='';filter='all'}
+   if(selected.split&&isResult&&stage===3)roundFilter=r.id;
+   render();
+   if(selected.split&&!isResult&&stage===0&&$('.desk-start')){
+    await StyleAnalysis.analyze()
+   }else if(selected.split&&isResult&&target&&stage===3){
+    await StyleAnalysis.compareSet(q.pics.filter(x=>x.role==='result'&&x.round===r.id))
+   }else if(added.length===selected.files.length)toast(added.length+(added.length===1?' bilde lagt til':' bilder lagt til')+(r?' · Runde '+r.n:'')+(db?'':' · bare i denne økten'))
+  }catch{toast('Kunne ikke hente bildene. Prøv JPG, PNG eller WebP.')}
+  finally{busy=false}
+ }
+ async function exampleSheet(role){
+  const owner=p,stage=p.stage;
+  try{
+   const response=await fetch(D.local.sheetFile,{mode:'same-origin'});
+   if(!response.ok)throw Error();
+   const file=new File([await response.blob()],'Portrettark.webp',{type:'image/webp'});
+   if(page==='stil'&&p===owner&&p.stage===stage)return importPictures([file],role)
+  }catch{toast('Kunne ikke hente portrettarket. Velg en lokal fil.')}
+ }
+ function sheetTools(role){
+  return '<div class="row sheet-tools">'+(D.local.sheetFile?button('Åpne portrettarket',()=>exampleSheet(role),'bare'):'')+
+   pick('Del bildeark',role,-1,true)+'</div>'
+ }
  function useBlend(s){
   const previous=state.live;
   state.live=s?clone(s):null;
   if(persist())return true;
   state.live=previous;return false
  }
- return {enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
+ return {sheetTools,importPictures,enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
    ctrl,sel,area,drawUI,modeUI,applySection,importDialog,reviewTools,inspiration,cardTitle,requestIdeas,refresh,toggleLock,batchEntries,
    clearFilters:()=>{filter='all';roundFilter='';compareId=''},pageHTML,live,activeName,brief,assemble,canDiscord,useBlend,newGroup,jobsFor,rowText,
    current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}

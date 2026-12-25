@@ -61,8 +61,8 @@ const StyleDesk=(()=>{
  }
  function addInspirations(chosen){
   const existing=new Set(W.inspiration().map(x=>x.key));
-  for(const {key,name} of chosen)if(!existing.has(key)){
-   current().pics.push({key,name,role:'inspiration'});existing.add(key)
+  for(const {key,name,tile} of chosen)if(!existing.has(key)){
+   current().pics.push({key,name,tile,role:'inspiration'});existing.add(key)
   }
   W.show()
  }
@@ -73,7 +73,7 @@ const StyleDesk=(()=>{
  function stripImages(xs,removable=false){
   return '<div class="desk-film">'+xs.map(x=>'<figure>'+
    (W.urlFor(x.key)?button('<img src="'+esc(W.urlFor(x.key))+'" alt="'+esc(x.name)+'">'+icon('expand'),()=>view(W.urlFor(x.key),x.name),'desk-photo'):hint('Filen mangler'))+
-   (removable?mini('Fjern',()=>removeInspo(x)):'')+'</figure>').join('')+'</div>'
+   (x.tile?'<small class="source-tile">Rute '+Number(x.tile)+'</small>':'')+(removable?mini('Fjern',()=>removeInspo(x)):'')+'</figure>').join('')+'</div>'
  }
  function help(pics){
   if(pics.length)return W.reviewTools(pics,'inspo');
@@ -116,18 +116,18 @@ const StyleDesk=(()=>{
  }
  function idea(p){
   const pics=W.inspiration();
-  return lead('Hvordan skal stilen se ut?','Beskriv uttrykket med egne ord. Du kan også starte med bilder eller skrive stilordene selv.')+
+  return lead('Hvilke bilder vil du kombinere?','Velg tegninger eller lim inn et bildeark. KI analyserer strek, skygger, tekstur, lys og farger direkte på enheten.')+
    '<section class="panel stack desk-start">'+
-    W.area('Din idé','goal',p.goal,4,'Hva vil du at bildene skal ha til felles?')+
-    '<div class="desk-drop">'+
-     '<div><h3>Inspirasjonsbilder</h3>'+hint('Valgfritt · Ett eller flere bilder')+'</div><div class="row">'+
+    '<div class="desk-drop"><div><h3>Inspirasjonsbilder</h3>'+hint('Enkeltbilder eller rutenett fra Midjourney')+'</div><div class="row">'+
      W.pick('Velg bilder','inspiration')+button('Fra biblioteket',assets)+'</div></div>'+
-     (pics.length?stripImages(pics,true)+hint('KI vurderer strek, skygger og tekstur i nettleseren. Du får se forslaget før du bruker det. Bildene blir på enheten.'):'')+
+     W.sheetTools('inspiration')+
+     (pics.length?stripImages(pics,true):'')+
+     W.area('Din idé','goal',p.goal,3,'Valgfritt. For eksempel fantasytegneserie med tydelige ansiktstrekk.')+
     '<div class="between desk-actions">'+mini('Skriv stilord selv',()=>{delete p.proposal;W.go(1)})+
     (pics.length?'<div class="v-launch">'+StyleAnalysis.launch()+'</div>':button('Lag stilforslag',propose,'primary desk-build'))+'</div></section>'+
-    (pics.length?'<div class="between desk-link">'+mini('Bruk bare idé og fargemåling',propose)+'</div>':'')+
     (defined(p)?'<div class="desk-link">'+mini('Åpne gjeldende oppskrift',()=>{delete p.proposal;W.go(1)})+'</div>':'')+
-    '<div class="desk-tools">'+help(pics)+W.ctrl('Stilnavn · valgfritt','name',p.name,'placeholder="Gi stilen et navn" maxlength="65"')+'</div>'
+    '<div class="desk-tools">'+W.ctrl('Stilnavn · valgfritt','name',p.name,'placeholder="Gi stilen et navn" maxlength="65"')+
+     fold('Andre måter å lage stil på',(pics.length?mini('Bruk bare idé og fargemåling',propose):'')+help(pics))+'</div>'
  }
  function toggleAxis(i,enabled,value){
   const p=current(),axis=p.form.axes[i];

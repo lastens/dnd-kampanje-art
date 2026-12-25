@@ -344,6 +344,52 @@ dialog{color:var(--ink);width:min(1080px,96vw);max-height:94vh;padding:18px;bord
 }
 .v-why{color:#e6dccd;border-left:2px solid #b88b51;padding:4px 18px;max-width:88ch}
 
+.sheet{margin-top:14px}
+.sheet-tools{gap:20px}
+.desk .sheet-tools .pick,.builder .sheet-tools .pick{font-size:.92rem;background:transparent;border:none;padding:0;min-height:37px;color:var(--gold)}
+.sheet-tools .pick svg{display:none}
+.sheet-tools .pick:hover,.sheet-tools .bare:hover{text-decoration:underline}
+.sheet-tools .pick:before{content:"";width:14px;height:14px;background:linear-gradient(90deg,transparent 43%,var(--gold) 43% 57%,transparent 57%),linear-gradient(transparent 43%,var(--gold) 43% 57%,transparent 57%);border:1px solid var(--gold);border-radius:3px}
+.desk .desk-start textarea{min-height:94px}
+.desk-start .desk-drop+.sheet-tools{margin-top:-12px}
+.desk-start .desk-drop label.pick{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.sheet-cells{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:9px}
+.sheet-cells button{position:relative;display:block;background:#121619;padding:0;overflow:hidden;border:2px solid #40484f;border-radius:9px}
+.sheet-cells button[aria-pressed=true]{border-color:var(--gold)}
+.sheet-cells button:focus-visible{outline-offset:1px}
+.sheet-cells canvas{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;max-height:220px}
+.sheet-cells button[aria-pressed=false] canvas{opacity:.58}
+.sheet-cells span{position:absolute;top:5px;left:5px;padding:3px 6px;font-size:.875rem;line-height:1.15;border-radius:5px;background:#161b20ee;color:#fff}
+.sheet-cells button[aria-pressed=true] span{color:var(--deep);background:var(--gold)}
+.sheet-cells button[aria-pressed=true] span:before{content:"✓ ";font-weight:700}
+.sheet-actions{padding:13px 0 1px;border-top:var(--line);position:sticky;bottom:-18px;background:var(--panel);box-shadow:0 12px var(--panel)}
+.sheet-picks .sheet-status{margin-left:auto;color:var(--ink)}
+.sheet [data-pick="best"]{color:var(--gold);border-color:#846540;background:#372c22}
+.sheet .desk-fold{padding-top:0;border:0}
+.sheet .desk-fold .row{align-items:end}
+.sheet .desk-fold input{max-width:100px}
+.sheet-evidence>div{display:grid;gap:10px;margin-top:12px}
+.sheet-evidence>div>div{display:grid;gap:3px;border-top:var(--line);padding-top:10px;font-size:.92rem;line-height:1.42}
+.sheet-evidence strong{color:var(--gold)}
+.sheet-evidence small{color:var(--mute)}
+.sheet-reason,.sheet-source,.source-tile{font-size:.9rem;line-height:1.5;color:var(--mute)}
+.sheet-source{margin-bottom:10px}
+.source-tile{display:block}
+.v-proposal .v-many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-height:320px;overflow:auto;align-self:start}
+.v-proposal .v-many .v-mini{width:100%;aspect-ratio:1}
+.v-proposal .v-many img{object-fit:contain}
+@media(max-width:830px){
+ .sheet-cells{grid-template-columns:repeat(min(var(--cols),4),minmax(0,1fr));gap:7px}
+ .sheet-cells span{font-size:.8rem;top:3px;left:3px;padding:2px 4px}
+ .sheet-picks{gap:8px}
+ .sheet-picks .sheet-status{margin-left:0;flex-basis:100%}
+ .sheet-actions{gap:4px;padding-top:9px}
+ .sheet-actions .row{justify-content:space-between;width:100%}
+ .sheet-actions .primary{flex:1}
+ .sheet-actions .bare{min-height:26px}
+ .sheet-cells button{min-height:30px}
+}
+
 </style>
 </head>
 <body>
@@ -1281,7 +1327,7 @@ const StyleFiles=(()=>{
  }
  const zip=(entries,filename)=>exportFiles(entries,filename,false);
  const review=(entries,filename)=>exportFiles(entries,filename,true);
- return {add,remove,zip,review};
+ return {add,remove,zip,review,format,decode};
 })();
 
 // Data for each style stays in the current browser. No connection to a Midjourney account.
@@ -1495,8 +1541,8 @@ const Workshop=(()=>{
     '<div class="steps">'+names.map((n,i)=>button('<span>'+num(i+1)+'</span>'+n,()=>go(i),i===p.stage?'chosen':'')).join('')+'</div>'+
     '<div class="between subnav"><div class="row">'+(s?'<span class="small">Aktiv i verkstedet · <b class="gold">'+esc(s.name)+'</b></span>'+smallBtn('Gå tilbake til S1',()=>{state.live=null;show()}):dashed('S1 er i bruk i resten av verkstedet.'))+'</div><div class="row"><a href="#prove">Fast A/B-prøve</a>'+link('https://youtu.be/cGjHUhZv7-E?t='+[45,138,228,570][p.stage],'Vis i videoen ↗')+'</div></div>'
  }
- function pick(label,role,card=-1){
-  return '<label class="pick">'+icon('plus')+esc(label)+'<input type="file" accept="image/png,image/jpeg,image/webp" multiple data-wupload="'+role+'" data-card="'+card+'"></label>'
+ function pick(label,role,card=-1,manual=false){
+  return '<label class="pick">'+icon('plus')+esc(label)+'<input type="file" accept="image/png,image/jpeg,image/webp" '+(manual?'data-sheet="manual"':'multiple')+' data-wupload="'+role+'" data-card="'+card+'"></label>'
  }
  const anchors=()=>p.showAnchors?S.refs.map((a,i)=>({key:'anchor:'+a,name:refNames[i],role:'inspiration'})):[];
  const uniqueImages=xs=>[...new Map(xs.map(x=>[x.key,x])).values()];
@@ -1584,7 +1630,7 @@ const Workshop=(()=>{
   Object.assign(p,{withClasses:true,vision:null,proposal:null,palette:null,sourceSignature:'',fromChat:false},clone(a.data));
   if(p.vision){
    const results=p.pics.filter(x=>x.role!=='inspiration');
-   p.pics=[...p.vision.rows.map(({key,name})=>({key,name,role:'inspiration'})),...results];
+   p.pics=[...p.vision.rows.map(({key,name,tile})=>({key,name,tile,role:'inspiration'})),...results];
    p.showAnchors=false
   }
   repairDraft(p);pref.channel=a.channel;save();compareId='';go(p.cards.length?2:1)
@@ -1714,10 +1760,10 @@ const Workshop=(()=>{
  function board(){
   const pics=p.pics.filter(x=>x.role==='result'),favs=pics.filter(x=>x.star),shown=pics.filter(x=>(!roundFilter||x.round===roundFilter)&&(filter==='all'||(filter==='favs'?x.star:p.locked.includes(x.key))));
   const analysis=shown.length?StyleAnalysis.board(shown):null;
-  return '<div class="split"><section class="stack"><div class="between"><h2>Resultatbilder · '+pics.length+'</h2>'+pick('Legg til bilder','result')+'</div>'+
+  return '<div class="split"><section class="stack"><div class="between"><h2>Resultatbilder · '+pics.length+'</h2>'+pick('Legg til bilder','result')+'</div>'+sheetTools('result')+
    '<div class="row">'+sel('Vis bilder','filter',{all:'Alle bilder',favs:'Favoritter ('+favs.length+')',refs:'Låste resultater'},filter)+sel('Fra runde','round',{'':'Alle runder',...Object.fromEntries(p.rounds.map(r=>[r.id,'Runde '+r.n+' · '+r.label]))},roundFilter)+'</div>'+
    (shown.length?analysis.intro+'<div class="gallery results">'+shown.map((x,i)=>pic(x,false,analysis.score(x,i))).join('')+'</div>':
-    '<div class="panel stack empty"><h3>'+(pics.length?'Ingen bilder i dette utvalget':'Her samler du resultatene')+'</h3><p>Legg inn enkeltbilder fra Midjourney. Trykk på hjertet for å ta med et bilde i tavlen. Lås et bilde hvis du vil bruke det som stilreferanse i neste runde.</p>'+button('Se de fire promptene',()=>go(2))+'</div>')+
+    '<div class="panel stack empty"><h3>'+(pics.length?'Ingen bilder i dette utvalget':'Her samler du resultatene')+'</h3><p>Legg inn enkeltbilder eller et bildeark fra Midjourney. Trykk på hjertet for å ta med et bilde i tavlen. Lås et bilde hvis du vil bruke det som stilreferanse i neste runde.</p>'+button('Se de fire promptene',()=>go(2))+'</div>')+
    (shown.length?reviewTools(shown,'result'):'')+
    area('Vurdering og neste justering','memo',p.memo,3)+
    '<div class="row">'+button('Juster stilord',()=>go(1))+button('Gjenta motivene',()=>go(2))+'</div></section>'+
@@ -1805,24 +1851,72 @@ const Workshop=(()=>{
   const el=e.target;
   if(el.dataset.wf){change(el.dataset.wf,el.value,el.checked,true);return}
   if(!el.dataset.wupload||!el.files?.length)return;
-  if(busy)return toast('Vent til forrige opplasting er ferdig.');
-  busy=true;const q=p,role=el.dataset.wupload,i=+el.dataset.card,total=el.files.length,
-   r=role==='result'?((p.stage===3&&p.rounds.find(x=>x.id===roundFilter))||snapshot('Prøverunde',false)):null;
-  try{
-   const added=await StyleFiles.add(el.files);
-   added.forEach((a,j)=>q.pics.push({...a,name:r?'R'+r.n+' · '+(i>=0?cardTitle(r.data,r.data.cards[i])+' · ':'')+a.name:a.name,role,round:r?.id,card:i,star:false}));
-   if(!added.length)return;const ok=persist();
-   if(p===q&&page==='stil'){if(role==='result'){if(p.stage!==3)roundFilter='';filter='all'}render()}
-   if(ok&&added.length===total)toast(added.length+(added.length===1?' bilde lagt til':' bilder lagt til')+(r?' · Runde '+r.n:'')+(db?'':' · bare i denne økten'))
-  }finally{busy=false;el.value=''}
+  const files=Array.from(el.files);el.value='';
+  await importPictures(files,el.dataset.wupload,+el.dataset.card,el.dataset.sheet==='manual')
  });
+ // Bare bildefiler som brukeren selv limer inn i et synlig bildefelt.
+ document.addEventListener('paste',e=>{
+  if(page!=='stil'||$('dialog').open||e.target.closest?.('input,textarea,[contenteditable]'))return;
+  const role=p.stage===0?'inspiration':p.stage===3?'result':null;
+  if(!role||!$('[data-wupload="'+role+'"]'))return;
+  const files=Array.from(e.clipboardData?.files||[]).filter(f=>/^image\/(png|jpeg|webp)$/.test(f.type));
+  if(files.length){e.preventDefault();importPictures(files,role)}
+ });
+ async function importPictures(files,role,i=-1,manual=false){
+  if(busy)return toast('Vent til forrige opplasting er ferdig.');
+  busy=true;
+  const q=p,stage=p.stage,isResult=role==='result',filterId=roundFilter;
+  const prior=isResult&&stage===3&&q.rounds.find(x=>x.id===filterId);
+  const target=isResult?(prior?.data?.vision||q.vision)?.target:null;
+  const active=()=>p===q&&page==='stil'&&p.stage===stage&&(!isResult||roundFilter===filterId);
+  try{
+   const selected=await StyleSheet.prepare(files,role,target,manual);
+   if(!selected||!active())return;
+   const added=await StyleFiles.add(selected.files);
+   if(!added.length)return;
+   if(!active()||(selected.split&&added.length!==selected.files.length)){
+    await Promise.all(added.map(x=>StyleFiles.remove(x.key)));
+    return toast('Importen ble avbrutt. Ingen nye bilder ble lagt til.')
+   }
+   const r=isResult?(prior||snapshot('Prøverunde',false)):null;
+   const items=added.map((a,j)=>({...a,name:r?'R'+r.n+' · '+(i>=0&&r.data.cards[i]?cardTitle(r.data,r.data.cards[i])+' · ':'')+a.name:a.name,
+    role,round:r?.id,card:i,star:false,...(selected.tiles[j]?{tile:selected.tiles[j]}:{})}));
+   q.pics.push(...items);
+   if(!persist()){
+    q.pics.splice(-items.length);await Promise.all(items.map(x=>StyleFiles.remove(x.key)));
+    return
+   }
+   if(isResult){if(stage!==3)roundFilter='';filter='all'}
+   if(selected.split&&isResult&&stage===3)roundFilter=r.id;
+   render();
+   if(selected.split&&!isResult&&stage===0&&$('.desk-start')){
+    await StyleAnalysis.analyze()
+   }else if(selected.split&&isResult&&target&&stage===3){
+    await StyleAnalysis.compareSet(q.pics.filter(x=>x.role==='result'&&x.round===r.id))
+   }else if(added.length===selected.files.length)toast(added.length+(added.length===1?' bilde lagt til':' bilder lagt til')+(r?' · Runde '+r.n:'')+(db?'':' · bare i denne økten'))
+  }catch{toast('Kunne ikke hente bildene. Prøv JPG, PNG eller WebP.')}
+  finally{busy=false}
+ }
+ async function exampleSheet(role){
+  const owner=p,stage=p.stage;
+  try{
+   const response=await fetch(D.local.sheetFile,{mode:'same-origin'});
+   if(!response.ok)throw Error();
+   const file=new File([await response.blob()],'Portrettark.webp',{type:'image/webp'});
+   if(page==='stil'&&p===owner&&p.stage===stage)return importPictures([file],role)
+  }catch{toast('Kunne ikke hente portrettarket. Velg en lokal fil.')}
+ }
+ function sheetTools(role){
+  return '<div class="row sheet-tools">'+(D.local.sheetFile?button('Åpne portrettarket',()=>exampleSheet(role),'bare'):'')+
+   pick('Del bildeark',role,-1,true)+'</div>'
+ }
  function useBlend(s){
   const previous=state.live;
   state.live=s?clone(s):null;
   if(persist())return true;
   state.live=previous;return false
  }
- return {enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
+ return {sheetTools,importPictures,enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
    ctrl,sel,area,drawUI,modeUI,applySection,importDialog,reviewTools,inspiration,cardTitle,requestIdeas,refresh,toggleLock,batchEntries,
    clearFilters:()=>{filter='all';roundFilter='';compareId=''},pageHTML,live,activeName,brief,assemble,canDiscord,useBlend,newGroup,jobsFor,rowText,
    current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}
@@ -2386,13 +2480,15 @@ const StyleVision=(()=>{
  function extract(data,w,h){
   if(Math.min(w,h)<32)throw Error('Bildet er for lite. Velg minst 32 piksler på den korteste siden.');
   const bins=new Map(),hist=colors.map(()=>0);
-  let y=0,y2=0,dark=0,bright=0,sat=0,n=0,local=0,rich=0;
+  let y=0,y2=0,dark=0,bright=0,sat=0,n=0,local=0,rich=0,rg=0,yb=0,chroma2=0;
   const lum=new Float32Array(w*h);
   for(let j=0,i=0;i<data.length;i+=4,j++){
    const r=data[i],g=data[i+1],b=data[i+2],hi=Math.max(r,g,b),d=hi-Math.min(r,g,b);
    const v=lum[j]=.213*r+.715*g+.072*b;
    y+=v;y2+=v*v;n++;dark+=v<46;bright+=v>198;
    sat+=d;
+   const a=r-g,c=(r+g)/2-b;
+   rg+=a;yb+=c;chroma2+=a*a+c*c;
    if(d>=17&&v>16&&v<240)hist[family(r,g,b,hi,d)]+=Math.sqrt(d/76);
    const k=(r>>5)*64+(g>>5)*8+(b>>5);
    if(!bins.has(k))bins.set(k,[0,0,0,0]);
@@ -2400,6 +2496,10 @@ const StyleVision=(()=>{
   }
   const contrast=Math.sqrt(Math.max(0,y2/n-(y/n)**2));
   if(contrast<2.5&&bins.size<3)throw Error('Bildet har nesten ingen synlig variasjon. Velg en tegning med tydelige former.');
+  // En svak, jevn papirtone gir fargeutslag selv om selve streken er grå.
+  // Se etter spredning langs rød–grønn og gul–blå før vi navngir paletten.
+  const chromaVariance=chroma2/n-(rg/n)**2-(yb/n)**2;
+  if(chromaVariance<36&&sat/n<30)hist.fill(0);
   // Små detaljvariasjoner telles særskilt fra store fargeskiller.
   for(let i=w+1;i<n-w-1;i++){
    if(i%w===0||i%w===w-1)continue;
@@ -2450,7 +2550,8 @@ const StyleVision=(()=>{
  function colorText(a){
   const sorted=a.hist.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
   const hits=sorted.filter(x=>x.v>=Math.max(.012,sorted[0].v*.17)).slice(0,3);
-  if(a.sat<.055||!hits.length)return ['Svart, hvitt og gråtoner','monochrome grayscale values'];
+  if(a.sat<.055)return ['Svart, hvitt og gråtoner','monochrome grayscale values'];
+  if(!hits.length)return ['Gråtoner med svakt fargeskjær','near-monochrome values with a subtle tint'];
   const names=hits.map(x=>colors[x.i]);
   const [no,en]=a.sat<.26?['Dempet','muted']:a.sat>.6?['Mettet','saturated']:['Avstemt','balanced'];
   const accent=names.length>1&&sorted[0].v>1.9*sorted[1].v;
@@ -2481,7 +2582,11 @@ const StyleVision=(()=>{
    case 'shade':return distance(a,b,'hard');
    case 'surface':return .82*distance(a,b,'texture')+.18*distance(a,b,'fine');
    case 'light':return .36*distance(a,b,'value')+.38*distance(a,b,'contrast')+.13*(distance(a,b,'dark')+distance(a,b,'bright'));
-   case 'palette':return .45*distance(a,b,'sat')+.55*clamp(a.hist.reduce((s,x,i)=>s+Math.abs(x-b.hist[i]),0));
+   case 'palette':{
+    const base=.45*distance(a,b,'sat')+.55*clamp(a.hist.reduce((s,x,i)=>s+Math.abs(x-b.hist[i]),0));
+    const colored=x=>x.sat>=.055&&x.hist.some(v=>v>=.012);
+    return colored(a)===colored(b)?base:.35+.65*base
+   }
   }
  }
  // Hvert bilde veier likt. Gi tydelige konturer og variert overflate litt ekstra rom
@@ -2594,7 +2699,7 @@ const StyleAnalysis=(()=>{
   const p=W.current(),items=W.inspiration();
   if(!items.length)return;
   return processSet(items,'Analyserer bilde',async x=>({
-   key:x.key,name:x.name,features:await V.read(W.urlFor(x.key))
+   key:x.key,name:x.name,tile:x.tile,features:await V.read(W.urlFor(x.key))
   }),rows=>{
    p.proposal={version,signature:sig(),rows,choices:{},goal:p.goal.trim()};
    W.go(1)
@@ -2625,7 +2730,7 @@ const StyleAnalysis=(()=>{
   return button(label,analyze,'primary v-trigger')+status()
  }
  function reviewCard(row,i){
-  const url=W.urlFor(row.key),name='Bilde '+(i+1),desc=V.describe(row.features);
+  const url=W.urlFor(row.key),name='Bilde '+(i+1)+(row.tile?' · Rute '+Number(row.tile):''),desc=V.describe(row.features);
   return '<article class="v-ref"><div class="v-thumb">'+
    (url?button('<img src="'+esc(url)+'" alt="'+esc(name+' · '+row.name)+'">'+icon('expand'),()=>view(url,row.name),'v-open'):'<small>Bildefilen mangler</small>')+
    swatches(row.features.swatches)+'</div><div><h3>'+name+'</h3><dl>'+V.dimensions.map(([id,label])=>
@@ -2695,8 +2800,8 @@ const StyleAnalysis=(()=>{
   const old=W.current().art.required.length;
   return '<section class="v-analysis stack"><div class="desk-title"><span class="kicker">Lokal KI · '+a.rows.length+' '+(multi?'bilder analysert':'bilde analysert')+'</span>'+
    '<h2>'+ (multi?'Anbefalt hybridstil':'Anbefalt stil')+'</h2><p>'+esc(r.art.description)+'</p></div>'+
-   '<div class="panel stack v-proposal"><div class="row v-strip">'+a.rows.map((row,i)=>{const url=W.urlFor(row.key);return url?button('<img src="'+esc(url)+'" alt="Bilde '+(i+1)+'"><span aria-hidden="true">'+(i+1)+'</span>',()=>view(url,row.name),'v-mini'):''}).join('')+'</div>'+
-   '<div class="desk-preview"><b>Felles stiltekst for Midjourney</b><pre>'+esc(r.art.required.join(', '))+'</pre></div>'+
+   '<div class="panel stack v-proposal"><div class="row v-strip'+(a.rows.length>4?' v-many':'')+'">'+a.rows.map((row,i)=>{const url=W.urlFor(row.key);return url?button('<img src="'+esc(url)+'" alt="Bilde '+(i+1)+'"><span aria-hidden="true">'+(i+1)+'</span>',()=>view(url,row.name),'v-mini'):''}).join('')+'</div>'+
+   '<div class="desk-preview">'+(a.rows.some(row=>row.tile)?'<p class="sheet-source">'+a.rows.map((row,i)=>row.tile?'Bilde '+(i+1)+' fra rute '+Number(row.tile):'').filter(Boolean).join(' · ')+'</p>':'')+'<b>Felles stiltekst for Midjourney</b><pre>'+esc(r.art.required.join(', '))+'</pre></div>'+
    (r.form.unmatched.length?note('Verkstedet kjente ikke igjen disse uttrykkene. Du kan legge dem til på engelsk etterpå. '+r.form.unmatched.join(' · ')):'')+
    '<div class="between">'+button('Avbryt',cancel,'bare')+button('Bruk '+(multi?'hybridstilen':'stilforslaget'),apply,'primary')+'</div>'+
    (old?'<small>Gjeldende oppskrift lagres i historikken når du bruker forslaget. Motivene beholdes.</small>':'')+'</div>'+
@@ -2754,13 +2859,13 @@ const StyleAnalysis=(()=>{
   const info=has?'Sammenlign med bildeprofilen fra hver runde. Eldre runder uten profil bruker dagens referanser. Endringer i stilteksten måles ikke.':'Analyser inspirasjonsbildene og bruk stilforslaget først.';
   const mixed=new Set(shown.map(x=>baseline(p,x)?.a.target).filter(Boolean).map(v=>JSON.stringify(v))).size>1;
   const action=has?button('Sammenlign med referansene',()=>compareSet(shown),'primary v-trigger'):button('Til stilidé',()=>W.go(0));
-  const verdict=mixed&&best?note('Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.'):best&&(!unrated||unrated===failed)?'<div class="v-best"><b>'+(best.rating.verdict==='Avvik'?'Ingen klare treff. Nærmest er bilde ':'Nærmest i utvalget er bilde ')+best.index+'</b><p>'+esc(best.origin)+' · '+esc(best.x.name)+'</p>'+
+  const verdict=mixed&&best?note('Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.'):best&&(!unrated||unrated===failed)?'<div class="v-best"><b>'+(best.rating.verdict==='Avvik'?'Ingen klare treff. Nærmest er bilde ':'Nærmest i utvalget er bilde ')+best.index+(best.x.tile?' · Rute '+Number(best.x.tile):'')+'</b><p>'+esc(best.origin)+' · '+esc(best.x.name)+'</p>'+
    (best.rating.verdict==='Treff'?'<p>Behold stiloppskriften og prøv et nytt motiv.</p>':'<p>'+esc(best.rating.difference)+'. Sikt mot '+esc(best.rating.aim.toLowerCase())+'.</p><p>Prøv dette stiluttrykket i stedet for det nåværende.</p><strong>'+esc(best.rating.adjust)+'</strong>')+'</div>':'';
   const intro='<div class="v-compare panel stack tight"><h3>Stilsammenligning</h3><p>'+info+'</p>'+action+status()+verdict+'</div>';
   const score=(x,i)=>{
    const r=ratings.get(x);
    if(!has)return '';
-   return '<div class="v-rating"><b>Bilde '+(i+1)+(r?' · '+(typeof r==='string'?r:r.verdict):'')+'</b>'+
+   return '<div class="v-rating"><b>Bilde '+(i+1)+(x.tile?' · Rute '+Number(x.tile):'')+(r?' · '+(typeof r==='string'?r:r.verdict):'')+'</b>'+
     (typeof r==='object'?'<small>'+esc(r.origin)+'</small><span>'+esc(r.hit)+'</span>'+(r.verdict==='Treff'?'':'<span>'+esc(r.difference)+'. Målet er '+esc(r.aim.toLowerCase())+'.</span>'):'')+'</div>'
   };
   return {intro,score}
@@ -2779,6 +2884,272 @@ const StyleAnalysis=(()=>{
   }
  }
  return {override,launch,analyze,preview,current,summary,apply,cancel,choose,board,compareSet,baseline}
+})();
+
+// Finn regelmessige bildefelt med gjennomgående lyse eller mørke mellomrom.
+// Alle koordinater gjelder den undersøkte pikselmatrisen. Originalen forblir urørt.
+const StyleGrid=(()=>{
+ function detect(rgba,width,height){
+  if(!Number.isInteger(width)||!Number.isInteger(height)||Math.min(width,height)<40||
+     !rgba||rgba.length!==4*width*height)return null;
+  // 1 = mørk bakgrunn, 2 = lys bakgrunn, 3 = gjennomsiktig.
+  const mask=new Uint8Array(width*height);
+  for(let i=0,j=0;i<mask.length;i++,j+=4){
+   const r=rgba[j],g=rgba[j+1],b=rgba[j+2];
+   const hi=Math.max(r,g,b),lo=Math.min(r,g,b);
+   if(rgba[j+3]<24)mask[i]=3;
+   else if(hi-lo<=19)mask[i]=hi<48?1:lo>221?2:0;
+  }
+  function bands(vertical,bg,from=0,to=vertical?height:width){
+   const n=vertical?width:height, step=vertical?width:1;
+   const min=Math.ceil((to-from)*.925), spans=[];
+   let start=-1;
+   for(let i=0;i<=n;i++){
+    let covered=0;
+    if(i<n){
+     let k=vertical?from*width+i:i*width+from;
+     for(let j=from;j<to;j++,k+=step)covered+=!!(mask[k]&bg);
+    }
+    if(covered>=min||i===n){
+     if(start>=0)spans.push({start,end:i,size:i-start});
+     start=-1;
+    }else if(start<0)start=i;
+   }
+   // Se bort fra korte felt med for eksempel tekst over og under bildeflaten.
+   const largest=spans.reduce((m,s)=>Math.max(m,s.size),0);
+   return spans.filter(s=>s.size>=Math.max(40,.72*largest));
+  }
+  function regular(spans,side){
+   if(!spans.length||spans.length>16)return false;
+   return spans.every((s,i)=>{
+    if(Math.abs(s.size-side)>Math.max(4,.085*side))return false;
+    if(!i)return true;
+    const gap=s.start-spans[i-1].end;
+    return gap>=1&&gap<=Math.max(6,.15*side)
+   })
+  }
+  function scan(bg,vertical){
+   const first=bands(vertical,bg);
+   if(!first.length)return null;
+   const second=bands(!vertical,bg,first[0].start,first.at(-1).end);
+   if(!second.length)return null;
+   const refined=bands(vertical,bg,second[0].start,second.at(-1).end);
+   const xs=vertical?refined:second, ys=vertical?second:refined;
+   const cols=xs.length,rows=ys.length;
+   if(cols*rows<2||cols*rows>64)return null;
+   const side=[...xs,...ys].reduce((sum,s)=>sum+s.size,0)/(cols+rows);
+   if(!regular(xs,side)||!regular(ys,side)||cols*rows*side*side<.45*width*height)return null;
+   const boxes=[];
+   for(const y of ys)for(const x of xs){
+    // Fjern én overgangspiksel ved komprimerte kanter. En tom rute er tvetydig.
+    const pad=1;
+    let visible=0;
+    for(let j=y.start;j<y.end;j+=3)for(let i=x.start;i<x.end;i+=3)
+     if(!(mask[j*width+i]&bg))visible++;
+    if(visible*9<x.size*y.size*.075)return null;
+    boxes.push({x:x.start+pad,y:y.start+pad,w:x.size-2*pad,h:y.size-2*pad});
+   }
+   return {cols,rows,boxes}
+  }
+  return scan(1,false)||scan(2,false)||scan(1,true)||scan(2,true)
+ }
+ return {detect}
+})();
+
+// Lokalt bildeark. Oppdag ruter før bildefilene lagres og behold originalen urørt.
+const StyleSheet=(()=>{
+ const V=StyleVision;
+ const pad=n=>String(n).padStart(2,'0');
+ const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
+ function regular(width,height,cols,rows){
+  if(![cols,rows].every(n=>Number.isInteger(n)&&n>=1&&n<=16)||cols*rows<2||cols*rows>64||
+    width/cols<32||height/rows<32)return null;
+  const boxes=[];
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const x=Math.round(i*width/cols),y=Math.round(j*height/rows);
+   boxes.push({x,y,w:Math.round((i+1)*width/cols)-x,h:Math.round((j+1)*height/rows)-y})
+  }
+  return {cols,rows,boxes}
+ }
+ function detect(img){
+  const width=img.naturalWidth,height=img.naturalHeight;
+  const scale=Math.min(1,2400/Math.max(width,height));
+  const c=document.createElement('canvas'),w=c.width=Math.round(width*scale),h=c.height=Math.round(height*scale);
+  if(Math.min(w,h)<40)return null;
+  try{
+   const ctx=c.getContext('2d',{willReadFrequently:true});
+   ctx.drawImage(img,0,0,w,h);
+   const found=StyleGrid.detect(ctx.getImageData(0,0,w,h).data,w,h);
+   if(!found)return null;
+   return {...found,boxes:found.boxes.map(b=>{
+    const x=Math.round(b.x*width/w),y=Math.round(b.y*height/h);
+    return {x,y,w:Math.round((b.x+b.w)*width/w)-x,h:Math.round((b.y+b.h)*height/h)-y}
+   })}
+  }finally{c.width=c.height=1}
+ }
+ function crop(image,b,limit,canvas=document.createElement('canvas')){
+  const scale=Math.min(1,limit/Math.max(b.w,b.h));
+  canvas.width=Math.max(1,Math.round(b.w*scale));canvas.height=Math.max(1,Math.round(b.h*scale));
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  if(limit===512){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)}
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(image,b.x,b.y,b.w,b.h,0,0,canvas.width,canvas.height);
+  return canvas
+ }
+ function profile(image,box){
+  const c=crop(image,box,512);
+  try{return V.extract(c.getContext('2d').getImageData(0,0,c.width,c.height).data,c.width,c.height)}
+  finally{c.width=c.height=1}
+ }
+ // Bruk opprinnelig profil til resultater. Ved fri utforsking måles nærhet
+ // til resten av arket, uten karakter-, rase- eller fargefasit.
+ function shortlist(profiles,target){
+  const candidates=profiles.flatMap((features,i)=>features?[{features,i}]:[]);
+  if(!candidates.length)return [];
+  const goal=target||V.compose(candidates).target;
+  const ranked=candidates.map(x=>({...x,cost:V.compare(x.features,goal).score})).sort((a,b)=>a.cost-b.cost||a.i-b.i);
+  if(profiles.length>=8&&profiles.length%4===0){
+   const chosen=new Map();
+   for(const {i} of ranked)if(!chosen.has(i>>2))chosen.set(i>>2,i);
+   return [...chosen.values()].sort((a,b)=>a-b)
+  }
+  return ranked.slice(0,Math.min(4,Math.max(2,Math.ceil(ranked.length/2)))).map(x=>x.i).sort((a,b)=>a-b)
+ }
+ async function exportCrops(img,boxes,ids,name){
+  const files=[];
+  for(const i of ids){
+   const c=crop(img,boxes[i],4096);
+   try{
+    const blob=await new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('Mangler bilde')),'image/png'));
+    if(blob.size>24e6)throw Error('For stor fil');
+    const f=new File([blob],name.replace(/\.(png|jpe?g|webp)$/i,'')+' · Rute '+pad(i+1)+'.png',{type:'image/png'});
+    files.push(f)
+   }finally{c.width=c.height=1}
+  }
+  return files
+ }
+ function choose(img,file,detected,role,target,extra){
+  const dialog=$('dialog'),result=role==='result';
+  const record={grid:detected,selected:new Set(),best:[],revision:0,exporting:false};
+  const count=result?0:Workshop.inspiration().length;
+  const intro=result?'Legg valgte tegninger i resultatene.':count?'Valgte ruter analyseres sammen med '+count+' '+(count===1?'bilde du allerede har valgt.':'bilder du allerede har valgt.'):'Valgte tegninger blir grunnlag for stilforslaget.';
+  const markup='<div class="sheet stack">'+
+   '<p>'+intro+' Trykk på en rute for å ta den med eller utelate den. Originalfilen beholdes.</p>'+
+   '<div class="sheet-picks row"><button type="button" data-pick="best" disabled>KI-utvalg</button><button type="button" data-pick="all">Velg alle</button><button type="button" data-pick="none" class="bare">Fjern alle valg</button><small class="sheet-status" role="status"></small></div>'+
+   '<div class="sheet-cells"></div><div class="sheet-reason"></div>'+
+   '<details class="desk-fold sheet-evidence" hidden><summary>Se KI-vurderingen av hver rute</summary><div></div></details>'+
+   '<details class="desk-fold"><summary>Juster rutenettet</summary><div class="row">'+
+   '<label>Kolonner<input type="number" min="1" max="16" value="'+(detected?.cols||2)+'"></label>'+
+   '<label>Rader<input type="number" min="1" max="16" value="'+(detected?.rows||2)+'"></label>'+
+   '<button type="button" data-pick="even">Del i like ruter</button>'+
+   (detected?'<button type="button" data-pick="auto">Gjenopprett automatisk utsnitt</button>':'')+
+   '</div></details><div class="sheet-actions between"><button type="button" data-pick="whole" class="bare">Bruk som ett bilde</button>'+
+   '<div class="row"><span class="sheet-counter" aria-live="polite"></span><button class="primary" type="button" data-pick="use" disabled>Bruk valgte</button></div></div></div>';
+  modal(detected?'Fant '+detected.boxes.length+' tegninger':'Del bildeark',markup);
+  const root=dialog.querySelector('.sheet'),find=q=>root.querySelector(q),cells=find('.sheet-cells'),info=find('.sheet-status'),why=find('.sheet-reason'),
+   apply=find('[data-pick="use"]'),best=find('[data-pick="best"]'),inputs=root.querySelectorAll('input');
+  const selected=()=>[...record.selected].sort((a,b)=>a-b);
+  function display(){
+   const n=record.selected.size;
+   for(const el of cells.children)el.setAttribute('aria-pressed',String(record.selected.has(Number(el.dataset.tile))));
+   find('.sheet-counter').textContent=n+' av '+record.grid.boxes.length+' valgt';
+   apply.textContent=result?'Legg til valgte':extra?'Legg til valgte':'Analyser valgte';
+   apply.disabled=!n||record.exporting;
+  }
+  async function draw(grid){
+   if(!grid){info.textContent='Velg 2–64 ruter med minst 32 piksler per side.';return}
+   const rev=++record.revision;
+   record.grid=grid;record.selected=new Set(grid.boxes.map((_,i)=>i));record.best=[];
+   inputs[0].value=grid.cols;inputs[1].value=grid.rows;
+   $('#dialogTitle').textContent=grid.cols+' × '+grid.rows+' tegninger';
+   cells.style.setProperty('--cols',Math.min(grid.cols===1?1:8,grid.cols));
+   cells.innerHTML=grid.boxes.map((b,i)=>'<button type="button" aria-label="Rute '+(i+1)+'" data-tile="'+i+'"><canvas></canvas><span>'+pad(i+1)+'</span></button>').join('');
+   grid.boxes.forEach((b,i)=>crop(img,b,300,cells.children[i].querySelector('canvas')));
+   const evidence=find('.sheet-evidence');
+   display();best.disabled=true;why.textContent='';evidence.hidden=true;
+   const profiles=[];
+   for(const [i,b] of grid.boxes.entries()){
+    info.textContent='KI vurderer rute '+(i+1)+' av '+grid.boxes.length+' …';
+    await pause();
+    if(rev!==record.revision||!dialog.open||!root.isConnected)return;
+    try{profiles.push(profile(img,b))}catch{profiles.push(null)}
+   }
+   const valid=profiles.filter(Boolean);
+   const goal=target||(valid.length?V.compose(valid.map(features=>({features}))).target:null);
+   record.best=shortlist(profiles,goal);
+   const grouped=grid.boxes.length>=8&&grid.boxes.length%4===0;
+   best.disabled=!record.best.length;
+   info.textContent=record.best.length?'KI foreslår rute '+record.best.map(n=>n+1).join(', ')+'.':'Ingen sikre forslag. Velg rutene selv.';
+   why.textContent=(grouped?'KI-utvalg foreslår én tegning fra hver firergruppe, lest radvis. ':'KI-utvalg foreslår en liten gruppe. ')+
+    (target?'Tegningene vurderes mot stilprofilen for denne runden.':'Modellen ser etter likheter i strek, skygger, detaljer, lys og farger på tvers av arket.')+
+    (profiles.includes(null)?' Enkelte ruter kunne ikke vurderes.':'');
+   if(goal){
+    evidence.querySelector('div').innerHTML=profiles.map((features,i)=>{
+     const title='<strong>Rute '+pad(i+1)+(record.best.includes(i)?' · KI-forslag':'')+'</strong>';
+     if(!features)return '<div>'+title+'<span>Kunne ikke vurderes</span></div>';
+     const rating=V.compare(features,goal),desc=V.describe(features);
+     return '<div>'+title+'<span>'+esc(V.dimensions.map(([id])=>desc[id][0]).join(' · '))+'</span>'+
+      '<small>Nærmest '+(target?'referansene':'arkets felles uttrykk')+' på '+esc(rating.hit.toLowerCase())+'</small></div>'
+    }).join('');
+    evidence.hidden=false
+   }
+  }
+  return new Promise(resolve=>{
+   let answer=null;
+   dialog.addEventListener('close',()=>{
+    record.revision++;root.remove();resolve(answer)
+   },{once:true});
+   root.addEventListener('click',async e=>{
+    const el=e.target.closest('button');if(!el||record.exporting)return;
+    const mode=el.dataset.pick;
+    if(mode==='whole'){answer={files:[file]};dialog.close();return}
+    if(mode==='auto'||mode==='even'){
+     await draw(mode==='auto'?detected:regular(img.naturalWidth,img.naturalHeight,+inputs[0].value,+inputs[1].value));return
+    }
+    if(mode==='use'){
+     if(!record.selected.size)return;
+     record.exporting=true;record.revision++;display();info.textContent='Klargjør bildene …';
+     try{
+      const ids=selected(),files=await exportCrops(img,record.grid.boxes,ids,file.name);
+      if(!dialog.open||!root.isConnected)return;
+      answer={files,ids,split:true};dialog.close()
+     }catch{info.textContent='Kunne ikke hente ut rutene. Prøv et mindre bilde.';record.exporting=false;display()}
+     return
+    }
+    if(mode==='best')record.selected=new Set(record.best);
+    else if(mode==='all')record.selected=new Set(record.grid.boxes.map((_,i)=>i));
+    else if(mode==='none')record.selected.clear();
+    else if(el.dataset.tile!==undefined){
+     const i=+el.dataset.tile;
+     if(!record.selected.delete(i))record.selected.add(i)
+    }
+    display()
+   });
+   draw(detected||regular(img.naturalWidth,img.naturalHeight,2,2)).catch(()=>{info.textContent='Kunne ikke vise rutenettet. Velg hele bildet eller lukk vinduet.'})
+  })
+ }
+ async function prepare(files,role,target,manual=false){
+  const out=[],tiles=[];let split=false;
+  for(const file of files){
+   if(!file.size||file.size>24e6){out.push(file);tiles.push(null);continue}
+   const url=URL.createObjectURL(file);
+   try{
+    await StyleFiles.format(file);
+    const img=await StyleFiles.decode(url),detected=detect(img);
+    if(detected||manual){
+     const result=await choose(img,file,detected,role,target,files.length>1);
+     if(!result)return null;
+     out.push(...result.files);
+     if(result.split){split=true;tiles.push(...result.ids.map(i=>i+1))}else tiles.push(null);
+     continue
+    }
+   }catch{if(manual)throw Error('Kunne ikke åpne bildearket.')}
+   finally{URL.revokeObjectURL(url)}
+   out.push(file);tiles.push(null)
+  }
+  return {files:out,tiles,split}
+ }
+ return {prepare,detect,regular,profile,shortlist,exportCrops}
 })();
 
 // Standardvisningen og avansert redigering bruker samme stil, motivgruppe og historikk.
@@ -2844,8 +3215,8 @@ const StyleDesk=(()=>{
  }
  function addInspirations(chosen){
   const existing=new Set(W.inspiration().map(x=>x.key));
-  for(const {key,name} of chosen)if(!existing.has(key)){
-   current().pics.push({key,name,role:'inspiration'});existing.add(key)
+  for(const {key,name,tile} of chosen)if(!existing.has(key)){
+   current().pics.push({key,name,tile,role:'inspiration'});existing.add(key)
   }
   W.show()
  }
@@ -2856,7 +3227,7 @@ const StyleDesk=(()=>{
  function stripImages(xs,removable=false){
   return '<div class="desk-film">'+xs.map(x=>'<figure>'+
    (W.urlFor(x.key)?button('<img src="'+esc(W.urlFor(x.key))+'" alt="'+esc(x.name)+'">'+icon('expand'),()=>view(W.urlFor(x.key),x.name),'desk-photo'):hint('Filen mangler'))+
-   (removable?mini('Fjern',()=>removeInspo(x)):'')+'</figure>').join('')+'</div>'
+   (x.tile?'<small class="source-tile">Rute '+Number(x.tile)+'</small>':'')+(removable?mini('Fjern',()=>removeInspo(x)):'')+'</figure>').join('')+'</div>'
  }
  function help(pics){
   if(pics.length)return W.reviewTools(pics,'inspo');
@@ -2899,18 +3270,18 @@ const StyleDesk=(()=>{
  }
  function idea(p){
   const pics=W.inspiration();
-  return lead('Hvordan skal stilen se ut?','Beskriv uttrykket med egne ord. Du kan også starte med bilder eller skrive stilordene selv.')+
+  return lead('Hvilke bilder vil du kombinere?','Velg tegninger eller lim inn et bildeark. KI analyserer strek, skygger, tekstur, lys og farger direkte på enheten.')+
    '<section class="panel stack desk-start">'+
-    W.area('Din idé','goal',p.goal,4,'Hva vil du at bildene skal ha til felles?')+
-    '<div class="desk-drop">'+
-     '<div><h3>Inspirasjonsbilder</h3>'+hint('Valgfritt · Ett eller flere bilder')+'</div><div class="row">'+
+    '<div class="desk-drop"><div><h3>Inspirasjonsbilder</h3>'+hint('Enkeltbilder eller rutenett fra Midjourney')+'</div><div class="row">'+
      W.pick('Velg bilder','inspiration')+button('Fra biblioteket',assets)+'</div></div>'+
-     (pics.length?stripImages(pics,true)+hint('KI vurderer strek, skygger og tekstur i nettleseren. Du får se forslaget før du bruker det. Bildene blir på enheten.'):'')+
+     W.sheetTools('inspiration')+
+     (pics.length?stripImages(pics,true):'')+
+     W.area('Din idé','goal',p.goal,3,'Valgfritt. For eksempel fantasytegneserie med tydelige ansiktstrekk.')+
     '<div class="between desk-actions">'+mini('Skriv stilord selv',()=>{delete p.proposal;W.go(1)})+
     (pics.length?'<div class="v-launch">'+StyleAnalysis.launch()+'</div>':button('Lag stilforslag',propose,'primary desk-build'))+'</div></section>'+
-    (pics.length?'<div class="between desk-link">'+mini('Bruk bare idé og fargemåling',propose)+'</div>':'')+
     (defined(p)?'<div class="desk-link">'+mini('Åpne gjeldende oppskrift',()=>{delete p.proposal;W.go(1)})+'</div>':'')+
-    '<div class="desk-tools">'+help(pics)+W.ctrl('Stilnavn · valgfritt','name',p.name,'placeholder="Gi stilen et navn" maxlength="65"')+'</div>'
+    '<div class="desk-tools">'+W.ctrl('Stilnavn · valgfritt','name',p.name,'placeholder="Gi stilen et navn" maxlength="65"')+
+     fold('Andre måter å lage stil på',(pics.length?mini('Bruk bare idé og fargemåling',propose):'')+help(pics))+'</div>'
  }
  function toggleAxis(i,enabled,value){
   const p=current(),axis=p.form.axes[i];

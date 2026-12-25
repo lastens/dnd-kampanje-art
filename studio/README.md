@@ -1,12 +1,14 @@
 # Legacy-verkstedet · Midjourney V9
 
-[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-040.md)
+[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-041.md)
 
 Åpne HTML-filen i nettleseren. Tekst og oppslag er innebygd. Bilder fra GitHub og eksterne gallerier krever nett. Du kan gjøre alt i verkstedet uten installasjon. Midjourney og Nano Banana Pro kjøres separat.
 
 ## Lag en egen stil
 
 Velg **Ny stil** i [stilbyggeren](stilbygger.md), legg til bilder og trykk **Analyser stil**. Se hva bildene har til felles, hvor de skiller seg fra hverandre og hvilke trekk du kan kombinere. Velg **Bruk hybridstilen** eller juster kilden til ett trekk først. [KI-modellen](vision/README.md) kjører lokalt. Du kan også starte med en tekstidé uten bilder.
+
+Med et bildeark kan du åpne **Se KI-vurderingen av hver rute**. Trykk **KI-utvalg → Analyser valgte** for å lage en hybrid. Legg arket inn i **Utvalg og bruk** for å sammenligne med en eksisterende stil.
 
 Prøv oppskriften på fire tilfeldige figurer med ulike raser og klasser. Du kan også velge **Skriv egne motiver** og begynne med ett tomt kort. Behold motivene mens du justerer stilordene. Legg til resultatene fra Midjourney, trykk **Sammenlign med referansene** i **Utvalg og bruk** og samle favoritter. Velg **Bruk i verkstedet** når du vil bruke oppskriften i andre faner. Videre endringer i utkastet slår først gjennom ved ny aktivering.
 
@@ -65,6 +67,8 @@ node studio/test-guide.mjs
 node studio/test-desk.mjs
 node studio/test-palette.mjs
 node studio/test-vision.mjs
+node studio/test-grid.mjs studio/Legacy.html
+node studio/test-sheet.mjs studio/Legacy.html
 node studio/vision/test-model.cjs
 ```
 

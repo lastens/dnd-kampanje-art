@@ -13,6 +13,16 @@ Arbeidsmåten bygger på [Glibatrees demonstrasjon av ImageRAG](https://youtu.be
 
 Med egne stilord og uten bilder kan du velge **Lag stilforslag** eller **Skriv stilord selv**. Det gamle valget **Bruk bare idé og fargemåling** lar deg gjøre en enklere prøve med paletten. Oppskriften kan også importeres fra chatten.
 
+### Fra et bildeark til en hybridstil
+
+Velg et skjermbilde med **Velg bilder**, eller lim det inn på **Stilidé**. Bruk **Del bildeark** hvis rutene mangler tydelige skiller. Du kan justere antall kolonner og rader, beholde hele bildet eller lukke vinduet.
+
+1. Åpne **Se KI-vurderingen av hver rute** for å se hvilke trekk modellen finner.
+2. Trykk **KI-utvalg** eller velg ruter selv. Alle er valgt i starten. På ark med minst åtte ruter der antallet er delelig med fire, foreslås én rute per firergruppe fra venstre mot høyre, rad for rad. På mindre ark velges en mindre gruppe. Du kan alltid justere utvalget.
+3. Velg **Analyser valgte**. Har du allerede inspirasjonsbilder i utkastet, blir disse med i forslaget. Begynn med **Ny stil** hvis du vil vurdere arket for seg. Sjekk rutenumrene i forslaget og velg **Bruk hybridstilen** når du er fornøyd.
+
+Automatisk deling krever et regelmessig rutenett med tilnærmet kvadratiske bilder. Manuell deling støtter 2–64 like ruter. Bruk helst et ark uten verktøylinjer ved manuell deling. Originalfilen endres aldri. Høyere oppløsning gjør det lettere å vurdere små detaljer.
+
 ## 2. [Oppskrift](https://youtu.be/cGjHUhZv7-E?t=138)
 
 Les **Felles stiltekst**. Dette er uttrykket som går igjen i promptene. Rediger de engelske stilordene direkte eller åpne **Finjuster med skyveknapper**. Dra i en skyveknapp for å bruke egenskapen. Fjern avkrysningen for å ta den ut. Under **Valgfrie ord og regler** kan du legge til egne regler for utsnitt eller gjenbruk.
@@ -37,6 +47,8 @@ Velg **Prøv på fire motiver** for fire navnløse figurer med forskjellige rase
 4. Under **Historikk og sammenligning** kan du hente tilbake en runde eller bruke gamle motiver med dagens stil.
 
 ## 4. [Utvalg og bruk](https://youtu.be/cGjHUhZv7-E?t=570)
+
+Vil du vurdere et helt bildeark mot en eksisterende hybrid, åpner du arket i **Utvalg og bruk**. KI-utvalget bruker da rundens bildeprofil når den finnes. Velg **Legg til valgte** for å sammenligne de valgte rutene. Behold alle valgt hvis du vil se hvordan hver enkelt tegning treffer.
 
 Trykk **Sammenlign med referansene** for å vurdere enkeltbildene i det synlige utvalget. Hver runde måles mot referansene og blandingen du brukte da runden ble lagret. Eldre runder uten egen analyse bruker dagens referanser og merkes tilsvarende. Velg én runde om du har flere ulike stilgrunnlag. Endringer i fritekst eller effekten av en Midjourney-innstilling kan ikke måles fra referansebildene.
 

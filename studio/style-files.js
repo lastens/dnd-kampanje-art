@@ -210,5 +210,5 @@ const StyleFiles=(()=>{
  }
  const zip=(entries,filename)=>exportFiles(entries,filename,false);
  const review=(entries,filename)=>exportFiles(entries,filename,true);
- return {add,remove,zip,review};
+ return {add,remove,zip,review,format,decode};
 })();

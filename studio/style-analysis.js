@@ -48,7 +48,7 @@ const StyleAnalysis=(()=>{
   const p=W.current(),items=W.inspiration();
   if(!items.length)return;
   return processSet(items,'Analyserer bilde',async x=>({
-   key:x.key,name:x.name,features:await V.read(W.urlFor(x.key))
+   key:x.key,name:x.name,tile:x.tile,features:await V.read(W.urlFor(x.key))
   }),rows=>{
    p.proposal={version,signature:sig(),rows,choices:{},goal:p.goal.trim()};
    W.go(1)
@@ -79,7 +79,7 @@ const StyleAnalysis=(()=>{
   return button(label,analyze,'primary v-trigger')+status()
  }
  function reviewCard(row,i){
-  const url=W.urlFor(row.key),name='Bilde '+(i+1),desc=V.describe(row.features);
+  const url=W.urlFor(row.key),name='Bilde '+(i+1)+(row.tile?' · Rute '+Number(row.tile):''),desc=V.describe(row.features);
   return '<article class="v-ref"><div class="v-thumb">'+
    (url?button('<img src="'+esc(url)+'" alt="'+esc(name+' · '+row.name)+'">'+icon('expand'),()=>view(url,row.name),'v-open'):'<small>Bildefilen mangler</small>')+
    swatches(row.features.swatches)+'</div><div><h3>'+name+'</h3><dl>'+V.dimensions.map(([id,label])=>
@@ -149,8 +149,8 @@ const StyleAnalysis=(()=>{
   const old=W.current().art.required.length;
   return '<section class="v-analysis stack"><div class="desk-title"><span class="kicker">Lokal KI · '+a.rows.length+' '+(multi?'bilder analysert':'bilde analysert')+'</span>'+
    '<h2>'+ (multi?'Anbefalt hybridstil':'Anbefalt stil')+'</h2><p>'+esc(r.art.description)+'</p></div>'+
-   '<div class="panel stack v-proposal"><div class="row v-strip">'+a.rows.map((row,i)=>{const url=W.urlFor(row.key);return url?button('<img src="'+esc(url)+'" alt="Bilde '+(i+1)+'"><span aria-hidden="true">'+(i+1)+'</span>',()=>view(url,row.name),'v-mini'):''}).join('')+'</div>'+
-   '<div class="desk-preview"><b>Felles stiltekst for Midjourney</b><pre>'+esc(r.art.required.join(', '))+'</pre></div>'+
+   '<div class="panel stack v-proposal"><div class="row v-strip'+(a.rows.length>4?' v-many':'')+'">'+a.rows.map((row,i)=>{const url=W.urlFor(row.key);return url?button('<img src="'+esc(url)+'" alt="Bilde '+(i+1)+'"><span aria-hidden="true">'+(i+1)+'</span>',()=>view(url,row.name),'v-mini'):''}).join('')+'</div>'+
+   '<div class="desk-preview">'+(a.rows.some(row=>row.tile)?'<p class="sheet-source">'+a.rows.map((row,i)=>row.tile?'Bilde '+(i+1)+' fra rute '+Number(row.tile):'').filter(Boolean).join(' · ')+'</p>':'')+'<b>Felles stiltekst for Midjourney</b><pre>'+esc(r.art.required.join(', '))+'</pre></div>'+
    (r.form.unmatched.length?note('Verkstedet kjente ikke igjen disse uttrykkene. Du kan legge dem til på engelsk etterpå. '+r.form.unmatched.join(' · ')):'')+
    '<div class="between">'+button('Avbryt',cancel,'bare')+button('Bruk '+(multi?'hybridstilen':'stilforslaget'),apply,'primary')+'</div>'+
    (old?'<small>Gjeldende oppskrift lagres i historikken når du bruker forslaget. Motivene beholdes.</small>':'')+'</div>'+
@@ -208,13 +208,13 @@ const StyleAnalysis=(()=>{
   const info=has?'Sammenlign med bildeprofilen fra hver runde. Eldre runder uten profil bruker dagens referanser. Endringer i stilteksten måles ikke.':'Analyser inspirasjonsbildene og bruk stilforslaget først.';
   const mixed=new Set(shown.map(x=>baseline(p,x)?.a.target).filter(Boolean).map(v=>JSON.stringify(v))).size>1;
   const action=has?button('Sammenlign med referansene',()=>compareSet(shown),'primary v-trigger'):button('Til stilidé',()=>W.go(0));
-  const verdict=mixed&&best?note('Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.'):best&&(!unrated||unrated===failed)?'<div class="v-best"><b>'+(best.rating.verdict==='Avvik'?'Ingen klare treff. Nærmest er bilde ':'Nærmest i utvalget er bilde ')+best.index+'</b><p>'+esc(best.origin)+' · '+esc(best.x.name)+'</p>'+
+  const verdict=mixed&&best?note('Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.'):best&&(!unrated||unrated===failed)?'<div class="v-best"><b>'+(best.rating.verdict==='Avvik'?'Ingen klare treff. Nærmest er bilde ':'Nærmest i utvalget er bilde ')+best.index+(best.x.tile?' · Rute '+Number(best.x.tile):'')+'</b><p>'+esc(best.origin)+' · '+esc(best.x.name)+'</p>'+
    (best.rating.verdict==='Treff'?'<p>Behold stiloppskriften og prøv et nytt motiv.</p>':'<p>'+esc(best.rating.difference)+'. Sikt mot '+esc(best.rating.aim.toLowerCase())+'.</p><p>Prøv dette stiluttrykket i stedet for det nåværende.</p><strong>'+esc(best.rating.adjust)+'</strong>')+'</div>':'';
   const intro='<div class="v-compare panel stack tight"><h3>Stilsammenligning</h3><p>'+info+'</p>'+action+status()+verdict+'</div>';
   const score=(x,i)=>{
    const r=ratings.get(x);
    if(!has)return '';
-   return '<div class="v-rating"><b>Bilde '+(i+1)+(r?' · '+(typeof r==='string'?r:r.verdict):'')+'</b>'+
+   return '<div class="v-rating"><b>Bilde '+(i+1)+(x.tile?' · Rute '+Number(x.tile):'')+(r?' · '+(typeof r==='string'?r:r.verdict):'')+'</b>'+
     (typeof r==='object'?'<small>'+esc(r.origin)+'</small><span>'+esc(r.hit)+'</span>'+(r.verdict==='Treff'?'':'<span>'+esc(r.difference)+'. Målet er '+esc(r.aim.toLowerCase())+'.</span>'):'')+'</div>'
   };
   return {intro,score}
