@@ -226,7 +226,7 @@ const Workshop=(()=>{
   p.pics=p.pics.filter(x=>x.key!==k||x.role!==item.role);
   if(!p.pics.some(x=>x.key===k))p.locked=p.locked.filter(x=>x!==k);
   if(!p.locked.length&&p.mode==='refs')p.mode='text';
-  if(k.startsWith('builder:')&&!state.styles.some(q=>q.pics.some(x=>x.key===k)||q.rounds.some(r=>r.template?.locked?.includes(k)))&&!live()?.locked?.includes(k))StyleFiles.remove(k);
+  if(k.startsWith('builder:')&&!state.styles.some(q=>q.pics.some(x=>x.key===k)||q.rounds.some(r=>r.template?.locked?.includes(k)||r.data?.vision?.rows.some(x=>x.key===k))||q.vision?.rows.some(x=>x.key===k))&&!live()?.locked?.includes(k))StyleFiles.remove(k);
   show()
  }
  function toggleLock(k){
@@ -234,10 +234,10 @@ const Workshop=(()=>{
   if(a.includes(k))a.splice(a.indexOf(k),1);else a.push(k);
   p.mode=a.length?'refs':'text';show()
  }
- function pic(item,big=false){
+ function pic(item,big=false,rating=''){
   const k=item.key,src=urlFor(k),title=item.name,own=!pathFor(k),liked=item.star;
   return '<figure class="stack tight sample">'+(src?(big?button('<img src="'+esc(src)+'" alt="'+esc(title)+'"><span>'+esc(title)+'</span>'+icon('expand'),()=>view(src,title),'art'):tile(src,title)):'<p>Bildefilen mangler i denne nettleseren.</p>')+
-   (!big?'<figcaption>'+esc(title)+'</figcaption>':'')+'<div class="row">'+(own&&item.role==='result'?button(liked?'♥ Favoritt':'♡ Favoritt',()=>{item.star=!liked;show()},liked?'fav selected':'fav'):'')+
+   (!big?'<figcaption>'+esc(title)+'</figcaption>':'')+rating+'<div class="row">'+(own&&item.role==='result'?button(liked?'♥ Favoritt':'♡ Favoritt',()=>{item.star=!liked;show()},liked?'fav selected':'fav'):'')+
    button(p.locked.includes(k)?'✓ Låst':'Lås som stilbilde',()=>toggleLock(k),p.locked.includes(k)?'selected small':'small')+
    (own?smallBtn('Fjern',async()=>{
     if(!confirm('Fjerne «'+title+'» fra denne stilen? Originalfilen beholdes.'))return;
@@ -256,14 +256,14 @@ const Workshop=(()=>{
    '<section class="panel stack"><div class="between"><h2>Hva vil du treffe?</h2><span class="kicker">V9</span></div>'+ctrl('Stilnavn','name',p.name,'maxlength="65"')+
    area('Inspirasjon og mål','goal',p.goal,5,'F.eks. en løs akvarell med tynn pennestrek, varme farger og leken anatomi.')+
    button('Lag stilforslag →',()=>{if(!p.goal.trim())return toast('Beskriv ønsket stil med noen ord.');p.form=StyleEngine.fromIdea(p.goal);expanded=true;go(1)},'primary')+
-   '<small>Forslaget bygger på teksten. Vil du ha en vurdering av bildene, kan du sende meg bildearket i chatten.</small>'+
+   '<small>Forslaget bygger på teksten. Gå tilbake til stilbyggeren for å analysere bildene med lokal KI.</small>'+
    smallBtn('Gå til lagrede stilord',()=>go(1))+'</section></div>'
  }
  function generate(){
   const a=StyleEngine.compile(p.form);
   if(!a.required.length)return toast('Legg til noen stilord.');
   if(JSON.stringify(a)!==JSON.stringify(p.art))snapshot('Før ny stil',false);
-  p.art=a;p.optional=[];p.rule=-1;expanded=false;show();toast('Stilord og regler er oppdatert')
+  delete p.proposal;delete p.vision;p.art=a;p.optional=[];p.rule=-1;expanded=false;show();toast('Stilord og regler er oppdatert')
  }
  function sliders(){
   return '<section class="panel stack"><div class="between"><h2>Juster uttrykket</h2><span class="kicker">Forslag</span></div>'+
@@ -285,13 +285,23 @@ const Workshop=(()=>{
     a.rules.map((r,i)=>'<details class="rule" '+(!r.text?'open':'')+'><summary>'+esc(r.name)+'</summary><div class="stack tight">'+ctrl('Navn','rn.'+i,r.name)+area('Instruks på engelsk','rt.'+i,r.text,3)+smallBtn('Fjern regelen',()=>{a.rules.splice(i,1);p.rule=-1;show()})+'</div></details>').join('')+
     '<div class="line stack tight"><h3>Felles stiltekst</h3><pre id="stylepreview">'+esc(tags(tpl()))+'</pre></div>'+button('Lag fire prompter →',()=>{if(expanded&&confirm('Bruke forslaget fra skyveknappene i stedet for teksten som står i oppskriften?'))generate();if(reason(tpl()))return toast(reason(tpl()));go(2)},'primary')+'</section></div>'+historyUI()
  }
- const fields=['palette','sourceSignature','fromChat','name','goal','form','art','optional','rule','preset','withClasses','cards','frame','background','ar','stylize','sw','seed','mode','board','locked','showAnchors'];
+ const fields=['vision','palette','sourceSignature','fromChat','name','goal','form','art','optional','rule','preset','withClasses','cards','frame','background','ar','stylize','sw','seed','mode','board','locked','showAnchors'];
  const freeze=()=>clone(Object.fromEntries(fields.map(f=>[f,p[f]])));
  function snapshot(label='Prøverunde',notify=true){
   const data=freeze(),last=p.rounds.at(-1);
   if(last&&JSON.stringify(last.data)===JSON.stringify(data)&&last.channel===pref.channel){if(notify)toast('Denne runden er allerede lagret');return last}
   const r={id:uid(),n:p.rounds.length+1,label,channel:pref.channel,template:tpl(),data,lines:prompts(),time:new Date().toLocaleString('nb-NO',{dateStyle:'short',timeStyle:'short'})};
   p.rounds.push(r);const ok=persist();if(ok&&notify)toast('Runde '+r.n+' lagret');return r
+ }
+ function restoreRound(a){
+  snapshot('Før gjenbruk',false);
+  Object.assign(p,{withClasses:true,vision:null,proposal:null,palette:null,sourceSignature:'',fromChat:false},clone(a.data));
+  if(p.vision){
+   const results=p.pics.filter(x=>x.role!=='inspiration');
+   p.pics=[...p.vision.rows.map(({key,name})=>({key,name,role:'inspiration'})),...results];
+   p.showAnchors=false
+  }
+  repairDraft(p);pref.channel=a.channel;save();compareId='';go(p.cards.length?2:1)
  }
  function historyUI(){
   if(!p.rounds.length)return '';
@@ -301,7 +311,7 @@ const Workshop=(()=>{
   return '<details class="panel history" '+(compareId?'open':'')+'><summary>Historikk og sammenligning · '+p.rounds.length+'</summary><div class="stack">'+
    sel('Velg lagret runde','compare',Object.fromEntries([...p.rounds].reverse().map(x=>[x.id,'Runde '+x.n+' · '+x.label+' · '+x.time])),a.id)+
    '<div class="pair"><div class="stack tight"><h3>Runde '+a.n+'</h3><p>'+esc(summary(old))+'</p><pre>'+esc(tags(old))+'</pre><small>Utgått · '+esc(diff(old,now)||'Ingen stilord')+'</small></div><div class="stack tight"><h3>Nå</h3><p>'+esc(summary(now))+'</p><pre>'+esc(tags(now))+'</pre><small>Lagt til · '+esc(diff(now,old)||'Ingen stilord')+'</small></div></div>'+
-   '<div class="row">'+button('Gjenbruk hele runden',()=>{snapshot('Før gjenbruk',false);Object.assign(p,{withClasses:true,palette:null,sourceSignature:'',fromChat:false},clone(a.data));repairDraft(p);pref.channel=a.channel;save();compareId='';go(p.cards.length?2:1)})+
+   '<div class="row">'+button('Gjenbruk hele runden',()=>restoreRound(a))+
    button('Bruk motivene med dagens stil',()=>{snapshot('Før motivbytte',false);p.withClasses=a.data.withClasses??true;for(const k of ['cards','preset','frame','background','ar','seed'])p[k]=clone(a.data[k]);compareId='';go(2)})+
    button('Vis resultatbilder',()=>{roundFilter=a.id;filter='all';go(3)})+'</div>'+
    '<details><summary>Vis de lagrede promptene</summary><div class="stack tight">'+a.lines.map(StyleEngine.savedLine).map((t,i)=>t?'<div class="between"><b>'+num(i+1)+' · '+esc(cardTitle(a.data,a.data.cards[i]))+'</b>'+smallBtn('Kopier',()=>copy(t))+'</div><pre>'+esc(t)+'</pre>':'').join('')+'</div></details></div></details>'
@@ -374,7 +384,7 @@ const Workshop=(()=>{
    'Avslutt med en ren JSON-blokk som kan importeres i stilbyggeren. description er norsk, required og optional inneholder engelske stiluttrykk uten parametere. '+(inspo?'':'favorites er én-basert bilderekkefølge på dette arket. '),
    '{"description":"…","required":["…"],"optional":["…"]'+(inspo?'':',"favorites":[1]')+'}'
   ].join('\n');
-  return '<details class="panel"><summary>La meg vurdere bildene · '+e.length+'</summary><div class="stack tight"><p class="small">Last ned ett nummerert ark og legg det ved i chatten med oppdraget. Du kan lime svaret inn igjen her. Bildene sendes bare når du gjør det selv.</p>'+
+  return '<details class="panel"><summary>Valgfritt · Vurder i chatten · '+e.length+'</summary><div class="stack tight"><p class="small">Last ned ett nummerert ark og legg det ved i chatten med oppdraget. Du kan lime svaret inn igjen her. Bildene sendes bare når du gjør det selv.</p>'+
    '<div class="row">'+button(icon('save')+' Last ned bildeark',()=>StyleFiles.review(e,'Legacy-vurdering'))+button(icon('copy')+' Kopier oppdrag',()=>copy(msg()))+'</div>'+
    smallBtn('Lim inn stilforslag fra chatten',()=>importDialog(inspo?[]:pics.filter(x=>urlFor(x.key))))+'</div></details>'
  }
@@ -399,6 +409,7 @@ const Workshop=(()=>{
    p.mode=a.mode==='board'&&p.board?'board':'text'
   }
   if(a.required){
+   delete p.proposal;delete p.vision;
    p.art.required=a.required.map(strip);p.fromChat=true;
    p.sourceSignature=JSON.stringify([p.goal.trim(),inspiration().map(x=>x.key)]);
    p.form=StyleEngine.fromIdea('')
@@ -416,10 +427,12 @@ const Workshop=(()=>{
  }
  function board(){
   const pics=p.pics.filter(x=>x.role==='result'),favs=pics.filter(x=>x.star),shown=pics.filter(x=>(!roundFilter||x.round===roundFilter)&&(filter==='all'||(filter==='favs'?x.star:p.locked.includes(x.key))));
+  const analysis=shown.length?StyleAnalysis.board(shown):null;
   return '<div class="split"><section class="stack"><div class="between"><h2>Resultatbilder · '+pics.length+'</h2>'+pick('Legg til bilder','result')+'</div>'+
    '<div class="row">'+sel('Vis bilder','filter',{all:'Alle bilder',favs:'Favoritter ('+favs.length+')',refs:'Låste resultater'},filter)+sel('Fra runde','round',{'':'Alle runder',...Object.fromEntries(p.rounds.map(r=>[r.id,'Runde '+r.n+' · '+r.label]))},roundFilter)+'</div>'+
-   (shown.length?reviewTools(shown,'result')+'<div class="gallery results">'+shown.map(x=>pic(x)).join('')+'</div>':
+   (shown.length?analysis.intro+'<div class="gallery results">'+shown.map((x,i)=>pic(x,false,analysis.score(x,i))).join('')+'</div>':
     '<div class="panel stack empty"><h3>'+(pics.length?'Ingen bilder i dette utvalget':'Her samler du resultatene')+'</h3><p>Legg inn enkeltbilder fra Midjourney. Trykk på hjertet for å ta med et bilde i tavlen. Lås et bilde hvis du vil bruke det som stilreferanse i neste runde.</p>'+button('Se de fire promptene',()=>go(2))+'</div>')+
+   (shown.length?reviewTools(shown,'result'):'')+
    area('Vurdering og neste justering','memo',p.memo,3)+
    '<div class="row">'+button('Juster stilord',()=>go(1))+button('Gjenta motivene',()=>go(2))+'</div></section>'+
    '<section class="panel stack"><div class="between"><h2>Mitt moodboard</h2><span class="tag">'+favs.length+' favoritter</span></div>'+
@@ -523,7 +536,7 @@ const Workshop=(()=>{
   if(persist())return true;
   state.live=previous;return false
  }
- return {enterDesk,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
+ return {enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
    ctrl,sel,area,drawUI,modeUI,applySection,importDialog,reviewTools,inspiration,cardTitle,requestIdeas,refresh,toggleLock,batchEntries,
    clearFilters:()=>{filter='all';roundFilter='';compareId=''},pageHTML,live,activeName,brief,assemble,canDiscord,useBlend,newGroup,jobsFor,rowText,
    current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}

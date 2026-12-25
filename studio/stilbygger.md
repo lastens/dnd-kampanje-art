@@ -6,11 +6,12 @@ Arbeidsmåten bygger på [Glibatrees demonstrasjon av ImageRAG](https://youtu.be
 
 ## 1. [Stilidé](https://youtu.be/cGjHUhZv7-E?t=45)
 
-Skriv hva du ønsker at alle bildene skal ha til felles. Trykk **Lag stilforslag**. Fargen på en bestemt kappe eller formen på et sverd hører hjemme i motivet.
+1. Trykk **Velg bilder** eller **Fra biblioteket** og velg én eller flere tegninger. Start gjerne med to eller tre. Du kan skrive et mål i **Din idé** eller la feltet stå tomt.
+2. Trykk **Analyser stil**. Verkstedet vurderer hvert bilde i nettleseren. Med flere bilder får du et forslag til hybridstil, en felles engelsk stiltekst, fellestrekk, forskjeller og vurderingen av hvert bilde. Ved feil får du vite hvilket bilde du bør undersøke.
+3. Under **Velg hvilke bilder som styrer hvert trekk** kan du overstyre anbefalingen. Prøv for eksempel kontur fra bilde 2, skygger fra bilde 3 og farger fra bilde 1. Du ser med en gang hva som endres i stilteksten.
+4. Velg **Bruk hybridstilen**. Ved ett bilde heter knappen **Bruk stilforslaget**. Den forrige oppskriften legges i historikken. Utkastet beholder motivene og innstillingene. **Avbryt** beholder forrige oppskrift.
 
-- Med **Skriv stilord selv** går du direkte til en tom oppskrift.
-- Med **Velg bilder** eller **Fra biblioteket** kan du starte med ett eller flere bilder, også uten tekst. For bilder som kan leses lokalt foreslår verkstedet en palett ut fra farger, metning, lyshet og kontrast. Kombinerer du bilder og egne stilord, blir fargeforslagene valgfrie.
-- Er du usikker på hva du liker, åpne **Få hjelp i chatten** og velg **Kopier oppdrag**. Med tom idé ber du om ett visuelt valg om gangen. Har du lagt inn bilder, åpner du i stedet **La meg vurdere bildene** og sender både oppdraget og det nummererte bildearket i chatten.
+Med egne stilord og uten bilder kan du velge **Lag stilforslag** eller **Skriv stilord selv**. Det gamle valget **Bruk bare idé og fargemåling** lar deg gjøre en enklere prøve med paletten. Oppskriften kan også importeres fra chatten.
 
 ## 2. [Oppskrift](https://youtu.be/cGjHUhZv7-E?t=138)
 
@@ -20,7 +21,9 @@ Tekstforslaget bygger på lokale ordregler. Uttrykk som verktøyet ikke kjenner 
 
 Hvis en tidligere jobb feilet med «Unrecognized parameter(s)» ved `-stil`, last inn verkstedet på nytt i samme nettleser. Kopier prompten på nytt fra **Prøvetegning**. Du kan beholde motivene. En ny innsending av den gamle teksten i Midjourney vil gjenta feilen.
 
-Bildeanalysen måler farger. For vurdering av strek, skyggeformer og materialer bruker du bildearket i chatten. Lim inn JSON-delen av svaret via **Lim inn stilforslag fra chatten** mens samme bilder vises.
+I eksisterende utkast med inspirasjonsbilder kan du trykke **Analyser stil** fra oppskriften. Når forslaget er tatt i bruk, åpner **Se bildeanalysen** resultatet igjen. Egenskapene legges i faste stilord. Dersom idéen din angir et konkret trekk som verktøyet forstår, prioriteres det. Du kan endre stilordene fritt.
+
+[Den lokale KI-modellen](vision/README.md) anslår mørk strek, strekbredde, skyggekanter og små detaljer. Verkstedet måler i tillegg farger, kontrast og lys. Det setter sammen forslag med engelske stiluttrykk. «Materialpreg» beskriver strukturen på overflatene. Modellen identifiserer ikke bestemte materialer, personers identitet eller rasetrekk. Bruk helst enkeltbilder med lignende utsnitt og oppløsning. En lys ramme eller stor bakgrunn kan påvirke analysen. Ingen API-nøkkel er nødvendig. Analyse av egne filer skjer lokalt.
 
 Et inspirasjonsbilde brukes først som direkte stilreferanse når du velger det under **Bruk bilder som stilreferanse**. Du må da også velge bildet i [Styles hos Midjourney](https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference).
 
@@ -35,7 +38,9 @@ Velg **Prøv på fire motiver** for fire navnløse figurer med forskjellige rase
 
 ## 4. [Utvalg og bruk](https://youtu.be/cGjHUhZv7-E?t=570)
 
-Sett hjerte på resultater med samme uttrykk på tvers av ulike motiver. Du kan be om en vurdering i chatten, eller prøve en favoritt som [stilbilde i neste runde](https://youtu.be/cGjHUhZv7-E?t=441).
+Trykk **Sammenlign med referansene** for å vurdere enkeltbildene i det synlige utvalget. Hver runde måles mot referansene og blandingen du brukte da runden ble lagret. Eldre runder uten egen analyse bruker dagens referanser og merkes tilsvarende. Velg én runde om du har flere ulike stilgrunnlag. Endringer i fritekst eller effekten av en Midjourney-innstilling kan ikke måles fra referansebildene.
+
+Du får et forslag til nærmeste treff og en vurdering per bilde. Velg selv favoritter med hjertet. Verktøyet endrer ingen favoritter og godkjenner ingen bilder automatisk. Prøv gjerne en favoritt som [stilbilde i neste runde](https://youtu.be/cGjHUhZv7-E?t=441).
 
 Vil du lage en tavle, velger du **Hent favoritter som ZIP**, pakker ut filene og oppretter et [moodboard i Midjourney](https://www.midjourney.com/moodboards). Lim inn koden i verkstedet. Da følger `--p` med i promptene. Prøv et nytt motiv for å se om stilen holder.
 

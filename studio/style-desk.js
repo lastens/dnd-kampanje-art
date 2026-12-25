@@ -86,9 +86,9 @@ const StyleDesk=(()=>{
  async function propose(){
   const p=current(),sig=source(p),urls=W.batchEntries(W.inspiration()).map(e=>e.url);
   if(pending)return;
-  if(p.sourceSignature===sig&&defined(p))return W.go(1);
+  if(!p.vision&&!p.proposal&&p.sourceSignature===sig&&defined(p))return W.go(1);
   if(!p.goal.trim()&&!urls.length&&!p.sourceSignature){W.go(1);return}
-  if(p.art.required.length&&p.sourceSignature!==sig){
+  if(p.art.required.length&&(p.sourceSignature!==sig||p.vision||p.proposal)){
    const ask=p.goal.trim()||urls.length?'Lage et nytt forslag fra idéen?':'Tømme stilordene nå som idéen og bildene er fjernet?';
    if(!confirm(ask+' Forrige oppskrift blir liggende i historikken.'))return
   }
@@ -106,6 +106,7 @@ const StyleDesk=(()=>{
     art.description=[art.description,palette.description].filter(Boolean).join(' ')
    }
    if(p.art.rules.length||(!p.goal.trim()&&!urls.length))art.rules=clone(p.art.rules);
+   delete p.proposal;delete p.vision;
    Object.assign(p,{art,form,palette,optional:[],sourceSignature:sig,fromChat:false});
    W.go(1);
    if(urls.length&&palette?.count!==urls.length)toast('Kunne lese '+(palette?.count||0)+' av '+urls.length+' bilder. Du kan også bruke vurdering i chatten.')
@@ -121,10 +122,11 @@ const StyleDesk=(()=>{
     '<div class="desk-drop">'+
      '<div><h3>Inspirasjonsbilder</h3>'+hint('Valgfritt · Ett eller flere bilder')+'</div><div class="row">'+
      W.pick('Velg bilder','inspiration')+button('Fra biblioteket',assets)+'</div></div>'+
-     (pics.length?stripImages(pics,true)+hint('Verkstedet måler farger og kontrast lokalt. For vurdering av streken kan du sende bildearket i chatten.'):'')+
-    '<div class="between desk-actions">'+mini('Skriv stilord selv',()=>W.go(1))+
-    button('Lag stilforslag',propose,'primary desk-build')+'</div></section>'+
-    (defined(p)?'<div class="desk-link">'+mini('Åpne gjeldende oppskrift',()=>W.go(1))+'</div>':'')+
+     (pics.length?stripImages(pics,true)+hint('KI vurderer strek, skygger og tekstur i nettleseren. Du får se forslaget før du bruker det. Bildene blir på enheten.'):'')+
+    '<div class="between desk-actions">'+mini('Skriv stilord selv',()=>{delete p.proposal;W.go(1)})+
+    (pics.length?'<div class="v-launch">'+StyleAnalysis.launch()+'</div>':button('Lag stilforslag',propose,'primary desk-build'))+'</div></section>'+
+    (pics.length?'<div class="between desk-link">'+mini('Bruk bare idé og fargemåling',propose)+'</div>':'')+
+    (defined(p)?'<div class="desk-link">'+mini('Åpne gjeldende oppskrift',()=>{delete p.proposal;W.go(1)})+'</div>':'')+
     '<div class="desk-tools">'+help(pics)+W.ctrl('Stilnavn · valgfritt','name',p.name,'placeholder="Gi stilen et navn" maxlength="65"')+'</div>'
  }
  function toggleAxis(i,enabled,value){
@@ -138,6 +140,7 @@ const StyleDesk=(()=>{
   const added=next.required.filter(x=>!old.required.includes(x));
   p.art.required=[...new Set([...p.art.required.filter(x=>!dropped.includes(x)),...added])];
   if(!was&&enabled&&!added.length)p.art.required=[...new Set([...p.art.required,...axis.words[axis.value].split(/,\s*/)])];
+  StyleAnalysis.override(p,axis,was);
   if(!p.fromChat&&(p.art.description===old.description||!p.art.description))p.art.description=next.description;
   W.persist();
   const input=$('[data-wf="required"]');if(input)input.value=p.art.required.join('\n');
@@ -177,7 +180,9 @@ const StyleDesk=(()=>{
  }
  function recipe(p){
   const a=p.art,pics=W.inspiration();
+  if(StyleAnalysis.current(p.proposal))return StyleAnalysis.preview(p.proposal);
   return lead('Lag din egen stiloppskrift','Stilordene følger alle motivene. La navn, klær og handling vente til prøvetegningen.')+
+   StyleAnalysis.summary(p)+
    '<div class="desk-grid"><section class="panel stack">'+
     W.area('Faste stilord på engelsk · ett per linje','required',a.required.join('\n'),Math.min(9,Math.max(4,a.required.length+1)),'Skriv et uttrykk og trykk Enter for å legge til flere.')+
     unresolved(p)+
@@ -230,6 +235,7 @@ const StyleDesk=(()=>{
  }
  function go(i){
   const p=current();
+  if(i===2&&StyleAnalysis.current(p.proposal)){toast('Bruk forslaget eller avbryt før du går videre.');return W.go(1)}
   if(i===2&&W.reason(W.tpl())){toast(W.reason(W.tpl()));if(p.stage!==1)W.go(1);return}
   if(i===3)W.clearFilters();
   W.go(i)

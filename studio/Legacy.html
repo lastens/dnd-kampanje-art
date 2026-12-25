@@ -285,6 +285,65 @@ dialog{color:var(--ink);width:min(1080px,96vw);max-height:94vh;padding:18px;bord
  .desk-actions .primary{flex:0 1 auto}
 }
 
+.v-analysis{gap:20px}
+.v-analysis .desk-title{padding-bottom:0}
+.v-analysis .desk-title h2{margin:9px 0 12px}
+.v-analysis .desk-title p{max-width:78ch}
+.v-analysis .v-proposal{display:grid;grid-template-columns:minmax(205px,1fr) 1.5fr;align-items:center;gap:15px 24px;background:linear-gradient(118deg,#252829,#1b2024);border-color:#65553f}
+.v-proposal .row{gap:8px;grid-row:span 2}
+.v-proposal .tips,.v-proposal>small{grid-column:1/-1}
+.v-strip .v-mini{position:relative;flex:1 1 75px;max-width:145px;overflow:hidden;min-width:0;aspect-ratio:.8;padding:0;border:var(--line)}
+.v-mini img,.v-open img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
+.v-mini span{position:absolute;top:6px;left:6px;display:grid;place-items:center;color:var(--ink);background:#101215e6;border:1px solid #ffffff44;border-radius:6px;width:26px;height:26px;font-size:.9rem}
+.v-summary,.v-remind{margin-bottom:16px}
+.builder .v-summary{padding:14px 20px;border:var(--line)}
+.v-remind{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v-status:not(:empty){font-size:.94rem;color:var(--gold);padding-top:6px;max-width:43ch}
+.v-launch{text-align:right}
+.v-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.v-ref{background:var(--panel);border:var(--line);border-radius:10px;overflow:hidden}
+.v-ref>div+div{padding:15px 18px}
+.v-thumb{position:relative}
+.v-ref .v-open{width:100%;background:#121518;padding:0;border:0;border-radius:0;height:clamp(170px,18vw,235px);position:relative}
+.v-open img{object-fit:contain}
+.v-open svg{position:absolute;top:10px;right:10px;background:#111b;padding:5px;width:28px;height:28px;border-radius:4px}
+.v-swatches{height:10px;display:flex}
+.v-swatches span{flex:1}
+.v-ref dl{margin:10px 0 0;font-size:.91rem}
+.v-ref dt{color:var(--mute);font-size:.875rem}
+.v-ref dd{margin:0 0 8px}
+.v-ref dd:last-child{margin:0}
+.v-insights{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.v-insights h3{margin-bottom:8px}
+.v-decision{border:var(--line);border-radius:9px;background:#191d21}
+.v-decision>div{padding:10px 16px;display:grid;grid-template-columns:minmax(110px,.75fr) 2.6fr minmax(115px,1fr);gap:6px 14px;align-items:center}
+.v-decision>div+div{border-top:var(--line)}
+.v-decision small{text-align:right;color:var(--gold)}
+.v-decision span{color:#d1d4d6}
+.v-decision strong{font-weight:580}
+.v-select{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px}
+.v-analysis .desk-fold p+p{margin-top:10px}
+.v-compare .primary{justify-self:start}
+.v-compare p,.v-rating{font-size:.94rem}
+.v-best{border-top:var(--line);padding-top:12px}
+.v-best b,.v-rating b{color:var(--gold)}
+.v-rating{display:grid;gap:4px;align-content:start}
+.v-rating span{font-size:.875rem;color:#d5d5d3}
+@media(max-width:760px){
+ .v-analysis .v-proposal,.v-insights{grid-template-columns:1fr}
+ .v-proposal .row{grid-row:auto;justify-content:center}
+ .v-decision>div{grid-template-columns:auto 1fr;padding:11px 13px}
+ .v-decision span{grid-row:2;grid-column:1/-1}
+ .v-decision small{grid-row:1;grid-column:2}
+ .v-cards{grid-template-columns:1fr}
+ .v-ref{display:grid;grid-template-columns:30% 1fr}
+ .v-ref .v-open{height:calc(100% - 10px)}
+ .v-ref .v-open img{position:absolute;inset:0}
+ .v-ref>div+div{padding:12px}
+ .v-launch,.v-launch button{width:100%;text-align:left}
+}
+.v-why{color:#e6dccd;border-left:2px solid #b88b51;padding:4px 18px;max-width:88ch}
+
 </style>
 </head>
 <body>
@@ -1453,7 +1512,7 @@ const Workshop=(()=>{
   p.pics=p.pics.filter(x=>x.key!==k||x.role!==item.role);
   if(!p.pics.some(x=>x.key===k))p.locked=p.locked.filter(x=>x!==k);
   if(!p.locked.length&&p.mode==='refs')p.mode='text';
-  if(k.startsWith('builder:')&&!state.styles.some(q=>q.pics.some(x=>x.key===k)||q.rounds.some(r=>r.template?.locked?.includes(k)))&&!live()?.locked?.includes(k))StyleFiles.remove(k);
+  if(k.startsWith('builder:')&&!state.styles.some(q=>q.pics.some(x=>x.key===k)||q.rounds.some(r=>r.template?.locked?.includes(k)||r.data?.vision?.rows.some(x=>x.key===k))||q.vision?.rows.some(x=>x.key===k))&&!live()?.locked?.includes(k))StyleFiles.remove(k);
   show()
  }
  function toggleLock(k){
@@ -1461,10 +1520,10 @@ const Workshop=(()=>{
   if(a.includes(k))a.splice(a.indexOf(k),1);else a.push(k);
   p.mode=a.length?'refs':'text';show()
  }
- function pic(item,big=false){
+ function pic(item,big=false,rating=''){
   const k=item.key,src=urlFor(k),title=item.name,own=!pathFor(k),liked=item.star;
   return '<figure class="stack tight sample">'+(src?(big?button('<img src="'+esc(src)+'" alt="'+esc(title)+'"><span>'+esc(title)+'</span>'+icon('expand'),()=>view(src,title),'art'):tile(src,title)):'<p>Bildefilen mangler i denne nettleseren.</p>')+
-   (!big?'<figcaption>'+esc(title)+'</figcaption>':'')+'<div class="row">'+(own&&item.role==='result'?button(liked?'♥ Favoritt':'♡ Favoritt',()=>{item.star=!liked;show()},liked?'fav selected':'fav'):'')+
+   (!big?'<figcaption>'+esc(title)+'</figcaption>':'')+rating+'<div class="row">'+(own&&item.role==='result'?button(liked?'♥ Favoritt':'♡ Favoritt',()=>{item.star=!liked;show()},liked?'fav selected':'fav'):'')+
    button(p.locked.includes(k)?'✓ Låst':'Lås som stilbilde',()=>toggleLock(k),p.locked.includes(k)?'selected small':'small')+
    (own?smallBtn('Fjern',async()=>{
     if(!confirm('Fjerne «'+title+'» fra denne stilen? Originalfilen beholdes.'))return;
@@ -1483,14 +1542,14 @@ const Workshop=(()=>{
    '<section class="panel stack"><div class="between"><h2>Hva vil du treffe?</h2><span class="kicker">V9</span></div>'+ctrl('Stilnavn','name',p.name,'maxlength="65"')+
    area('Inspirasjon og mål','goal',p.goal,5,'F.eks. en løs akvarell med tynn pennestrek, varme farger og leken anatomi.')+
    button('Lag stilforslag →',()=>{if(!p.goal.trim())return toast('Beskriv ønsket stil med noen ord.');p.form=StyleEngine.fromIdea(p.goal);expanded=true;go(1)},'primary')+
-   '<small>Forslaget bygger på teksten. Vil du ha en vurdering av bildene, kan du sende meg bildearket i chatten.</small>'+
+   '<small>Forslaget bygger på teksten. Gå tilbake til stilbyggeren for å analysere bildene med lokal KI.</small>'+
    smallBtn('Gå til lagrede stilord',()=>go(1))+'</section></div>'
  }
  function generate(){
   const a=StyleEngine.compile(p.form);
   if(!a.required.length)return toast('Legg til noen stilord.');
   if(JSON.stringify(a)!==JSON.stringify(p.art))snapshot('Før ny stil',false);
-  p.art=a;p.optional=[];p.rule=-1;expanded=false;show();toast('Stilord og regler er oppdatert')
+  delete p.proposal;delete p.vision;p.art=a;p.optional=[];p.rule=-1;expanded=false;show();toast('Stilord og regler er oppdatert')
  }
  function sliders(){
   return '<section class="panel stack"><div class="between"><h2>Juster uttrykket</h2><span class="kicker">Forslag</span></div>'+
@@ -1512,13 +1571,23 @@ const Workshop=(()=>{
     a.rules.map((r,i)=>'<details class="rule" '+(!r.text?'open':'')+'><summary>'+esc(r.name)+'</summary><div class="stack tight">'+ctrl('Navn','rn.'+i,r.name)+area('Instruks på engelsk','rt.'+i,r.text,3)+smallBtn('Fjern regelen',()=>{a.rules.splice(i,1);p.rule=-1;show()})+'</div></details>').join('')+
     '<div class="line stack tight"><h3>Felles stiltekst</h3><pre id="stylepreview">'+esc(tags(tpl()))+'</pre></div>'+button('Lag fire prompter →',()=>{if(expanded&&confirm('Bruke forslaget fra skyveknappene i stedet for teksten som står i oppskriften?'))generate();if(reason(tpl()))return toast(reason(tpl()));go(2)},'primary')+'</section></div>'+historyUI()
  }
- const fields=['palette','sourceSignature','fromChat','name','goal','form','art','optional','rule','preset','withClasses','cards','frame','background','ar','stylize','sw','seed','mode','board','locked','showAnchors'];
+ const fields=['vision','palette','sourceSignature','fromChat','name','goal','form','art','optional','rule','preset','withClasses','cards','frame','background','ar','stylize','sw','seed','mode','board','locked','showAnchors'];
  const freeze=()=>clone(Object.fromEntries(fields.map(f=>[f,p[f]])));
  function snapshot(label='Prøverunde',notify=true){
   const data=freeze(),last=p.rounds.at(-1);
   if(last&&JSON.stringify(last.data)===JSON.stringify(data)&&last.channel===pref.channel){if(notify)toast('Denne runden er allerede lagret');return last}
   const r={id:uid(),n:p.rounds.length+1,label,channel:pref.channel,template:tpl(),data,lines:prompts(),time:new Date().toLocaleString('nb-NO',{dateStyle:'short',timeStyle:'short'})};
   p.rounds.push(r);const ok=persist();if(ok&&notify)toast('Runde '+r.n+' lagret');return r
+ }
+ function restoreRound(a){
+  snapshot('Før gjenbruk',false);
+  Object.assign(p,{withClasses:true,vision:null,proposal:null,palette:null,sourceSignature:'',fromChat:false},clone(a.data));
+  if(p.vision){
+   const results=p.pics.filter(x=>x.role!=='inspiration');
+   p.pics=[...p.vision.rows.map(({key,name})=>({key,name,role:'inspiration'})),...results];
+   p.showAnchors=false
+  }
+  repairDraft(p);pref.channel=a.channel;save();compareId='';go(p.cards.length?2:1)
  }
  function historyUI(){
   if(!p.rounds.length)return '';
@@ -1528,7 +1597,7 @@ const Workshop=(()=>{
   return '<details class="panel history" '+(compareId?'open':'')+'><summary>Historikk og sammenligning · '+p.rounds.length+'</summary><div class="stack">'+
    sel('Velg lagret runde','compare',Object.fromEntries([...p.rounds].reverse().map(x=>[x.id,'Runde '+x.n+' · '+x.label+' · '+x.time])),a.id)+
    '<div class="pair"><div class="stack tight"><h3>Runde '+a.n+'</h3><p>'+esc(summary(old))+'</p><pre>'+esc(tags(old))+'</pre><small>Utgått · '+esc(diff(old,now)||'Ingen stilord')+'</small></div><div class="stack tight"><h3>Nå</h3><p>'+esc(summary(now))+'</p><pre>'+esc(tags(now))+'</pre><small>Lagt til · '+esc(diff(now,old)||'Ingen stilord')+'</small></div></div>'+
-   '<div class="row">'+button('Gjenbruk hele runden',()=>{snapshot('Før gjenbruk',false);Object.assign(p,{withClasses:true,palette:null,sourceSignature:'',fromChat:false},clone(a.data));repairDraft(p);pref.channel=a.channel;save();compareId='';go(p.cards.length?2:1)})+
+   '<div class="row">'+button('Gjenbruk hele runden',()=>restoreRound(a))+
    button('Bruk motivene med dagens stil',()=>{snapshot('Før motivbytte',false);p.withClasses=a.data.withClasses??true;for(const k of ['cards','preset','frame','background','ar','seed'])p[k]=clone(a.data[k]);compareId='';go(2)})+
    button('Vis resultatbilder',()=>{roundFilter=a.id;filter='all';go(3)})+'</div>'+
    '<details><summary>Vis de lagrede promptene</summary><div class="stack tight">'+a.lines.map(StyleEngine.savedLine).map((t,i)=>t?'<div class="between"><b>'+num(i+1)+' · '+esc(cardTitle(a.data,a.data.cards[i]))+'</b>'+smallBtn('Kopier',()=>copy(t))+'</div><pre>'+esc(t)+'</pre>':'').join('')+'</div></details></div></details>'
@@ -1601,7 +1670,7 @@ const Workshop=(()=>{
    'Avslutt med en ren JSON-blokk som kan importeres i stilbyggeren. description er norsk, required og optional inneholder engelske stiluttrykk uten parametere. '+(inspo?'':'favorites er én-basert bilderekkefølge på dette arket. '),
    '{"description":"…","required":["…"],"optional":["…"]'+(inspo?'':',"favorites":[1]')+'}'
   ].join('\n');
-  return '<details class="panel"><summary>La meg vurdere bildene · '+e.length+'</summary><div class="stack tight"><p class="small">Last ned ett nummerert ark og legg det ved i chatten med oppdraget. Du kan lime svaret inn igjen her. Bildene sendes bare når du gjør det selv.</p>'+
+  return '<details class="panel"><summary>Valgfritt · Vurder i chatten · '+e.length+'</summary><div class="stack tight"><p class="small">Last ned ett nummerert ark og legg det ved i chatten med oppdraget. Du kan lime svaret inn igjen her. Bildene sendes bare når du gjør det selv.</p>'+
    '<div class="row">'+button(icon('save')+' Last ned bildeark',()=>StyleFiles.review(e,'Legacy-vurdering'))+button(icon('copy')+' Kopier oppdrag',()=>copy(msg()))+'</div>'+
    smallBtn('Lim inn stilforslag fra chatten',()=>importDialog(inspo?[]:pics.filter(x=>urlFor(x.key))))+'</div></details>'
  }
@@ -1626,6 +1695,7 @@ const Workshop=(()=>{
    p.mode=a.mode==='board'&&p.board?'board':'text'
   }
   if(a.required){
+   delete p.proposal;delete p.vision;
    p.art.required=a.required.map(strip);p.fromChat=true;
    p.sourceSignature=JSON.stringify([p.goal.trim(),inspiration().map(x=>x.key)]);
    p.form=StyleEngine.fromIdea('')
@@ -1643,10 +1713,12 @@ const Workshop=(()=>{
  }
  function board(){
   const pics=p.pics.filter(x=>x.role==='result'),favs=pics.filter(x=>x.star),shown=pics.filter(x=>(!roundFilter||x.round===roundFilter)&&(filter==='all'||(filter==='favs'?x.star:p.locked.includes(x.key))));
+  const analysis=shown.length?StyleAnalysis.board(shown):null;
   return '<div class="split"><section class="stack"><div class="between"><h2>Resultatbilder · '+pics.length+'</h2>'+pick('Legg til bilder','result')+'</div>'+
    '<div class="row">'+sel('Vis bilder','filter',{all:'Alle bilder',favs:'Favoritter ('+favs.length+')',refs:'Låste resultater'},filter)+sel('Fra runde','round',{'':'Alle runder',...Object.fromEntries(p.rounds.map(r=>[r.id,'Runde '+r.n+' · '+r.label]))},roundFilter)+'</div>'+
-   (shown.length?reviewTools(shown,'result')+'<div class="gallery results">'+shown.map(x=>pic(x)).join('')+'</div>':
+   (shown.length?analysis.intro+'<div class="gallery results">'+shown.map((x,i)=>pic(x,false,analysis.score(x,i))).join('')+'</div>':
     '<div class="panel stack empty"><h3>'+(pics.length?'Ingen bilder i dette utvalget':'Her samler du resultatene')+'</h3><p>Legg inn enkeltbilder fra Midjourney. Trykk på hjertet for å ta med et bilde i tavlen. Lås et bilde hvis du vil bruke det som stilreferanse i neste runde.</p>'+button('Se de fire promptene',()=>go(2))+'</div>')+
+   (shown.length?reviewTools(shown,'result'):'')+
    area('Vurdering og neste justering','memo',p.memo,3)+
    '<div class="row">'+button('Juster stilord',()=>go(1))+button('Gjenta motivene',()=>go(2))+'</div></section>'+
    '<section class="panel stack"><div class="between"><h2>Mitt moodboard</h2><span class="tag">'+favs.length+' favoritter</span></div>'+
@@ -1750,7 +1822,7 @@ const Workshop=(()=>{
   if(persist())return true;
   state.live=previous;return false
  }
- return {enterDesk,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
+ return {enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
    ctrl,sel,area,drawUI,modeUI,applySection,importDialog,reviewTools,inspiration,cardTitle,requestIdeas,refresh,toggleLock,batchEntries,
    clearFilters:()=>{filter='all';roundFilter='';compareId=''},pageHTML,live,activeName,brief,assemble,canDiscord,useBlend,newGroup,jobsFor,rowText,
    current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}
@@ -2221,6 +2293,494 @@ const Palette=(()=>{
  return {read}
 })();
 
+// Generert med vision/train.py. Modellen anslår formtrekk, ingen gjenkjenning av figurer.
+const StyleModel=(()=>{
+// Flerskalamål for tegninger. Samme funksjon brukes i trening og i nettleseren.
+function features(rgba, w, h) {
+  const {max, min, abs} = Math;
+  if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || rgba.length !== 4*w*h)
+    throw new Error('Ugyldig bildeformat.');
+  const gray = new Float32Array(w*h);
+  for (let i=0,j=0; i<gray.length; ++i,j+=4)
+    gray[i] = (0.213*rgba[j]+0.715*rgba[j+1]+0.072*rgba[j+2])/255;
+  const result = [];
+  // Mål kontrast og mørke/lyse strøk på tvers av to retninger.
+  for (const r of [1,2,4,8]) {
+    let total=0, sum=0, quiet=0, soft=0, strong=0, dark=0, light=0, ridge=0, hollow=0, slope=0;
+    const b = min(r, (min(w,h)-1)>>1);
+    for (const d of [b,b*w]) {
+      for(let y=b;y<h-b;y++) for(let i=y*w+b,end=(y+1)*w-b;i<end;i++){
+        const v=gray[i],a=gray[i-d]-v,c=gray[i+d]-v,e=abs(c);
+        total++;
+        sum+=e;
+        quiet+=e<0.006;
+        soft+=e>0.018 && e<0.08;
+        strong+=e>0.24;
+        dark+=max(0,min(a,c)-0.06);
+        light+=max(0,min(-a,-c)-0.06);
+        ridge+=max(0,min(a,c)-0.16)*(1-v);
+        hollow+=max(0,min(-a,-c)-0.16)*v;
+        slope+=a*c<0 ? min(abs(a),e) : 0;
+      }
+    }
+    result.push(quiet/total, soft/total, strong/total, sum/total,
+      (dark-light)/(sum+1), (ridge-hollow)/(sum+1), slope/(sum+1),
+      (dark+light)/(sum+1), (ridge+hollow)/(sum+1));
+  }
+  for (let i=0;i<3;i++) {
+    const a=i*9;
+    result.push(result[a+3]/(result[a+12]+0.001),result[a+8]/(result[a+17]+0.01));
+  }
+  return result;
+}
+const model={"mu":[0.42872198,0.22855551,0.01505381,0.0250099,0.01275529,0.00196858,0.32699938,0.01934848,0.00287813,0.368447,0.25184227,0.03920604,0.03992256,0.02766829,0.00649516,0.25270852,0.04862277,0.01113373,0.29056493,0.27469802,0.07992934,0.06427359,0.02503611,0.00736527,0.2019999,0.07415027,0.0208759,0.19731765,0.27441382,0.14910102,0.104121,0.0060024,0.00321525,0.17228327,0.11339568,0.03589226,0.60417382,0.10539536,0.60822008,0.28430513,0.60986559,0.3915683],"sigma":[0.22178998,0.16295168,0.01229111,0.00970939,0.01406277,0.00388135,0.07887698,0.01611801,0.00440319,0.19588254,0.14534368,0.02416447,0.01386994,0.02759267,0.01135928,0.06469725,0.03325315,0.01368234,0.16010973,0.13338528,0.04038505,0.02081472,0.03383691,0.01547555,0.05970196,0.04286816,0.02016394,0.11864683,0.11369546,0.06497239,0.0317716,0.03563268,0.01751851,0.05652044,0.04361726,0.02396331,0.07758467,0.10565136,0.06004425,0.19904722,0.05419191,0.21798855],"w1":[[-0.01030282,0.05057544,0.03894354,-0.01406095,0.00336321,-0.01119714,-0.03658341,0.0296601,0.0215566,0.02131,0.03739315,-0.01972646,-0.00905476,-0.05986617,-0.0074109,0.03841058,-0.01435616,0.0005291,0.04445107,-0.0929189,-0.01485088,-0.00643035,-0.02884278,0.02826988,0.01165335,0.00850799,0.00438603,-0.03208777,-0.09088945,0.03593923,-0.00625793,-0.06467474,0.04408648,-0.09624896,-0.05389025,0.01376252,-0.00394091,0.02298598,-0.01513388,0.00589349,-0.0327066,0.00287668],[0.01082683,-0.01935078,0.07441053,0.016788,0.002499,-0.01640246,-0.0426711,0.03064087,-0.00534189,0.02378376,-0.0105095,0.02376593,-0.01377103,-0.03312836,0.00203482,-0.20408874,-0.0161702,-0.00377032,0.03869235,-0.03338274,0.00760384,-0.01343592,-0.02219726,0.02170031,-0.04794551,0.00484829,0.00895087,0.03067655,0.01376559,0.00761521,-0.0035917,-0.03437016,0.02836746,-0.10166581,0.03789514,0.00360212,0.03376802,-0.03124027,-0.02374238,-0.01410643,-0.0121403,0.00599769],[0.01547024,0.02213329,0.0606126,-0.00729344,0.08668041,0.02109845,0.01092024,0.05192511,0.03251439,0.01826473,0.0104765,0.01197922,-0.03522061,-0.00626387,-0.01206721,-0.12356947,-0.02992732,-0.001812,0.00369718,0.00802035,-0.0162021,-0.01585809,-0.04769912,-0.00864112,0.04009444,-0.03479406,-0.01084099,-0.02416609,0.00464774,-0.00287798,0.0004037,-0.02148253,0.00964188,-0.02784131,0.00529805,-0.01320443,0.06591399,0.02026927,-0.03351915,0.00806524,-0.03164815,-0.00509671],[0.02304705,0.01829462,0.06762659,0.04149727,0.16004694,-0.07470096,0.11844092,0.18263654,-0.03750703,0.01468173,-0.01594953,0.02634024,-0.01184955,0.06064136,-5.738e-05,-0.23649225,0.09521895,0.01077201,0.01717576,-0.02313154,-0.00837542,-0.02739033,-0.03869761,0.00826796,0.13937661,-0.03589944,-0.01202792,-0.02145026,-0.02088211,-0.0188508,-0.00280273,0.0049556,-0.00672113,0.0165559,0.01426229,-0.01070662,0.05136736,-0.04014844,-0.02696425,0.05136438,0.00362504,0.02856794],[0.07691719,0.02285716,-0.00493341,-0.03924085,0.00861203,-0.04676036,0.19483989,-0.00171052,-0.00839342,0.06507546,0.00704152,-0.00449381,-0.01695264,0.05671607,-0.01126524,-0.0083274,0.02898013,0.01055212,0.02366168,-0.02495971,-0.03111095,-0.03673852,0.03138419,0.03413452,0.15016123,0.00403027,0.00971948,-0.06107756,-0.04515435,-0.01139471,-0.02312476,0.01149518,0.01286663,0.06360343,0.04424596,0.00726544,-0.04163951,-0.05541818,-0.09849164,-0.00237298,0.03706735,0.01802213],[0.02392078,-0.04175954,0.07684164,-0.00901784,0.04436007,-0.07547344,0.0123353,0.0281088,-0.03515224,0.00922333,-0.01288465,0.02281498,-0.04063816,-0.00854644,-0.07878054,-0.18269751,-0.03986901,-0.04700358,-0.01619968,0.04418099,-0.02501173,-0.02062689,0.01466125,-0.03004346,0.03698198,-0.01797237,-0.02890878,0.03681217,0.05285938,-0.03950774,0.00046248,0.0605409,0.01106527,0.01577089,0.00943525,-0.05173847,0.08390142,-0.03498455,-0.0360827,-0.0225505,-0.01424483,-0.02052891],[-0.01209701,0.03298573,0.05877032,-0.00364054,0.0159006,-0.01964436,-0.04196138,0.05279166,0.0228283,0.00876006,0.05160489,-0.02404045,-0.00136348,-0.04363354,-0.00035816,0.01155706,-0.0036735,0.01082962,0.0255746,-0.03058719,-0.02725942,0.00775584,0.00036046,0.03470056,0.0526901,0.0336405,0.01446906,-0.03975889,-0.00751031,-0.01080115,0.01202972,-0.06384249,0.04225246,-0.02300824,-0.02327005,-0.0052324,-0.00375579,-0.00038998,-0.01772982,0.00449016,-0.01446101,0.00563262],[-0.02652499,-0.01095989,-0.06415896,0.05489186,-0.01685284,0.00471813,0.02679122,-0.01053594,-0.02921404,-0.04275331,-0.00901941,-8.542e-05,0.05649632,0.00949662,0.0259723,-0.01074268,0.01778283,0.00406979,0.01623457,0.03288087,0.01774104,0.01933531,-0.00578459,0.02636622,-0.0065139,-0.03217916,0.004921,0.04069167,-0.03020597,0.02317801,0.01020251,0.03257612,-0.01459548,0.00606486,0.00255159,0.04212888,0.03731349,0.00783231,0.06898852,-0.01788843,0.03066102,0.01934191],[0.03923024,-0.03651281,0.07190961,-0.03224752,0.03828906,-0.09016925,-0.03649518,0.06652976,0.01640854,0.04276742,0.00626199,0.02671333,0.04656837,0.18434108,-0.01041837,0.25052329,0.18616648,0.02805969,0.03560673,0.01691466,0.00793269,0.03454204,0.30231484,-0.03880048,-0.07654905,0.27725483,0.01885542,0.03504077,0.05955649,-0.05733757,0.02243322,-0.04891542,-0.0723529,-0.06824064,-0.03312628,-0.10355309,-0.01901438,-0.07464934,0.15126252,-0.08953275,0.09991369,-0.08999565],[0.08074423,-0.01122729,0.06910653,0.02800432,0.04635434,-0.02444355,0.00958337,0.05781222,0.00729468,-0.02310353,-0.04720045,0.02033876,0.0020583,0.00433959,-0.0061184,-0.11718966,-0.00286664,0.01142279,-0.04185032,0.06509815,-0.00654888,0.01101812,0.00163756,0.0238071,0.03738571,0.01157324,0.0238361,-0.01787517,-0.01394358,-0.00606473,0.01068631,-0.00186911,0.00540018,0.0111892,0.04897094,0.00208766,0.03033517,-0.02254891,-0.05921802,0.00719886,0.02103757,0.01210044],[0.05415098,0.00538946,0.00956787,-0.05479312,0.00801698,0.00192417,-0.00589998,-0.0236574,0.02456884,0.0211439,0.01345758,0.01033266,-0.02727114,0.01367088,-0.01189225,0.03652041,0.00146142,0.01210778,0.01606636,0.01151861,-0.00130206,-0.00386173,0.01236789,-0.017,-0.01068686,0.00527489,-0.00191128,-0.02209759,-0.01007868,0.00036584,-0.01025776,-0.01348869,0.00235669,-0.00308471,-0.00802641,-0.0175851,-0.02034132,-0.00338337,-0.02511473,0.02285825,0.00315728,-0.00671744],[-0.0273165,-0.02271751,0.01931058,-0.04385328,-0.19645712,-0.01029081,0.01620049,-0.17352958,0.02632303,-0.03564908,0.03540059,-0.01832359,-0.02647026,0.00934921,0.04303277,-0.01765959,0.00565465,0.06062949,-0.06568962,0.02632013,-0.01461844,0.00707676,0.09779164,0.05484626,-0.01382366,0.14798012,0.02694355,-0.04259093,0.01623061,-0.06036056,0.030596,-0.06147149,0.04863467,-0.10138511,0.08687198,-0.05667895,-0.01996632,-0.14528504,0.0071306,0.08250155,0.0744842,0.07510806],[-0.01510949,-0.04260719,-0.05423112,0.06883944,-0.02565897,0.00573596,0.00145107,-0.0110656,-0.03245522,-0.00283206,-0.0263737,0.00440038,0.03596839,0.03490848,0.00903382,0.00822329,0.0342773,-0.00076608,-0.00545551,0.03964068,0.03777596,0.00688617,0.03060103,-0.02876364,-0.05364861,0.01032935,-0.00771784,0.05835017,0.02735146,0.00518633,0.00225979,0.06498243,-0.04664108,0.03857647,0.00535268,0.01458159,0.00511992,0.00384772,0.07013453,-0.00951257,0.02616355,-0.00092574],[0.10500821,-0.01181299,0.02551989,-0.07038756,0.03280692,-0.01489177,0.06349812,-0.0540039,0.009336,0.07614486,-0.03171654,0.05797362,-0.0419225,0.04556562,-0.01029187,0.01254372,0.03707418,-0.00369135,0.03555597,-0.01501322,0.05067083,0.01205771,0.00673812,-0.0288703,-0.05874627,0.008018,-0.00070901,-0.05566495,-0.0199645,0.03157036,-0.04461456,0.03010577,-0.02397009,-0.01695088,0.02907995,-0.00760236,-0.03753841,-0.01124692,-0.03657144,0.02700989,0.03026388,0.01310028],[0.03268245,-0.07323567,-0.05768001,-0.02634049,-0.04253059,0.0112182,-0.00341723,-0.04797622,-0.02265837,0.03535267,-0.01799795,0.01217194,0.00754861,0.0208951,-0.00408066,0.12406437,0.00600881,-0.01255579,0.03448783,0.05441085,0.02864845,0.01123025,0.05803963,-0.01861526,-0.02295013,0.01074753,-0.00596242,0.02574665,0.02401954,-0.02186447,0.0039008,0.0515094,-0.00961667,0.1202607,0.02095575,0.0046163,-0.06717297,-0.00397368,0.01882868,-0.01558654,0.00815632,-0.02440243],[-0.00863499,0.02929709,0.04541847,-0.02256092,-0.00890039,-0.03060018,-0.04150321,0.0293377,0.01311763,0.01587882,0.03922342,-0.03532041,-0.01512653,-0.06077623,-0.00369349,0.04193606,-0.01751075,0.00208731,0.02889706,-0.03621874,-0.03788827,-0.00192456,-0.01063106,0.02653513,0.05455435,0.03639331,0.00863417,-0.03386979,-0.00896117,-0.01383624,0.00366546,-0.0888089,0.01920511,-0.03399557,-0.04450008,-0.00584881,-0.03810428,-0.00444496,-0.03910591,0.0003576,-0.03772243,0.01090881],[-0.07344241,0.08930575,-0.03591899,0.03315669,0.0498221,-0.01975618,0.0375557,0.01181272,-0.02603562,-0.05755375,0.02399829,0.00344811,-0.00816764,0.03671999,-0.00491695,-0.09654025,0.0068271,0.00380024,-0.0516737,-0.06931668,-0.00129372,-0.03412363,-0.07261555,-0.00667677,0.02231969,-0.05464182,-0.01764126,-0.0980332,-0.08372331,0.03418363,-0.04760337,0.01238207,0.00953437,-0.0521309,-0.01792063,0.00769801,0.08346649,-0.00979454,0.02425294,0.00915755,0.01638744,0.00829135],[0.0623789,-0.02856408,0.08666461,-0.04949028,0.07638993,0.04381723,-0.01408724,0.03620963,0.05382728,0.04048923,0.00412909,0.01263277,-0.04585822,0.00687387,-0.00720905,-0.0934748,-0.03638361,-0.00127954,-0.00112466,0.07019451,-0.01964402,-0.00810065,0.00284902,-0.0263251,0.00797665,-0.01051709,-0.01303044,0.02764203,0.05494493,-0.03261649,0.02333669,-0.0216234,-0.00832279,0.00267032,0.01857805,-0.03967988,0.04074939,0.03048295,-0.05152968,0.0184056,-0.0318072,-0.00697297],[-0.02618331,0.00680862,-0.0262793,0.01466337,0.00125602,-0.00206443,0.01347127,0.00103038,-0.00801024,0.00521095,0.01119236,-0.01367889,0.01014486,0.00707973,0.00028098,-0.00117893,0.00745541,-0.00601948,0.0086587,-0.01250402,0.00034776,0.00166797,-0.00867507,0.00235167,0.00945563,-0.01144758,-0.00350282,-0.00842815,0.00678657,0.00513986,-0.00469579,0.0145428,-0.00189612,0.00072905,-0.0017004,0.00857125,0.01324837,0.00067968,0.00077881,-0.00440486,0.00942063,0.00066696],[-0.01485117,0.03694172,-0.07340961,0.00351689,-0.06210116,0.03072909,-0.0648774,-0.04459584,0.01048262,-0.02723041,-0.00388628,-0.01501677,0.02338221,0.03236592,0.03938893,0.18829549,0.05731203,0.03114251,0.02054255,-0.04614771,0.01427783,0.00764705,0.04883842,0.02360927,-0.09285921,0.03232792,0.01136354,-0.03464032,-0.0310862,0.02248298,-0.02924038,0.01511772,0.00619009,-0.02178654,-0.0482709,0.02151363,-0.07402261,0.0030022,0.07458316,0.01240471,0.04996495,0.01491156],[0.00714954,0.1671675,-0.09035764,0.05615121,-0.02828195,0.0148689,-0.10031317,-0.00491312,-0.00357524,0.05100126,0.03320317,0.02012843,0.03994558,-0.02946447,0.02506704,0.04496224,0.04215489,0.00180422,0.04629499,-0.20345431,0.07330412,-0.04115986,-0.10141822,0.00343011,-0.26682819,-0.0078178,-0.03839424,-0.08876862,-0.13295761,0.13093839,-0.09533078,-0.0504676,0.05675207,-0.33489628,-0.06672914,0.01597733,-0.03987024,-0.01437228,0.05787274,-0.05948864,0.04849774,-0.04918464],[0.10224298,-0.04448791,0.02815496,-0.06437089,0.0215132,0.0013493,0.08213936,-0.00388923,0.01951121,0.05342864,0.00721289,0.04647432,-0.01323163,0.02695089,-0.01459087,0.05150933,0.01362089,0.00422981,-0.0072248,0.0733809,0.04150072,0.03605267,0.01203875,-0.03629871,-0.01372982,0.02570705,-0.00512074,-0.03187074,0.05326551,0.03590053,0.04268564,-0.00947364,-0.01626281,-0.00799642,0.04410902,-0.01281803,-0.08193203,0.02509418,-0.0644614,0.05288267,0.00705561,0.01144061],[0.05954771,-0.0394541,0.01361887,-0.02804918,0.003002,-0.01392347,0.13388668,-0.02940056,-0.0020713,0.01925269,-0.02987642,0.02434541,-0.04131033,0.02474726,-0.03406808,-0.06933467,0.00045504,0.00450783,-0.00697862,0.02184624,0.01319554,0.01111536,-0.00720483,-0.02169714,0.03928134,-0.01118533,-0.0273575,0.0121813,-0.01981247,0.03487004,0.0056045,0.02989524,-0.01598301,0.01039106,0.05328222,-0.0085658,-0.01223135,-0.02563536,-0.07687212,-0.01237056,-0.00168681,-0.02236666],[-0.00106955,0.02595455,0.01457543,-0.02600529,0.0316975,0.00076651,0.04491596,0.01946775,0.01237225,-0.00301439,0.01422544,0.00274072,-0.02392731,0.01717812,0.00180129,-0.05897075,-0.00194623,0.01065195,-0.00096147,-0.01366099,-0.00242672,-0.01904542,-0.02290864,0.00409918,0.03510397,-0.00966814,-0.00643506,-0.05297365,-0.04898442,0.02385331,-0.00675334,-0.00405638,0.02401956,-0.00675226,-0.00510914,0.00333399,0.02403709,0.01135452,-0.02371163,0.0190796,0.00091849,0.00696179]],"b1":[0.09837415,0.17496028,-0.33329134,0.20436897,-0.52845804,-0.49267316,0.17036752,0.2047028,0.65528918,0.0459846,-0.2580496,-0.49897882,-0.07851801,-0.48419317,0.2397471,-0.01204469,-0.3959037,-0.41290486,-0.08899824,0.21507217,-0.64986681,-0.61740272,-0.31832111,0.01920283],"w2":[[0.10430252,0.12338196,0.09283747,0.05995908,0.02353161,0.11418986,0.14316728,-0.13380715,0.45386987,0.06864838,0.03410987,0.3258532,-0.1406493,-0.09469993,-0.110463,0.15643912,-0.08144179,0.15594434,-0.03377078,-0.10634921,-0.06277564,0.02452842,-0.02751136,0.02502123],[0.0262801,-0.14040098,-0.14983953,-0.3853379,-0.26536613,-0.1927294,-0.00233255,-0.01948487,0.31552123,-0.14266163,0.04303716,-0.02326817,0.04108754,0.00694749,0.19806344,0.03171824,-0.20906091,-0.06066904,-0.01608684,0.23122558,0.08212695,0.03592173,-0.15324881,-0.09728853],[0.19109615,-0.06926875,-0.00968794,0.04678174,0.1499306,-0.16413996,0.10244138,-0.00136693,0.01556003,-0.05813523,0.01349594,-0.09038902,-0.09310233,0.03666455,-0.07383404,0.11133296,0.11237103,-0.12118035,0.01705826,0.12552937,0.51984682,-0.08697357,-0.09151812,0.05970828],[0.02102961,0.08140319,-0.1036101,0.09753877,-0.16599662,-0.13074807,0.04929191,0.14378625,0.00283087,-0.00284014,-0.14312928,-0.13095874,0.0779642,-0.32108395,-0.00587471,0.03961371,-0.0987225,-0.15481543,0.01094609,0.04185768,-0.03446682,-0.2733679,-0.15426641,-0.09226502]],"b2":[0.50223016,0.06139917,0.55310102,-0.21075166]};
+function predict(rgba, width, height) {
+  const {mu,sigma,w1,b1,w2,b2}=model;
+  const x=features(rgba,width,height).map((v,i)=>(v-mu[i])/sigma[i]);
+  const dot=(v,w,b)=>w.reduce((s,a,i)=>s+v[i]*a,b);
+  const hidden=w1.map((row,i)=>Math.tanh(dot(x,row,b1[i])));
+  const [ink,bold,hard,texture]=w2.map((row,i)=>Math.min(1,Math.max(0,dot(hidden,row,b2[i]))));
+  return {ink,bold,hard,texture};
+}
+return {predict};
+
+})();
+
+// Modellens fire anslag suppleres med mål fra originalens farger og lysfordeling.
+// Ingen navn, filstier, motiver eller faste referanser brukes som modellinput.
+const StyleVision=(()=>{
+ const version=2;
+ const clamp=n=>Math.max(0,Math.min(1,n));
+ const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+ const round=n=>Math.round(n*1000)/1000;
+ const join=xs=>xs.length>1?xs.slice(0,-1).join(', ')+' og '+xs.at(-1):xs[0];
+ const colors=[
+  ['rustrødt','rust red'],['brunt','umber'],['oker','ochre'],['gult','yellow'],
+  ['oliven','olive'],['grønt','green'],['blågrønt','teal'],['blått','blue'],
+  ['fiolett','violet'],['magenta','magenta'],['rosa','rose pink']
+ ];
+ function family(r,g,b,hi,d){
+  const h=((hi===r?(g-b)/d:hi===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360;
+  if(h<13||h>=346)return 0;
+  if(h<45)return hi<158?1:2;
+  return h<66?3:h<92?4:h<162?5:h<195?6:h<255?7:h<289?8:h<327?9:10
+ }
+ // Bredden til korte mørke strøk mellom lysere flater i to retninger.
+ // Når det er få slike strøk, bruker vi modellanslaget alene.
+ function strokeWidth(y,w,h,estimate){
+  let runs=0,broad=0;
+  for(const step of [1,w]){
+   for(let row=2;row<h-15;row++)for(let col=2;col<w-15;col++){
+    const i=row*w+col;
+    if(y[i]>60||y[i-step]<=60)continue;
+    let len=1;
+    while(len<13&&y[i+len*step]<=60)len++;
+    if(len>=13||Math.max(y[i-step],y[i-2*step])<85||
+       Math.max(y[i+len*step],y[i+(len+1)*step])<85)continue;
+    runs++;broad+=len>=3
+   }
+  }
+  const mix=.68*clamp(runs/350)*clamp(Math.max(w,h)/512);
+  return estimate*(1-mix)+mix*clamp(1.3*broad/Math.max(1,runs))
+ }
+ function extract(data,w,h){
+  if(Math.min(w,h)<32)throw Error('Bildet er for lite. Velg minst 32 piksler på den korteste siden.');
+  const bins=new Map(),hist=colors.map(()=>0);
+  let y=0,y2=0,dark=0,bright=0,sat=0,n=0,local=0,rich=0;
+  const lum=new Float32Array(w*h);
+  for(let j=0,i=0;i<data.length;i+=4,j++){
+   const r=data[i],g=data[i+1],b=data[i+2],hi=Math.max(r,g,b),d=hi-Math.min(r,g,b);
+   const v=lum[j]=.213*r+.715*g+.072*b;
+   y+=v;y2+=v*v;n++;dark+=v<46;bright+=v>198;
+   sat+=d;
+   if(d>=17&&v>16&&v<240)hist[family(r,g,b,hi,d)]+=Math.sqrt(d/76);
+   const k=(r>>5)*64+(g>>5)*8+(b>>5);
+   if(!bins.has(k))bins.set(k,[0,0,0,0]);
+   const bin=bins.get(k);bin[0]++;bin[1]+=r;bin[2]+=g;bin[3]+=b
+  }
+  const contrast=Math.sqrt(Math.max(0,y2/n-(y/n)**2));
+  if(contrast<2.5&&bins.size<3)throw Error('Bildet har nesten ingen synlig variasjon. Velg en tegning med tydelige former.');
+  // Små detaljvariasjoner telles særskilt fra store fargeskiller.
+  for(let i=w+1;i<n-w-1;i++){
+   if(i%w===0||i%w===w-1)continue;
+   const delta=Math.abs(lum[i]-.25*(lum[i-1]+lum[i+1]+lum[i-w]+lum[i+w]));
+   local+=delta>4&&delta<24;rich+=delta>24
+  }
+  const pred=StyleModel.predict(data,w,h);
+  const sorted=[...bins.values()].sort((a,b)=>b[0]-a[0]);
+  const swatches=[];
+  for(const [size,...sum] of sorted){
+   const rgb=sum.map(x=>Math.round(x/size));
+   if(swatches.some(s=>s.reduce((d,x,i)=>d+(x-rgb[i])**2,0)<40**2))continue;
+   swatches.push(rgb);if(swatches.length===5)break
+  }
+  const metrics={ink:pred.ink,bold:strokeWidth(lum,w,h,pred.bold),hard:pred.hard,texture:pred.texture,
+   fine:clamp((local+.38*rich)/n*3.4),value:y/n/255,contrast:clamp(contrast/100),
+   dark:dark/n,bright:bright/n,sat:clamp(sat/n/95)};
+  if(!Object.values(metrics).every(Number.isFinite))throw Error('Strek og skygger kunne ikke beregnes.');
+  return {...Object.fromEntries(Object.entries(metrics).map(([k,v])=>[k,round(clamp(v))])),
+   hist:hist.map(x=>round(x/n)),swatches:swatches.map(rgb=>'#'+rgb.map(x=>x.toString(16).padStart(2,'0')).join(''))}
+ }
+ async function read(url){
+  if(!url)throw Error('Bildefilen mangler. Legg den inn på nytt.');
+  const img=new Image();
+  if(!/^(blob:|data:image\/(?:png|jpeg|webp);base64,)/i.test(url)){
+   const u=new URL(url,location.href);
+   if(!/^https?:$/.test(u.protocol)||(u.origin!==location.origin&&!url.startsWith(raw+'anchors/')))throw Error('Bruk en lokal bildefil.');
+   if(u.origin!==location.origin)img.crossOrigin='anonymous'
+  }
+  img.src=url;
+  try{await img.decode()}catch{throw Error('Kunne ikke åpne bildet. Prøv en JPG-, PNG- eller WebP-fil.')}
+  const canvas=document.createElement('canvas'),scale=Math.min(1,512/Math.max(img.naturalWidth,img.naturalHeight));
+  const w=canvas.width=Math.max(1,Math.round(img.naturalWidth*scale)),h=canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  try{
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.imageSmoothingQuality='high';
+   ctx.drawImage(img,0,0,w,h);
+   return extract(ctx.getImageData(0,0,w,h).data,w,h)
+  }finally{canvas.width=canvas.height=1}
+ }
+ const dimensions=[
+  ['line','Kontur',['ink','bold'],['contour','ink']],
+  ['shade','Skygger',['hard'],['shade','edges']],
+  ['surface','Materialpreg',['texture','fine'],['wear','detail','paper','grain']],
+  ['light','Lys',['value','contrast','dark','bright'],['light','contrast']],
+  ['palette','Farger',['sat','hist'],['palette']]
+ ];
+ function colorText(a){
+  const sorted=a.hist.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
+  const hits=sorted.filter(x=>x.v>=Math.max(.012,sorted[0].v*.17)).slice(0,3);
+  if(a.sat<.055||!hits.length)return ['Svart, hvitt og gråtoner','monochrome grayscale values'];
+  const names=hits.map(x=>colors[x.i]);
+  const [no,en]=a.sat<.26?['Dempet','muted']:a.sat>.6?['Mettet','saturated']:['Avstemt','balanced'];
+  const accent=names.length>1&&sorted[0].v>1.9*sorted[1].v;
+  const palette=accent?names[0][1]+' palette with '+names.slice(1).map(x=>x[1]).join(' and ')+' accents':'palette of '+names.map(x=>x[1]).join(', ');
+  return [no+' palett med '+join(names.map(x=>x[0])),en+' '+palette]
+ }
+ function describe(a){
+  const detail=.82*a.texture+.18*a.fine;
+  const thickness=a.bold;
+  const line=a.ink<.26?['Svak eller åpen kontur','forms defined by color with minimal outlines']:
+   thickness>.49?['Brede, mørke konturer','bold dark outer contours tapering to finer interior lines']:
+   thickness<.32?['Fine, smale streker','fine tapered ink outlines']:
+   ['Vekslende strektykkelse','varied ink weight with thin interior lines'];
+  const shade=a.hard>.73?['Skarpt avgrensede skyggefelt','crisp blocks of shadow with hard edges']:
+   a.hard<.42?['Myke skyggeoverganger','softly blended shadow transitions']:
+   ['Både skarpe og myke skygger','defined shadow shapes with softened transitions'];
+  const surface=detail>.63?['Tett spill av små detaljer','fine irregular texture across material surfaces']:
+   detail<.4?['Store, rolige flater','clean broad surfaces with sparse detail']:
+   ['Fin struktur i utvalgte felt','selective fine texture on otherwise quiet surfaces'];
+  const [tone,t]=a.value<.37?['Mørk grunntone','low-key lighting']:a.value>.65?['Lys grunntone','high-key lighting']:['Mellomtoner','mid-tone lighting'];
+  const [strength,c]=a.contrast>.65?['sterk','strong']:a.contrast<.37?['svak','gentle']:['moderat','moderate'];
+  return {line,shade,surface,light:[tone+' og '+strength+' kontrast',t+' with '+c+' tonal contrast'],palette:colorText(a)}
+ }
+ const distance=(a,b,k)=>Math.abs(a[k]-b[k]);
+ function gap(a,b,id){
+  switch(id){
+   case 'line':return .5*distance(a,b,'ink')+.5*distance(a,b,'bold');
+   case 'shade':return distance(a,b,'hard');
+   case 'surface':return .82*distance(a,b,'texture')+.18*distance(a,b,'fine');
+   case 'light':return .36*distance(a,b,'value')+.38*distance(a,b,'contrast')+.13*(distance(a,b,'dark')+distance(a,b,'bright'));
+   case 'palette':return .45*distance(a,b,'sat')+.55*clamp(a.hist.reduce((s,x,i)=>s+Math.abs(x-b.hist[i]),0));
+  }
+ }
+ // Hvert bilde veier likt. Gi tydelige konturer og variert overflate litt ekstra rom
+ // når referansene spriker. Farger og lys skal ikke trekkes mot én enkelt ytterverdi.
+ function compose(rows,choices={}){
+  const xs=rows.map(r=>r.features),target={},parts=[];
+  for(const [id,label,keys,axes] of dimensions){
+   const idx=choices[id],selected=xs[idx];
+   for(const key of keys){
+    const vals=xs.map(x=>x[key]);
+    if(selected)target[key]=selected[key];
+    else if(key==='hist')target.hist=colors.map((_,i)=>round(mean(vals.map(v=>v[i]))));
+    else{
+     const emphasis=id==='line' ? .36 : id==='surface' ? .28 : id==='shade' ? .2 : 0;
+     target[key]=round(mean(vals)*(1-emphasis)+Math.max(...vals)*emphasis)
+    }
+   }
+   parts.push({id,label,axes,near:selected?Number(idx):null,selected:!!selected})
+  }
+  const desc=describe(target);
+  for(const part of parts){
+   const phrases=xs.map(x=>describe(x)[part.id][0]);
+   part.match=phrases.every(s=>s===phrases[0]);part.matches=phrases.flatMap((s,i)=>s===desc[part.id][0]?[i+1]:[]);
+   [part.no,part.en]=desc[part.id]
+  }
+  return {target,parts}
+ }
+ function suggest(rows,goal='',choices={}){
+  const {target,parts}=compose(rows,choices);
+  const form=StyleEngine.fromIdea(goal),art=StyleEngine.compile(form);
+  for(const part of parts){
+   part.custom=form.axes.some(a=>part.axes.includes(a.id)&&a.enabled);
+   if(!part.custom)art.required.push(part.en)
+  }
+  art.required=[...new Set(art.required.map(StyleEngine.promptText).filter(Boolean))];
+  const terms=parts.filter(x=>!x.custom).map(x=>x.no.toLowerCase());
+  const summary=terms.length>1?'Kombiner '+join(terms.slice(0,3))+(terms.length>3?'. Bruk '+join(terms.slice(3)):'')+'.':terms.length?'Bruk '+terms[0]+'.':'';
+  art.description=[art.description,summary].filter(Boolean).join(' ');
+  return {target,parts,form,art}
+ }
+ function compare(a,target){
+  const parts=dimensions.map(([id,label],i)=>({id,label,d:gap(a,target,id),weight:[.28,.24,.21,.15,.12][i]}));
+  const score=parts.reduce((s,x)=>s+x.d*x.weight,0);
+  const notes=describe(a),goal=describe(target);
+  const strongest=parts.reduce((a,b)=>a.d<b.d?a:b);
+  const mismatches=parts.filter(p=>notes[p.id][0]!==goal[p.id][0]);
+  const weakest=(mismatches.length?mismatches:parts).reduce((a,b)=>a.d*a.weight>b.d*b.weight?a:b);
+  const stronger={
+   line:target.ink<.26?'edges shaped by color alone':target.bold>a.bold?'thick expressive brush contours framing fine interior marks':'delicate narrow lines with restrained line weight',
+   shade:target.hard>a.hard?'strongly separated shadow planes with crisp transitions':'gradual transitions between light and shade',
+   surface:target.texture>a.texture?'closely spaced fine surface marks and subtle material grain':'restrained texture across broad unbroken surfaces',
+   light:Math.abs(target.value-a.value)>.12?(target.value>a.value?'bright luminous midtones':'deep subdued midtones'):(target.contrast>a.contrast?'bright highlights against deep shadows':'a compressed tonal range with soft contrast'),
+   palette:'limited color scheme, '+goal.palette[1]
+  };
+  return {score,hit:strongest.label+' · '+notes[strongest.id][0].toLowerCase(),
+    difference:weakest.label+' · '+notes[weakest.id][0].toLowerCase(),
+    aim:goal[weakest.id][0],adjust:stronger[weakest.id],id:weakest.id,
+    verdict:!mismatches.length||(score<.1&&weakest.d<.23)?'Treff':score>.21?'Avvik':'Delvis treff'}
+ }
+ return {version,dimensions,extract,read,describe,suggest,compare,compose,gap}
+})();
+
+// Stilanalysen tilhører utkastet. Først «Bruk …» endrer en oppskrift.
+const StyleAnalysis=(()=>{
+ const W=Workshop,V=StyleVision;
+ const version=V.version;
+ const sig=()=>JSON.stringify([W.current().goal.trim(),W.inspiration().map(x=>x.key)]);
+ const current=a=>a?.version===version&&a.signature===sig();
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const unique=xs=>[...new Set(xs)];
+ const list=xs=>xs.length>1?xs.slice(0,-1).join(', ')+' og '+xs.at(-1):xs[0];
+ const swatches=xs=>'<div class="v-swatches">'+xs.filter(x=>/^#[a-f0-9]{6}$/.test(x)).map(x=>'<span style="background:'+x+'" title="'+x+'"></span>').join('')+'</div>';
+ const title=a=>a.rows.length>1?'hybridstil':'stilforslag';
+ const pause=()=>new Promise(ok=>setTimeout(ok,12));
+ let operation=null;
+ function notify(msg){
+  const el=$('[data-analysis-status]');
+  if(el)el.textContent=msg;
+  else toast(msg)
+ }
+ function status(){
+  return '<div class="v-status" data-analysis-status role="status" aria-live="polite"></div>'
+ }
+ function changeAllowed(job){
+  return operation===job&&job.owner===W.current()&&job.signature===sig()&&job.stage===job.owner.stage&&
+   job.node===$('[data-analysis-status]')
+ }
+ async function processSet(items,label,each,done){
+  if(operation&&changeAllowed(operation))return;
+  const node=$('[data-analysis-status]');
+  const job=operation={owner:W.current(),stage:W.current().stage,signature:sig(),node};
+  const trigger=$('.v-trigger');
+  if(trigger)trigger.disabled=true;
+  let index=0;
+  try{
+   const data=[];
+   for(const x of items){
+    if(!changeAllowed(job))return;
+    notify(label+' '+(++index)+' av '+items.length+' …');
+    await pause();
+    if(!changeAllowed(job))return;
+    data.push(await each(x,index))
+   }
+   if(changeAllowed(job)){notify('');done(data)}
+  }catch(e){
+   if(changeAllowed(job))notify('Bilde '+index+' · '+(e?.message||'Kunne ikke lese bildet.')+' Oppskriften er uendret.')
+  }finally{if(trigger)trigger.disabled=false;if(operation===job)operation=null}
+ }
+ function analyze(){
+  const p=W.current(),items=W.inspiration();
+  if(!items.length)return;
+  return processSet(items,'Analyserer bilde',async x=>({
+   key:x.key,name:x.name,features:await V.read(W.urlFor(x.key))
+  }),rows=>{
+   p.proposal={version,signature:sig(),rows,choices:{},goal:p.goal.trim()};
+   W.go(1)
+  })
+ }
+ function suggestion(a){return V.suggest(a.rows,a.goal,a.choices)}
+ function apply(){
+  const p=W.current(),a=p.proposal;
+  if(!current(a))return toast('Bildene eller idéen har endret seg. Analyser på nytt.');
+  const {art,form,target}=suggestion(a);
+  if(p.art.required.length||p.cards.length||p.vision)W.snapshot('Før bildeanalyse',false);
+  if(p.art.rules.length)art.rules=clone(p.art.rules);
+  // Behold manuelt opprettede valgfrie ord som valgfrie. Unngå dobbelt palettforslag.
+  art.optional=unique(p.art.optional.filter(t=>!p.palette?.words?.includes(t)&&!art.required.includes(t)));
+  Object.assign(p,{art,form,optional:[],palette:null,sourceSignature:sig(),fromChat:false,
+   vision:{...a,target,overrides:{}}});
+  delete p.proposal;
+  W.go(1)
+ }
+ function cancel(){
+  const p=W.current();delete p.proposal;W.go(p.art.required.length||p.vision?1:0)
+ }
+ function adjust(){
+  const p=W.current();if(!current(p.vision))return;
+  p.proposal=clone(p.vision);W.go(1)
+ }
+ function launch(label='Analyser stil'){
+  return button(label,analyze,'primary v-trigger')+status()
+ }
+ function reviewCard(row,i){
+  const url=W.urlFor(row.key),name='Bilde '+(i+1),desc=V.describe(row.features);
+  return '<article class="v-ref"><div class="v-thumb">'+
+   (url?button('<img src="'+esc(url)+'" alt="'+esc(name+' · '+row.name)+'">'+icon('expand'),()=>view(url,row.name),'v-open'):'<small>Bildefilen mangler</small>')+
+   swatches(row.features.swatches)+'</div><div><h3>'+name+'</h3><dl>'+V.dimensions.map(([id,label])=>
+   '<dt>'+label+'</dt><dd>'+esc(desc[id][0])+'</dd>').join('')+'</dl></div></article>'
+ }
+ function shared(a,parts){
+  const rows=a.rows.map(x=>x.features);
+  const common=parts.filter(x=>x.match).map(x=>V.describe(rows[0])[x.id][0].toLowerCase());
+  if(rows.every(x=>x.ink>.65)&&!parts[0].match)common.unshift('mørke streker');
+  if(rows.every(x=>x.dark>.1)&&!parts[3].match)common.push('dype mørke partier');
+  if(rows.every(x=>x.hard>.54)&&!parts[1].match)common.push('markerte skyggekanter');
+  if(rows.every(x=>x.sat<.07)&&!parts[4].match)common.push('svært lite farge');
+  if(rows.every(x=>x.sat>.1)&&!parts[4].match&&rows.every(x=>x.hist[1]+x.hist[2]>.07))common.push('varme jordtoner');
+  return common.length?'Bildene har '+list(unique(common))+'.':'Bildene spriker på alle fem områdene. Se hvilke trekk forslaget kombinerer.'
+ }
+ function differences(a,parts){
+  const xs=a.rows.map(r=>r.features);
+  const candidates=parts.filter(p=>!p.match).map(part=>{
+   const {id,label}=part;
+   const groups=new Map();
+   xs.forEach((x,i)=>{const name=V.describe(x)[id][0].toLowerCase();if(!groups.has(name))groups.set(name,[]);groups.get(name).push(i)});
+   const reps=[...groups.values()].map(x=>x[0]);
+   let dist=-1,pair;
+   for(let i=0;i<reps.length;i++)for(let j=0;j<i;j++){
+    const d=V.gap(xs[reps[j]],xs[reps[i]],id);
+    if(d>dist){dist=d;pair=[reps[j],reps[i]]}
+   }
+   const [i,j]=pair;
+   return {dist,text:'Bilde '+(i+1)+' har '+V.describe(xs[i])[id][0].toLowerCase()+', mens bilde '+(j+1)+' har '+V.describe(xs[j])[id][0].toLowerCase()+'.'}
+  });
+  return candidates.sort((a,b)=>b.dist-a.dist).slice(0,2).map(x=>x.text).join(' ')||'Modellen finner ingen klare forskjeller i disse egenskapene.'
+ }
+ function source(part,n){
+  if(part.custom)return 'Fra idéen din';
+  if(part.selected||n===1)return 'Bilde '+(part.near+1);
+  if(part.match)return 'Alle bildene';
+  if(part.matches.length)return 'Som bilde '+list(part.matches);
+  return 'Blanding'
+ }
+ function reasoning(a,r){
+  const byId=id=>r.parts.find(p=>p.id===id);
+  const line=byId('line'),surface=byId('surface'),shade=byId('shade');
+  const lineWidths=a.rows.map(x=>x.features.bold);
+  const strongest=lineWidths.indexOf(Math.max(...lineWidths))+1;
+  const finest=lineWidths.indexOf(Math.min(...lineWidths))+1;
+  const why=[];
+  if(!line.custom&&!line.selected&&Math.max(...lineWidths)-Math.min(...lineWidths)>.18&&r.target.ink>=.26){
+   why.push('Bruk tyngden i konturene fra bilde '+strongest+' rundt de store formene. De finere strekene fra bilde '+finest+' gir plass til detaljer innenfor konturen.')
+  }
+  if(!shade.custom&&r.target.hard>.73)why.push('Skarpe skyggefelt gjør silhuetten lettere å lese også i et lite portrett.');
+  else if(!shade.custom&&r.target.hard<.42)why.push('Myke skyggekanter lar lyset forme volumet gradvis.');
+  if(!surface.custom&&!surface.match&&surface.matches.length&&why.length<2)
+   why.push('Behold detaljnivået fra bilde '+list(surface.selected?[surface.near+1]:surface.matches)+' for å gi overflatene samme preg på tvers av motiver.');
+  if(!why.length)why.push('Trekkene som går igjen i bildene gir stilen et felles utgangspunkt. Der uttrykkene spriker, kan du la ett bilde styre trekket.');
+  return '<p class="v-why">'+esc(why.slice(0,2).join(' '))+'</p>'
+ }
+ function explanation(a,r){
+  const rows=a.rows,more=rows.length>1;
+  return (more?reasoning(a,r):'')+'<div class="v-decision">'+r.parts.map(part=>'<div><strong>'+part.label+'</strong><span>'+esc(part.custom?'Eget stilønske går foran bildeforslaget':part.no)+'</span><small>'+source(part,rows.length)+'</small></div>').join('')+'</div>'+
+   (more?'<div class="v-insights"><div><h3>Fellestrekk</h3><p>'+esc(shared(a,r.parts))+'</p></div><div><h3>Forskjeller</h3><p>'+esc(differences(a,r.parts))+'</p></div></div>':'')+
+   '<div class="v-cards">'+rows.map(reviewCard).join('')+'</div>'+
+   '<details class="desk-fold"><summary>Hvordan vurderes bildene?</summary><p>Et lite nevralt nettverk trent på syntetiske tegneprøver anslår konturer, skyggekanter og overflatestruktur. Lys, kontrast og farger måles direkte. Bakgrunn og utsnitt kan påvirke resultatet. Modellen gjenkjenner ikke personer, raser eller bestemte materialer.</p>'+
+   (more?'<p>Alle bildene teller likt i utgangspunktet. Ved sprik får tydelige konturer, skarpere skygger og detaljer litt mer vekt. «Som bilde» angir hvilke tegninger som har det foreslåtte trekket.</p>':'')+'</details>'
+ }
+ function preview(a){
+  const r=suggestion(a),multi=a.rows.length>1;
+  const old=W.current().art.required.length;
+  return '<section class="v-analysis stack"><div class="desk-title"><span class="kicker">Lokal KI · '+a.rows.length+' '+(multi?'bilder analysert':'bilde analysert')+'</span>'+
+   '<h2>'+ (multi?'Anbefalt hybridstil':'Anbefalt stil')+'</h2><p>'+esc(r.art.description)+'</p></div>'+
+   '<div class="panel stack v-proposal"><div class="row v-strip">'+a.rows.map((row,i)=>{const url=W.urlFor(row.key);return url?button('<img src="'+esc(url)+'" alt="Bilde '+(i+1)+'"><span aria-hidden="true">'+(i+1)+'</span>',()=>view(url,row.name),'v-mini'):''}).join('')+'</div>'+
+   '<div class="desk-preview"><b>Felles stiltekst for Midjourney</b><pre>'+esc(r.art.required.join(', '))+'</pre></div>'+
+   (r.form.unmatched.length?note('Verkstedet kjente ikke igjen disse uttrykkene. Du kan legge dem til på engelsk etterpå. '+r.form.unmatched.join(' · ')):'')+
+   '<div class="between">'+button('Avbryt',cancel,'bare')+button('Bruk '+(multi?'hybridstilen':'stilforslaget'),apply,'primary')+'</div>'+
+   (old?'<small>Gjeldende oppskrift lagres i historikken når du bruker forslaget. Motivene beholdes.</small>':'')+'</div>'+
+   (multi&&r.parts.some(p=>!p.custom)?'<details class="desk-fold v-choices"><summary>Velg hvilke bilder som styrer hvert trekk</summary><div class="v-select">'+r.parts.filter(p=>!p.custom).map(part=>'<label>'+part.label+'<select data-vision="'+part.id+'"><option value="">Automatisk</option>'+
+   a.rows.map((row,i)=>'<option value="'+i+'" '+(a.choices[part.id]===i?'selected':'')+'>Bilde '+(i+1)+' · '+esc(V.describe(row.features)[part.id][0])+'</option>').join('')+'</select></label>').join('')+'</div></details>':'')+
+   explanation(a,r)+'</section>'
+ }
+ function choose(id,value){
+  const a=W.current().proposal;
+  if(!current(a)||!V.dimensions.some(([k])=>k===id))return;
+  if(value==='')delete a.choices[id];else if(Number.isInteger(+value)&&a.rows[+value])a.choices[id]=+value;
+  W.show();document.querySelector('[data-vision="'+id+'"]')?.focus?.({preventScroll:true})
+ }
+ document.addEventListener('change',e=>{if(e.target.dataset?.vision)choose(e.target.dataset.vision,e.target.value)});
+ function summary(p){
+  if(!W.inspiration().length)return '';
+  if(!current(p.vision))return '<div class="v-remind panel"><div><b>'+ (p.vision?'Bildene eller idéen er endret':'Få en stil fra bildene dine')+'</b><p>Se hva hvert bilde bidrar med før du endrer oppskriften.</p></div><div>'+launch()+'</div></div>';
+  const a=p.vision;
+  return '<details class="panel v-summary desk-fold"><summary>Se bildeanalysen · '+a.rows.length+' '+(a.rows.length===1?'bilde':'bilder')+'</summary><div class="stack">'+
+   '<p>Dette er grunnlaget for forslaget. Egne endringer vises i stilteksten under.</p>'+
+   '<div class="row">'+button('Juster '+title(a),adjust)+launch('Analyser på nytt')+'</div>'+explanation(a,suggestion(a))+'</div></details>'
+ }
+ // Runden beholder tallprofilen selv om referansene i det åpne utkastet byttes ut.
+ function baseline(p,x){
+  const original=p.rounds.find(r=>r.id===x.round)?.data?.vision;
+  if(original?.version===version)return {a:original,origin:'Rundens referanser'};
+  if(current(p.vision))return {a:p.vision,origin:'Dagens referanser'};
+ }
+ function compareSet(shown){
+  const p=W.current();
+  return processSet(shown,'Sammenligner bilde',async x=>{
+   const ref=baseline(p,x);
+   if(!ref)return {skip:'Mangler stilgrunnlag'};
+   if(ref.a.rows.some(r=>r.key===x.key))return {skip:'Inngår i referansene'};
+   try{return x.measured?.version===version?x.measured:{version,features:await V.read(W.urlFor(x.key))}}
+   catch{return {skip:'Kunne ikke lese bildet'}}
+  },items=>{
+   shown.forEach((x,i)=>{if(!items[i].skip){x.measured=items[i];delete x.measureError}else if(items[i].skip==='Kunne ikke lese bildet')x.measureError=true});
+   W.show()
+  })
+ }
+ function board(shown){
+  const p=W.current(),ratings=new Map();
+  let best=null,unrated=0,failed=0;
+  for(const x of shown){
+   const ref=baseline(p,x);
+   if(!ref){ratings.set(x,'Mangler stilgrunnlag');continue}
+   if(ref.a.rows.some(r=>r.key===x.key)){ratings.set(x,'Inngår i referansene');continue}
+   if(x.measured?.version!==version){if(x.measureError){failed++;ratings.set(x,'Kunne ikke lese bildet')}unrated++;continue}
+   const rating=V.compare(x.measured.features,ref.a.target);
+   ratings.set(x,{...rating,origin:ref.origin});
+   if(!best||rating.score<best.rating.score)best={x,rating,index:shown.indexOf(x)+1,origin:ref.origin}
+  }
+  const has=shown.some(x=>baseline(p,x));
+  const info=has?'Sammenlign med bildeprofilen fra hver runde. Eldre runder uten profil bruker dagens referanser. Endringer i stilteksten måles ikke.':'Analyser inspirasjonsbildene og bruk stilforslaget først.';
+  const mixed=new Set(shown.map(x=>baseline(p,x)?.a.target).filter(Boolean).map(v=>JSON.stringify(v))).size>1;
+  const action=has?button('Sammenlign med referansene',()=>compareSet(shown),'primary v-trigger'):button('Til stilidé',()=>W.go(0));
+  const verdict=mixed&&best?note('Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.'):best&&(!unrated||unrated===failed)?'<div class="v-best"><b>'+(best.rating.verdict==='Avvik'?'Ingen klare treff. Nærmest er bilde ':'Nærmest i utvalget er bilde ')+best.index+'</b><p>'+esc(best.origin)+' · '+esc(best.x.name)+'</p>'+
+   (best.rating.verdict==='Treff'?'<p>Behold stiloppskriften og prøv et nytt motiv.</p>':'<p>'+esc(best.rating.difference)+'. Sikt mot '+esc(best.rating.aim.toLowerCase())+'.</p><p>Prøv dette stiluttrykket i stedet for det nåværende.</p><strong>'+esc(best.rating.adjust)+'</strong>')+'</div>':'';
+  const intro='<div class="v-compare panel stack tight"><h3>Stilsammenligning</h3><p>'+info+'</p>'+action+status()+verdict+'</div>';
+  const score=(x,i)=>{
+   const r=ratings.get(x);
+   if(!has)return '';
+   return '<div class="v-rating"><b>Bilde '+(i+1)+(r?' · '+(typeof r==='string'?r:r.verdict):'')+'</b>'+
+    (typeof r==='object'?'<small>'+esc(r.origin)+'</small><span>'+esc(r.hit)+'</span>'+(r.verdict==='Treff'?'':'<span>'+esc(r.difference)+'. Målet er '+esc(r.aim.toLowerCase())+'.</span>'):'')+'</div>'
+  };
+  return {intro,score}
+ }
+ // La en manuell justering erstatte hele tilsvarende delen av forslaget.
+ function override(p,axis,was){
+  if(!current(p.vision))return;
+  const part=suggestion(p.vision).parts.find(x=>x.axes.includes(axis.id));
+  if(!part||part.custom)return;
+  if(axis.enabled&&p.art.required.includes(part.en)){
+   p.art.required=p.art.required.filter(x=>x!==part.en);
+   (p.vision.overrides??={})[part.id]=true
+  }else if(was&&!axis.enabled&&p.vision.overrides?.[part.id]&&!p.form.axes.some(a=>a.enabled&&part.axes.includes(a.id))){
+   if(!p.art.required.includes(part.en))p.art.required.push(part.en);
+   delete p.vision.overrides[part.id]
+  }
+ }
+ return {override,launch,analyze,preview,current,summary,apply,cancel,choose,board,compareSet,baseline}
+})();
+
 // Standardvisningen og avansert redigering bruker samme stil, motivgruppe og historikk.
 const StyleDesk=(()=>{
  const W=Workshop, stageNames=['Stilidé','Oppskrift','Prøvetegning','Utvalg og bruk'];
@@ -2309,9 +2869,9 @@ const StyleDesk=(()=>{
  async function propose(){
   const p=current(),sig=source(p),urls=W.batchEntries(W.inspiration()).map(e=>e.url);
   if(pending)return;
-  if(p.sourceSignature===sig&&defined(p))return W.go(1);
+  if(!p.vision&&!p.proposal&&p.sourceSignature===sig&&defined(p))return W.go(1);
   if(!p.goal.trim()&&!urls.length&&!p.sourceSignature){W.go(1);return}
-  if(p.art.required.length&&p.sourceSignature!==sig){
+  if(p.art.required.length&&(p.sourceSignature!==sig||p.vision||p.proposal)){
    const ask=p.goal.trim()||urls.length?'Lage et nytt forslag fra idéen?':'Tømme stilordene nå som idéen og bildene er fjernet?';
    if(!confirm(ask+' Forrige oppskrift blir liggende i historikken.'))return
   }
@@ -2329,6 +2889,7 @@ const StyleDesk=(()=>{
     art.description=[art.description,palette.description].filter(Boolean).join(' ')
    }
    if(p.art.rules.length||(!p.goal.trim()&&!urls.length))art.rules=clone(p.art.rules);
+   delete p.proposal;delete p.vision;
    Object.assign(p,{art,form,palette,optional:[],sourceSignature:sig,fromChat:false});
    W.go(1);
    if(urls.length&&palette?.count!==urls.length)toast('Kunne lese '+(palette?.count||0)+' av '+urls.length+' bilder. Du kan også bruke vurdering i chatten.')
@@ -2344,10 +2905,11 @@ const StyleDesk=(()=>{
     '<div class="desk-drop">'+
      '<div><h3>Inspirasjonsbilder</h3>'+hint('Valgfritt · Ett eller flere bilder')+'</div><div class="row">'+
      W.pick('Velg bilder','inspiration')+button('Fra biblioteket',assets)+'</div></div>'+
-     (pics.length?stripImages(pics,true)+hint('Verkstedet måler farger og kontrast lokalt. For vurdering av streken kan du sende bildearket i chatten.'):'')+
-    '<div class="between desk-actions">'+mini('Skriv stilord selv',()=>W.go(1))+
-    button('Lag stilforslag',propose,'primary desk-build')+'</div></section>'+
-    (defined(p)?'<div class="desk-link">'+mini('Åpne gjeldende oppskrift',()=>W.go(1))+'</div>':'')+
+     (pics.length?stripImages(pics,true)+hint('KI vurderer strek, skygger og tekstur i nettleseren. Du får se forslaget før du bruker det. Bildene blir på enheten.'):'')+
+    '<div class="between desk-actions">'+mini('Skriv stilord selv',()=>{delete p.proposal;W.go(1)})+
+    (pics.length?'<div class="v-launch">'+StyleAnalysis.launch()+'</div>':button('Lag stilforslag',propose,'primary desk-build'))+'</div></section>'+
+    (pics.length?'<div class="between desk-link">'+mini('Bruk bare idé og fargemåling',propose)+'</div>':'')+
+    (defined(p)?'<div class="desk-link">'+mini('Åpne gjeldende oppskrift',()=>{delete p.proposal;W.go(1)})+'</div>':'')+
     '<div class="desk-tools">'+help(pics)+W.ctrl('Stilnavn · valgfritt','name',p.name,'placeholder="Gi stilen et navn" maxlength="65"')+'</div>'
  }
  function toggleAxis(i,enabled,value){
@@ -2361,6 +2923,7 @@ const StyleDesk=(()=>{
   const added=next.required.filter(x=>!old.required.includes(x));
   p.art.required=[...new Set([...p.art.required.filter(x=>!dropped.includes(x)),...added])];
   if(!was&&enabled&&!added.length)p.art.required=[...new Set([...p.art.required,...axis.words[axis.value].split(/,\s*/)])];
+  StyleAnalysis.override(p,axis,was);
   if(!p.fromChat&&(p.art.description===old.description||!p.art.description))p.art.description=next.description;
   W.persist();
   const input=$('[data-wf="required"]');if(input)input.value=p.art.required.join('\n');
@@ -2400,7 +2963,9 @@ const StyleDesk=(()=>{
  }
  function recipe(p){
   const a=p.art,pics=W.inspiration();
+  if(StyleAnalysis.current(p.proposal))return StyleAnalysis.preview(p.proposal);
   return lead('Lag din egen stiloppskrift','Stilordene følger alle motivene. La navn, klær og handling vente til prøvetegningen.')+
+   StyleAnalysis.summary(p)+
    '<div class="desk-grid"><section class="panel stack">'+
     W.area('Faste stilord på engelsk · ett per linje','required',a.required.join('\n'),Math.min(9,Math.max(4,a.required.length+1)),'Skriv et uttrykk og trykk Enter for å legge til flere.')+
     unresolved(p)+
@@ -2453,6 +3018,7 @@ const StyleDesk=(()=>{
  }
  function go(i){
   const p=current();
+  if(i===2&&StyleAnalysis.current(p.proposal)){toast('Bruk forslaget eller avbryt før du går videre.');return W.go(1)}
   if(i===2&&W.reason(W.tpl())){toast(W.reason(W.tpl()));if(p.stage!==1)W.go(1);return}
   if(i===3)W.clearFilters();
   W.go(i)
