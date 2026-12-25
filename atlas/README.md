@@ -6,6 +6,8 @@
 
 48 profiler for voksne figurer. Velg en rase i tabellen for å se hode, kroppsbygning, mål og kjennetegn. [Sammenlign de sju grunnrasene](phb-35.md) for å se dem på samme ark.
 
+[Last ned Legacy-verkstedet](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html#atlas) og åpne HTML-filen i nettleseren. Velg **Raseatlas** for å lage en Midjourney-prompt. [Bruksanvisning](../studio/README.md) · [Engelske beskrivelser og norske kontrollpunkter](midjourney.json)
+
 [Last ned sammenligningsvisningen](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/atlas/sammenlign.html) og åpne HTML-filen i nettleseren. Du kan søke på navn eller alias og sammenligne to profiler. Nettforbindelse trengs til bilder og oppdatert register.
 
 | Halfling · hode | Gnom · hode | Dverg · hode | Kroppsbygning |
@@ -39,6 +41,16 @@ En halfling på 91 cm og en dypgnom på 97 cm er nesten like høye. Se på øref
 
 28 oppføringer fra de reviderte 5.5-utgivelsene Player’s Handbook (2024), Eberron, Lorwyn, Ravenloft og D&D Beyond Drops, supplert med 20 varianter og eldre raser. Inkluderer alle sju grunnrasene fra PHB 3.5. Avgrenset til kampanjens utvalg av eldre kilder. Tredjepartsutgivelser, Warcraft og testmateriale er utelatt.
 
+## Fra anatomi til Midjourney
+
+Hver ID har en beskrivelse av hodet (`head`) og kroppen (`body`), et eksempelmotiv (`example`) og et visuelt kontrollpunkt (`check`). Eksemplene er egne tolkninger av atlaset. Valg som hudfarge, horn og antrekk gjelder den enkelte prøven. Bytt ut motivet og tilpass trekkene når du bruker en kjent figur.
+
+Eksemplet under viser motivdelen for en voksen halfling. Bruk samme stilinnstillinger når du sammenligner flere raser.
+
+```text
+Adult halfling, mature jaw and chin, human facial proportions, natural eye size, small ears close to the skull with a slight point on the upper rim, light compact adult build, visible neck, slim wrists, proportionate hands, shins and feet, weathered shepherd in a patched russet coat and closed leather boots, leaning on an ashwood crook beside a stone wall
+```
+
 ## Oppslag og vedlikehold
 
 Kjør fra prosjektroten med Python 3.10 eller nyere. Oppslag godtar ID, norsk navn og alias. Flere søkeord gir flere profiler i samme svar.
@@ -46,7 +58,11 @@ Kjør fra prosjektroten med Python 3.10 eller nyere. Oppslag godtar ID, norsk na
 ```sh
 python3 atlas/atlas.py småfolk gnom dypgnom
 python3 atlas/atlas.py "half elf" --json
+python3 atlas/atlas.py småfolk gnom --mj
+python3 atlas/atlas.py dypgnom --mj --json
 python3 atlas/atlas.py --check
 ```
+
+Med `--mj` får du en engelsk motivlinje og en norsk kontroll per profil. Legg til `--json` for å hente feltene hver for seg. Ved nye profiler trenger [midjourney.json](midjourney.json) samme ID som i registeret. Hold stilvalg, bildelenker og modellparametere utenfor disse feltene.
 
 Rediger [Raseregister.json](Raseregister.json) og kjør `python3 atlas/atlas.py --build`. Legg hver nye ID inn én gang i `groups`. Oppdater kilder, bilder og alias sammen. Kjør deretter `--check` for å sammenligne oppslagene med registeret. Kontrollen krever ingen nettverkstilgang og sjekker ikke om eksterne nettsteder svarer.

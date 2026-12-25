@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy · Illustrasjonsverksted</title>
+<style>
+:root{color-scheme:dark;--bg:#131619;--panel:#1c2024;--light:#24292d;--border:#373c40;--ink:#f4eee2;--mute:#b6babd;--gold:#edbd79;--deep:#201707;--line:1px solid var(--border);font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box;min-width:0}body,h1,h2,h3,p,figure{margin:0}body{min-height:100vh}button,input,textarea,select{font:inherit;color:inherit;accent-color:var(--gold)}
+a{color:var(--gold);text-underline-offset:4px}button,a,summary,label.pick{cursor:pointer;touch-action:manipulation}
+button,.btn,.pick{border:var(--line);background:var(--light);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;font-size:.92rem;line-height:1.35;font-weight:580;min-height:42px;text-decoration:none;transition:background .15s,border-color .15s}
+button:hover,.btn:hover,.pick:hover{background:#33393e;border-color:#808488}.primary,.primary:hover{color:var(--deep);background:var(--gold);border-color:var(--gold)}.primary:hover{background:#ffcf91}
+button:disabled{cursor:default;opacity:.48}.bare{border:none;background:none;color:var(--gold);padding:4px 0;min-height:32px}
+:focus-visible,.pick:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+svg{flex-shrink:0;vertical-align:middle}header{background:#181b1e;border-bottom:var(--line)}.wrap{margin:auto;width:min(1390px,92vw)}
+.top,.row,.between,.nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top,.between{justify-content:space-between}.top{gap:22px;min-height:76px}
+.brand{font:600 1.7rem Georgia,serif;text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;gap:11px;color:#f4d7ac;text-decoration:none}
+.nav{gap:24px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}.nav a{padding:26px 1px 23px;white-space:nowrap;text-decoration:none;color:var(--mute);font-size:.94rem;font-weight:560;border-bottom:3px solid transparent}
+.nav a.on,.nav a:hover{color:var(--gold);border-color:var(--gold)}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.15;font-weight:500;text-wrap:balance}h1{font-size:clamp(2.15rem,3.5vw,3.3rem);letter-spacing:-.034em}h2{font-size:1.6rem}h3{font-size:1.24rem}
+.intro{margin:34px 0 26px;gap:14px}.intro p{margin-top:7px}.kicker,.tag{color:var(--gold);letter-spacing:.125em;font-size:.755rem;font-weight:680;text-transform:uppercase}.tag{padding:6px 10px;border:1px solid #654d33;border-radius:5px;letter-spacing:.07em;background:#29251f;display:inline-flex;align-items:center;gap:8px}
+p,small,.muted,footer{color:var(--mute);overflow-wrap:anywhere}small,.small,footer{font-size:.875rem}.stack{display:grid;align-content:start;gap:16px}.tight{gap:9px}.split,.pair,.gallery,.views,.refbar{display:grid;gap:20px;align-items:start}.split{grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr)}.pair{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:repeat(3,1fr);gap:12px}.refbar{grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px}
+.panel{background:var(--panel);border:var(--line);border-radius:12px;padding:22px}.line{border-top:var(--line);padding-top:16px}.art{display:block;position:relative;overflow:hidden;padding:0;border-radius:10px;border:1px solid #51493f;background:#2c2823;width:100%;text-align:left;aspect-ratio: .72}
+.art img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;transition:transform .35s}.art:hover img{transform:scale(1.04)}.art span{position:absolute;bottom:0;left:0;right:0;padding:54px 14px 15px;background:linear-gradient(transparent,#0b0b0bf5);font:1.38rem Georgia,serif;color:#fff}.art small{display:block;margin-top:5px;color:#f5d6ac;font:500 .84rem system-ui,sans-serif}.art svg{position:absolute;top:10px;right:10px;background:#1119;border-radius:5px;padding:5px;width:28px;height:28px;color:white}
+.caption{padding:0 3px;line-height:1.55;color:var(--mute);font-size:.93rem}
+label,.label{display:grid;gap:6px;font-size:.914rem;font-weight:550}select,textarea,input:not([type=checkbox]):not([type=file]){border:1px solid #444a50;padding:10px 12px;background:#14171a;border-radius:6px;display:block;width:100%;font-size:1rem;font-weight:400}
+select{appearance:none;padding-right:36px;background:#14171a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23edbd79' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;text-overflow:ellipsis}
+textarea{resize:vertical;line-height:1.5}.avatar{width:62px;height:69px;object-fit:cover;border-radius:6px;border:var(--line)}
+.row>.grow,.row>label.grow{flex:1 1 130px}.row>.fill{flex:1 1 auto}.control{display:flex;gap:10px;align-items:center}.control>button{flex-shrink:0}.control>div{flex:1}
+summary{color:var(--gold);font-size:.93rem}details[open]>summary{margin-bottom:13px}
+code,pre{overflow-wrap:anywhere;white-space:pre-wrap;font: .89rem/1.53 ui-monospace,monospace;user-select:text;margin:0;color:#dcdedc}pre{padding:14px 16px;border:var(--line);background:#141719;border-radius:7px;max-height:262px;overflow:auto}
+footer{padding:20px 0 28px;margin-top:34px;border-top:var(--line)}.gold{color:var(--gold)}.tips{padding:15px 16px;border-left:2px solid var(--gold);background:#ffffff05;border-radius:0 6px 6px 0}
+figure img,.plate{width:100%;display:block;object-fit:contain;max-height:430px;border-radius:7px;background:#eeece6}figcaption{font-size:.85rem;color:var(--mute);margin-top:6px}
+.views{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px}.tile{position:relative;display:flex;padding:0;background:#f6f4ef;max-width:100%;width:100%;border:0;overflow:hidden;border-radius:7px}
+.tile img{display:block;background:#f6f4ef;object-fit:contain;width:100%;height:100%;max-height:405px}.views .tile{height:230px}.refbar .tile{height:195px}
+.check{display:flex;align-items:center;gap:8px;font-size:.91rem;font-weight:400}.check input{width:18px;height:18px}.pick{position:relative;text-align:center;overflow:hidden}.pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.full{width:100%}.drop{border:1px dashed #646a70;min-height:95px;background:#16191c;display:flex;flex-direction:column;justify-content:center}.drop:hover{border-color:var(--gold)}
+dialog{color:var(--ink);width:min(1080px,96vw);max-height:94vh;padding:18px;border:var(--line);border-radius:10px;background:var(--panel)}dialog::backdrop{background:#000d}dialog img{display:block;max-width:100%;max-height:72vh;margin:auto;cursor:zoom-in}dialog img.zoom{cursor:zoom-out;max-width:none;max-height:none}.viewer{overflow:auto;max-height:74vh;margin:14px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 19px;background:var(--ink);color:var(--deep);border-radius:8px;z-index:12;box-shadow:0 6px 35px #0007;max-width:92vw;width:max-content}#toast:empty{display:none}
+@media(max-width:1040px){.top{padding-top:15px;gap:0}.nav{order:2}.nav{width:100%;gap:22px}.nav a{padding:13px 0}.split{grid-template-columns:1fr}.art{aspect-ratio:.8}.wrap{max-width:880px}.art img{object-position:50% 28%}}
+@media(max-width:650px){.wrap{width:92vw}.intro{margin:22px 0 18px}.intro p{font-size:.9375rem}.top{padding-top:11px}.brand{font-size:1.34rem}.pair{grid-template-columns:1fr;gap:14px}.split,.stack{gap:14px}.stack.tight{gap:8px}.panel{padding:15px}.gallery{gap:6px}.art{aspect-ratio:.59}.art span{font:500 .87rem system-ui;padding:25px 6px 8px}.art small,.art svg{display:none}.art img{object-position:49% 40%}.views{grid-template-columns:repeat(3,minmax(0,1fr))}.views .tile{height:194px}.nav{gap:19px}.nav a{font-size:.91rem}.control{gap:7px}.control button{padding:9px}.row{gap:8px}.intro>.tag{display:none}.caption{font-size:.875rem}h2{font-size:1.42rem}.headlink{font-size:.83rem}.top .btn{min-height:36px;padding:6px 10px;order:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#stil"><svg viewBox="0 0 42 46" width="35" height="41" fill="none" stroke="#edbd79" stroke-width="1.6" aria-hidden="true"><path d="M21 2L39 12V30L21 44 3 30V12Z M3 12L21 21 39 12M3 30L15 16 21 2 27 16 39 30 21 21 3 30 M21 21V44"/><path fill="#efbe79" d="M21 9L24 15 21 17 18 15Z"/></svg>Legacy</a>
+<nav class="nav" aria-label="Verktøy"></nav>
+<a class="btn headlink" href="https://www.midjourney.com/imagine" target="_blank" rel="noopener">Åpne Midjourney</a>
+</div></header>
+<main class="wrap"></main>
+<footer class="wrap between"><span>Legacy of the Forgotten Chains · <span id="memory">Lokal arbeidsøkt</span></span><a href="https://github.com/lastens/dnd-kampanje-art/tree/main/studio" target="_blank" rel="noopener">Prosjekt på GitHub</a></footer>
+<dialog><div class="between"><h2 id="dialogTitle"></h2><button onclick="this.closest('dialog').close()">Lukk</button></div><div id="dialogBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),S=D.style, raw='https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/', repo='https://github.com/lastens/dnd-kampanje-art/blob/main/';
+const esc=s=>String(s??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
+const icons={copy:'M9 9h12v12H9z M5 15H3V3h12v2',expand:'M8 4H4v4M16 4h4v4M4 16v4h4m12-4v4h-4',plus:'M12 4v16M4 12h16',save:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4'};
+const icon=k=>'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>';
+const options=(list,v)=>Object.entries(list).map(([k,l])=>'<option value="'+esc(k)+'" '+(k==v?'selected':'')+'>'+esc(l)+'</option>').join('');
+const opts=arr=>Object.fromEntries(arr.map(c=>[c.id,c.name]));
+const select=(label,id,list,v,handler='update()')=>'<label class="grow">'+esc(label)+'<select id="'+id+'" onchange="'+handler+'">'+options(list,v)+'</select></label>';
+const val=id=>document.getElementById(id)?.value.trim()||'';
+const img=(p)=>D.local.paths?.includes(p)?p:raw+p;
+const textOnly=s=>s.replace(/--[a-zA-Z]+\b/g,'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();
+const note=s=>'<p class="tips small">'+esc(s)+'</p>';
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const names={stil:'Stilverksted',atlas:'Raseatlas',figur:'Karakterer',utstyr:'Arsenal',scene:'Scener',tips:'Metode'};
+const angles={front:'Forfra',three:'Trekvart',side:'Profil',back:'Bakfra',face:'Ansikt',detail:'Detalj',sheet:'Feltark'};
+const en={front:'direct front view',three:'three-quarter view',side:'strict side profile',back:'direct rear view',face:'tight facial study',detail:'close study of construction and surface finish',sheet:'reference sheet'};
+let page,tid,current={},ops=[],cache={},db,trial='ash',race='halfling',charId='ashendir',itemId='brombar-heavy-crossbow';
+const character=id=>D.characters.find(c=>c.id===id), asset=id=>D.items.find(i=>i.id===id), size=c=>c.cm?c.cm+' cm':'Foreløpig mål';
+const intro=(title,sub,tag='')=>'<div class="between intro"><div><h1>'+title+'</h1><p>'+sub+'</p></div>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div>';
+let pref={variant:'B',board:'',...readPref()};
+function readPref(){try{return JSON.parse(localStorage.getItem('legacy-s1'))||{}}catch{return {}}}
+function save(){try{localStorage.setItem('legacy-s1',JSON.stringify(pref))}catch{toast('Valget gjelder bare denne økten.')}}
+function toast(s){clearTimeout(tid);$('#toast').textContent=s;tid=setTimeout(()=>$('#toast').textContent='',3400)}
+function modal(title,content){$('#dialogTitle').textContent=title;$('#dialogBody').innerHTML=content;$('dialog').showModal()}
+async function copy(t){if(!t)return;try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch{modal('Merk og kopier teksten','<textarea rows="10" id="manual">'+esc(t)+'</textarea>');$('#manual').select()}}
+function button(t,f,style=''){return '<button class="'+style+'" data-op="'+(ops.push(f)-1)+'">'+t+'</button>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(b)ops[b.dataset.op]?.()});
+function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()}
+function view(url,title){
+ modal(title,'<div class="viewer"><img alt="'+esc(title)+'" src="'+esc(url)+'" onclick="this.classList.toggle(\'zoom\')"></div><div class="between"><small>Trykk på bildet for full størrelse.</small>'+button('Lagre bilde',async()=>{try{const f=await (await fetch(url)).blob();if(!f.type.startsWith('image/'))throw Error();const u=URL.createObjectURL(f);download(u,title+'.'+f.type.split('/')[1]);setTimeout(()=>URL.revokeObjectURL(u),30000)}catch{window.open(url,'_blank','noopener')}})+'</div>')
+}
+function tile(url,title){return button('<img alt="'+esc(title)+'" src="'+esc(url)+'">',()=>view(url,title),'tile')}
+function art(id,title,sub){let url=img(D.anchors[id]);return button('<img alt="'+title+'" src="'+url+'">'+icon('expand')+'<span>'+title+'<small>'+sub+'</small></span>',()=>view(url,title),'art')}
+function mj(subject,ar='3:4',oref='',variant=pref.variant,seed=false,board=pref.board,control=false){
+ const refs=S.refs.slice(0,variant==='A'?2:3).map(k=>raw+D.anchors[k]).join(' ');
+ return textOnly(subject).replace(/[., ]+$/,'')+'. '+S.suffix+' --ar '+ar+' --v '+S.v+' --stylize '+S.stylize+((board||control)?'':' --sw '+S.sw)+' --sref '+refs+(seed?' --seed '+S.seed:'')+(board?' --p '+board:'')+(oref?' --oref '+raw+oref+' --ow 100':'')
+}
+function promptBox(id,title='Midjourney',open=true){return '<div class="stack tight"><div class="between"><h3>'+esc(title)+'</h3><button class="primary" onclick="copy(current.'+id+')">'+icon('copy')+'Kopier</button></div><details '+(open?'open':'')+'><summary>Vis prompt</summary><pre id="'+id+'"></pre></details></div>'}
+function output(id,t){current[id]=t;$('#'+id).textContent=t}
+function trigger(id){return 'oninput="update()" id="'+id+'"'}
+function entry(id,label,str,rows=2){return '<label>'+label+'<textarea rows="'+rows+'" '+trigger(id)+'>'+esc(str)+'</textarea></label>'}
+function picker(key,label,cl=''){return '<label class="pick '+cl+'">'+icon('plus')+esc(label)+'<input type="file" accept="image/png,image/jpeg,image/webp" data-key="'+esc(key)+'"></label>'}
+function openStore(){
+ return new Promise(resolve=>{
+  let q;try{q=indexedDB.open('legacy-workshop',1)}catch{return resolve()}
+  q.onupgradeneeded=()=>q.result.createObjectStore('art');q.onerror=q.onblocked=()=>resolve();
+  q.onsuccess=()=>{db=q.result;const r=db.transaction('art').objectStore('art').openCursor();r.onerror=()=>resolve();r.onsuccess=()=>{let c=r.result;if(c){cache[c.key]=URL.createObjectURL(c.value);c.continue()}else{$('#memory').textContent='Egne bilder lagres i denne nettleseren';resolve()}}}
+ })
+}
+async function storeImage(key,f){
+ if(db)try{await new Promise((ok,fail)=>{const tx=db.transaction('art','readwrite'),o=tx.objectStore('art');if(f)o.put(f,key);else o.delete(key);tx.oncomplete=ok;tx.onabort=tx.onerror=fail})}catch{return toast('Kunne ikke lagre. Kontroller ledig plass.')}
+ if(cache[key])URL.revokeObjectURL(cache[key]);delete cache[key];if(f)cache[key]=URL.createObjectURL(f);
+ rerender();toast(db?(f?'Lagret i nettleseren':'Fjernet fra nettleseren'):'Endringen gjelder bare denne økten.')
+}
+document.addEventListener('change',async e=>{
+ const key=e.target.dataset.key,f=e.target.files?.[0];if(!key||!f)return;
+ if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>24e6)return toast('Velg PNG, JPG eller WebP under 24 MB.');
+ const im=new Image();im.src=URL.createObjectURL(f);try{await im.decode();await storeImage(key,f)}catch{toast('Kan ikke lese bildet.')}finally{URL.revokeObjectURL(im.src)}
+});
+function remove(key){return button('Fjern egen fil',()=>{if(confirm('Fjerne den lokale kopien?'))storeImage(key,null)},'bare small')}
+function imageSlot(key,label){return '<div class="stack tight">'+(cache[key]?tile(cache[key],label)+'<div class="between">'+label+remove(key)+'</div>':picker(key,label,'drop'))+'</div>'}
+const testName=()=>S.tests[trial][0], caseKey=()=>trial+(trial==='pilot'?':'+(pref.board||'none'):'');
+function testPrompt(variant){
+ const [,ar,subject,oref]=S.tests[trial],pilot=trial==='pilot';
+ return mj(subject,ar,oref,pilot?'B':variant,true,pilot&&variant==='B'?pref.board:'',pilot)
+}
+function comparePrompts(){
+ const p=trial==='pilot';
+ return ['A','B'].map((v,i)=>'<div class="control line"><div><b>'+v+' · '+(p?(i?'Med moodboard':'Uten moodboard'):(i?'Med Felix':'Uten Felix'))+'</b><p class="small">'+(p?(i?esc(pref.board||'Trenger versjonskode'):'Samme tre stilbilder'):(i?'Alle tre stilbildene':'Smeden og gjeteren'))+'</p></div>'+(p&&i&&!pref.board?'<button disabled>Kopier B</button>':button(icon('copy')+'Kopier '+v,()=>copy(testPrompt(v)),i?'primary':''))+'</div>').join('')
+}
+function stylePage(){
+ const pilot=trial==='pilot',t=S.tests[trial],key=caseKey(),review='Bruk $legacy-verksted. Vurder '+testName()+' i S1. Første serie er A, andre er B. Nummerer fra venstre mot høyre. '+(pilot?'B bruker moodboardet.':'Bare B bruker Felix som stilbilde.')+' Velg beste strek og beste brukbare motiv. Sjekk ansikt og anatomi separat. Gi én konkret rettelse.';
+ return intro('Stilverksted','Finn streken som fungerer på tvers av figurer, utstyr og scener.','S1 · Under utprøving')+
+ '<div class="stack"><div class="split"><section class="stack"><div class="gallery">'+art('dvergsmed','Dvergsmeden','Kontur og skygge')+art('halflinggjeter','Gjeteren','Stoff og dagslys')+art('felix-vertshus','Felix','Lær og peislys')+'</div>'+
+ '<div class="caption"><b class="gold">Min vurdering</b> · Behold smedens kraftige ytterstrek og smale, brutte streker i foldene. Bruk gjeteren og Felix til slitasje, nagler og lys. La ansiktene få roligere flater. Kroppsformen hentes fra feltarket.</div></section>'+
+ '<section class="panel stack"><div class="between"><h2>Sammenlign A og B</h2><span class="kicker">Midjourney V7</span></div>'+select('Prøvemotiv','trial',Object.fromEntries(Object.entries(S.tests).map(([k,v])=>[k,v[0]])),trial,'trial=this.value;render()')+
+ (t[3]?'<div class="row">'+button('<img class="avatar" alt="Ashendir" src="'+img(t[3])+'">',()=>view(img(t[3]),'Ashendir · ansikt'),'bare')+'<div class="grow"><b>Samme Ashendir i begge</b><p class="small">Originalansiktet er med. Sjekk identitet og kropp mot <a href="#figur" onclick="charId=\'ashendir\'">feltarket</a>.</p></div></div>':'<p class="small">'+(pilot?'Legg inn koden under arbeidsvalg. Losen holdes utenfor bildesamlingen.':'Motivet og seed er like i begge seriene. Bare B har Felix som stilreferanse.')+'</p>')+comparePrompts()+
+ '<details><summary>Se tekst og innstillinger</summary><div class="stack tight">'+['A','B'].filter(v=>v==='A'||!pilot||pref.board).map(v=>'<b>Serie '+v+'</b><pre>'+esc(testPrompt(v))+'</pre>').join('')+'</div></details><small>Slå av annen personalisering. Kjør én jobb per linje. Ikke legg til de samme bildene en gang til.</small></section></div>'+
+ '<section class="panel stack"><div class="between"><h2>Få bildene vurdert</h2>'+button(icon('copy')+'Kopier vurderingsoppdrag',()=>copy(review))+'</div><p>Legg begge seriene i chatten med <b>Legacy-verkstedet</b>. Jeg velger beste variant, viser hvor streken avviker og foreslår én rettelse. Her kan du også legge dem ved siden av hverandre lokalt.</p><div class="pair">'+imageSlot(key+'-A','Serie A · velg bilde')+imageSlot(key+'-B','Serie B · velg bilde')+'</div>'+
+ '<label>Vurdering av '+esc(testName())+'<textarea rows="2" placeholder="Lim inn vurderingen eller noter valget her." oninput="pref.notes={...pref.notes,[caseKey()]:this.value};save()">'+esc(pref.notes?.[key]||'')+'</textarea></label></section>'+
+ '<details class="panel" '+(pilot?'open':'')+'><summary>Arbeidsvalg for de andre verktøyene · '+variantLabel()+'</summary><div class="pair">'+select('Stilbilder','variant',{A:'A · Smeden og gjeteren',B:'B · Alle tre'},pref.variant,'pref.variant=this.value;save();render()')+'<label>Valgfri versjonskode fra Midjourney<input id="board" maxlength="100" placeholder="Bare koden etter --p" value="'+esc(pref.board)+'"></label></div><div class="row" style="margin-top:12px">'+button('Lagre kode',()=>{const b=val('board').replace(/^--p\s+/,'');if(b&&!/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(b))return toast('Lim inn én versjonskode.');pref.board=b;save();render();toast('Arbeidsvalg lagret')})+'<small>Tomt felt slår av moodboardet. A/B-prøvene er faste. Bare losen tester koden.</small></div></details></div>'
+}
+function variantLabel(){return 'S1 '+pref.variant+(pref.board?' · moodboard '+esc(pref.board):' · V7')}
+function atlasPage(){
+ let r=D.races[race],groups=Object.entries(D.races),figs=r.studies.map(k=>D.studies[k]),cat=r.catalog;
+ const prior=r.parent?'Grunnrasens eksempel':'Illustrert eksempel';
+ return intro('Raseatlas','Sammenlign hode, profil og silhuett før du velger et motiv.',variantLabel())+
+ '<div class="split"><section class="panel stack"><div class="row"><label class="grow">Søk i 48 profiler<input type="search" id="search" oninput="filterRaces()" placeholder="Navn eller alias"></label>'+select('Rase','race',Object.fromEntries(groups.map(([k,x])=>[k,x.name])),race,'race=this.value;render()')+'</div><div class="between"><h2>'+esc(r.name)+'</h2><span class="tag">Tegnehøyde '+r.cm+' cm</span></div>'+
+ '<small>'+esc(r.basis)+' · Eksempel for en voksen. Kjente personer følger egne mål.</small><div class="refbar">'+(race==='halfling'?'<figure>'+tile(img(character('hobnas').views.sheet),'Hobnas · fire vinkler')+'<figcaption>Hobnas · feltprofil</figcaption></figure>':'')+
+ [...figs.slice(0,2),{thumbnail:cat.head,page:cat.page,title:prior}].map(f=>'<figure>'+tile(f.thumbnail,f.title)+'<figcaption>'+link(f.page,f.title)+(f.artist?' · '+esc(f.artist):'')+'</figcaption></figure>').join('')+'</div>'+
+ '<small>Bildekilder i raseatlaset · © Wizards of the Coast og respektive kunstnere. '+link(repo+'atlas/ark/'+r.group+'.md#'+race,'Se hele rasearket')+'</small>'+
+ ['front','profile','silhouette'].map((k,i)=>'<div><b>'+['Ansikt','Profil','Silhuett'][i]+'</b><p>'+esc(r.anatomy[k])+'</p></div>').join('')+note(r.check)+'</section>'+
+ '<section class="panel stack"><h2>Lag en raseprøve</h2>'+select('Utsnitt','frame',{npc:'Eksempel i miljø',head:'Hode forfra og i profil',form:'Kropp forfra og fra siden',study:'Studie med hode og helfigur'},'npc')+entry('subject','Motiv på engelsk',r.example,3)+'<small>Hode og kroppsbygning fylles inn fra atlaset. Hode- og kroppsstudier bruker nøytral bakgrunn uten motivtekst.</small>'+promptBox('atlasMJ')+link(repo+'studio/atlas-eksempler.md','Alle 48 eksemplene på GitHub')+'</section></div>'
+}
+function filterRaces(){
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ø','o').replaceAll('æ','ae').replace(/[^a-z0-9]/g,'');
+ let q=norm(val('search')),hits=Object.entries(D.races).filter(([k,r])=>[k,r.name,...r.aliases].some(n=>norm(n).includes(q)));
+ $('#race').innerHTML='<option value="" disabled selected>'+(hits.length?hits.length+' treff · velg profil':'Ingen treff')+'</option>'+options(Object.fromEntries(hits.map(([k,r])=>[k,r.name])),'');
+}
+function atlasPrompt(){
+ const r=D.races[race],v=val('frame'),info='Adult '+r.en+', '+r.head, ex=textOnly(val('subject'))||r.example;
+ $('#subject').disabled=['head','form'].includes(v);
+ if(v==='head')return mj('Two equal-sized head studies of the same adult '+r.en+', front view and strict side profile at the same eye level. '+cap(r.head)+'. Unobstructed facial silhouette, plain light grey ground, no labels','3:2');
+ let framing={npc:'Full body in its setting, clear silhouette and visible ground contact',form:'Two matching full-length views of this same individual, front and side, upright on one baseline, clear separation of limbs, anatomy unobscured, plain neutral background',study:'A single character study, close face on the left and the same adult standing in full on the right, entire silhouette visible against plain warm grey'}[v];
+ return mj(framing+'. '+info+', '+r.body+'. '+(v==='form'?'Neutral stance, no props.':cap(ex)),v==='npc'?'3:4':'3:2')
+}
+const allAngles={...angles,kit:'Grunnmodell',together:'Samlet ark',original:'Bæring · eldre form',base1:'Basis · forfra',base2:'Basis · trekvart',base3:'Basis · profil',base4:'Basis · bakfra',wornfront:'Utstyr · forfra',wornthree:'Utstyr · trekvart',wornside:'Utstyr · profil',wornback:'Utstyr · bakfra'};
+const ownKey=(id,k)=>'user:'+id+':'+k;
+const cropStore={};
+function source(c,k){
+ const key=ownKey(c.id,k);
+ return cache[key]||D.local.views?.[c.id]?.[k]||cropStore[key]||(c.views[k]?img(c.views[k]):'')
+}
+async function sliceSheet(c){
+ if(!D.crops[c.id]||D.local.views?.[c.id]?.front||cropStore[ownKey(c.id,'three')])return;
+ const im=new Image();im.crossOrigin='anonymous';im.src=img(c.views.sheet);await im.decode();
+ for(const [k,[x,y,w,h]] of Object.entries(D.crops[c.id])){
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);
+  const blob=await new Promise(ok=>canvas.toBlob(ok,'image/png'));
+  cropStore[ownKey(c.id,k)]=URL.createObjectURL(blob)
+ }
+}
+function collection(c,thing=false){
+ const pics=Object.entries(allAngles).filter(([k])=>source(c,k));
+ return '<div class="stack"><div class="between"><h3>'+(thing?'Utstyrsreferanser':'Referansebilder')+'</h3><small>Trykk for å åpne og lagre</small></div>'+
+ (pics.length?'<div class="views">'+pics.map(([k,l])=>'<figure>'+tile(source(c,k),c.name+' · '+l)+'<figcaption>'+l+(cache[ownKey(c.id,k)]?' · egen fil '+remove(ownKey(c.id,k)):'')+'</figcaption></figure>').join('')+'</div>':'<p>Ingen enkeltbilder registrert ennå. Lag første vinkel med prompten eller legg inn et eget bilde.</p>')+
+ '<div class="row">'+select('Lagre en egen referanse','slot',{...angles,kit:'Grunnmodell'},thing?'side':'three','update()')+'<div id="uploader" style="align-self:end"></div></div><small>Egne filer gjelder i denne nettleseren. Fjern en egen fil for å vise originalen igjen.</small></div>'
+}
+function changeSlot(){let id=page==='figur'?charId:itemId,k=ownKey(id,val('slot'));$('#uploader').innerHTML=picker(k,cache[k]?'Erstatt egen fil':'Velg bilde')}
+function profilePage(){
+ const c=character(charId),r=D.races[c.race],related=D.items.filter(i=>i.owner===charId);
+ return intro('Karakterbibliotek','Velg én identitet og bygg videre med samme ansikt, kropp og antrekk.',variantLabel())+
+ '<div class="split"><section class="panel stack">'+select('Karakter','person',opts(D.characters),charId,'charId=this.value;render()')+
+ '<div class="between"><h2>'+esc(c.name)+'</h2><span class="tag">'+esc(size(c))+'</span></div><p><a href="#atlas" onclick="race=character(charId).race">'+esc(r.name)+'</a> · '+esc(c.notes)+'</p>'+collection(c)+
+ '<div class="stack tight line"><h3>Personlig utstyr</h3><div class="row">'+related.map(a=>button(esc(a.name),()=>{itemId=a.id;location.hash='utstyr'})).join('')+'</div></div></section>'+
+ '<section class="panel stack"><h2>Ny visning</h2>'+select('Utsnitt','angle',{pair:'Ansikt og helfigur',...angles,sheet:'Fire vinkler'},'pair')+select('Antrekk og utstyr','wear',{field:'Feltantrekk',armed:'Feltantrekk med utstyr',clean:'Nøytralt prøveantrekk',custom:'Annet antrekk for denne prøven'},'field')+
+ '<div id="customWear" hidden>'+entry('customText','Beskriv antrekket på engelsk','')+'</div>'+entry('pose','Uttrykk eller handling på engelsk','')+'<div id="charRef"></div>'+promptBox('charMJ')+'</section></div>'
+}
+function refFor(c){
+ const k=val('angle'),choices=c.race?(k==='face'?['face','three','front']:['three','front','face']):['side','front'];
+ if(c.race && Object.keys(cache).some(k=>k.startsWith('user:'+c.id+':')))return '';
+ const auto=choices.find(a=>c.views[a]&&!cache[ownKey(c.id,a)]&&(c.race||c.id==='blue-lantern'));
+ return auto?c.views[auto]:''
+}
+function charPrompt(){
+ const c=character(charId),v=val('angle'),gear=val('wear'),r=D.races[c.race],ref=refFor(c);
+ $('#customWear').hidden=gear!=='custom';
+ let frame={pair:'One character shown twice, expressive face close-up on the left, exact same person standing head to toe on the right',sheet:'One character repeated in four aligned full-length views, front, three-quarter, profile and back, identical clothing and baseline',face:'Single close-up portrait from the shoulders up',detail:'Close study of hands, cuffs and fastenings'}[v]||'A single standing figure, '+en[v]+', entire silhouette visible from head to feet';
+ let wear=gear==='clean'?({brombar:'Bare chest, brown knee-length trousers, belt, bare feet.',ashendir:'Natural linen shirt, brown cropped trousers, belt and bare feet.',magna:'Loose unbleached shirt, brown trousers, frayed cloth strips around lower legs and bare feet.'}[c.id]||'Plain fitted linen tunic and trousers.'):gear==='custom'?textOnly(val('customText')):c.outfit+(gear==='armed'?' '+c.gear:'');
+ if(c.id==='magna'&&!/strips/.test(wear))wear+=' Frayed cloth wraps on both lower legs and feet, toes exposed.';
+ const anatomy=c.race==='halfling'?'Adult proportions, about five heads tall, visible neck and natural-sized eyes.':cap(r.body)+'.';
+ const t=frame+'. '+c.identity+' '+(v==='face'?'':anatomy+' '+wear)+' '+textOnly(val('pose'))+' Plain pale grey background, consistent side lighting, no lettering';
+ $('#charRef').innerHTML=note(ref?'Én offentlig personreferanse er med i prompten. For en annen vinkel fjerner du --oref og --ow og legger inn ønsket enkeltbilde i Omni Reference.':'Åpne og lagre ett vinkelbilde ovenfor. Legg det i Omni Reference i Midjourney før du kjører prompten. Ingen privat bildelenke er med.');
+ return mj(t,v==='pair'?'3:2':v==='sheet'?'16:9':'3:4',ref)
+}
+const variants=()=>pref.magic||{};
+function onBody(i){
+ const c=character(i.owner);if(!c)return '';
+ const group=i.kind==='clothing'||i.id==='hobnas-herbs'?'':('worn');
+ const matches=['front','three','side','back'].filter(v=>source(c,group+v));
+ if(matches.length!==4)return '';
+ return '<details class="line"><summary>Kontroller bæringen fra fire sider</summary><p class="small">Se personen i riktig antrekk. Deler av utstyret kan være skjult av klær eller kropp.</p><div class="views">'+matches.map(v=>'<figure>'+tile(source(c,group+v),c.name+' · '+allAngles[group+v])+'<figcaption>'+angles[v]+'</figcaption></figure>').join('')+'</div></details>'
+}
+function arsenalPage(){
+ let i=asset(itemId),owner=character(i.owner);
+ let gallery=owner?'<div class="row">'+button('Åpne '+esc(owner.name),()=>{charId=owner.id;location.hash='figur'},'bare')+'</div>':'';
+ let all=Object.fromEntries([...D.items].sort((a,b)=>(a.owner||'zzz').localeCompare(b.owner||'zzz')||a.name.localeCompare(b.name,'nb')).map(it=>[it.id,(character(it.owner)?.name.split(' ')[0]||'Felles')+' · '+it.name]));
+ return intro('Arsenal',D.items.length+' utstyrskort med grunnform, bæring og magiske varianter.',variantLabel())+
+ '<div class="split"><section class="panel stack">'+select('Plagg, våpen og utstyr','item',all,itemId,'itemId=this.value;render()')+
+ '<div class="between"><h2>'+esc(i.name)+'</h2><span class="tag">'+({weapon:'Våpen',gear:'Utstyr',clothing:'Klær'}[i.kind]||'Utstyr')+'</span></div><p>'+esc(i.notes)+'</p>'+collection(i)+onBody(i)+gallery+
+ '<div class="stack tight line"><h3>Magiske varianter</h3><p class="small">Lagre effekten under eget navn. Grunnmodellen beholdes.</p><div class="row">'+
+ Object.entries(variants()).filter(([,v])=>v.id===itemId).map(([k,v])=>button(esc(v.name),()=>{$('#variantName').value=v.name;$('#enchant').value=v.effect;update()})).join('')+'</div><label>Navn<input id="variantName" maxlength="55" oninput="update()" placeholder="Navn på varianten"></label>'+entry('enchant','Endring på engelsk','')+
+ button('Lagre som egen variant',()=>{const name=val('variantName'),effect=textOnly(val('enchant'));if(!name||!effect)return toast('Skriv navn og endring.');const k=itemId+':'+name;if(variants()[k])return toast('Navnet er allerede i bruk.');pref.magic={...variants(),[k]:{id:itemId,name,effect}};save();render();$('#variantName').value=name;$('#enchant').value=effect;update();toast('Varianten er lagt til')})+'</div></section>'+
+ '<section class="panel stack"><h2>Tegn utstyret</h2>'+select('Vinkel eller bruk','gearAngle',{side:'Ren side',front:'Forfra',three:'Trekvart',back:'Bakfra',detail:'Fester og detaljer',sheet:'Fire vinkler på ett ark',...(owner?{worn:'Båret av '+owner.name}:{})},'side')+
+ '<p class="small">Start med én sidevisning. Velg en godkjent enkeltvisning som Omni Reference ved neste vinkel. Kontroller fester og størrelsesforhold før gjenstanden tas i bruk.</p><div id="gearHint"></div>'+promptBox('gearMJ')+promptBox('gearNB','Nano Banana Pro · detalj',false)+'<div id="magicImages"></div>'+'</section></div>'
+}
+function gearPrompts(){
+ const i=asset(itemId),c=character(i.owner),v=val('gearAngle'),fx=textOnly(val('enchant')),worn=v==='worn';
+ const variantKey=itemId+':'+val('variantName'), saved=variants()[variantKey], slot=val('slot');
+ const label='variant:'+variantKey+':'+slot;
+ $('#magicImages').innerHTML=saved&&saved.effect===fx?'<div class="line stack tight"><h3>'+esc(saved.name)+'</h3><p class="small">Egne bilder for denne varianten</p><div class="views">'+Object.entries({...angles,kit:'Grunnmodell'}).map(([k,l])=>{const key='variant:'+variantKey+':'+k;return cache[key]?'<figure>'+tile(cache[key],saved.name+' · '+l)+'<figcaption>'+l+' '+remove(key)+'</figcaption></figure>':''}).join('')+'</div>'+picker(label,'Lagre variant · '+allAngles[slot])+'</div>':'';
+ const framing=worn?'Full-length three-quarter rear view of '+c.identity+' '+c.outfit+' '+i.worn:v==='sheet'?'Four evenly spaced orthographic studies of one identical object in a row, front, side, three-quarter and rear, equal scale, unchanged construction':'Single isolated object, '+en[v]+(v==='detail'?', fastening clearly visible':', entire outline in frame');
+ const extra=fx?' Preserve the exact base construction. Magical variant with '+fx:'';
+ $('#gearHint').innerHTML=note(worn?'Bruk personen som Omni Reference. Legg til utstyret i et eget trinn hvis størrelsen glipper.':'Bruk kun en isolert gjenstand som formreferanse. Et feltark viser hvordan den bæres.');
+ output('gearMJ',mj(i.description+' '+framing+'. '+(worn?'':'Neutral grey ground, no hands, no lettering. ')+extra,v==='sheet'?'16:9':worn?'3:4':'1:1',worn?refFor(c):''));
+ output('gearNB',worn?'Image 1 is the full figure. Fit only the object from Image 2. '+i.description+' '+i.worn+extra+' Preserve the face, scale, pose, other gear and background. Match contact shadows and local line weight.':'Edit the approved object in Image 1. '+i.description+' '+(fx?'Change only its magical finish. '+fx:'Refine only the joints, fastenings and contact shadows.')+' Keep the outline, orientation, proportions, material colours, wear, framing and lighting unchanged.')
+}
+let scene=pref.scene||{place:'Inside a timber-framed inn. A stone fireplace on the right, a cold leaded window on the left. An oak bench with a seat 45 cm high beside the figures, on the same flagstone seam.',action:'A quiet disagreement by the hearth. The shorter speaker gestures with one open hand. The taller listener looks down at him, one hand on his belt.',cast:[{id:'felix',v:'three',pos:'left, turned toward the right'},{id:'ashendir',v:'side',pos:'right, facing left'}]};
+function scenePage(){
+ return intro('Scenebygger','Bygg først komposisjonen i Midjourney. Sett inn riktig person på hver plass i Nano Banana Pro.',variantLabel())+
+ '<div class="pair"><section class="panel stack"><h2>Komposisjon</h2>'+entry('place','Miljø, perspektiv og lys på engelsk',scene.place,4)+entry('action','Handling på engelsk',scene.action,3)+
+ '<div class="between"><h3>Rolleliste</h3>'+(scene.cast.length<5?button(icon('plus')+'Legg til',()=>{scene.cast.push({id:D.characters.find(c=>!scene.cast.some(x=>x.id===c.id)).id,v:'front',pos:'position '+(scene.cast.length+1)+' from the left'});render()}):'')+'</div>'+
+ scene.cast.map((x,j)=>'<div class="line stack tight"><div class="row">'+select('Bilde '+(j+2),'who'+j,opts(D.characters),x.id,'setCast('+j+')')+select('Vinkel','view'+j,Object.fromEntries(['front','three','side','back'].map(k=>[k,angles[k]])),x.v,'setCast('+j+')')+(scene.cast.length>1?button('Fjern',()=>{scene.cast.splice(j,1);render()},'bare small'):'')+'</div><label>Plassering og blikkretning<input '+trigger('pos'+j)+' value="'+esc(x.pos)+'"></label><label class="check"><input type="checkbox" id="armed'+j+'" onchange="update()" '+(x.armed?'checked':'')+'>Ta med personlig utstyr</label></div>').join('')+
+ '<label class="check"><input type="checkbox" id="depth" onchange="update()" '+(scene.different?'checked':'')+'>Figurene står på ulik dybde</label></section>'+
+ '<section class="stack"><div class="panel stack">'+promptBox('sceneMJ','Midjourney · komposisjon',false)+'<div class="stack tight line"><h3>Referanser i riktig rekkefølge</h3><p class="small">Bilde 1 er den valgte scenen fra Midjourney. Trykk på figurene for å lagre riktig vinkel.</p>'+imageSlot('scene1','Bilde 1 · legg inn scenen')+'<div id="refs" class="refbar"></div><div id="scale"></div></div></div><div class="panel stack">'+promptBox('sceneNB','Nano Banana Pro · montasje')+'<small>Last opp bildene i angitt rekkefølge i bilde-til-bilde. Sjekk blikk, fotfeste, hender og skygger før du bytter ut flere detaljer.</small></div></section></div>'
+}
+function setCast(j){
+ let c=scene.cast[j],next=val('who'+j);
+ if(scene.cast.some((x,n)=>x.id===next&&n!==j)){toast('Personen er allerede i scenen.');$('#who'+j).value=c.id;return}
+ c.id=next;c.v=val('view'+j);render()
+}
+function scenePrompts(){
+ scene.place=val('place');scene.action=val('action');scene.different=$('#depth').checked;
+ let brief=[textOnly(scene.place),textOnly(scene.action)].join(' '),cast=[],positions=[],scale=[],thumbs=[],missing=[];
+ const depth=scene.different?'Respect perspective and separate depth planes.':'Place all feet on one depth plane with a shared ground line.';
+ scene.cast.forEach((x,j)=>{
+  x.pos=val('pos'+j);x.armed=$('#armed'+j).checked;
+  const c=character(x.id),where=textOnly(x.pos)||'position '+(j+1)+' from left',h=c.cm?', '+c.cm+' cm tall':'',k=x.armed&&source(c,'worn'+x.v)?'worn'+x.v:x.v,ref=source(c,k),num=j+2;
+  positions.push('Figure '+(j+1)+' at '+where+', adult '+D.races[c.race].en+h+', '+en[x.v]+(x.armed?', carrying travel gear.':', unarmed.'));
+  cast.push('Image '+num+' = '+c.name+', '+where+', '+en[x.v]+h+'. '+c.identity+' '+c.outfit+' '+(x.armed?c.gear:'Unarmed.'));
+  if(!scene.different&&c.cm)scale.push(c.name.split(' ')[0]+' '+c.cm+' cm');
+  if(!ref)missing.push(c.name);
+  thumbs.push('<figure>'+(ref?tile(ref,c.name+' · '+allAngles[k]):'<p class="tips">Mangler '+angles[k].toLowerCase()+'.</p>')+'<figcaption>'+num+' · '+esc(c.name)+' · '+allAngles[k]+'<br>'+size(c)+'</figcaption></figure>')
+ });
+ pref.scene=scene;save();if($('#refs').dataset.signature!==JSON.stringify(scene.cast.map(x=>[x.id,x.v,x.armed]))){$('#refs').innerHTML=thumbs.join('');$('#refs').dataset.signature=JSON.stringify(scene.cast.map(x=>[x.id,x.v,x.armed]))}
+ $('#scale').innerHTML=(missing.length?note('Legg til riktig bilde i Karakterer før montasje for '+missing.join(', ')+'.'):'')+(scale.length>1?note('Samme dybde, oppreist til issen · '+scale.join(' / ')):'');
+ output('sceneMJ',mj('Exactly '+cast.length+(cast.length===1?' adult figure':' adult figures')+' in the entire scene. '+brief+' '+positions.join(' ')+' '+depth+' Wide full-length composition, coherent eyelines, clear silhouettes, visible points of contact.','16:9'));
+ output('sceneNB','Image 1 is the composition master. '+brief+' Replace exactly '+cast.length+(cast.length===1?' figure':' figures')+' in place. Preserve framing, gestures, eye contact, environment and ink style. Use the subsequent images for identity, anatomy and clothing only.\n\n'+cast.join('\n\n')+'\n\n'+depth+' Heights are standing crown heights excluding headgear. Match local light and occlusion, ground each figure with contact shadows. Do not copy reference backgrounds or duplicate figures.')
+}
+function methods(){
+ return intro('Metode og kilder','Fra den første stilprøven til en ferdig scene.')+'<div class="pair"><div class="stack panel"><h2>Finn stiluttrykket</h2><p>Kjør A og B med samme motiv. I B kommer Felix inn som tredje stilbilde. Hold resten fast. En seed er nyttig i en parprøve, men låser verken stil eller identitet.</p><p>Velg ut fra forskjellen mellom ytre og indre streker, skyggeformer, materialer og lys. Se etter samme uttrykk på fergestedet og låsen. Hold losen utenfor utvalget.</p><p>Bruk høyst ett godt bilde per motiv i en samling. I Midjourney kan du opprette et moodboard, hente versjonskoden fra en jobb og prøve losen med og uten koden. Verkstedet fjerner stilvekt ved bruk av moodboard.</p>'+
+ link('https://youtu.be/cGjHUhZv7-E','Glibatree · Felles tegnestil')+link('https://www.midjourney.com/moodboards','Midjourney · Moodboards')+link('https://docs.midjourney.com/hc/en-us/articles/39193335040013-Moodboards','Versjonskoder og parametere')+
+ '<h2>Klargjør personen</h2><p>Lag ansikt og helfigur i samme bilde. Velg ett ansikt, del opp arket og bygg vinkelbiblioteket. Har du en kort vending som video, velg stillbilder der ansikt, hender og utstyr holder formen.</p>'+
+ link('https://youtu.be/5ISpGjtDijk?t=711','Glibatree · Del opp arket ved 11:51')+link('https://youtu.be/5ISpGjtDijk?t=883','Glibatree · Velg stillbilder ved 14:43')+link('https://glibatree.com/proven-consistent-character-method/','Metoden for karakterer')+'</div>'+
+ '<div class="stack panel"><h2>Bygg situasjonen</h2>'+tile(img(D.anchors.vertshus),'Vertshuset · lys og perspektiv')+'<p>Bruk en komposisjon med anonyme figurer i riktige positurer. Knytt én referanse til hver plass i bildet. Ved en 45 cm høy benk på samme dybde blir Felix 1,91 setehøyder og Ashendir 2,09.</p>'+
+ link('https://youtu.be/_tX0XDRCVsA','Glibatree · Flere personer i samme scene')+link('https://youtu.be/mLx__Erg0nk?t=351','Velg riktig vinkel ved 5:51')+
+ '<h2>Rett én detalj</h2><p>Ta et utsnitt med plass rundt feilen. Legg ved et tydelig bilde av ønsket detalj. Behold kantene, korriger kontakten og legg bare det rettede området tilbake. Sammenlign med forrige versjon før du går videre.</p>'+
+ link('https://youtu.be/mLx__Erg0nk?t=827','Glibatree · Avgrens området ved 13:47')+link('https://glibatree.com/imagerag/','ImageRAG')+link('https://docs.midjourney.com/hc/en-us/articles/36285124473997-Omni-Reference','Midjourney · Én Omni Reference i V7')+link('https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference','Midjourney · Stilreferanser')+
+ '<small>Verkstedet lager prompter og organiserer referanser. Kopier til ønsket tjeneste. Egne filer og notater blir i denne nettleseren. Behold originalene separat.</small></div></div>'
+}
+function update(){
+ if(page==='atlas')output('atlasMJ',atlasPrompt());
+ if(page==='figur'){changeSlot();output('charMJ',charPrompt())}
+ if(page==='utstyr'){changeSlot();gearPrompts()}
+ if(page==='scene')scenePrompts()
+}
+function rerender(){
+ const vals=[...document.querySelectorAll('main select,main textarea,main input:not([type=file])')].filter(el=>el.id).map(el=>[el.id,el.value,el.checked]);
+ render();for(const [id,value,checked] of vals){let el=document.getElementById(id);if(el){el.value=value;if(el.type==='checkbox')el.checked=checked}}update()
+}
+function render(){
+ ops=[];current={};page=Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'stil';
+ $('.nav').innerHTML=Object.entries(names).map(([k,n])=>'<a '+(page===k?'class="on" aria-current="page"':'')+' href="#'+k+'">'+n+'</a>').join('');
+ $('main').innerHTML=({stil:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();
+ const need=page==='figur'?[charId]:page==='scene'?scene.cast.map(x=>x.id):page==='utstyr'?[asset(itemId).owner]:[];
+ for(const id of need)if(D.crops[id]&&!D.local.views?.[id]?.front&&!cropStore[ownKey(id,'three')]&&!loading.has(id)){
+  loading.add(id);sliceSheet(character(id)).then(()=>{if(page==='figur'||page==='scene'||page==='utstyr')rerender()}).catch(()=>toast('Kunne ikke hente feltark. Sjekk tilkoblingen.'))
+ }
+}
+const loading=new Set();
+D.items.push(...(D.local.extra||[]));
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);$('.nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})});
+document.addEventListener('error',event=>{let el=event.target;if(el.tagName==='IMG'&&el.closest('button.tile')){let b=el.closest('button');b.textContent='Se kilde under';b.disabled=true;b.style.height='92px';b.style.background='#2b3035'}},true);
+openStore().then(render);
+</script>
+</body></html>

@@ -14,11 +14,39 @@ STUDIES = DB['studies']
 GROUP_OF = {key: slug for slug, group in GROUPS.items() for key in group['ids']}
 LABEL = {'male': 'Mann', 'female': 'Kvinne', 'unisex': 'Felles'}
 BANNER = '<!-- Bygges fra Raseregister.json med atlas.py --build -->\n\n'
+MJ_NAMES = {
+    'changeling': 'Eberron changeling', 'faerie': 'Lorwyn faerie',
+    'lythari': 'lythari elf in elven form', 'svirfneblin': 'deep gnome (svirfneblin)',
+    'tallfellow': 'tallfellow halfling', 'lorwyn_elf': 'Lorwyn elf',
+    'lorwyn_changeling': 'Lorwyn changeling',
+}
 
 
 def norm(label):
     value = unicodedata.normalize('NFKD', label.casefold().replace('aa', 'a').replace('ø', 'o').replace('æ', 'ae'))
     return ''.join(c for c in value if c.isalnum())
+
+
+def load_midjourney():
+    data = json.loads((ROOT / 'midjourney.json').read_text(encoding='utf-8'))
+    if data.keys() != RACES.keys():
+        raise ValueError(f'Avvik i Midjourney-profiler: {sorted(data.keys() ^ RACES.keys())}')
+    fields = {'head', 'body', 'example', 'check'}
+    for key, parts in data.items():
+        if not isinstance(parts, dict) or parts.keys() != fields:
+            raise ValueError(f'Feil felter i Midjourney-profilen {key}')
+        for field, value in parts.items():
+            if (not isinstance(value, str) or not value.strip() or len(value.splitlines()) != 1
+                    or '--' in value or '://' in value):
+                raise ValueError(f'Ugyldig tekst i {key}.{field}')
+    if len({row['example'] for row in data.values()}) != len(data):
+        raise ValueError('Hver Midjourney-profil skal ha et eget motiv')
+    return data
+
+
+def mj_subject(key, parts):
+    species = MJ_NAMES.get(key, key.replace('_', ' '))
+    return f'Adult {species}, {parts["head"]}, {parts["body"]}, {parts["example"]}'
 
 
 def validate():
@@ -248,6 +276,7 @@ def sources():
 def home():
     blocks = ['[Kampanje](../README.md) · [Grunnrasene i 3.5](phb-35.md) · [Kilder og metode](kilder.md) · [JSON](Raseregister.json)',
               '# Raseatlas', f'{len(RACES)} profiler for voksne figurer. Velg en rase i tabellen for å se hode, kroppsbygning, mål og kjennetegn. [Sammenlign de sju grunnrasene](phb-35.md) for å se dem på samme ark.',
+              '[Last ned Legacy-verkstedet](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html#atlas) og åpne HTML-filen i nettleseren. Velg **Raseatlas** for å lage en Midjourney-prompt. [Bruksanvisning](../studio/README.md) · [Engelske beskrivelser og norske kontrollpunkter](midjourney.json)',
               '[Last ned sammenligningsvisningen](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/atlas/sammenlign.html) og åpne HTML-filen i nettleseren. Du kan søke på navn eller alias og sammenligne to profiler. Nettforbindelse trengs til bilder og oppdatert register.',
               table(['Halfling · hode','Gnom · hode','Dverg · hode','Kroppsbygning'],
                     [[study(k, w) for k,w in zip(('halflings-1','gnomes','dwarves','female-demikind'),(165,165,165,330))]]),
@@ -259,9 +288,14 @@ def home():
     blocks += [table(['Oppslag','Profiler'],rows),'## Slik bruker du atlaset',
                'Begynn med profilen for riktig slektslinje. Har figuren egen høyde eller godkjent anatomi, går den foran raseprofilen. Mål til issen uten hår, horn eller sko. Bildene har ulik målestokk.',
                'En halfling på 91 cm og en dypgnom på 97 cm er nesten like høye. Se på ørefeste, nesebredde og kinnbein før du justerer høyden. En dverg på 124 cm har dessuten langt mer volum over bryst, skuldre og bekken.',
-               DB['scope'], '## Oppslag og vedlikehold',
+               DB['scope'], '## Fra anatomi til Midjourney',
+               'Hver ID har en beskrivelse av hodet (`head`) og kroppen (`body`), et eksempelmotiv (`example`) og et visuelt kontrollpunkt (`check`). Eksemplene er egne tolkninger av atlaset. Valg som hudfarge, horn og antrekk gjelder den enkelte prøven. Bytt ut motivet og tilpass trekkene når du bruker en kjent figur.',
+               'Eksemplet under viser motivdelen for en voksen halfling. Bruk samme stilinnstillinger når du sammenligner flere raser.',
+               '```text\n' + mj_subject('halfling', load_midjourney()['halfling']) + '\n```',
+               '## Oppslag og vedlikehold',
                'Kjør fra prosjektroten med Python 3.10 eller nyere. Oppslag godtar ID, norsk navn og alias. Flere søkeord gir flere profiler i samme svar.',
-               '```sh\npython3 atlas/atlas.py småfolk gnom dypgnom\npython3 atlas/atlas.py "half elf" --json\npython3 atlas/atlas.py --check\n```',
+               '```sh\npython3 atlas/atlas.py småfolk gnom dypgnom\npython3 atlas/atlas.py "half elf" --json\npython3 atlas/atlas.py småfolk gnom --mj\npython3 atlas/atlas.py dypgnom --mj --json\npython3 atlas/atlas.py --check\n```',
+               'Med `--mj` får du en engelsk motivlinje og en norsk kontroll per profil. Legg til `--json` for å hente feltene hver for seg. Ved nye profiler trenger [midjourney.json](midjourney.json) samme ID som i registeret. Hold stilvalg, bildelenker og modellparametere utenfor disse feltene.',
                'Rediger [Raseregister.json](Raseregister.json) og kjør `python3 atlas/atlas.py --build`. Legg hver nye ID inn én gang i `groups`. Oppdater kilder, bilder og alias sammen. Kjør deretter `--check` for å sammenligne oppslagene med registeret. Kontrollen krever ingen nettverkstilgang og sjekker ikke om eksterne nettsteder svarer.']
     return '\n\n'.join(blocks)
 
@@ -277,6 +311,7 @@ def main():
     mode = args.add_mutually_exclusive_group()
     mode.add_argument('--check', action='store_true', help='Kontroller data og oppslag')
     mode.add_argument('--build', action='store_true', help='Bygg Markdown fra registeret')
+    mode.add_argument('--mj', action='store_true', help='Vis motiv og kontrollpunkt for Midjourney')
     args.add_argument('--json', action='store_true', help='Skriv resultatet som JSON')
     args.add_argument('navn', nargs='*', help='ID, navn eller alias')
     opts = args.parse_args()
@@ -303,7 +338,16 @@ def main():
         if not key:
             args.error(f'Ukjent profil «{term}»')
         selection[key] = RACES[key]
-    if opts.json:
+    if opts.mj:
+        parts = load_midjourney()
+        if opts.json:
+            print(json.dumps({k: parts[k] for k in selection}, ensure_ascii=False, indent=2))
+        else:
+            for k, row in selection.items():
+                print(f'\n{row["name"]} · tegneeksempel {row["illustration_default_cm"]} cm')
+                print(mj_subject(k, parts[k]))
+                print(parts[k]['check'])
+    elif opts.json:
         images = {row['visual_references']['catalog_id'] for row in selection.values()}
         studies = {s for row in selection.values() for s in row['visual_references']['studies']}
         refs = {s for row in selection.values() for s in source_ids(row)}

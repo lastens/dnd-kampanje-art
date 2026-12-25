@@ -1,0 +1,290 @@
+{
+  "halfling": {
+    "head": "mature jaw and chin, human facial proportions, natural eye size, small ears close to the skull with a slight point on the upper rim",
+    "body": "light compact adult build, visible neck, slim wrists, proportionate hands, shins and feet",
+    "example": "weathered shepherd in a patched russet coat and closed leather boots, leaning on an ashwood crook beside a stone wall",
+    "check": "Se på kjeven, øynene og ørene. Øvre ørekant danner en liten spiss tett ved hodet. Sammenlign kroppen med Hobnas og antrekket med figuren selv."
+  },
+  "gnome": {
+    "head": "slightly enlarged head, wide-set nostrils, rounded nose tip, prominent ears flaring outward, slightly larger eyes under clear brows",
+    "body": "small compact adult frame, visible neck, light shoulders and narrow wrists",
+    "example": "silver-haired clockmaker in a linen apron, inspecting a brass escapement through a lens",
+    "check": "Skaler til samme høyde som en halfling. Hodet er omtrent 5–10 % større i kampanjen, nesen bredere og ørene mer utstående."
+  },
+  "svirfneblin": {
+    "head": "dark eyes, angular stone-grey cheeks, broad prominent nose, large projecting ears, sharply cut jaw",
+    "body": "wiry compact frame, narrow chest, lean waist, visible tendons at wrists and ankles",
+    "example": "underground surveyor in a slate-blue vest, lowering a plumb line into a fissure",
+    "check": "Se etter store gnomører og en smal, senete overkropp. En duergar har bredere skuldre og dypere bryst."
+  },
+  "dwarf": {
+    "head": "broad nose bridge, high cheekbones, heavy jaw turning just below the ear and staying wide to the chin",
+    "body": "short thick neck, deep rib cage, broad pelvis, stout thighs and forearms",
+    "example": "middle-aged mason in a split leather apron, testing a dressed stone with a square",
+    "check": "Følg kjevevinkelen under øret og se hvor mye av silhuetten brystkassen fyller. Bredden skal vises også uten skjegg og rustning."
+  },
+  "human": {
+    "head": "rounded ears, distinct nose root, angled jaw below the cheekbones, chin projecting beneath the lower lip",
+    "body": "natural adult proportions, visible neck, gently sloped shoulders, relaxed weight on both feet",
+    "example": "grey-haired ferry pilot in a coarse wool jacket, coiling a wet rope on the quay",
+    "check": "Se på den runde ørekanten og vinkelen under kinnbeinet. La kroppsvolum og lemlengde variere mellom individer."
+  },
+  "elf": {
+    "head": "high cheekbones, fine chin, narrow beardless jaw, ear rims tapering up and back",
+    "body": "light narrow rib cage and pelvis, long clean lines from shoulders to slim wrists",
+    "example": "quiet archivist in a dark fitted tunic, unrolling a brittle map under a lamp",
+    "check": "Sammenlign kjeve, bryst og bekken med en halvalv. Alle tre er smalere. Høyden følger individet."
+  },
+  "half_elf": {
+    "head": "fine cheekbones over full cheeks, defined chin, ears tapering gently to short backward points",
+    "body": "light agile frame, moderate chest depth, a little breadth through the hips",
+    "example": "travelling bookbinder in a moss-green waistcoat, pulling linen thread through the spine of a ledger",
+    "check": "Se etter et kort øreparti med spiss, fylde i kinnene og litt mer bredde over hoftene enn hos alven."
+  },
+  "half_orc": {
+    "head": "wide jaw with a distinct angle below the ear, lower lip slightly forward, small lower tusks peeking above the lip",
+    "body": "broad chest, clear slope from neck to shoulders, muscular upper arms and thighs, human-like pelvis",
+    "example": "scarred wheelwright in rolled sleeves, setting an oak spoke into a cartwheel",
+    "check": "Underkjeven skyter mindre fram enn hos en ork. Se etter en synlig overgang fra hals til skulder."
+  },
+  "gold_dwarf": {
+    "head": "full cheeks, broad nostrils and jaw, solid chin, head set low on a thick neck",
+    "body": "short heavy frame, broad shoulders, deep chest and wide pelvis over sturdy legs",
+    "example": "older assayer in a burgundy jerkin, balancing a nugget against a brass weight",
+    "check": "Sammenlign med skjolddvergen i felles målestokk. Gulldvergen er mer kompakt med kortere bein."
+  },
+  "shield_dwarf": {
+    "head": "heavy brows, strong nose bridge, wide lower jaw with a firm line from chin to ear",
+    "body": "thick neck flowing into broad shoulders, deep chest, heavy joints, slightly elongated dwarven torso and legs",
+    "example": "mountain warden in a sleeveless mail shirt, tightening the strap of a round shield",
+    "check": "Kontroller at skjolddvergen beholder dvergens brystbredde og tunge ledd når overkroppen og beina får mer lengde."
+  },
+  "duergar": {
+    "head": "ashen grey skin, hollow angular cheeks, wide square jaw, short sinewy neck",
+    "body": "broad dwarven skeleton, deep rib cage, lean muscles, prominent elbows and knees",
+    "example": "mine foreman in a sleeveless work coat, chalking a mark on a pit prop",
+    "check": "La kragebein, albuer og knær synes tydelig. Brystkassen er fortsatt bredere og dypere enn hos en dypgnom."
+  },
+  "forest_gnome": {
+    "head": "grey-green skin, rounded nose tip, broad nostrils, projecting ear rims, firm adult chin",
+    "body": "very small compact gnome frame, visible joints and fine wrists",
+    "example": "elderly seed collector in a bark-brown hooded cape, opening a pinecone beside a tree root",
+    "check": "Kontroller høyden mot en kjent gjenstand. Denne skoggnomen er betydelig lavere enn overflategnomen og har samme voksne gnomtrekk."
+  },
+  "high_elf": {
+    "head": "slender nose bridge, finely defined cheekbones, smooth narrow jaw, pointed ears close to the head and swept back",
+    "body": "natural neck length, narrow chest and waist, fine-boned forearms and calves",
+    "example": "moon elf astronomer in a midnight-blue robe, aligning a bronze sighting ring with a star",
+    "check": "Se på leggene og underarmene ved lik høyde. De er spinklere enn hos skogalven. Unngå overlang hals."
+  },
+  "wood_elf": {
+    "head": "sloping cheekbones, narrow chin, clean jawline, tapered ears visible behind the temples",
+    "body": "lean elven frame, sinewy neck, distinctly muscled forearms and calves",
+    "example": "trail guide in a short green mantle, testing the tension of a bowstring",
+    "check": "Se etter tydelige muskler i legger og underarmer innenfor den smale alvesilhuetten. Ørene kan ligne høyalvens."
+  },
+  "drow": {
+    "head": "dark skin framed by pale hair, high cheekbones, delicate chin, pointed ears outlined against light locks",
+    "body": "light narrow chest, slender forearms and fine ankles",
+    "example": "cavern botanist in a charcoal coat, examining a cluster of luminous mushrooms",
+    "check": "Hud og hår gir kontrast. Kontroller at kjeve, bryst og ledd beholder alvens slanke form."
+  },
+  "lythari": {
+    "head": "fine elven jaw, narrow cheeks, short space between nose and lip, ear tips angled back",
+    "body": "upright elven form, slim shoulders and rib cage, long flowing forearms and calves",
+    "example": "forest scout in a weathered ochre cloak, following paw prints through fresh snow",
+    "check": "Denne profilen viser alveskikkelsen. Behold et alvisk ansikt. Bruk eget ark og egen målestokk for ulveskikkelsen."
+  },
+  "orc": {
+    "head": "heavy projecting lower jaw, lower tusks rising past the upper lip, pointed ears",
+    "body": "upright stance, thick neck merging into powerful shoulders, broad chest and muscular limbs",
+    "example": "veteran river captain in a tarred coat, signalling from the bow of a barge",
+    "check": "Se i profil om hjørnetennene går foran overleppen. Nakken glir tyngre over i skuldrene enn hos halvorken."
+  },
+  "goliath": {
+    "head": "massive brow ridges, wide jaw, grey marbling and small stony patches across the cheekbones",
+    "body": "towering muscular frame, thick neck, broad shoulders, long heavy arms and strong legs",
+    "example": "highland porter in a sleeveless hide tunic, lifting a packed wooden chest onto a rock ledge",
+    "check": "Se på armenes rekkevidde og hudpartiene. Denne varianten har grå marmorering. Følg kjent kjempearv og individuell hudfarge."
+  },
+  "dragonborn": {
+    "head": "scaled brow ridges, broad draconic muzzle with flared nostrils, both jaws projecting, mouth line reaching back toward the eye",
+    "body": "upright tailless and wingless form, scales continuing across a strong neck, deep chest and sturdy legs",
+    "example": "bronze-scaled shipwright in a canvas smock, bending a heated plank over a hull",
+    "check": "Kontroller at begge kjevene danner snuten og at skjellene fortsetter ned på halsen. Hale eller vinger må være dokumentert for individet."
+  },
+  "kobold": {
+    "head": "wedge-shaped reptilian skull, narrow scaled snout, nostrils near the tip, long mouth line",
+    "body": "tiny light frame, narrow chest, clawed feet, long tail extending back for balance",
+    "example": "tunnel locksmith in a patched vest, easing a bent pick into a rusted padlock",
+    "check": "Se etter lett brystkasse og en hale som balanserer hodet. En dragefødt har langt mer tyngde i brystet."
+  },
+  "goblin": {
+    "head": "broad cheekbones, low nose bridge, long pointed ears sweeping sideways and well past the skull, ochre skin",
+    "body": "small lean frame, narrow rib cage, pronounced elbows, knees and ankles",
+    "example": "street vendor in a striped sash, weighing black pepper in a brass scale",
+    "check": "Se på ørenes rekkevidde og den lave neseryggen. Ørene når lenger ut enn gnomens. Hudfargen følger individet."
+  },
+  "hobgoblin": {
+    "head": "reddish brown face, prominent cheekbones, broad flat nose with a low root and a tip just ahead of the lip",
+    "body": "tall upright athletic build, square shoulders, long legs, hands resting midway down the thighs",
+    "example": "disciplined standard-bearer in a fitted red coat, bracing a banner against the wind",
+    "check": "Sjekk neseprofil og armlengde. Kjeven stikker mindre fram og hendene rekker kortere ned på lårene enn hos en bugbear."
+  },
+  "bugbear": {
+    "head": "broad bear-like nose on a short muzzle, powerful jaw, pointed ears emerging through shaggy cheek fur",
+    "body": "huge furred goblinoid frame, heavy shoulders, long muscular arms reaching low down the thighs",
+    "example": "fur-clad trapper with a coil of rope, stepping over a fallen log",
+    "check": "Kontroller spisse ører, kort snute og lange armer. Figuren skal kunne kjennes igjen som en goblinoid i silhuett."
+  },
+  "boggart": {
+    "head": "wide short animal snout, upturned nostrils, ridge of bristles between the ears",
+    "body": "stocky small goblinoid frame, deep chest close to the hips, thick thighs",
+    "example": "marsh scavenger in a reed vest, prising a mussel from a rock",
+    "check": "Se etter en fremskutt snute og liten avstand fra ribbein til hofter. For dette individet er bust valgt som særtrekk."
+  },
+  "aasimar": {
+    "head": "human facial structure, subtle metallic irises and a narrow sheen along the cheekbones",
+    "body": "human adult proportions, natural rib cage, pelvis and limbs",
+    "example": "soft-spoken healer in a cream linen coat, winding a clean bandage around one hand",
+    "check": "Den svake glansen i øyne og kinn bærer det himmelske preget. Bytt grunnformen dersom individet har annet opphav."
+  },
+  "tiefling": {
+    "head": "human nose and jaw, paired horns growing from the brow and curving clear of the ears",
+    "body": "human-like torso, hips and legs, a tapering tail extending from the base of the spine",
+    "example": "wine merchant in a plum waistcoat, lifting a glass to the window",
+    "check": "Sjekk hornfeste ved pannen og halerot ved korsbeinet. Dette er ett mulig individ. Bruk registrerte trekk for andre varianter."
+  },
+  "bariaur": {
+    "head": "human-like face, firm chin, heavy ram horns spiralling out around the ears",
+    "body": "muscular two-armed torso rising above the forelegs of a compact woolly sheep body, four legs with cloven hooves",
+    "example": "mountain courier with a leather satchel, offering a sealed note on a rocky pass",
+    "check": "Tell fire dyrebein og to armer. Underkroppen skal ha sauens dype bryst og klauver. Mål til issen uten horn."
+  },
+  "duskling": {
+    "head": "blue-grey skin, dark blue hair, defined cheekbones, short straight nose bridge and narrow chin",
+    "body": "short wiry human-like frame, fine joints and pronounced tendons along forearms and calves",
+    "example": "twilight runner in a cropped grey jacket, carrying a hooded lantern across a footbridge",
+    "check": "Se på den smale haken og de slanke lemmene. Dypgnomen har større ører, bredere nese og mer kompakt kropp."
+  },
+  "changeling": {
+    "head": "pale smooth face in natural form, soft brow and cheeks, even nose profile, gently curved jaw",
+    "body": "slender torso, narrow shoulders, light limbs and smooth skin",
+    "example": "quiet theatre dresser in an unbleached shirt, sorting painted masks backstage",
+    "check": "Dette er den naturlige Eberron-formen. Ved formskifte erstattes hode, kropp og høyde med den valgte skikkelsen."
+  },
+  "kalashtar": {
+    "head": "calm human face, subtly uneven brows, rounded ears, distinct nose root, light chin",
+    "body": "tall slender human build, relaxed shoulders, narrow chest and long legs",
+    "example": "composed diplomat in a grey silk tunic, folding a letter along an old crease",
+    "check": "Se etter et rolig, individuelt uttrykk. En kalashtar kan være visuelt identisk med et menneske og trenger ingen aura."
+  },
+  "khoravar": {
+    "head": "full human-like cheeks, short backward points on the upper ear rims, defined chin",
+    "body": "graceful limbs, gently rounded rib cage, moderately broad shoulders",
+    "example": "Eberron mapmaker in a pale rolled-sleeve shirt, measuring a route with brass dividers",
+    "check": "Den korte ørespissen og fylden i kinnene passer en halvalv. Eberron-opphavet kommer fram i motivet."
+  },
+  "shifter": {
+    "head": "human-like profile with feline ears, a small feline nose and short fur along the cheeks",
+    "body": "upright human torso and hips, furred forearms and calves, nimble clawed hands",
+    "example": "catlike roof scout in a short leather vest, balancing on a slate ridge",
+    "check": "Kontroller at ørene, nesen og kroppshåret peker mot samme dyr. Velg andre trekk samlet ved annen avstamning. Behold individets høyde."
+  },
+  "air_genasi": {
+    "head": "light jawline, fine pale strands of hair lifting away from temples and nape",
+    "body": "light human build, gently curved shoulders, supple arms and slender wrists",
+    "example": "kite maker in a sky-blue waistcoat, winding silk thread onto a wooden spool",
+    "check": "Sjekk at lette hårstrå løfter seg ved tinningen. Vanngenasiens hår faller i tyngre lokker."
+  },
+  "earth_genasi": {
+    "head": "broad cheekbones with small stone-like facets, angular brow, human nose and strong chin",
+    "body": "solid human build, deep chest, stable hips, strong calves, flexible skin over joints",
+    "example": "quarry surveyor in a dust-stained shirt, checking a stone block with a straightedge",
+    "check": "Se på huden ved albuer og knær. Huden folder seg over leddene mens en flamekin har separate steinpartier."
+  },
+  "fire_genasi": {
+    "head": "warm glowing irises, copper-red streaks through the hair, human nose and chin",
+    "body": "human proportions, warm skin over naturally joined shoulders, chest and arms",
+    "example": "glassblower in a scorched apron, rotating a molten bead on an iron rod",
+    "check": "I dette eksemplet gir øynene og håret ildpreget. Huden har en sammenhengende overflate over leddene."
+  },
+  "water_genasi": {
+    "head": "blue-green cheeks, heavy waves of hair tucked behind one ear, exposed jawline",
+    "body": "human hips, knees and feet, relaxed arms and fluid posture",
+    "example": "harbour diver in a belted sea-green tunic, untangling a pearl net",
+    "check": "Se på hårets tunge buer og de menneskelige beina. Legg bare til gjeller eller hale når de er dokumentert."
+  },
+  "dhampir": {
+    "head": "full human cheeks and jaw, fine upper canine tips visible just behind parted lips",
+    "body": "human build, natural chest depth and healthy muscle volume",
+    "example": "night watch officer in a dark tabard, raising a shuttered lantern with a faint smile",
+    "check": "Sjekk at hoggtennene sitter i overkjeven. Bytt den menneskelige grunnformen med individets dokumenterte opphav."
+  },
+  "hexblood": {
+    "head": "human facial features, a continuous twig-like crown rooted at the temples and curving around the skull",
+    "body": "human shoulders and hips, natural adult limb lengths",
+    "example": "hedge herbalist in a sage-green dress, binding dried stems with twine",
+    "check": "Følg den sammenhengende kransen rundt hodet. Bevar skulderbredde og lemlengde fra individets opprinnelige form."
+  },
+  "reborn": {
+    "head": "human facial structure, a fine scar crossing one cheekbone and curving under the ear",
+    "body": "human skeleton and body volume, fine seams in the skin around one wrist",
+    "example": "veteran tailor in a faded black shirt, threading a curved needle",
+    "check": "Kontroller hvor arrene møter huden. Ved konstruert kropp må både materialer og faktiske skjøter følge individets referanse."
+  },
+  "lupin": {
+    "head": "high wolf ears, furred forehead, long canine muzzle, broad dark nose and matching lower jaw",
+    "body": "upright furred humanoid frame, free arms with clearly clawed hands",
+    "example": "winter ranger in a quilted vest, lifting a trail marker from the snow",
+    "check": "Se etter full ulvesnute og høyt plasserte ører. Kroppen er oppreist med to frie armer."
+  },
+  "tallfellow": {
+    "head": "slender adult face, ordinary eyes, short subtle ear tips close to the skull",
+    "body": "very light elongated halfling frame, narrow chest and waist, long thin limbs",
+    "example": "orchard keeper in a close-fitting brown coat, tying a young branch to a stake",
+    "check": "Selv ved samme høyde som en dverg har denne halflingen smalt bryst og svært lette lemmer. Tegnehøyden er et eksempel ved nedre grense."
+  },
+  "kithkin": {
+    "head": "broad cheeks, short upturned nose, strong brows over large pale eyes, small rounded ears and defined jaw",
+    "body": "light miniature adult frame, visible neck, slim wrists and shapely calves",
+    "example": "Lorwyn village baker in a flour-dusted apron, scoring a loaf with a thin blade",
+    "check": "Kroppen ligner halflingens. Sammenlign øynene som fyller mer av ansiktet og de korte, avrundede ørene."
+  },
+  "lorwyn_elf": {
+    "head": "black eyes, curved horns framing the brow, distinct pointed ears below the horn roots",
+    "body": "slender elven torso, two legs with pronounced hocks and cloven hooves",
+    "example": "orchard duellist in an embroidered jacket, drawing a slender blade on a stone path",
+    "check": "Kontroller at ørene er synlige under hornene og at begge bein ender i klauver. Hornene teller ikke med i høyden."
+  },
+  "faerie": {
+    "head": "large dark convex eyes, antennae rooted above the eyes, fine chitin plates on the cheeks",
+    "body": "small insect-like humanoid body, wings rooted in the upper back, angled segmented insect legs",
+    "example": "pollen gatherer with a tiny woven basket, standing on a moss-covered branch",
+    "check": "Kontroller leddelte insektbein og kitinplater i ansiktet. Mål til issen uten antenner og vinger."
+  },
+  "warforged": {
+    "head": "thick brow plate, separate cheek and jaw plates framing recessed eyes, exposed neck joint",
+    "body": "heavy overlapping metal and timber plates, broad shoulders, articulated elbows, wrists and knees",
+    "example": "foundry worker with a canvas tool belt, turning a large brass valve",
+    "check": "Se på hals og håndledd. De mekaniske leddene skal være en del av selve kroppen."
+  },
+  "lorwyn_changeling": {
+    "head": "large curved eyes, blue-green face, soft tendril-like fur hanging past the jaw",
+    "body": "flexible bipedal form, long strands of teal fur breaking the outline of shoulders and arms",
+    "example": "river guide with a reed satchel, sounding shallow water with a pole",
+    "check": "Dette eksemplet er tobeint. De store øynene og den blågrønne pelsen følger også med ved formskifte."
+  },
+  "flamekin": {
+    "head": "dark stone brow and cheeks, glowing fissures around the eyes, amber flames rising above a solid stone crown",
+    "body": "upright body of massive stone sections, narrow orange-lit gaps at shoulders, elbows and knees",
+    "example": "kiln keeper with a brass hook, lifting a ceramic vessel from a brick furnace",
+    "check": "Se etter mørke steinpartier med varm glød mellom leddene. Mål den fysiske kroppen til steinissen."
+  },
+  "rimekin": {
+    "head": "stone brow and jaw edged in white frost, cool glowing eyes, icy blue flames rising from the stone crown",
+    "body": "upright body of heavy stone sections, blue-white light in narrow gaps at shoulders, elbows and knees",
+    "example": "glacier sentry with an iron staff, watching a narrow ice pass",
+    "check": "Sammenlign kroppsvolumet med en flamekin. Frostild og rim gir den kalde varianten. Flammene holdes utenfor høyden."
+  }
+}

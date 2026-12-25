@@ -3,9 +3,11 @@ Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Start her
 
-**[Neste steg – MB1 og fem Midjourney-prompter](prompts/moodboard-mb1.md)** · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste vurdering](docs/arbeidslogg.md)
+**[Legacy-verkstedet](studio/README.md)** · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste vurdering](docs/arbeidslogg.md)
 
 Vi bruker Glibatrees metoder for å stabilisere tegnestilen, gjenbruke figurer og sette sammen scener. Første ferdige scene er planlagt med Felix og Ashendir ved peisen.
+
+[Last ned verkstedet](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) og åpne det i nettleseren. Ny prøve S1 bruker dvergsmeden, gjeteren og Felix. Den eksisterende produksjonsmalen er uendret.
 
 ## Kampanjens visuelle stil
 
