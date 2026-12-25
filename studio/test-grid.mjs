@@ -42,6 +42,44 @@ for(const [w,h] of [[90,120],[120,80],[160,90],[80,120]]){
  assert.equal(grid?.boxes.length,4);
  for(const b of grid.boxes){assert.equal(b.w,w-2);assert.equal(b.h,h-2)}
 }
+
+// Øvre rader har fire liggende bilder, nederst fire portretter og fire kvadrater.
+// Kantene flukter, men vertikale skiller går ikke gjennom hele arket.
+for(const background of [7,243]){
+ const {data,width,height}=sample(4,3,background,4,4,160,90);
+ const start=4+2*94+4;
+ for(let y=start;y<start+90;y++)for(let x=4;x<width-4;x++){
+  const col=x-4;
+  const picture=col<4*70?col%70<66:(col-4*70)%94<90;
+  data.set(picture?[70,93,130,255]:[background,background,background,255],4*(y*width+x))
+ }
+ const grid=detect(data,width,height);
+ assert.equal(grid?.mixed,true);
+ assert.equal(grid.rows,3);
+ assert.equal(grid.cols,8);
+ assert.equal(grid.boxes.length,16);
+ assert.deepEqual(grid.boxes.map(b=>b.w),[...Array(8).fill(158),...Array(4).fill(64),...Array(4).fill(88)]);
+ assert.equal(grid.boxes[12].x,4+4*70+1);
+ assert.equal(grid.boxes[12].y,start+1)
+}
+
+// En jobb kan fortsette på neste skjermbilde. Siste rad er litt lavere,
+// med fire liggende 3:2 og to stående 3:4. To portretter ligger på eget ark.
+{
+ const {data,width,height}=sample(4,3,248,3,25,178,100);
+ const top=25+3+2*103;
+ for(let y=top;y<height;y++)for(let x=3;x<width-3;x++){
+  const col=x-3;
+  const picture=y<top+95&&(col<4*144?col%144<141:(col-4*144)%74<71);
+  data.set(picture?[90,65,124,255]:[248,248,248,255],4*(y*width+x))
+ }
+ const grid=detect(data,width,height);
+ assert.equal(grid?.mixed,true);
+ assert.deepEqual(grid.boxes.map(b=>b.w),[...Array(8).fill(176),...Array(4).fill(139),69,69]);
+ assert.deepEqual(grid.boxes.map(b=>b.h),[...Array(8).fill(98),...Array(6).fill(93)]);
+ const last=sample(2,1,248,3,0,84,112);
+ assert.equal(detect(last.data,last.width,last.height)?.boxes.length,2)
+}
 for(const input of [sample(1,1),sample(1,1,240),sample(2,1,14,31),sample(3,3,255,0,0),sample(2,2,12,5,16,218,65)]){
  assert.equal(detect(input.data,input.width,input.height),null)
 }

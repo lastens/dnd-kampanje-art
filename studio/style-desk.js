@@ -8,7 +8,7 @@ const StyleDesk=(()=>{
  const line=(s,f)=>'<div class="between">'+s+f+'</div>';
  const lead=(s,t)=>'<div class="desk-title"><h2>'+esc(s)+'</h2><p>'+esc(t)+'</p></div>';
  let mode='free',pending=false;
- const defined=p=>p.wide||p.art.required.length||p.locked.length||p.board;
+ const defined=p=>p.wide||p.art.required.length||p.locked.length||p.board||p.sref;
  const name=p=>p.name||p.goal.trim().slice(0,42)||p.art.required[0]?.slice(0,45)||'Uten navn';
  const source=p=>JSON.stringify([p.goal.trim(),W.inspiration().map(x=>x.key)]);
  function open(which){
@@ -217,7 +217,7 @@ const StyleDesk=(()=>{
    StyleAnalysis.summary(p)+
    '<div class="desk-grid"><section class="panel stack">'+
     W.area(p.wide?'Stilord før fargevalg · ett per linje':'Faste stilord på engelsk · ett per linje','required',a.required.join('\n'),Math.min(9,Math.max(4,a.required.length+1)),'Skriv et uttrykk og trykk Enter for å legge til flere.')+
-    W.paletteControl(p.wide)+unresolved(p)+
+    W.paletteControl(p.wide)+unresolved(p)+W.codeControl(p)+
     '<div class="desk-rules">'+rules(p)+'</div>'+
     '<div class="desk-preview"><span class="kicker">Felles stiltekst</span><pre id="stylepreview">'+esc(W.tags(W.tpl()))+'</pre></div>'+
     button('Prøv på fire motiver',()=>go(2),'primary')+
@@ -262,7 +262,7 @@ const StyleDesk=(()=>{
     W.sel('Format','ar',W.trialFormats(p),p.ar)+
     W.ctrl('Stylize','stylize',p.stylize,'type="number" min="0" max="1000"')+
     W.ctrl('Seed · valgfritt','seed',p.seed,'type="number" min="0" max="4294967295"')+
-    W.modeUI()+(p.mode==='refs'?W.ctrl('Stilvekt','sw',p.sw,'type="number" min="0" max="1000"'):'')+
+    W.modeUI()+W.codeControl(p)+
     mini('Lag oppdrag til chatten',W.requestIdeas);
   const guide=StyleAnalysis.current(p.vision)&&p.trialKey===trialKey&&s.mode==='refs'&&
    s.locked.join()===originals().map(x=>x.key).join()&&p.vision.choices.line===1&&p.vision.choices.shade===1&&

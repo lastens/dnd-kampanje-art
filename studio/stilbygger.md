@@ -21,7 +21,7 @@ Velg et skjermbilde med **Velg bilder**, eller lim det inn på **Stilidé**. Bru
 2. Trykk **KI-utvalg** eller velg ruter selv. Alle er valgt i starten. På ark med minst åtte ruter der antallet er delelig med fire, foreslås én rute per firergruppe fra venstre mot høyre, rad for rad. På mindre ark velges en mindre gruppe. Du kan alltid justere utvalget.
 3. Velg **Analyser valgte**. Har du allerede inspirasjonsbilder i utkastet, blir disse med i forslaget. Begynn med **Ny stil** hvis du vil vurdere arket for seg. Sjekk rutenumrene i forslaget og velg **Bruk hybridstilen** når du er fornøyd.
 
-Automatisk deling krever et regelmessig rutenett med tydelige skiller og samme format i hver rute. Bruk kvadrat, 3:4, 2:3, 3:2 eller 16:9. Manuell deling støtter 2–64 like ruter. Bruk helst et ark uten verktøylinjer ved manuell deling. Originalfilen endres aldri. Høyere oppløsning gjør det lettere å vurdere små detaljer.
+Automatisk deling støtter også ark med ulikt antall bilder per rad og blandede formater med tydelige skiller. Kontroller rammene og juster dem før import. Bruk kvadrat, 3:4, 2:3, 3:2 eller 16:9. Manuell deling støtter 2–64 like ruter. Bruk helst et ark uten verktøylinjer ved manuell deling. Originalfilen endres aldri. Høyere oppløsning gjør det lettere å vurdere små detaljer.
 
 ## 2. [Oppskrift](https://youtu.be/cGjHUhZv7-E?t=138)
 
@@ -36,6 +36,10 @@ I eksisterende utkast med inspirasjonsbilder kan du trykke **Analyser stil** fra
 [Den lokale KI-modellen](vision/README.md) anslår mørk strek, strekbredde, skyggekanter og små detaljer. Verkstedet måler i tillegg farger, kontrast og lys. Det setter sammen forslag med engelske stiluttrykk. «Materialpreg» beskriver strukturen på overflatene. Modellen identifiserer ikke bestemte materialer, personers identitet eller rasetrekk. Bruk helst enkeltbilder med lignende utsnitt og oppløsning. En lys ramme eller stor bakgrunn kan påvirke analysen. Ingen API-nøkkel er nødvendig. Analyse av egne filer skjer lokalt.
 
 Et inspirasjonsbilde brukes først som direkte stilreferanse når du velger det under **Bruk bilder som stilreferanse**. Du må da også velge bildet i [Styles hos Midjourney](https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference).
+
+### Stilkode
+
+Lim inn en numerisk stilkode fra Midjourney i **Stilkode**. Den kan stå alene eller kombineres med stilbilder. Prompten inkluderer koden og samlet stilvekt. Velg bildene separat i Styles, uten å legge til samme kode på nytt. Endring av kode med prøvekort gir en egen runde. En moodboardkode er et annet felt. Når moodboard er valgt, brukes verken stilkode eller stilvekt.
 
 ### Bredere fargepalett
 
@@ -74,6 +78,8 @@ Velger du stilbilder, lagrer du dem enkeltvis eller pakker ut ZIP-filen. Velg de
 ## 4. [Utvalg og bruk](https://youtu.be/cGjHUhZv7-E?t=570)
 
 Vil du vurdere et helt bildeark mot en eksisterende hybrid, åpner du arket i **Utvalg og bruk**. KI-utvalget bruker da rundens bildeprofil når den finnes. Velg **Legg til valgte** for å sammenligne de valgte rutene. Behold alle valgt hvis du vil se hvordan hver enkelt tegning treffer.
+
+Når målet er kjent, kan KI-utvalget foreslå **ingen treff**. Et delvis treff kan fortsatt studeres eller velges manuelt. Nærmest i gruppen betyr ikke automatisk anbefalt.
 
 Trykk **Sammenlign med referansene** for å vurdere enkeltbildene i det synlige utvalget. Hver runde måles mot referansene og blandingen du brukte da runden ble lagret. Eldre runder uten egen analyse bruker dagens referanser og merkes tilsvarende. Velg én runde om du har flere ulike stilgrunnlag. Endringer i fritekst eller effekten av en Midjourney-innstilling kan ikke måles fra referansebildene.
 

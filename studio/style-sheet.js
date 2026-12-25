@@ -43,13 +43,21 @@ const StyleSheet=(()=>{
   try{return V.extract(c.getContext('2d').getImageData(0,0,c.width,c.height).data,c.width,c.height)}
   finally{c.width=c.height=1}
  }
+ // Lag en ny kopi så den automatiske inndelingen kan hentes tilbake.
+ function adjust(grid,i,box,width,height){
+  if(!grid?.boxes[i]||!Number.isInteger(i))return null;
+  const {x,y,w,h}=box;
+  if(![x,y,w,h].every(Number.isInteger)||x<0||y<0||w<32||h<32||x+w>width||y+h>height)return null;
+  return {...grid,boxes:grid.boxes.map((b,j)=>i===j?{x,y,w,h}:b)}
+ }
  // Bruk opprinnelig profil til resultater. Ved fri utforsking måles nærhet
  // til resten av arket, uten karakter-, rase- eller fargefasit.
  function shortlist(profiles,target){
   const candidates=profiles.flatMap((features,i)=>features?[{features,i}]:[]);
   if(!candidates.length)return [];
   const goal=target||V.compose(candidates).target;
-  const ranked=candidates.map(x=>({...x,cost:V.compare(x.features,goal).score})).sort((a,b)=>a.cost-b.cost||a.i-b.i);
+  const ranked=candidates.map(x=>({i:x.i,...V.compare(x.features,goal)}))
+   .filter(x=>!target||x.verdict==='Treff').sort((a,b)=>a.score-b.score||a.i-b.i);
   if(profiles.length>=8&&profiles.length%4===0){
    const chosen=new Map();
    for(const {i} of ranked)if(!chosen.has(i>>2))chosen.set(i>>2,i);
@@ -73,14 +81,20 @@ const StyleSheet=(()=>{
  function choose(img,file,detected,role,target,extra){
   const dialog=$('dialog'),result=role==='result';
   const record={grid:detected,selected:new Set(),best:[],revision:0,exporting:false};
+  const width=img.naturalWidth,height=img.naturalHeight;
   const count=result?0:Workshop.inspiration().length;
   const intro=result?'Legg valgte tegninger i resultatene.':count?'Valgte ruter analyseres sammen med '+count+' '+(count===1?'bilde du allerede har valgt.':'bilder du allerede har valgt.'):'Valgte tegninger blir grunnlag for stilforslaget.';
   const markup='<div class="sheet stack">'+
-   '<p>'+intro+' Trykk på en rute for å ta den med eller utelate den. Originalfilen beholdes.</p>'+
+   '<p>'+intro+' Kontroller rammene før import. Alle ruter er valgt fra start.</p>'+
+   '<details class="desk-fold sheet-edit"'+(!detected||detected.mixed?' open':'')+'><summary>Se og juster rammene</summary>'+
+   '<div class="sheet-map"><canvas></canvas><div></div></div>'+
+   '<div class="row"><label>Rute<select></select></label>'+
+   ['Fra venstre','Fra toppen','Bredde','Høyde'].map((s,i)=>'<label>'+s+'<input type="number" min="'+(i<2?0:32)+'" max="'+(i%2?height:width)+'"></label>').join('')+
+   '<button type="button" data-pick="box">Bruk utsnitt</button></div><small role="status"></small></details>'+
    '<div class="sheet-picks row"><button type="button" data-pick="best" disabled>KI-utvalg</button><button type="button" data-pick="all">Velg alle</button><button type="button" data-pick="none" class="bare">Fjern alle valg</button><small class="sheet-status" role="status"></small></div>'+
    '<div class="sheet-cells"></div><div class="sheet-reason"></div>'+
    '<details class="desk-fold sheet-evidence" hidden><summary>Se KI-vurderingen av hver rute</summary><div></div></details>'+
-   '<details class="desk-fold"><summary>Juster rutenettet</summary><div class="row">'+
+   '<details class="desk-fold sheet-even"><summary>Juster rutenettet</summary><div class="row">'+
    '<label>Kolonner<input type="number" min="1" max="16" value="'+(detected?.cols||2)+'"></label>'+
    '<label>Rader<input type="number" min="1" max="16" value="'+(detected?.rows||2)+'"></label>'+
    '<button type="button" data-pick="even">Del i like ruter</button>'+
@@ -89,7 +103,33 @@ const StyleSheet=(()=>{
    '<div class="row"><span class="sheet-counter" aria-live="polite"></span><button class="primary" type="button" data-pick="use" disabled>Bruk valgte</button></div></div></div>';
   modal(detected?'Fant '+detected.boxes.length+' tegninger':'Del bildeark',markup);
   const root=dialog.querySelector('.sheet'),find=q=>root.querySelector(q),cells=find('.sheet-cells'),info=find('.sheet-status'),why=find('.sheet-reason'),
-   apply=find('[data-pick="use"]'),best=find('[data-pick="best"]'),inputs=root.querySelectorAll('input');
+   apply=find('[data-pick="use"]'),best=find('[data-pick="best"]'),inputs=root.querySelectorAll('.sheet-even input');
+  const frames=find('.sheet-map div'),edit=find('.sheet-edit select'),coords=root.querySelectorAll('.sheet-edit input'),
+   note=find('.sheet-edit small');
+  crop(img,{x:0,y:0,w:width,h:height},1200,find('.sheet-map canvas'));
+  function frameStyle({x,y,w,h}){
+   return 'left:'+x/width*100+'%;top:'+y/height*100+'%;width:'+w/width*100+'%;height:'+h/height*100+'%'
+  }
+  function focusBox(){
+   const i=+edit.value;
+   record.grid.boxes.forEach((b,j)=>{
+    const el=frames.children[j];
+    el.style.cssText=frameStyle(b);
+    el.setAttribute('aria-pressed',String(i===j))
+   });
+   const {x,y,w,h}=record.grid.boxes[i];
+   coords.forEach((el,j)=>el.value=[x,y,w,h][j]);
+   note.textContent='Velg en ramme og juster utsnittet i piksler.'
+  }
+  function edited(){
+   const [x,y,w,h]=Array.from(coords,el=>el.valueAsNumber);
+   const grid=adjust(record.grid,+edit.value,{x,y,w,h},width,height);
+   note.textContent=grid?'Trykk «Bruk utsnitt» for å oppdatere ruten.':'Hele utsnittet må være i bildet og minst 32 piksler på hver side.';
+   if(grid)frames.children[+edit.value].style.cssText=frameStyle(grid.boxes[+edit.value]);
+   return grid
+  }
+  edit.addEventListener('change',focusBox);
+  coords.forEach(el=>el.addEventListener('input',edited));
   const selected=()=>[...record.selected].sort((a,b)=>a-b);
   function display(){
    const n=record.selected.size;
@@ -98,13 +138,19 @@ const StyleSheet=(()=>{
    apply.textContent=result?'Legg til valgte':extra?'Legg til valgte':'Analyser valgte';
    apply.disabled=!n||record.exporting;
   }
-  async function draw(grid){
+  async function draw(grid,keep=false){
    if(!grid){info.textContent='Velg 2–64 ruter med minst 32 piksler per side.';return}
    const rev=++record.revision;
-   record.grid=grid;record.selected=new Set(grid.boxes.map((_,i)=>i));record.best=[];
+   record.grid=grid;record.best=[];
+   if(!keep)record.selected=new Set(grid.boxes.map((_,i)=>i));
+   const previous=keep?edit.value:'0';
+   edit.innerHTML=grid.boxes.map((b,i)=>'<option value="'+i+'">'+pad(i+1)+'</option>').join('');
+   edit.value=previous;
+   frames.innerHTML=grid.boxes.map((b,i)=>'<button type="button" data-frame="'+i+'" aria-label="Juster rute '+(i+1)+'"><span>'+pad(i+1)+'</span></button>').join('');
+   focusBox();
    inputs[0].value=grid.cols;inputs[1].value=grid.rows;
-   $('#dialogTitle').textContent=grid.cols+' × '+grid.rows+' tegninger';
-   cells.style.setProperty('--cols',Math.min(grid.cols===1?1:8,grid.cols));
+   $('#dialogTitle').textContent=grid.mixed?grid.boxes.length+' tegninger i ulike formater':grid.cols+' × '+grid.rows+' tegninger';
+   cells.style.setProperty('--cols',Math.min(grid.mixed?4:8,grid.cols));
    cells.innerHTML=grid.boxes.map((b,i)=>'<button type="button" aria-label="Rute '+(i+1)+'" data-tile="'+i+'"><canvas></canvas><span>'+pad(i+1)+'</span></button>').join('');
    grid.boxes.forEach((b,i)=>crop(img,b,300,cells.children[i].querySelector('canvas')));
    const evidence=find('.sheet-evidence');
@@ -118,19 +164,26 @@ const StyleSheet=(()=>{
    }
    const valid=profiles.filter(Boolean);
    const goal=target||(valid.length?V.compose(valid.map(features=>({features}))).target:null);
-   record.best=shortlist(profiles,goal);
+   record.best=shortlist(profiles,target);
    const grouped=grid.boxes.length>=8&&grid.boxes.length%4===0;
    best.disabled=!record.best.length;
-   info.textContent=record.best.length?'KI foreslår rute '+record.best.map(n=>n+1).join(', ')+'.':'Ingen sikre forslag. Velg rutene selv.';
-   why.textContent=(grouped?'KI-utvalg foreslår én tegning fra hver firergruppe, lest radvis. ':'KI-utvalg foreslår en liten gruppe. ')+
-    (target?'Tegningene vurderes mot stilprofilen for denne runden.':'Modellen ser etter likheter i strek, skygger, detaljer, lys og farger på tvers av arket.')+
+   info.textContent=record.best.length?'KI foreslår rute '+record.best.map(n=>n+1).join(', ')+'.':
+    target&&valid.length?'Ingen treff. Ingen ruter anbefales.':'Ingen sikre forslag. Velg rutene selv.';
+   why.textContent=(target?'Bare treff mot rundens stilmål kan anbefales. Du kan fortsatt importere alle resultatene. ':
+    'Uten et stilmål foreslår KI ruter som ligner på resten av arket. ')+
+    (grouped?'Utvalget tar med høyst én rute per firergruppe, lest radvis.':'')+
     (profiles.includes(null)?' Enkelte ruter kunne ikke vurderes.':'');
    if(goal){
     evidence.querySelector('div').innerHTML=profiles.map((features,i)=>{
      const title='<strong>Rute '+pad(i+1)+(record.best.includes(i)?' · KI-forslag':'')+'</strong>';
      if(!features)return '<div>'+title+'<span>Kunne ikke vurderes</span></div>';
      const rating=V.compare(features,goal),desc=V.describe(features);
-     return '<div>'+title+'<span>'+esc(V.dimensions.map(([id])=>desc[id][0]).join(' · '))+'</span>'+
+     if(target){
+      const el=cells.children[i];
+      el.setAttribute('aria-label','Rute '+(i+1)+' · '+rating.verdict);
+      el.insertAdjacentHTML('beforeend','<small>'+esc(rating.verdict)+'</small>')
+     }
+     return '<div>'+title+(target?'<b>'+esc(rating.verdict)+'</b>':'')+'<span>'+esc(V.dimensions.map(([id])=>desc[id][0]).join(' · '))+'</span>'+
       '<small>Nærmest '+(target?'referansene':'arkets felles uttrykk')+' på '+esc(rating.hit.toLowerCase())+'</small></div>'
     }).join('');
     evidence.hidden=false
@@ -144,9 +197,14 @@ const StyleSheet=(()=>{
    root.addEventListener('click',async e=>{
     const el=e.target.closest('button');if(!el||record.exporting)return;
     const mode=el.dataset.pick;
+    if(!record.grid&&!['whole','auto','even'].includes(mode))return;
+    if(el.dataset.frame!==undefined){edit.value=el.dataset.frame;focusBox();return}
+    if(mode==='box'){
+     const grid=edited();if(grid){await draw(grid,true);note.textContent='Rute '+(+edit.value+1)+' er oppdatert.'}return
+    }
     if(mode==='whole'){answer={files:[file]};dialog.close();return}
     if(mode==='auto'||mode==='even'){
-     await draw(mode==='auto'?detected:regular(img.naturalWidth,img.naturalHeight,+inputs[0].value,+inputs[1].value));return
+     await draw(mode==='auto'?detected:regular(width,height,+inputs[0].value,+inputs[1].value));return
     }
     if(mode==='use'){
      if(!record.selected.size)return;
@@ -167,7 +225,7 @@ const StyleSheet=(()=>{
     }
     display()
    });
-   draw(detected||regular(img.naturalWidth,img.naturalHeight,2,2)).catch(()=>{info.textContent='Kunne ikke vise rutenettet. Velg hele bildet eller lukk vinduet.'})
+   draw(detected||regular(width,height,2,2)).catch(()=>{info.textContent='Kunne ikke vise rutenettet. Velg hele bildet eller lukk vinduet.'})
   })
  }
  async function prepare(files,role,target,manual=false){
@@ -191,5 +249,5 @@ const StyleSheet=(()=>{
   }
   return {files:out,tiles,split}
  }
- return {prepare,detect,regular,profile,shortlist,exportCrops}
+ return {prepare,detect,regular,profile,shortlist,exportCrops,adjust}
 })();

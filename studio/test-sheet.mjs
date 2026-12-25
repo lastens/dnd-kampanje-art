@@ -30,6 +30,15 @@ for(const [cols,rows] of [[3,2],[1,5],[16,4],[8,8]]){
 }
 for(const dims of [[63,128,2,2],[128,63,2,2],[512,512,1,1],[512,512,0,2],
  [512,512,2.5,3],[800,800,17,1],[800,800,9,8]])assert.equal(S.regular(...dims),null);
+const original=S.regular(400,300,2,2),box={x:211,y:10,w:165,h:138};
+const changed=S.adjust(original,1,box,400,300);
+assert.equal(changed.boxes[1].x,211);
+assert.equal(changed.boxes[0],original.boxes[0]);
+assert.equal(original.boxes[1].x,200);
+for(const invalid of [{x:-1},{x:399},{y:1.5},{y:299},{w:31},{h:0}]){
+ assert.equal(S.adjust(original,1,{...box,...invalid},400,300),null)
+}
+assert.equal(S.adjust(original,4,box,400,300),null);
 
 function sample(k){
  const rgba=new Uint8ClampedArray(128*128*4);
@@ -49,7 +58,12 @@ assert.deepEqual(pick([null,null]),[]);
 assert.deepEqual(pick([a,a,c,c],a),[0,1]);
 assert.deepEqual(pick([a,a,c,c],c),[2,3]);
 assert.deepEqual(pick([b,b,b,b,b,b,b,b]),[0,4]);
-assert.deepEqual(pick(profiles),pick(profiles,V.compose(profiles.map(features=>({features}))).target));
+// Fri utforsking søker likheter. Med eksplisitt mål er kun faktiske treff valgbare av KI.
+const loose=pick(profiles),target=V.compose(profiles.map(features=>({features}))).target;
+assert.deepEqual(loose,[1,4]);
+assert.ok(profiles.every(f=>V.compare(f,target).verdict!=='Treff'));
+assert.deepEqual(pick(profiles,target),[]);
+assert.deepEqual(pick([a,b,c,b,c,c,c,c],a),[0]);
 console.log('OK · Manuell inndeling, KI-utvalg med og uten målprofil, lik poengsum og manglende ruter');
 
 if(args.length){

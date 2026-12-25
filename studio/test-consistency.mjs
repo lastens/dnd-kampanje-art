@@ -40,6 +40,8 @@ assert.match(mismatch,/Treff mot inspirasjonsbildene/);
 assert.match(mismatch,/Likhet i serien/);
 assert.match(mismatch,/0 treff .*2 avvik/);
 assert.match(mismatch,/Jevnt uttrykk/);
+assert.match(mismatch,/Ingen sikre treff/);
+assert.doesNotMatch(mismatch,/Forslag for bilde/);
 assert.doesNotMatch(mismatch,/Behold stiloppskriften/);
 W.change('filter','favs',false,true);
 assert.match(W.board(),/Velg minst to/);

@@ -249,7 +249,7 @@ const StyleAnalysis=(()=>{
    const rating=V.compare(x.measured.features,ref.a.target);
    counts[rating.verdict]++;
    ratings.set(x,{...rating,origin:ref.origin});
-   if(!best||rating.score<best.rating.score)best={x,rating,index:i+1}
+   if(!best||(rating.verdict==='Treff'&&best.rating.verdict!=='Treff')||((rating.verdict==='Treff')===(best.rating.verdict==='Treff')&&rating.score<best.rating.score))best={x,rating,index:i+1}
   }
   const mixed=targets.size>1;
   const action=withRef||eligible>=2?button(withRef?'Sammenlign med referansene':'Sammenlign bildene',()=>compareSet(shown),'primary v-trigger'):'';
@@ -259,11 +259,11 @@ const StyleAnalysis=(()=>{
    if(mixed)return '<p>Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.</p>';
    if(!best)return '<p>Vurder bildene mot stilprofilen fra runden.</p>';
    return '<b>'+counts.Treff+' treff · '+counts['Delvis treff']+(counts['Delvis treff']===1?' delvis treff':' delvise treff')+' · '+counts.Avvik+' avvik</b>'+
-    (pending?'':'<p>Nærmest i utvalget er bilde '+best.index+(best.x.tile?' · Rute '+Number(best.x.tile):'')+'.</p>')+
+    (pending?'':(counts.Treff?'':'<p><b>Ingen sikre treff.</b> Ingen bilder anbefales.</p>')+'<p>Nærmest i utvalget er bilde '+best.index+(best.x.tile?' · Rute '+Number(best.x.tile):'')+'.</p>')+
     (eligible>withRef?'<small>Uten referanse · '+(eligible-withRef)+'</small>':'')
   }
   const group=eligible<2?'<p>Velg minst to resultatbilder.</p>':rows.length<2?'<p>Sammenlign konturer, skyggekanter og overflatestruktur.</p>':series(rows);
-  const verdict=best&&!mixed&&!pending&&best.rating.verdict!=='Treff'?'<div class="v-best"><b>Forslag for bilde '+best.index+'</b><p>'+esc(best.rating.difference)+'. Sikt mot '+esc(best.rating.aim.toLowerCase())+'.</p><strong>'+esc(best.rating.adjust)+'</strong></div>':'';
+  const verdict=best&&!mixed&&!pending&&!counts.Treff?'<div class="v-best"><b>Største målte forskjell i bilde '+best.index+'</b><p>'+esc(best.rating.difference)+'. Målet er '+esc(best.rating.aim.toLowerCase())+'.</p></div>':'';
   const intro='<div class="v-compare panel stack tight"><h3>Stilsammenligning</h3><p>To separate anslag. Bildene kan ligne på hverandre selv om de avviker fra inspirasjonen.</p>'+
    action+status()+'<div class="v-checks"><section><h4>Treff mot inspirasjonsbildene</h4>'+target()+'</section><section><h4>Likhet i serien</h4>'+group+'</section></div>'+
    (pending&&rows.length?'<small>Nye bilder venter på sammenligning. Viser bare målte bilder.</small>':'')+

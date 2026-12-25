@@ -30,7 +30,7 @@ const first=url+'?index=0', second=url.slice(0,-1)+'2?index=3';
 const ref=(i,url)=>G.setRef(i,{url,key:'',name:i?'B':'A'});
 assert.equal(refs().length,2);
 assert.equal(refs().filter(Boolean).length,0);
-const defaultRefs=(D.local.examples||[]).map((x,i)=>({key:'example:'+i,url:D.local.explore[i],name:x.name}));
+const defaultRefs=(D.local.examples||[]).slice(0,2).map((x,i)=>({key:'example:'+i,url:D.local.explore[i],name:x.name}));
 assert.equal(G.parseJob(url),first);
 assert.equal(G.parseJob(second),second);
 for(const bad of ['javascript:alert(1)',url+'?index=4',url.replace('.com/','.com.invalid/'),url.slice(0,-1)]){
@@ -77,7 +77,7 @@ assert.equal(G.current().balance,60);
 next.pics=[0,1].map(card=>({key:'builder:test'+card,card,star:card===0}));
 next.pics.forEach(({key,card})=>cache[key]='blob:test'+card);
 assert.deepEqual(Array.from(G.review(),x=>x.url),['blob:test0','blob:test1']);
-assert.deepEqual(Array.from(G.review({...next,refs:defaultRefs.length?defaultRefs:next.refs}),x=>x.url),['blob:test0','blob:test1',...(D.local.examples||[]).map(x=>x.file)]);
+assert.deepEqual(Array.from(G.review({...next,refs:defaultRefs.length?defaultRefs:next.refs}),x=>x.url),['blob:test0','blob:test1',...(D.local.examples||[]).slice(0,2).map(x=>x.file)]);
 G.apply({...reply,favorites:[2]});
 assert.deepEqual(Array.from(next.pics,x=>x.star),[false,true]);
 G.go(3);
