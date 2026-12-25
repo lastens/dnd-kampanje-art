@@ -286,10 +286,29 @@ dialog{color:var(--ink);width:min(1080px,96vw);max-height:94vh;padding:18px;bord
 }
 .wide-colors{display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px;border-block:var(--line);padding:12px 0}
 .wide-colors small{flex-basis:100%;line-height:1.45}
-.wide-pairs,.wide-pairs span{display:flex}
-.wide-pairs{gap:7px}
-.wide-pairs span{border-radius:4px;overflow:hidden;border:1px solid #ffffff30}
-.wide-pairs i{width:19px;height:19px}
+
+.trial-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.trial-modes button{min-height:44px;color:var(--mute);border:1px solid #3f464e;background:#171a1d}
+.trial-modes button:hover,.trial-modes [aria-pressed=true],.desk-start .trial-link{background:#352b20;border:1px solid #a87f4a;color:var(--gold)}
+.desk .trial-link{justify-self:start}
+.trial-refs{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.trial-ref{display:grid;gap:4px}
+.trial-ref .bare{padding:0;min-height:32px;font-size:.88rem}
+.trial-ref img{display:block;width:94px;height:114px;border-radius:5px;object-fit:cover;object-position:center 35%;border:var(--line)}
+.trial-ref button:hover img{border-color:var(--gold)}
+.desk .drawbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:0;padding-bottom:4px}
+.desk .drawbox .between{gap:18px}
+.desk .drawbox small{flex-basis:100%}
+.trial-links .bare{padding-left:0}
+@media(max-width:640px){
+ .trial-modes{grid-template-columns:1fr 1fr}
+ .trial-modes button{font-size:.93rem;padding:6px}
+ .trial-refs{gap:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .trial-ref img{width:100%;height:auto;aspect-ratio:3/4}
+ .trial-ref .bare{font-size:.8rem;gap:4px}
+ .trial-refs>.bare{grid-column:1/-1}
+ .desk .drawbox .roll{width:100%}
+}
 
 .v-analysis{gap:20px}
 .v-analysis .desk-title{padding-bottom:0}
@@ -331,11 +350,17 @@ dialog{color:var(--ink);width:min(1080px,96vw);max-height:94vh;padding:18px;bord
 .v-analysis .desk-fold p+p{margin-top:10px}
 .v-compare .primary{justify-self:start}
 .v-compare p,.v-rating{font-size:.94rem}
+.v-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px}
+.v-checks section{background:var(--bg);border:var(--line);border-radius:8px;padding:14px;overflow-wrap:anywhere}
+.v-checks h4{margin:0 0 7px;font-size:.96rem;font-weight:600}
+.v-checks b{font-weight:570;color:var(--gold);font-size:.94rem}
+.v-checks b+p,.v-checks small,.v-compare details p+p{display:block;margin-top:5px}
 .v-best{border-top:var(--line);padding-top:12px}
 .v-best b,.v-rating b{color:var(--gold)}
 .v-rating{display:grid;gap:4px;align-content:start}
 .v-rating span{font-size:.875rem;color:#d5d5d3}
 @media(max-width:760px){
+ .v-compare .primary{width:100%;line-height:1.4}
  .v-analysis .v-proposal,.v-insights{grid-template-columns:1fr}
  .v-proposal .row{grid-row:auto;justify-content:center}
  .v-decision>div{grid-template-columns:auto 1fr;padding:11px 13px}
@@ -1353,6 +1378,86 @@ const StyleFiles=(()=>{
  return {add,remove,zip,review,format,decode};
 })();
 
+// Kortene lages ved trekning. Stil, farger og Midjourney-parametere legges til separat.
+const StyleMotifs=(()=>{
+ const characters=[
+  ['Veivalget','studies a creased map, tracing the river with one finger','A waist-up view across a worn oak desk, slanting window light on the face and parchment.'],
+  ['Brevet','breaks a wax seal with a wary glance at the door','A waist-up view beside a rain-streaked window in a roadside inn.'],
+  ['Nøkkelen','holds a curious iron key up to the light, eyebrows raised','A waist-up view in a locksmith’s shop, rows of hooks fading into shadow.'],
+  ['Varslet','pauses mid-bite to listen, a piece of bread still in hand','A waist-up view under a market awning, sunlight filtering through the canvas.'],
+  ['Spor i stein','brushes dust from a carving, leaning closer with a puzzled frown','A waist-up view in a ruined gatehouse, light falling through a crack in the vault.']
+ ];
+ const actions=[
+  ['Kjerrehjulet','kneels to repair a broken wagon wheel, tapping a new spoke into place with a wooden mallet','The whole figure and wheel in profile on a sunlit dirt road, wood shavings in the grass.'],
+  ['Fortøyningen','plants both feet on a wet quay and leans back to haul in a mooring rope','Full figure seen from the side, a pitching boat below the pier in morning mist.'],
+  ['Over bekken','leaps across a rocky stream, arms spread for balance','Full figure suspended between two boulders, spray catching the low sun.'],
+  ['Vindkastet','lunges forward to catch a tent flap whipping in the wind','Full figure against a mountain pass, taut ropes and loose canvas in the foreground.'],
+  ['Ved brønnen','braces one foot against a stone well and pulls a heavy bucket over the rim','Full figure in a village courtyard, spilled water sparkling in afternoon light.']
+ ];
+ // Fire ulike møter per scenerunde. Minst åtte valg gir rom for fire helt nye.
+ const encounters=[
+  ['Ved ildstedet','gestures at an empty coin purse in a heated argument','leans forward in reply, palms raised','Both travelers sit across a low table beside a hearth, firelight on their faces and dusk beyond the window.'],
+  ['På brygga','casts a coiled line from a boat','reaches out to catch it on the dock','The rope arcs across the gap between boat and jetty, fishing nets hanging in the fog.'],
+  ['På markedet','offers a single coin across a stall','holds up two fingers and smiles','A basket of pears sits between them beneath a striped canopy, with sunlit rooftops beyond.'],
+  ['Fjellstien','kneels on a ledge and reaches down','grasps the offered wrist while climbing up','Seen from across a narrow ravine, loose stones tumbling into the gorge below.'],
+  ['Hemmeligheten','leans in to whisper behind a raised hand','listens intently while keeping watch','They stand in the shadow of an archway overlooking a bright palace courtyard.'],
+  ['Sårstellet','wraps a linen bandage around an outstretched arm','winces and holds the injured arm still','They sit on a fallen log at the edge of a torchlit camp.'],
+  ['Smia','holds a hot iron bar steady with long tongs','raises a hammer over the anvil','A glowing forge lights the workshop from below, daylight spilling through an open door.'],
+  ['Lønndøren','lifts a lantern high','turns a stone latch with both hands','A shaft of light spills through a hidden door in the cellar wall.'],
+  ['Våpenhvile','lowers a sword and offers a hand','hesitates with a shield still raised','The figures face each other on a timber bridge, smoke drifting across the valley.']
+ ];
+ const places=[
+  ['Vertshuset ved elva','A timber inn on a riverbank in steady rain, its lit windows reflected in the current.','Wide view from the opposite bank, reeds in the foreground and mist in the wooded hills.'],
+  ['Tidevannet','A coastal watchtower on an island at low tide, a stone causeway winding across wet sand.','Wide view over tide pools to the distant surf, a break in the storm clouds.'],
+  ['Sagnskogen','An ancient stone stairway swallowed by tree roots, leading to a ruined shrine.','Wide view through hanging branches, streaks of morning sunlight crossing the moss.'],
+  ['Kvernfallet','A watermill perched above a waterfall, spray rising around the wooden wheel.','Wide view from the rocks below, a footbridge spanning the gorge overhead.'],
+  ['Fjellpasset','A mountain fortress above a snowbound switchback road, banners straining in the wind.','Wide view past a wayside cairn toward the last sunlight on the high ridges.']
+ ];
+ // Korte kjennetegn fra raseatlaset gir plass til bevegelse og samspill.
+ const feature={human:0,elf:3,aasimar:1,dwarf:0,gnome:3,halfling:3,dragonborn:1,tiefling:1,goliath:2,orc:1};
+ function detail(race){
+  const head=D.races[race].head.split(', ');
+  const trait=head[feature[race]]||head[0];
+  if(race==='gnome')return 'a '+head[2]+' and '+trait;
+  if(race==='dwarf'||race==='dragonborn')return 'a '+trait.replace(' with ',' and ');
+  return trait
+ }
+ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ function solo(kind,{race,job,pool,who},[name,action,background]){
+  const build=D.races[race].body.split(', ');
+  const shape=race==='orc'?build[1]:race==='dwarf'?build[0]+', '+build[3]:build[0];
+  const subject=cap(who)+' '+action+'. '+cap(shape)+', '+detail(race)+'.';
+  return {kind,name,subject,background,race,job,pool,who}
+ }
+ function scene(a,b,[name,left,right,background]){
+  const actor=p=>p.who+' with '+detail(p.race);
+  const subject='Two figures in the same scene. On the left, '+actor(a)+' '+left+'. On the right, '+actor(b)+' '+right+'.';
+  return {kind:'Scene',name,subject,background}
+ }
+ function series([a,b,c,d],pick){
+  const [name,subject,background]=pick(places);
+  return [solo('Karakter',a,pick(characters)),solo('Handling',b,pick(actions)),
+   scene(c,d,pick(encounters)),{kind:'Miljø',name,subject,background}]
+ }
+ function draw(preset,people,previous=[]){
+  const used=new Set(previous.map(c=>c.name));
+  function pick(list){
+   const options=list.filter(([name])=>!used.has(name));
+   const row=options[Math.floor(Math.random()*options.length)];
+   used.add(row[0]);
+   return row
+  }
+  if(preset==='settings')return people.map((p,i)=>scene(p,people[(i+1)%people.length],pick(encounters)));
+  return series(people,pick)
+ }
+ function firstTrial(){
+  const person=(race,who,job,pool)=>({race,who:'one '+who+' '+D.races[race].en,job,pool});
+  return series([person('gnome','middle-aged male','Ranger',1),person('dwarf','adult female','Fighter',1),
+   person('elf','older male'),person('human','young adult female')],list=>list[0])
+ }
+ return {draw,firstTrial}
+})();
+
 // Data for each style stays in the current browser. No connection to a Midjourney account.
 const Workshop=(()=>{
  const storage='legacy-verksted-stiler-1',uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
@@ -1364,8 +1469,12 @@ const Workshop=(()=>{
  const modes={text:'Bare stilord',refs:'Stilord og stilbilder',board:'Stilord og moodboard'};
  const formats={'1:1':'1:1 · Kvadrat','3:4':'3:4 · Stående','2:3':'2:3 · Portrett','3:2':'3:2 · Liggende','16:9':'16:9 · Scene'};
  const frame={portrait:'Portrait from the chest up, three-quarter angle, relaxed expression.',body:'Full-length figure, both feet visible, clear silhouette.',free:''};
- const presets={random:'Fire tilfeldige figurer',heroes:'Kjente karakterer',settings:'Fire scener',items:'Fire gjenstander',mix:'Blandet prøve',custom:'Egne motiver'};
- const settings=[['Ildstedet','An old innkeeper sets a pewter mug on a scarred oak table.','Warm hearth to the right, cold glass panes to the left, patrons in deep shadow.'],['Fergestedet',S.tests.ferry[2],''],['Ved veien','A stocky adult dwarf repairing a broken wagon wheel.','Bright noon on a summer road, tall grasses and a patched canvas canopy.'],['I dypet','A lean adult deep gnome raises a brass lantern to study a stone carving.','Vast limestone cavern, black water and a thin seam of cold light.']];
+ const modesOfTrial={illustration:'Illustrasjon',random:'Karakterer',settings:'Scener',custom:'Egendefinert'};
+ const presets={...modesOfTrial,heroes:'Kjente karakterer',items:'Fire gjenstander',mix:'Blandet prøve'};
+ const layered=k=>k==='illustration'||k==='settings';
+ const trialFormats=q=>q.preset==='illustration'?{auto:'Tilpass hvert motiv',...formats}:formats;
+ const aspectFor=(q,i)=>q.ar==='auto'?(['3:4','3:2','16:9','16:9'][i]||'3:2'):q.ar;
+ const ferry=['Fergestedet',S.tests.ferry[2],''];
  const items=[['Revelåsen',S.tests.lock[2],''],['Flasken','A single angular sea-green glass flask in a knotted leather sleeve.','Dark wood, cool reflected light.'],['Reisekappen','A heavy wool travelling cloak on a wooden peg. Frayed red hem, hammered bronze clasp.','Worn plaster wall in pale daylight.'],['Kompasset','An open brass compass, precise needle, chipped enamel dial.','A single pool of amber sunlight on a navy cloth.']];
  const scenery=['Pale linen behind the sitter, soft side light.','Cool window light against a warm grey wall.','A shaded doorway with the suggestion of sunlit stone.','Quiet dark background, narrow rim light.'];
  function hero(id,i){
@@ -1415,30 +1524,45 @@ const Workshop=(()=>{
    const r=D.races[race],name=r.name.split(' / ')[0].replace(' (humanoidform)','');
    const who='one '+ages[i]+' '+people[i]+' '+r.en;
    const subject=cap(who)+', '+r.head+', '+expression[i]+'. Keep the complete head silhouette visible and unobstructed.';
-   return {race,pool,job:classes[i],name,subject,background:''}
+   return {race,pool,job:classes[i],name,subject,background:'',who}
   })
  }
  function draw(classesOnly=false){
-  if(p.preset!=='random'||(classesOnly&&!p.withClasses))return;
+  if(p.preset!=='random'&&!layered(p.preset))return;
+  if(classesOnly&&(!p.withClasses||!p.cards.some(c=>c.job)))return;
   snapshot(classesOnly?'Før klassebytte':'Før nytt uttrekk',false);
   if(classesOnly){
    const next=jobsFor(p.cards);
-   p.cards.forEach((c,i)=>{c.job=next[i]})
-  }else p.cards=newGroup(p.cards);
+   p.cards.forEach((c,i)=>{if(c.job)c.job=next[i]})
+  }else p.cards=setOf(p.preset,p.cards);
   show()
  }
- function setOf(k){
-  if(k==='random')return newGroup();
+ function setOf(k,previous=[]){
+  if(layered(k))return StyleMotifs.draw(k,newGroup(previous),previous);
+  if(k==='random')return newGroup(previous);
   if(k==='heroes')return ['ashendir','magna','thaldric','aeryn'].map(hero);
   const from=([name,subject,background])=>({name,subject,background});
-  if(k==='mix')return [...newGroup().slice(0,2),from(settings[1]),from(items[0])];
-  if(k==='settings'||k==='items')return (k==='items'?items:settings).map(from);
+  if(k==='mix')return [...newGroup().slice(0,2),from(ferry),from(items[0])];
+  if(k==='items')return items.map(from);
   return scenery.map((_,i)=>({name:'Motiv '+(i+1),subject:'',background:''}))
+ }
+ // Behold også håndskrevne kort når man bytter mellom prøvemodusene.
+ function switchSeries(k){
+  if(!Object.hasOwn(presets,k)||k===p.preset)return;
+  if(p.cards.length){
+   snapshot('Før ny motivserie',false);
+   (p.series??={})[p.preset]=clone({cards:p.cards,frame:p.frame,ar:p.ar,background:p.background,withClasses:p.withClasses})
+  }
+  p.preset=k;p.rule=-1;
+  const saved=p.series?.[k];
+  if(saved){Object.assign(p,saved);delete p.series[k];return}
+  p.cards=setOf(k);p.frame=['random','heroes'].includes(k)?'portrait':'free';
+  p.ar=k==='illustration'?'auto':k==='settings'?'16:9':'1:1';p.background='';
  }
  function fresh(){
   return {id:uid(),name:'',goal:'',form:{free:true,medium:'',axes:[],keywords:[],unmatched:[]},
    art:{description:'',required:[],optional:[],rules:[]},showAnchors:false,optional:[],rule:-1,
-   preset:'random',withClasses:true,cards:[],frame:'portrait',background:'',ar:'1:1',stylize:100,sw:100,seed:'',
+   preset:'illustration',withClasses:true,cards:[],frame:'free',background:'',ar:'auto',stylize:100,sw:100,seed:'',
    mode:'text',board:'',locked:[],pics:[],rounds:[],memo:'',stage:0}
  }
  // I første utgave havnet tolkningsrester også i de faste stilordene.
@@ -1458,6 +1582,8 @@ const Workshop=(()=>{
  // Behold redigerte motiver, tidligere runder, bilder og aktiv stil ved oppgradering.
  function upgrade(q){
   repairDraft(q);
+  if(q.preset==='random'&&!q.cards.length&&!q.rounds.length&&!q.pics.length&&!q.name&&!q.goal&&!q.art.required.length&&q.stage===0&&q.frame==='portrait'&&q.ar==='1:1'&&!q.background&&q.rule===-1)
+   Object.assign(q,{preset:'illustration',frame:'free',ar:'auto'});
   if(typeof q.withClasses==='boolean')return;
   const defaults=setOf('heroes');
   if(q.preset==='heroes'&&!q.rounds.length&&!q.pics.some(x=>x.role==='result')&&!q.background&&q.frame==='portrait'&&q.rule===-1&&
@@ -1540,35 +1666,25 @@ const Workshop=(()=>{
   return strip(subject)+'.'+(tags(s)?' '+tags(s):'')+' --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+' --stylize '+s.stylize+
    (refs&&!b?' --sw '+s.sw:'')+links+(seed!==''?' --seed '+seed:'')+(b?' --p '+s.board:'')+(thinking&&!edit?' --thinking':'')
  }
- const outfitColors=[
-  ['Petrolblått og safran','deep teal','saffron yellow','#267c86','#efb542'],
-  ['Skoggrønt og korall','forest green','coral red','#398365','#e47763'],
-  ['Koboltblått og kobber','cobalt blue','warm copper','#4869c5','#cf8656'],
-  ['Plomme og turkis','plum violet','turquoise','#9e5b99','#4ebfb6']
- ];
  function paletteControl(wide,proposal=false){
-  const pairs=wide&&!proposal&&['random','mix'].includes(p.preset);
   return '<div class="wide-colors"><label class="check"><input type="checkbox" data-wf="'+(proposal?'proposalWide':'wide')+'" '+(wide?'checked':'')+'>Bredere fargepalett</label>'+
-   (pairs?'<div class="wide-pairs">'+outfitColors.slice(0,p.preset==='mix'?2:4).map(([name,,,a,b],i)=>'<span title="'+name+'" role="img" aria-label="Motiv '+(i+1)+' · '+name+'"><i style="background:'+a+'"></i><i style="background:'+b+'"></i></span>').join('')+'</div>':'')+
-   '<small>'+(wide?'Kombinerer varme og kjølige farger. '+(pairs?'Hver prøvefigur får sitt eget fargepar på klærne.':'Strek og lys beholdes.'):'Varier fargene på tvers av materialer uten å øke metningen.')+'</small></div>'
+   '<small>'+(wide?'Motiv, materialer og lys avgjør hvilke varme og kjølige farger som møtes.':'Varier fargene på tvers av materialer uten å øke metningen.')+'</small></div>'
  }
  function rowText(q,i){
   const c=q.cards[i],rule=q.art.rules[q.rule];
   if(!c||!strip(c.subject))return '';
   const anatomy=c.race&&(!rule?q.frame==='body':/full[- ](?:length|body)|head to toe/i.test(rule.text))?cap(D.races[c.race].body):'';
-  const outfit=c.job?(q.withClasses?c.job+' wearing '+jobs[c.job]:'A plain, unadorned linen tunic'):'';
+  const outfit=c.job?(q.withClasses?c.job+' wearing '+jobs[c.job]:c.kind?'':'A plain, unadorned linen tunic'):'';
   let shot=rule?rule.text:frame[q.frame];
   if(c.race){
    if(!rule&&q.frame==='portrait')shot='Chest-up portrait, three-quarter view at eye level';
    if(c.race==='bariaur')shot=shot.replace('both feet','all four hooves').replace('beneath the feet','beneath the hooves')
   }
-  const pair=q.wide&&c.race&&['random','mix'].includes(q.preset)&&outfitColors[i];
-  const colors=pair?'Clothing in '+pair[1]+' with '+pair[2]+' accents, distinct from the natural skin tones':'';
-  return [shot,c.subject,anatomy,outfit,colors,rule?'':c.background,rule?'':q.background].map(strip).filter(Boolean).join('. ')
+  return [shot,c.subject,anatomy,outfit,rule?'':c.background,rule?'':q.background].map(strip).filter(Boolean).join('. ')
  }
  function prompts(q=p){
   const s=tpl(q);
-  return q.cards.map((_,i)=>{const t=rowText(q,i);return t&&!reason(s)?assemble(s,t,q.ar,{seed:q.seed,channel:pref.channel}):''})
+  return q.cards.map((_,i)=>{const t=rowText(q,i);return t&&!reason(s)?assemble(s,t,aspectFor(q,i),{seed:q.seed,channel:pref.channel}):''})
  }
  function activeName(){const s=live();return s?'V9 · '+esc(s.name)+' · '+esc(modes[s.mode]||'Stilblanding'):''}
  function brief(s,edit=false,builder=false){
@@ -1577,9 +1693,14 @@ const Workshop=(()=>{
   let desc=s.mode==='board'?'Koden '+esc(s.board)+' følger hver prompt. Fjern gamle stilbilder og andre profiler i Midjourney.':
    s.mode==='refs'?(web?'Velg de låste bildene i <b>Styles → Uploads</b> med lik vekt.':'Stilbildene følger med i Discord-linjen.'):'Bruk kun teksten. Fjern tidligere stilbilder og personlige profiler.';
   if(web&&!edit)desc+=' La Attachments stå tomt.';
-  if(!canDiscord(s)&&!edit)desc+=' Egne stilbilder må legges ved i nettleseren.';
-  const thumbs=s.locked.map((k,i)=>urlFor(k)?button('<img src="'+esc(urlFor(k))+'" alt="">'+(i+1),()=>view(urlFor(k),titleFor(k)),'bare'):'<small>Mangler bilde '+(i+1)+'</small>').join('');
-  return '<div class="stack tight"><p class="small">'+desc+'</p>'+(thumbs&&web?'<div class="row hint">'+thumbs+'</div>':'')+(builder?'':'<a class="small" href="#stil">Endre stil i stilbyggeren</a>')+'</div>'
+  if(!canDiscord(s)&&!edit)desc='Velg '+(s.locked.length===1?'bildet':'bildene med lik vekt')+' i Midjourney under <b>Styles → Uploads</b>. La Attachments stå tomt. Kun teksten kopieres.';
+  const thumbs=s.locked.map((k,i)=>{
+   const url=urlFor(k),title=titleFor(k);
+   if(!url)return '<small>Mangler bilde '+(i+1)+'</small>';
+   return '<div class="trial-ref">'+button('<img src="'+esc(url)+'" alt="'+esc(title)+'">',()=>view(url,title),'bare')+
+    (builder?button(icon('save')+' Lagre '+(i+1),()=>saveRef(url,title),'bare small'):'')+'</div>'
+  }).join('');
+  return '<div class="stack tight"><p class="small">'+desc+'</p>'+(thumbs&&web?'<div class="trial-refs">'+thumbs+(builder&&s.locked.length>1?button('Last ned alle (ZIP)',()=>StyleFiles.zip(s.locked.map(k=>({url:urlFor(k),name:titleFor(k)})),'Stilreferanser'),'bare small'):'')+'</div>':'')+(builder?'':'<a class="small" href="#stil">Endre stil i stilbyggeren</a>')+'</div>'
  }
  function activate(){
   if(!p.name.trim())p.name=p.goal.trim().slice(0,45)||p.art.required[0]?.slice(0,45)||'Min stil';
@@ -1698,7 +1819,7 @@ const Workshop=(()=>{
   if(!p.rounds.length)return '';
   const a=p.rounds.find(x=>x.id===compareId)||p.rounds.at(-1),old=a.template,now=tpl();
   const diff=(s,t)=>[...s.required,...s.optional].filter(x=>![...t.required,...t.optional].includes(x)).join(' · ');
-  const summary=(s)=>modes[s.mode]+' · '+s.ar+' · stylize '+s.stylize+(s.board?' · '+s.board:'')+(s.locked.length?' · '+s.locked.length+' bilder · sw '+s.sw:'');
+  const summary=(s)=>modes[s.mode]+' · '+(s.ar==='auto'?'Tilpasset format':s.ar)+' · stylize '+s.stylize+(s.board?' · '+s.board:'')+(s.locked.length?' · '+s.locked.length+' bilder · sw '+s.sw:'');
   return '<details class="panel history" '+(compareId?'open':'')+'><summary>Historikk og sammenligning · '+p.rounds.length+'</summary><div class="stack">'+
    sel('Velg lagret runde','compare',Object.fromEntries([...p.rounds].reverse().map(x=>[x.id,'Runde '+x.n+' · '+x.label+' · '+x.time])),a.id)+
    '<div class="pair"><div class="stack tight"><h3>Runde '+a.n+'</h3><p>'+esc(summary(old))+'</p><pre>'+esc(tags(old))+'</pre><small>Utgått · '+esc(diff(old,now)||'Ingen stilord')+'</small></div><div class="stack tight"><h3>Nå</h3><p>'+esc(summary(now))+'</p><pre>'+esc(tags(now))+'</pre><small>Lagt til · '+esc(diff(now,old)||'Ingen stilord')+'</small></div></div>'+
@@ -1724,20 +1845,21 @@ const Workshop=(()=>{
  }
  function drawUI(){
   if(p.preset==='heroes')return smallBtn('Prøv fire tilfeldige figurer →',()=>change('preset','random',false,true));
-  if(p.preset!=='random'&&!(p.preset==='mix'&&p.cards.some(c=>c.job)))return '';
-  const random=p.preset==='random';
+  const random=p.preset==='random'||layered(p.preset);
+  if(!random&&p.preset!=='mix')return '';
+  const hasJobs=p.cards.some(c=>c.job);
   return '<div class="stack tight drawbox">'+
-   '<div class="between"><label class="check"><input type="checkbox" data-wf="withClasses" '+(p.withClasses?'checked':'')+'>Tilfeldige klasser</label>'+
-   (random&&p.withClasses?smallBtn('Bytt klasser',()=>draw(true)):'')+'</div>'+
+   (hasJobs?'<div class="between"><label class="check"><input type="checkbox" data-wf="withClasses" '+(p.withClasses?'checked':'')+'>Tilfeldige klasser</label>'+
+   (random&&p.withClasses?smallBtn('Bytt klasser',()=>draw(true)):'')+'</div>':'')+
    (random?button('<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3"/><path stroke-linecap="round" stroke-width="2.4" d="M6 6h.1M14 6h.1M6 14h.1M14 14h.1M10 10h.1"/></svg> Trekk fire nye',()=>draw(),'roll')+
-   '<small>'+drawHint+' Figurene beholdes mens du justerer stilen. Tidligere grupper finner du i historikken.</small>':'')+'</div>'
+   '<small>'+drawHint+' Motivene beholdes mens du justerer stilen.</small>':'')+'</div>'
  }
- function cardTitle(q,c){return c.name+(c.job&&q.withClasses?' · '+c.job:'')}
+ function cardTitle(q,c){return (c.kind?c.kind+' · ':'')+c.name+(c.job&&q.withClasses?' · '+c.job:'')}
  function preview(i,line){
   return '<article class="panel stack tight card"><div class="between"><h3><span class="gold">'+num(i+1)+'</span> · '+esc(cardTitle(p,p.cards[i]))+'</h3>'+button(icon('copy')+'Kopier',()=>{
     const t=prompts()[i];if(!t)return toast(reason(tpl())||'Skriv et motiv først.');snapshot('Prøverunde',false);copy(t)
    },'primary')+'</div><details '+(!p.cards[i].subject?'open':'')+'><summary>Endre motiv og bakgrunn</summary><div class="stack tight">'+
-   (p.cards[i].race?'':sel('Fra biblioteket','character.'+i,{none:'Eget motiv',...opts(D.characters)},p.cards[i].id||'none'))+
+   (p.cards[i].race||p.cards[i].kind?'':sel('Fra biblioteket','character.'+i,{none:'Eget motiv',...opts(D.characters)},p.cards[i].id||'none'))+
    ctrl('Tittel','cn.'+i,p.cards[i].name,'maxlength="60"')+
    area('Motiv og handling · engelsk','cs.'+i,p.cards[i].subject,4)+
    (p.rule<0?area('Bakgrunn · engelsk','cb.'+i,p.cards[i].background,2):'<small>Aktiv regel styrer bakgrunnen.</small>')+'</div></details>'+
@@ -1751,8 +1873,8 @@ const Workshop=(()=>{
   return '<div class="workgrid"><section class="panel stack"><h2>Felles for alle fire</h2>'+
    sel('Motivserie','preset',presets,p.preset)+drawUI()+paletteControl(p.wide)+
    sel('Stilregel','rule',{'-1':'Ingen ekstra regel',...Object.fromEntries(p.art.rules.map((r,i)=>[String(i),r.name]))},p.rule)+
-   (r?'<p class="small">'+esc(r.text)+'</p>':sel('Utsnitt','frame',{portrait:'Portrett',body:'Hel figur',free:'Fritt motiv'},p.frame)+area('Felles tillegg · engelsk','background',p.background,2,'F.eks. Each sitter wears a travel cloak.'))+
-   '<div class="row">'+sel('Bildeformat','ar',formats,p.ar)+ctrl('Stylize','stylize',p.stylize,'type="number" min="0" max="1000"')+'</div>'+
+   (r?'<p class="small">'+esc(r.text)+'</p>':(layered(p.preset)?'':sel('Utsnitt','frame',{portrait:'Portrett',body:'Hel figur',free:'Fritt motiv'},p.frame))+area('Felles tillegg · engelsk','background',p.background,2,'F.eks. Each sitter wears a travel cloak.'))+
+   '<div class="row">'+sel('Bildeformat','ar',trialFormats(p),p.ar)+ctrl('Stylize','stylize',p.stylize,'type="number" min="0" max="1000"')+'</div>'+
    modeUI()+(p.mode==='refs'?ctrl('Samlet stilvekt','sw',p.sw,'type="number" min="0" max="1000"'):'')+
    '<details><summary>Faste stilord og seed</summary><div class="stack tight"><p class="small">'+esc(s.required.join(', '))+'</p>'+ctrl('Valgfri seed for gjentakelser','seed',p.seed,'type="number" min="0" max="4294967295" placeholder="Tilfeldig"')+smallBtn('Endre stilord',()=>go(1))+'</div></details>'+
    (p.art.optional.length?'<div class="stack tight"><b>Valgfrie stilord</b>'+p.art.optional.map((x,i)=>'<label class="check"><input type="checkbox" data-wf="opt.'+i+'" '+(p.optional.includes(x)?'checked':'')+'>'+esc(x)+'</label>').join('')+'</div>':'')+
@@ -1809,7 +1931,7 @@ const Workshop=(()=>{
   if(a.optional){p.art.optional=a.optional.map(strip);p.optional=[]}
   if(typeof a.description==='string')p.art.description=a.description.slice(0,1200);
   if(a.favorites) pics.forEach((x,i)=>{x.star=a.favorites.includes(i+1)});
-  if(a.subjects){p.cards=setOf('custom');a.subjects.forEach((s,i)=>p.cards[i].subject=strip(s));p.preset='custom';p.frame='free';p.background=''}
+  if(a.subjects){p.cards=setOf('custom');a.subjects.forEach((s,i)=>p.cards[i].subject=strip(s));p.preset='custom';p.frame='free';if(p.ar==='auto')p.ar='3:2';p.background=''}
   expanded=false;persist()
  }
  function requestIdeas(){
@@ -1880,9 +2002,7 @@ const Workshop=(()=>{
    if(p.withClasses!==checked){snapshot('Før endret klassevalg',false);p.withClasses=checked}
    show();return
   }
-  if(k==='preset'){
-   if(v!==p.preset){snapshot('Før ny motivserie',false);p.preset=v;p.cards=setOf(v);p.frame=['random','heroes'].includes(v)?'portrait':'free';p.rule=-1;p.ar=v==='settings'?'16:9':'1:1';p.background=''}
-  }
+  if(k==='preset')switchSeries(v);
   if(k==='frame'||k==='ar'||k==='mode')p[k]=v;
   if(k==='rule'){p.rule=+v;if(p.rule>=0)p.ar=/figurark|to visninger/i.test(p.art.rules[p.rule].name)?'3:2':/scene/i.test(p.art.rules[p.rule].name)?'16:9':p.ar}
   if(k==='stylize'||k==='sw')p[k]=Math.min(1000,Math.max(0,Math.round(+v)||0));
@@ -1963,7 +2083,7 @@ const Workshop=(()=>{
    render();
    if(selected.split&&!isResult&&stage===0&&$('.desk-start')){
     await StyleAnalysis.analyze()
-   }else if(selected.split&&isResult&&target&&stage===3){
+   }else if(selected.split&&isResult&&stage===3&&(target||items.length>1)){
     await StyleAnalysis.compareSet(q.pics.filter(x=>x.role==='result'&&x.round===r.id))
    }else if(added.length===selected.files.length)toast(added.length+(added.length===1?' bilde lagt til':' bilder lagt til')+(r?' · Runde '+r.n:'')+(db?'':' · bare i denne økten'))
   }catch{toast('Kunne ikke hente bildene. Prøv JPG, PNG eller WebP.')}
@@ -1988,7 +2108,7 @@ const Workshop=(()=>{
   if(persist())return true;
   state.live=previous;return false
  }
- return {paletteControl,exportStyle,drawHint,sheetTools,importPictures,enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
+ return {modesOfTrial,trialFormats,layered,paletteControl,exportStyle,drawHint,sheetTools,importPictures,enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
    ctrl,sel,area,drawUI,modeUI,applySection,importDialog,reviewTools,inspiration,cardTitle,requestIdeas,refresh,toggleLock,batchEntries,
    clearFilters:()=>{filter='all';roundFilter='';compareId=''},pageHTML,live,activeName,brief,assemble,canDiscord,useBlend,newGroup,jobsFor,rowText,
    current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}
@@ -2875,7 +2995,7 @@ const StyleAnalysis=(()=>{
   if(!line.custom&&!line.selected&&Math.max(...lineWidths)-Math.min(...lineWidths)>.18&&r.target.ink>=.26){
    why.push('Bruk tyngden i konturene fra bilde '+strongest+' rundt de store formene. De finere strekene fra bilde '+finest+' gir plass til detaljer innenfor konturen.')
   }
-  if(!shade.custom&&r.target.hard>.73)why.push('Skarpe skyggefelt gjør silhuetten lettere å lese også i et lite portrett.');
+  if(!shade.custom&&r.target.hard>.73)why.push('Skarpe skyggefelt gjør silhuetten lettere å lese også på avstand.');
   else if(!shade.custom&&r.target.hard<.42)why.push('Myke skyggekanter lar lyset forme volumet gradvis.');
   if(!surface.custom&&!surface.match&&surface.matches.length&&why.length<2)
    why.push('Behold detaljnivået fra bilde '+list(surface.selected?[surface.near+1]:surface.matches)+' for å gi overflatene samme preg på tvers av motiver.');
@@ -2934,8 +3054,7 @@ const StyleAnalysis=(()=>{
   const p=W.current();
   return processSet(shown,'Sammenligner bilde',async x=>{
    const ref=baseline(p,x);
-   if(!ref)return {skip:'Mangler stilgrunnlag'};
-   if(ref.a.rows.some(r=>r.key===x.key))return {skip:'Inngår i referansene'};
+   if(ref?.a.rows.some(r=>r.key===x.key))return {skip:'Inngår i referansene'};
    try{return x.measured?.version===version?x.measured:{version,features:await V.read(W.urlFor(x.key))}}
    catch{return {skip:'Kunne ikke lese bildet'}}
   },items=>{
@@ -2943,31 +3062,77 @@ const StyleAnalysis=(()=>{
    W.show()
   })
  }
+ // Sammenlign par direkte, uavhengig av referansene. Lys og fargevalg får
+ // variere mellom motiver. Behold også det største avviket i en lang serie.
+ function series(rows){
+  const axes=[['line','konturene'],['shade','skyggekantene'],['surface','overflatestrukturen']];
+  const pairs=rows.length*(rows.length-1)/2;
+  const spread=axes.map(([id,label])=>{
+   let total=0,max=-1,first,second;
+   for(let i=0;i<rows.length;i++)for(let j=0;j<i;j++){
+    const d=V.gap(rows[i].features,rows[j].features,id);
+    total+=d;
+    if(d>max){max=d;first=rows[j].index;second=rows[i].index}
+   }
+   return {label,mean:total/pairs,max,first,second}
+  });
+  const widest=spread.reduce((a,b)=>a.max>=b.max?a:b);
+  // Veiledende grenser i samme skala som bildeanalysen, ingen sannsynligheter.
+  const close=spread.every(axis=>axis.mean<.1&&axis.max<.23);
+  const varied=spread.some(axis=>axis.mean>.21);
+  const text=close?'Jevnt uttrykk':varied?'Tydelig variasjon':'Noe variasjon';
+  const detail=close?'Konturer, skyggekanter og overflatestruktur ligner på tvers av bildene.':
+   'Størst forskjell i '+widest.label+' mellom bilde '+widest.first+' og '+widest.second+'.';
+  const several=new Set(rows.map(r=>r.round)).size>1;
+  return '<b>'+text+'</b><p>'+detail+'</p><small>'+rows.length+' bilder'+(several?' fra flere runder':'')+'</small>'
+ }
  function board(shown){
-  const p=W.current(),ratings=new Map();
-  let best=null,unrated=0,failed=0;
-  for(const x of shown){
+  const p=W.current(),ratings=new Map(),rows=[],targets=new Set();
+  let best=null,pending=false,failed=0,eligible=0,withRef=0,broad=false;
+  const counts={Treff:0,'Delvis treff':0,Avvik:0};
+  for(const [i,x] of shown.entries()){
    const ref=baseline(p,x);
-   if(!ref){ratings.set(x,'Mangler stilgrunnlag');continue}
-   if(ref.a.rows.some(r=>r.key===x.key)){ratings.set(x,'Inngår i referansene');continue}
-   if(x.measured?.version!==version){if(x.measureError){failed++;ratings.set(x,'Kunne ikke lese bildet')}unrated++;continue}
+   if(ref?.a.rows.some(r=>r.key===x.key)){ratings.set(x,'Inngår i referansene');continue}
+   eligible++;
+   if(ref){
+    withRef++;broad||=!!ref.a.target.wide;
+    targets.add(JSON.stringify([ref.a.target,ref.a.rows.map(r=>r.key).sort()]))
+   }
+   if(x.measured?.version!==version){
+    if(x.measureError){failed++;ratings.set(x,'Kunne ikke lese bildet')}
+    else pending=true;
+    continue
+   }
+   rows.push({index:i+1,features:x.measured.features,round:x.round});
+   if(!ref){ratings.set(x,'Uten referanse');continue}
    const rating=V.compare(x.measured.features,ref.a.target);
+   counts[rating.verdict]++;
    ratings.set(x,{...rating,origin:ref.origin});
-   if(!best||rating.score<best.rating.score)best={x,rating,index:shown.indexOf(x)+1,origin:ref.origin}
+   if(!best||rating.score<best.rating.score)best={x,rating,index:i+1}
   }
-  const has=shown.some(x=>baseline(p,x));
-  const broad=shown.some(x=>baseline(p,x)?.a.target?.wide);
-  const info=!has?'Analyser inspirasjonsbildene og bruk stilforslaget først.':
-   broad?'Ved bred palett vurderes balansen mellom varme og kjølige farger i hele bildet. Bakgrunnen kan påvirke vurderingen.':
-   'Sammenlign med bildeprofilen fra hver runde. Eldre runder uten profil bruker dagens referanser. Endringer i stilteksten måles ikke.';
-  const mixed=new Set(shown.map(x=>baseline(p,x)?.a.target).filter(Boolean).map(v=>JSON.stringify(v))).size>1;
-  const action=has?button('Sammenlign med referansene',()=>compareSet(shown),'primary v-trigger'):button('Til stilidé',()=>W.go(0));
-  const verdict=mixed&&best?note('Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.'):best&&(!unrated||unrated===failed)?'<div class="v-best"><b>'+(best.rating.verdict==='Avvik'?'Ingen klare treff. Nærmest er bilde ':'Nærmest i utvalget er bilde ')+best.index+(best.x.tile?' · Rute '+Number(best.x.tile):'')+'</b><p>'+esc(best.origin)+' · '+esc(best.x.name)+'</p>'+
-   (best.rating.verdict==='Treff'?'<p>Behold stiloppskriften og prøv et nytt motiv.</p>':'<p>'+esc(best.rating.difference)+'. Sikt mot '+esc(best.rating.aim.toLowerCase())+'.</p><p>Prøv dette stiluttrykket i stedet for det nåværende.</p><strong>'+esc(best.rating.adjust)+'</strong>')+'</div>':'';
-  const intro='<div class="v-compare panel stack tight"><h3>Stilsammenligning</h3><p>'+info+'</p>'+action+status()+verdict+'</div>';
+  const mixed=targets.size>1;
+  const action=withRef||eligible>=2?button(withRef?'Sammenlign med referansene':'Sammenlign bildene',()=>compareSet(shown),'primary v-trigger'):'';
+  function target(){
+   if(!eligible)return '<p>Resultatene inngår allerede i referansene.</p>';
+   if(!withRef)return '<p>Analyser inspirasjonsbildene og bruk stilforslaget først.</p>'+button('Til stilidé',()=>W.go(0),'bare');
+   if(mixed)return '<p>Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.</p>';
+   if(!best)return '<p>Vurder bildene mot stilprofilen fra runden.</p>';
+   return '<b>'+counts.Treff+' treff · '+counts['Delvis treff']+(counts['Delvis treff']===1?' delvis treff':' delvise treff')+' · '+counts.Avvik+' avvik</b>'+
+    (pending?'':'<p>Nærmest i utvalget er bilde '+best.index+(best.x.tile?' · Rute '+Number(best.x.tile):'')+'.</p>')+
+    (eligible>withRef?'<small>Uten referanse · '+(eligible-withRef)+'</small>':'')
+  }
+  const group=eligible<2?'<p>Velg minst to resultatbilder.</p>':rows.length<2?'<p>Sammenlign konturer, skyggekanter og overflatestruktur.</p>':series(rows);
+  const verdict=best&&!mixed&&!pending&&best.rating.verdict!=='Treff'?'<div class="v-best"><b>Forslag for bilde '+best.index+'</b><p>'+esc(best.rating.difference)+'. Sikt mot '+esc(best.rating.aim.toLowerCase())+'.</p><strong>'+esc(best.rating.adjust)+'</strong></div>':'';
+  const intro='<div class="v-compare panel stack tight"><h3>Stilsammenligning</h3><p>To separate anslag. Bildene kan ligne på hverandre selv om de avviker fra inspirasjonen.</p>'+
+   action+status()+'<div class="v-checks"><section><h4>Treff mot inspirasjonsbildene</h4>'+target()+'</section><section><h4>Likhet i serien</h4>'+group+'</section></div>'+
+   (pending&&rows.length?'<small>Nye bilder venter på sammenligning. Viser bare målte bilder.</small>':'')+
+   (failed?'<small>Kunne ikke lese '+failed+' av '+eligible+' bilder. Prøv igjen.</small>':'')+verdict+
+   '<details><summary>Hva måles?</summary><p>Serien vurderes parvis etter konturer, skyggekanter og struktur. Lys og farger kan variere med motivet.</p>'+
+   (withRef?'<p>Mot inspirasjonsbildene vurderes også lys og farger. Eldre runder uten egen analyse bruker dagens referanser. Endringer i stilteksten måles ikke.</p>':'')+
+   (broad?'<p>Ved bred palett vurderes balansen mellom varme og kjølige farger i hele bildet.</p>':'')+
+   '<p>Bakgrunn og utsnitt kan påvirke begge anslagene.</p></details></div>';
   const score=(x,i)=>{
    const r=ratings.get(x);
-   if(!has)return '';
    return '<div class="v-rating"><b>Bilde '+(i+1)+(x.tile?' · Rute '+Number(x.tile):'')+(r?' · '+(typeof r==='string'?r:r.verdict):'')+'</b>'+
     (typeof r==='object'?'<small>'+esc(r.origin)+'</small><span>'+esc(r.hit)+'</span>'+(r.verdict==='Treff'?'':'<span>'+esc(r.difference)+'. Målet er '+esc(r.aim.toLowerCase())+'.</span>'):'')+'</div>'
   };
@@ -3040,8 +3205,11 @@ const StyleGrid=(()=>{
    const xs=vertical?refined:second, ys=vertical?second:refined;
    const cols=xs.length,rows=ys.length;
    if(cols*rows<2||cols*rows>64)return null;
-   const side=[...xs,...ys].reduce((sum,s)=>sum+s.size,0)/(cols+rows);
-   if(!regular(xs,side)||!regular(ys,side)||cols*rows*side*side<.45*width*height)return null;
+   // Hvert rutenett har ett format. Mål aksene for seg, også i liggende scener.
+   const mean=rows=>rows.reduce((sum,s)=>sum+s.size,0)/rows.length;
+   const w=mean(xs),h=mean(ys);
+   if(![1,2/3,3/4,3/2,16/9].some(ar=>Math.abs(w/h/ar-1)<.09))return null;
+   if(!regular(xs,w)||!regular(ys,h)||cols*rows*w*h<.45*width*height)return null;
    const boxes=[];
    for(const y of ys)for(const x of xs){
     // Fjern én overgangspiksel ved komprimerte kanter. En tom rute er tvetydig.
@@ -3286,8 +3454,39 @@ const StyleDesk=(()=>{
    },'desk-row')).join('')+
    '<div class="between">'+button('Ny stil',()=>{$('dialog').close();newStyle()},'primary')+button('Lag kopi av åpen stil',()=>{$('dialog').close();W.addStyle(true)})+'</div></div>')
  }
+ // Den private snarveien oppretter et eget utkast. Vanlig «Ny stil» forblir tom.
+ function originals(){
+  if(!D.local.examples?.[0]?.file||!D.local.examples?.[1]?.file||!D.local.paths?.includes(D.anchors.dvergsmed))return [];
+  return [{key:'example:0',name:D.local.examples[0].name},{key:'example:1',name:D.local.examples[1].name},
+   {key:'anchor:dvergsmed',name:'Dvergsmeden'}]
+ }
+ const trialKey='illustration-three-1';
+ let preparing=false;
+ async function startTrial(resume=false){
+  const refs=originals();
+  if(preparing||refs.length!==3)return;
+  mode='free';
+  const saved=resume&&[...W.styles()].reverse().find(x=>x.trialKey===trialKey&&x.vision);
+  if(saved){W.useStyle(saved);return}
+  preparing=true;
+  try{
+   newStyle();
+   const p=current();
+   Object.assign(p,{name:'Illustrasjon · Tre inspirasjonsbilder',preset:'illustration',ar:'auto',frame:'free',rule:-1,
+    goal:'Fantasytegneserie, tusj, bredere fargepalett',wide:true});
+   addInspirations(refs);
+   await StyleAnalysis.analyze();
+   if(current()!==p||p.stage!==1||!StyleAnalysis.current(p.proposal))return;
+   p.proposal.choices={line:1,shade:1,surface:0,light:2};
+   StyleAnalysis.apply();
+   Object.assign(p,{trialKey,mode:'refs',locked:refs.map(x=>x.key),cards:StyleMotifs.firstTrial()});
+   W.snapshot('Illustrasjon med tre inspirasjonsbilder',false);
+   W.go(2)
+  }finally{preparing=false}
+ }
  function more(){
   modal('Flere verktøy','<div class="stack">'+
+   (originals().length?button('Ny prøve med de tre inspirasjonsbildene',()=>{$('dialog').close();startTrial()}):'')+
    button('Avansert redigering',()=>{$('dialog').close();open('advanced')})+
    button('Bland to bilder',()=>{$('dialog').close();open('blend')})+
    button('Fast A/B-prøve',()=>{$('dialog').close();location.hash='prove'})+
@@ -3377,6 +3576,7 @@ const StyleDesk=(()=>{
    '<section class="panel stack desk-start">'+
     '<div class="desk-drop"><div><h3>Inspirasjonsbilder</h3>'+hint('Enkeltbilder eller rutenett fra Midjourney')+'</div><div class="row">'+
      W.pick('Velg bilder','inspiration')+button('Fra biblioteket',assets)+'</div></div>'+
+     (!pics.length&&originals().length?button('Prøv de tre inspirasjonsbildene',()=>startTrial(),'trial-link'):'')+
      W.sheetTools('inspiration')+
      (pics.length?stripImages(pics,true):'')+
      W.area('Din idé','goal',p.goal,3,'Valgfritt. For eksempel fantasytegneserie med tydelige ansiktstrekk.')+
@@ -3448,7 +3648,7 @@ const StyleDesk=(()=>{
     button('Prøv på fire motiver',()=>go(2),'primary')+
     (p.cards.length?'':mini('Skriv egne motiver',()=>{
      if(W.reason(W.tpl()))return toast(W.reason(W.tpl()));
-     p.preset='custom';p.frame='free';go(2)
+     W.change('preset','custom',false,true);go(2)
     }))+'</section>'+
    '<section class="stack"><div class="panel stack">'+
     (p.goal?'<p>'+esc(p.goal)+'</p>':'')+(pics.length?stripImages(pics)+palette(p):'')+
@@ -3464,24 +3664,41 @@ const StyleDesk=(()=>{
  function optional(p){
   return p.art.optional.length?'<div class="stack tight"><b>Valgfrie stilord</b>'+p.art.optional.map((x,i)=>'<label class="check"><input type="checkbox" data-wf="opt.'+i+'" '+(p.optional.includes(x)?'checked':'')+'>'+esc(x)+'</label>').join('')+'</div>':''
  }
+ const modeTip={
+  illustration:'Karakter, handling, scene og miljø. Samme stil i alle fire.',
+  random:'Fire ulike raser. Du kan bytte klasser og beholde figurene.',
+  settings:'Fire møter mellom to personer i ulike omgivelser.',
+  custom:'Skriv motiv og handling på engelsk i ett eller flere kort.'
+ };
+ function trialModes(p){
+  const main=Object.entries(W.modesOfTrial);
+  return '<div class="trial-modes" role="group" aria-label="Prøvemodus">'+main.map(([id,label])=>
+   '<button type="button" data-trial="'+id+'" aria-pressed="'+(p.preset===id)+'">'+label+'</button>').join('')+'</div>'+
+   hint(modeTip[p.preset]||'Du bruker en eldre motivserie. Flere serier er tilgjengelige i avansert redigering.')
+ }
+ document.addEventListener('click',e=>{
+  const id=e.target.closest?.('[data-trial]')?.dataset.trial;
+  if(Object.hasOwn(W.modesOfTrial,id)&&id!==current().preset)W.change('preset',id,false,true)
+ });
  function trial(p){
   const lines=W.prompts(),s=W.tpl(),rule=p.art.rules[p.rule];
-  const opts=W.sel('Motivserie','preset',{random:'Fire tilfeldige figurer',settings:'Fire scener',items:'Fire gjenstander',mix:'Blandet prøve',custom:'Egne motiver',heroes:'Kjente karakterer'},p.preset)+
-   W.sel('Regel for utsnitt','rule',{'-1':'Ingen ekstra regel',...Object.fromEntries(p.art.rules.map((r,i)=>[String(i),r.name]))},p.rule)+
-    (rule?hint(rule.text):W.sel('Utsnitt','frame',{portrait:'Portrett',body:'Hel figur',free:'Fritt motiv'},p.frame))+
-    W.sel('Format','ar',Object.fromEntries(['1:1','2:3','3:4','3:2','16:9'].map(x=>[x,x])),p.ar)+
+  const opts=(p.art.rules.length?W.sel('Regel for utsnitt','rule',{'-1':'Ingen ekstra regel',...Object.fromEntries(p.art.rules.map((r,i)=>[String(i),r.name]))},p.rule):'')+
+    (rule?hint(rule.text):W.layered(p.preset)?'':W.sel('Utsnitt','frame',{portrait:'Portrett',body:'Hel figur',free:'Fritt motiv'},p.frame))+
+    W.sel('Format','ar',W.trialFormats(p),p.ar)+
     W.ctrl('Stylize','stylize',p.stylize,'type="number" min="0" max="1000"')+
     W.ctrl('Seed · valgfritt','seed',p.seed,'type="number" min="0" max="4294967295"')+
     W.modeUI()+(p.mode==='refs'?W.ctrl('Stilvekt','sw',p.sw,'type="number" min="0" max="1000"'):'')+
     mini('Lag oppdrag til chatten',W.requestIdeas);
-  return lead(p.preset==='custom'?'Prøv stilen på egne motiver':'Samme stil, fire motiver',
-   (p.preset==='custom'?'Fyll ut ett eller flere kort. ':'')+'Kopier én prompt om gangen til Midjourney. Behold motivene når du justerer stilordene.')+
-   '<div class="desk-controls panel stack tight">'+
-   line('<b>'+esc(p.preset==='random'?'Fire tilfeldige figurer':name(p))+'</b>','<div class="row">'+mini('Endre stilord',()=>W.go(1))+link('https://www.midjourney.com/imagine','Åpne Midjourney')+'</div>')+
-   (p.preset==='random'?'<div class="row desk-roll"><label class="check"><input data-wf="withClasses" type="checkbox" '+(p.withClasses?'checked':'')+'>Tilfeldige klasser</label>'+
-   (p.withClasses?mini('Bytt klasser',()=>W.draw(true)):'')+button('Trekk fire nye',()=>W.draw())+'</div>'+hint(W.drawHint):'')+
-   W.paletteControl(p.wide)+(p.art.optional.length?optional(p):'')+
+  const guide=StyleAnalysis.current(p.vision)&&p.trialKey===trialKey&&s.mode==='refs'&&
+   s.locked.join()===originals().map(x=>x.key).join()&&p.vision.choices.line===1&&p.vision.choices.shade===1&&
+   p.vision.choices.surface===0&&p.vision.choices.light===2;
+  const heading=p.preset==='illustration'?'Prøv stilen i fire illustrasjoner':p.preset==='custom'?'Prøv stilen på egne motiver':'Samme stil, fire motiver';
+  return lead(heading,'Kopier én prompt om gangen. Bruk de samme motivene når du finjusterer stilen.')+
+   '<div class="desk-controls panel stack tight">'+trialModes(p)+
+   W.drawUI()+W.paletteControl(p.wide)+(p.art.optional.length?optional(p):'')+
    fold('Motiver, regler og innstillinger','<div class="desk-fields">'+opts+'</div>')+
+   '<div class="between trial-links">'+mini('Endre stilord',()=>W.go(1))+link('https://www.midjourney.com/imagine','Åpne Midjourney')+'</div>'+
+   (guide?hint('I stiloppskriften styrer bilde 1 materialene, bilde 2 konturene og skyggene, og bilde 3 lyset.'):'')+
    '<div id="guidecopy">'+(W.reason(s)?note(W.reason(s)):W.brief(s,false,true))+'</div></div>'+
    '<div class="pair promptset">'+lines.map((l,i)=>W.preview(i,l)).join('')+'</div>'+
    '<div class="between desk-actions">'+button('Lagre runde',()=>{W.snapshot();W.show()})+button('Til utvalget',()=>go(3),'primary')+'</div>'+W.historyUI()
@@ -3499,6 +3716,10 @@ const StyleDesk=(()=>{
  }
  function pageHTML(){
   W.enterDesk();
+  if(location.hash==='#illustrasjon'&&originals().length){
+   window.history.replaceState(null,'','#stil');
+   Promise.resolve().then(()=>startTrial(true))
+  }
   if(mode==='blend')return StyleGuide.pageHTML();
   if(mode==='advanced')return '<div class="g-return between">'+button('Til stilbyggeren',()=>open('free'))+'<span>Avansert redigering av samme utkast</span></div>'+W.pageHTML();
   const p=current();
@@ -3518,7 +3739,7 @@ const StyleDesk=(()=>{
   const el=e.target;
   if(el.dataset?.enable!==undefined)toggleAxis(+el.dataset.enable,el.checked)
  });
- return {pageHTML,open,newStyle,go,propose,toggleAxis,addInspirations,removeInspo}
+ return {pageHTML,open,startTrial,newStyle,go,propose,toggleAxis,addInspirations,removeInspo}
 })();
 
 openStore().then(render);

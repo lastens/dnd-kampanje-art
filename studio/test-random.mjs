@@ -27,6 +27,8 @@ assert.equal(Object.keys(D.races).length,48);
 for(const k of phb)assert.ok(D.races[k],k);
 assert.equal(p.cards.length,0);
 W.change('required','Graphite on paper',false,true);
+assert.equal(p.preset,'illustration');
+W.change('preset','random',false,true);
 W.go(2);
 const initial=copy(p);
 const heroes=['ashendir','magna','thaldric','aeryn'];

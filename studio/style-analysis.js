@@ -136,7 +136,7 @@ const StyleAnalysis=(()=>{
   if(!line.custom&&!line.selected&&Math.max(...lineWidths)-Math.min(...lineWidths)>.18&&r.target.ink>=.26){
    why.push('Bruk tyngden i konturene fra bilde '+strongest+' rundt de store formene. De finere strekene fra bilde '+finest+' gir plass til detaljer innenfor konturen.')
   }
-  if(!shade.custom&&r.target.hard>.73)why.push('Skarpe skyggefelt gjør silhuetten lettere å lese også i et lite portrett.');
+  if(!shade.custom&&r.target.hard>.73)why.push('Skarpe skyggefelt gjør silhuetten lettere å lese også på avstand.');
   else if(!shade.custom&&r.target.hard<.42)why.push('Myke skyggekanter lar lyset forme volumet gradvis.');
   if(!surface.custom&&!surface.match&&surface.matches.length&&why.length<2)
    why.push('Behold detaljnivået fra bilde '+list(surface.selected?[surface.near+1]:surface.matches)+' for å gi overflatene samme preg på tvers av motiver.');
@@ -195,8 +195,7 @@ const StyleAnalysis=(()=>{
   const p=W.current();
   return processSet(shown,'Sammenligner bilde',async x=>{
    const ref=baseline(p,x);
-   if(!ref)return {skip:'Mangler stilgrunnlag'};
-   if(ref.a.rows.some(r=>r.key===x.key))return {skip:'Inngår i referansene'};
+   if(ref?.a.rows.some(r=>r.key===x.key))return {skip:'Inngår i referansene'};
    try{return x.measured?.version===version?x.measured:{version,features:await V.read(W.urlFor(x.key))}}
    catch{return {skip:'Kunne ikke lese bildet'}}
   },items=>{
@@ -204,31 +203,77 @@ const StyleAnalysis=(()=>{
    W.show()
   })
  }
+ // Sammenlign par direkte, uavhengig av referansene. Lys og fargevalg får
+ // variere mellom motiver. Behold også det største avviket i en lang serie.
+ function series(rows){
+  const axes=[['line','konturene'],['shade','skyggekantene'],['surface','overflatestrukturen']];
+  const pairs=rows.length*(rows.length-1)/2;
+  const spread=axes.map(([id,label])=>{
+   let total=0,max=-1,first,second;
+   for(let i=0;i<rows.length;i++)for(let j=0;j<i;j++){
+    const d=V.gap(rows[i].features,rows[j].features,id);
+    total+=d;
+    if(d>max){max=d;first=rows[j].index;second=rows[i].index}
+   }
+   return {label,mean:total/pairs,max,first,second}
+  });
+  const widest=spread.reduce((a,b)=>a.max>=b.max?a:b);
+  // Veiledende grenser i samme skala som bildeanalysen, ingen sannsynligheter.
+  const close=spread.every(axis=>axis.mean<.1&&axis.max<.23);
+  const varied=spread.some(axis=>axis.mean>.21);
+  const text=close?'Jevnt uttrykk':varied?'Tydelig variasjon':'Noe variasjon';
+  const detail=close?'Konturer, skyggekanter og overflatestruktur ligner på tvers av bildene.':
+   'Størst forskjell i '+widest.label+' mellom bilde '+widest.first+' og '+widest.second+'.';
+  const several=new Set(rows.map(r=>r.round)).size>1;
+  return '<b>'+text+'</b><p>'+detail+'</p><small>'+rows.length+' bilder'+(several?' fra flere runder':'')+'</small>'
+ }
  function board(shown){
-  const p=W.current(),ratings=new Map();
-  let best=null,unrated=0,failed=0;
-  for(const x of shown){
+  const p=W.current(),ratings=new Map(),rows=[],targets=new Set();
+  let best=null,pending=false,failed=0,eligible=0,withRef=0,broad=false;
+  const counts={Treff:0,'Delvis treff':0,Avvik:0};
+  for(const [i,x] of shown.entries()){
    const ref=baseline(p,x);
-   if(!ref){ratings.set(x,'Mangler stilgrunnlag');continue}
-   if(ref.a.rows.some(r=>r.key===x.key)){ratings.set(x,'Inngår i referansene');continue}
-   if(x.measured?.version!==version){if(x.measureError){failed++;ratings.set(x,'Kunne ikke lese bildet')}unrated++;continue}
+   if(ref?.a.rows.some(r=>r.key===x.key)){ratings.set(x,'Inngår i referansene');continue}
+   eligible++;
+   if(ref){
+    withRef++;broad||=!!ref.a.target.wide;
+    targets.add(JSON.stringify([ref.a.target,ref.a.rows.map(r=>r.key).sort()]))
+   }
+   if(x.measured?.version!==version){
+    if(x.measureError){failed++;ratings.set(x,'Kunne ikke lese bildet')}
+    else pending=true;
+    continue
+   }
+   rows.push({index:i+1,features:x.measured.features,round:x.round});
+   if(!ref){ratings.set(x,'Uten referanse');continue}
    const rating=V.compare(x.measured.features,ref.a.target);
+   counts[rating.verdict]++;
    ratings.set(x,{...rating,origin:ref.origin});
-   if(!best||rating.score<best.rating.score)best={x,rating,index:shown.indexOf(x)+1,origin:ref.origin}
+   if(!best||rating.score<best.rating.score)best={x,rating,index:i+1}
   }
-  const has=shown.some(x=>baseline(p,x));
-  const broad=shown.some(x=>baseline(p,x)?.a.target?.wide);
-  const info=!has?'Analyser inspirasjonsbildene og bruk stilforslaget først.':
-   broad?'Ved bred palett vurderes balansen mellom varme og kjølige farger i hele bildet. Bakgrunnen kan påvirke vurderingen.':
-   'Sammenlign med bildeprofilen fra hver runde. Eldre runder uten profil bruker dagens referanser. Endringer i stilteksten måles ikke.';
-  const mixed=new Set(shown.map(x=>baseline(p,x)?.a.target).filter(Boolean).map(v=>JSON.stringify(v))).size>1;
-  const action=has?button('Sammenlign med referansene',()=>compareSet(shown),'primary v-trigger'):button('Til stilidé',()=>W.go(0));
-  const verdict=mixed&&best?note('Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.'):best&&(!unrated||unrated===failed)?'<div class="v-best"><b>'+(best.rating.verdict==='Avvik'?'Ingen klare treff. Nærmest er bilde ':'Nærmest i utvalget er bilde ')+best.index+(best.x.tile?' · Rute '+Number(best.x.tile):'')+'</b><p>'+esc(best.origin)+' · '+esc(best.x.name)+'</p>'+
-   (best.rating.verdict==='Treff'?'<p>Behold stiloppskriften og prøv et nytt motiv.</p>':'<p>'+esc(best.rating.difference)+'. Sikt mot '+esc(best.rating.aim.toLowerCase())+'.</p><p>Prøv dette stiluttrykket i stedet for det nåværende.</p><strong>'+esc(best.rating.adjust)+'</strong>')+'</div>':'';
-  const intro='<div class="v-compare panel stack tight"><h3>Stilsammenligning</h3><p>'+info+'</p>'+action+status()+verdict+'</div>';
+  const mixed=targets.size>1;
+  const action=withRef||eligible>=2?button(withRef?'Sammenlign med referansene':'Sammenlign bildene',()=>compareSet(shown),'primary v-trigger'):'';
+  function target(){
+   if(!eligible)return '<p>Resultatene inngår allerede i referansene.</p>';
+   if(!withRef)return '<p>Analyser inspirasjonsbildene og bruk stilforslaget først.</p>'+button('Til stilidé',()=>W.go(0),'bare');
+   if(mixed)return '<p>Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.</p>';
+   if(!best)return '<p>Vurder bildene mot stilprofilen fra runden.</p>';
+   return '<b>'+counts.Treff+' treff · '+counts['Delvis treff']+(counts['Delvis treff']===1?' delvis treff':' delvise treff')+' · '+counts.Avvik+' avvik</b>'+
+    (pending?'':'<p>Nærmest i utvalget er bilde '+best.index+(best.x.tile?' · Rute '+Number(best.x.tile):'')+'.</p>')+
+    (eligible>withRef?'<small>Uten referanse · '+(eligible-withRef)+'</small>':'')
+  }
+  const group=eligible<2?'<p>Velg minst to resultatbilder.</p>':rows.length<2?'<p>Sammenlign konturer, skyggekanter og overflatestruktur.</p>':series(rows);
+  const verdict=best&&!mixed&&!pending&&best.rating.verdict!=='Treff'?'<div class="v-best"><b>Forslag for bilde '+best.index+'</b><p>'+esc(best.rating.difference)+'. Sikt mot '+esc(best.rating.aim.toLowerCase())+'.</p><strong>'+esc(best.rating.adjust)+'</strong></div>':'';
+  const intro='<div class="v-compare panel stack tight"><h3>Stilsammenligning</h3><p>To separate anslag. Bildene kan ligne på hverandre selv om de avviker fra inspirasjonen.</p>'+
+   action+status()+'<div class="v-checks"><section><h4>Treff mot inspirasjonsbildene</h4>'+target()+'</section><section><h4>Likhet i serien</h4>'+group+'</section></div>'+
+   (pending&&rows.length?'<small>Nye bilder venter på sammenligning. Viser bare målte bilder.</small>':'')+
+   (failed?'<small>Kunne ikke lese '+failed+' av '+eligible+' bilder. Prøv igjen.</small>':'')+verdict+
+   '<details><summary>Hva måles?</summary><p>Serien vurderes parvis etter konturer, skyggekanter og struktur. Lys og farger kan variere med motivet.</p>'+
+   (withRef?'<p>Mot inspirasjonsbildene vurderes også lys og farger. Eldre runder uten egen analyse bruker dagens referanser. Endringer i stilteksten måles ikke.</p>':'')+
+   (broad?'<p>Ved bred palett vurderes balansen mellom varme og kjølige farger i hele bildet.</p>':'')+
+   '<p>Bakgrunn og utsnitt kan påvirke begge anslagene.</p></details></div>';
   const score=(x,i)=>{
    const r=ratings.get(x);
-   if(!has)return '';
    return '<div class="v-rating"><b>Bilde '+(i+1)+(x.tile?' · Rute '+Number(x.tile):'')+(r?' · '+(typeof r==='string'?r:r.verdict):'')+'</b>'+
     (typeof r==='object'?'<small>'+esc(r.origin)+'</small><span>'+esc(r.hit)+'</span>'+(r.verdict==='Treff'?'':'<span>'+esc(r.difference)+'. Målet er '+esc(r.aim.toLowerCase())+'.</span>'):'')+'</div>'
   };

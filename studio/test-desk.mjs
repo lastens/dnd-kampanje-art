@@ -32,10 +32,15 @@ function blank(){
  assert.equal(p.mode,'text');assert.equal(tags(),'');assert.equal(p.showAnchors,false);
  for(const xs of [p.art.required,p.art.optional,p.pics,p.locked,p.cards,p.rounds,W.inspiration(),W.prompts()])assert.equal(xs.length,0);
 }
-function four(){
+function four(mode='illustration'){
  const p=W.current(),lines=W.prompts();
- assert.equal(p.stage,2);assert.equal(p.preset,'random');
+ assert.equal(p.stage,2);assert.equal(p.preset,mode);
  assert.equal(lines.length,4);assert.equal(new Set(lines).size,4);
+ if(mode==='illustration'){
+  assert.deepEqual(Array.from(p.cards,c=>c.kind),['Karakter','Handling','Scene','Miljø']);
+  assert.ok(lines.every(line=>line.includes(tags())&&line.includes(' --v 9 ')&&!line.includes(' --ar auto')));
+  return
+ }
  assert.equal(new Set(p.cards.map(c=>c.race)).size,4);
  assert.equal(new Set(p.cards.map(c=>c.job)).size,4);
  assert.ok(tags());
@@ -150,7 +155,7 @@ assert.ok(W.prompts().slice(1).every(x=>!x));
 F.newStyle();
 const trait='Noe som gjør karakterenes særtrekk tydelige';
 W.change('goal','Tegneserie i fantasy-stil. '+trait,false,true);
-await F.propose();F.go(2);four();
+await F.propose();W.change('preset','random',false,true);F.go(2);four('random');
 const desired=tags();
 assert.match(desired,/distinctive facial features/);
 const cards=copy(W.current().cards);

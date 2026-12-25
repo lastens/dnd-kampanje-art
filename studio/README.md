@@ -1,6 +1,6 @@
 # Legacy-verkstedet · Midjourney V9
 
-[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-043.md)
+[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-044.md)
 
 Åpne HTML-filen i nettleseren. Tekst og oppslag er innebygd. Bilder fra GitHub og eksterne gallerier krever nett. Du kan gjøre alt i verkstedet uten installasjon. Midjourney og Nano Banana Pro kjøres separat.
 
@@ -10,7 +10,7 @@ Velg **Ny stil** i [stilbyggeren](stilbygger.md), legg til bilder og trykk **Ana
 
 Med et bildeark kan du åpne **Se KI-vurderingen av hver rute**. Trykk **KI-utvalg → Analyser valgte** for å lage en hybrid. Legg arket inn i **Utvalg og bruk** for å sammenligne med en eksisterende stil.
 
-Prøv oppskriften på fire tilfeldige figurer fra de ti grunnrasene i PHB 2024 med ulike raser og klasser. Du kan også velge **Skriv egne motiver** og begynne med ett tomt kort. Behold motivene mens du justerer stilordene. Legg til resultatene fra Midjourney, trykk **Sammenlign med referansene** i **Utvalg og bruk** og samle favoritter. Velg **Bruk i verkstedet** når du vil bruke oppskriften i andre faner. Videre endringer i utkastet slår først gjennom ved ny aktivering.
+Nye utkast starter i **Illustrasjon**. Prøv én oppskrift på en karakter i en situasjon, en handling, en scene med to personer og et miljø. Du kan bytte til **Karakterer**, **Scener** eller **Egendefinert**. Trekk nye motiver når du vil, eller behold dem mens du justerer stilen. Under **Utvalg og bruk** ser du både hvordan resultatene treffer inspirasjonsbildene og hvor godt de ligner hverandre. Velg **Bruk i verkstedet** når du vil bruke oppskriften i andre faner. Videre endringer i utkastet slår først gjennom ved ny aktivering.
 
 ## Tidligere arbeid
 
@@ -63,11 +63,13 @@ node studio/test-engine.mjs
 node studio/test-files.mjs
 node studio/test-builder.mjs
 node studio/test-random.mjs
+node studio/test-illustration.mjs
 node studio/test-guide.mjs
 node studio/test-desk.mjs
 node studio/test-palette.mjs
 node studio/test-colors.mjs
 node studio/test-vision.mjs
+node studio/test-consistency.mjs
 node studio/test-grid.mjs studio/Legacy.html
 node studio/test-sheet.mjs studio/Legacy.html
 node studio/vision/test-model.cjs

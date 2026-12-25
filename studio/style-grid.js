@@ -49,8 +49,11 @@ const StyleGrid=(()=>{
    const xs=vertical?refined:second, ys=vertical?second:refined;
    const cols=xs.length,rows=ys.length;
    if(cols*rows<2||cols*rows>64)return null;
-   const side=[...xs,...ys].reduce((sum,s)=>sum+s.size,0)/(cols+rows);
-   if(!regular(xs,side)||!regular(ys,side)||cols*rows*side*side<.45*width*height)return null;
+   // Hvert rutenett har ett format. Mål aksene for seg, også i liggende scener.
+   const mean=rows=>rows.reduce((sum,s)=>sum+s.size,0)/rows.length;
+   const w=mean(xs),h=mean(ys);
+   if(![1,2/3,3/4,3/2,16/9].some(ar=>Math.abs(w/h/ar-1)<.09))return null;
+   if(!regular(xs,w)||!regular(ys,h)||cols*rows*w*h<.45*width*height)return null;
    const boxes=[];
    for(const y of ys)for(const x of xs){
     // Fjern én overgangspiksel ved komprimerte kanter. En tom rute er tvetydig.

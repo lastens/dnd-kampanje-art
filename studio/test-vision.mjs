@@ -47,7 +47,7 @@ function inputs(){
 }
 inputs();F.pageHTML();
 W.change('goal','Comic book illustration, fantasy-stil, Noe som gjør karakterenes særtrekk tydelige',false,false);
-await F.propose();F.go(2);
+await F.propose();W.change('preset','random',false,true);F.go(2);
 const old=W.prompts(),cards=JSON.stringify(W.current().cards);
 F.go(0);F.addInspirations(picks);
 assert.match(F.pageHTML(),/Analyser stil/);

@@ -27,7 +27,7 @@ wide(false);
 W.change('required','Tapered ink outlines\nbalanced palette of ochre, rust red, umber',false,true);
 F.toggleAxis(W.current().form.axes.findIndex(a=>a.id==='detail'),true,3);
 W.change('seed','37219',false,true);
-F.go(2);
+W.change('preset','random',false,true);F.go(2);
 const original=lines(),before=W.snapshot('Opprinnelig',false);
 const cast=()=>JSON.stringify([W.current().cards,W.current().form.axes]);
 const fixed=cast();
@@ -43,7 +43,8 @@ for(const line of lines()){
  assert.match(line,/ --ar 1:1 --v 9 --sd --stylize 100 --seed 37219$/);
 }
 assert.match(F.pageHTML(),/Bredere fargepalett/);
-assert.equal(new Set(lines().map(x=>x.match(/Clothing in (.+?) with/)[1])).size,4);
+for(const line of lines())assert.doesNotMatch(line,/Clothing in|saffron yellow|deep teal|coral red|plum violet/);
+assert.doesNotMatch(F.pageHTML(),/wide-pairs|Petrolblått og safran/);
 checkWide(W.exportStyle().required.join(', '));
 const expanded=lines(),after=W.snapshot('Bred',false);
 assert.equal(W.live(),null);

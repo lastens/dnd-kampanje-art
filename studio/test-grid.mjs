@@ -12,11 +12,11 @@ const source=readFileSync(new URL('style-grid.js',import.meta.url),'utf8');
 if(html)assert.ok(html.includes(source.trim()),'Oppdater HTML-filen med den siste rutegjenkjenningen');
 const {detect}=runInThisContext(source+'\nStyleGrid');
 
-function sample(cols,rows,background=14,gap=5,title=22,size=88){
- const width=cols*(size+gap)+gap,height=rows*(size+gap)+title+gap;
+function sample(cols,rows,background=14,gap=5,title=22,size=88,tall=size){
+ const width=cols*(size+gap)+gap,height=rows*(tall+gap)+title+gap;
  const data=new Uint8ClampedArray(width*height*4);
  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-  const tile=x%(size+gap)>=gap&&y>=title&&(y-title)%(size+gap)>=gap;
+  const tile=x%(size+gap)>=gap&&y>=title&&(y-title)%(tall+gap)>=gap;
   const text=x>3&&x<Math.min(width*.08,25)&&y>=4&&y<title-6;
   const shade=tile?75+(x+2*y)%118:text?160:background;
   const i=4*(width*y+x);
@@ -36,7 +36,13 @@ for(const [cols,rows,bg,gap,title] of [[8,2,10,6,36],[2,2,245,3,0],[4,1,0,1,0],[
   assert.ok(y>=top&&y+h<=top+88&&h>=84);
  })
 }
-for(const input of [sample(1,1),sample(1,1,240),sample(2,1,14,31),sample(3,3,255,0,0)]){
+for(const [w,h] of [[90,120],[120,80],[160,90],[80,120]]){
+ const {data,width,height}=sample(2,2,12,5,16,w,h);
+ const grid=detect(data,width,height);
+ assert.equal(grid?.boxes.length,4);
+ for(const b of grid.boxes){assert.equal(b.w,w-2);assert.equal(b.h,h-2)}
+}
+for(const input of [sample(1,1),sample(1,1,240),sample(2,1,14,31),sample(3,3,255,0,0),sample(2,2,12,5,16,218,65)]){
  assert.equal(detect(input.data,input.width,input.height),null)
 }
 assert.equal(detect(new Uint8ClampedArray(100*100*4),100,100),null);

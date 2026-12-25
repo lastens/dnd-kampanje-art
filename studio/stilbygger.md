@@ -21,7 +21,7 @@ Velg et skjermbilde med **Velg bilder**, eller lim det inn på **Stilidé**. Bru
 2. Trykk **KI-utvalg** eller velg ruter selv. Alle er valgt i starten. På ark med minst åtte ruter der antallet er delelig med fire, foreslås én rute per firergruppe fra venstre mot høyre, rad for rad. På mindre ark velges en mindre gruppe. Du kan alltid justere utvalget.
 3. Velg **Analyser valgte**. Har du allerede inspirasjonsbilder i utkastet, blir disse med i forslaget. Begynn med **Ny stil** hvis du vil vurdere arket for seg. Sjekk rutenumrene i forslaget og velg **Bruk hybridstilen** når du er fornøyd.
 
-Automatisk deling krever et regelmessig rutenett med tilnærmet kvadratiske bilder. Manuell deling støtter 2–64 like ruter. Bruk helst et ark uten verktøylinjer ved manuell deling. Originalfilen endres aldri. Høyere oppløsning gjør det lettere å vurdere små detaljer.
+Automatisk deling krever et regelmessig rutenett med tydelige skiller og samme format i hver rute. Bruk kvadrat, 3:4, 2:3, 3:2 eller 16:9. Manuell deling støtter 2–64 like ruter. Bruk helst et ark uten verktøylinjer ved manuell deling. Originalfilen endres aldri. Høyere oppløsning gjør det lettere å vurdere små detaljer.
 
 ## 2. [Oppskrift](https://youtu.be/cGjHUhZv7-E?t=138)
 
@@ -43,15 +43,28 @@ Kryss av for **Bredere fargepalett** under **Oppskrift** eller **Prøvetegning**
 
 Ved en ny bildeanalyse med minst to fargebilder foreslås bred palett automatisk hvis du ikke har valgt en palett. Velger du ett bestemt bilde som fargekilde, slås forslaget av. Fargesammenligningen måler hele bildet, så en stor farget bakgrunn kan påvirke vurderingen.
 
-De fire tilfeldige figurene får hvert sitt fargepar på klærne. Prøv for eksempel petrolblått med safrangule detaljer eller koboltblått med kobber. Hudtoner følger fortsatt rasebeskrivelsen. Fargeparene gjelder bare tilfeldige prøvefigurer. Den aktive stilen endres først når du velger **Bruk i verkstedet**.
+Motiv, lys og materialer styrer hvilke farger som passer. De tidligere faste fargeparene er fjernet fra nye prompter. Historikken beholder teksten du kopierte den gangen. Den aktive stilen endres først når du velger **Bruk i verkstedet**.
 
 ## 3. [Prøvetegning](https://youtu.be/cGjHUhZv7-E?t=228)
 
-Nye tilfeldige figurer hentes fra [de ti grunnrasene i Player’s Handbook 2024](https://www.dndbeyond.com/posts/1783-the-10-species-in-the-2024-players-handbook). Utvalget er aasimar, dragefødt, dverg, alv, gnom, goliath, halfling, menneske, ork og tiefling. Det gjelder også figurene i **Blandet prøve**. Underraser trekkes ikke separat. Raseatlaset beholder alle 48 profilene.
+Velg **Prøv på fire motiver**. Nye utkast starter i **Illustrasjon**. Du kan bytte modus øverst i prøvetegningen.
 
-Har du et eldre utkast, velg **Trekk fire nye** for å bytte til det nye utvalget. Bytter du bare klasser, beholdes figurene.
+| Modus | Dette får du |
+| --- | --- |
+| **Illustrasjon** | En karakter i en situasjon (3:4), handling i helfigur (3:2), en scene med to personer (16:9) og et miljø (16:9). |
+| **Karakterer** | Fire anonyme figurer med ulike raser. Prøv med eller uten klasser. Portrett er standard i denne modusen. |
+| **Scener** | Fire forskjellige møter der to personer gjør noe sammen. |
+| **Egendefinert** | Ett til fire motiver du skriver selv. |
 
-Velg **Prøv på fire motiver** for fire navnløse figurer med forskjellige raser og klasser. Du kan slå av **Tilfeldige klasser**, velge **Bytt klasser** for å beholde figurene, eller **Trekk fire nye**. For et helt fritt forsøk velger du **Skriv egne motiver** i oppskriften og fyller ut ett eller flere kort. Senere kan du bytte under **Motiver, regler og innstillinger → Motivserie**.
+Kortene beholdes når du justerer stilen. **Trekk fire nye** erstatter motivene i valgt modus og lagrer de gamle i historikken. **Bytt klasser** endrer bare klassen på kort der den er med. **Motiver, regler og innstillinger** lar deg bytte format eller låse alle kort til samme format. Eldre motivserier finnes under **Flere valg → Avansert redigering**.
+
+Nye tilfeldige figurer hentes fra [de ti grunnrasene i Player’s Handbook 2024](https://www.dndbeyond.com/posts/1783-the-10-species-in-the-2024-players-handbook). Utvalget er aasimar, dragefødt, dverg, alv, gnom, goliath, halfling, menneske, ork og tiefling. Raseatlaset beholder alle 48 profilene.
+
+### Prøv med inspirasjonsbildene
+
+På en privat side med de tre bildene tilgjengelige kan du velge **Flere valg → Ny prøve med de tre inspirasjonsbildene**. Du får et eget utkast med de analyserte bildene og fire motiver. Den første runden lagres så du kan hente den tilbake. Se **Oppskrift → Se bildeanalysen** for kildene til hvert trekk.
+
+Velger du stilbilder, lagrer du dem enkeltvis eller pakker ut ZIP-filen. Velg dem i [Styles → Uploads hos Midjourney](https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference) med lik vekt. Kontroller at de samme bildene er valgt før hver generering. **Kopier** tar med teksten og parameterne. Bildefilene velger du i Midjourney.
 
 1. Trykk **Kopier** på ett kort og lim inn prompten i Midjourney V9. Ved en ren tekstprøve fjerner du tidligere stilbilder, profiler og vedlegg.
 2. Bruk **Legg til resultater** på samme kort. Prøv flere motiver før du velger hva du vil beholde.
@@ -63,6 +76,8 @@ Velg **Prøv på fire motiver** for fire navnløse figurer med forskjellige rase
 Vil du vurdere et helt bildeark mot en eksisterende hybrid, åpner du arket i **Utvalg og bruk**. KI-utvalget bruker da rundens bildeprofil når den finnes. Velg **Legg til valgte** for å sammenligne de valgte rutene. Behold alle valgt hvis du vil se hvordan hver enkelt tegning treffer.
 
 Trykk **Sammenlign med referansene** for å vurdere enkeltbildene i det synlige utvalget. Hver runde måles mot referansene og blandingen du brukte da runden ble lagret. Eldre runder uten egen analyse bruker dagens referanser og merkes tilsvarende. Velg én runde om du har flere ulike stilgrunnlag. Endringer i fritekst eller effekten av en Midjourney-innstilling kan ikke måles fra referansebildene.
+
+**Treff mot inspirasjonsbildene** sammenligner resultatene med stilprofilen for kontur, skygger, overflatestruktur, lys og farger. **Likhet i serien** sammenligner bildene parvis ut fra kontur, skyggekanter og overflatestruktur. Et jevnt uttrykk kan fortsatt avvike fra forbildene. Begge vurderingene er anslag som påvirkes av utsnitt og bakgrunn. Uten en referanseprofil kan du bruke **Sammenlign bildene** på minst to resultater.
 
 Du får et forslag til nærmeste treff og en vurdering per bilde. Velg selv favoritter med hjertet. Verktøyet endrer ingen favoritter og godkjenner ingen bilder automatisk. Prøv gjerne en favoritt som [stilbilde i neste runde](https://youtu.be/cGjHUhZv7-E?t=441).
 

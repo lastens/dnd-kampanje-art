@@ -38,11 +38,17 @@
 .v-analysis .desk-fold p+p{margin-top:10px}
 .v-compare .primary{justify-self:start}
 .v-compare p,.v-rating{font-size:.94rem}
+.v-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px}
+.v-checks section{background:var(--bg);border:var(--line);border-radius:8px;padding:14px;overflow-wrap:anywhere}
+.v-checks h4{margin:0 0 7px;font-size:.96rem;font-weight:600}
+.v-checks b{font-weight:570;color:var(--gold);font-size:.94rem}
+.v-checks b+p,.v-checks small,.v-compare details p+p{display:block;margin-top:5px}
 .v-best{border-top:var(--line);padding-top:12px}
 .v-best b,.v-rating b{color:var(--gold)}
 .v-rating{display:grid;gap:4px;align-content:start}
 .v-rating span{font-size:.875rem;color:#d5d5d3}
 @media(max-width:760px){
+ .v-compare .primary{width:100%;line-height:1.4}
  .v-analysis .v-proposal,.v-insights{grid-template-columns:1fr}
  .v-proposal .row{grid-row:auto;justify-content:center}
  .v-decision>div{grid-template-columns:auto 1fr;padding:11px 13px}
