@@ -17,13 +17,14 @@ const Workshop=(()=>{
   const c=character(id);
   return {name:c.name,id,subject:c.identity,background:scenery[i]}
  }
- // Visuelle grupper for portrettprøven. Atlasets bokkapitler følger andre skiller.
+ // Bare grunnrasene i PHB 2024 til nye trekk. Atlaset og historikken er ufiltrert.
  const pools=[
-  'human halfling tallfellow kithkin elf high_elf wood_elf drow lythari half_elf khoravar kalashtar aasimar changeling dhampir reborn',
-  'dwarf gold_dwarf shield_dwarf duergar gnome forest_gnome svirfneblin orc half_orc goblin hobgoblin',
-  'dragonborn kobold lupin shifter bugbear boggart tiefling bariaur lorwyn_elf hexblood faerie lorwyn_changeling',
-  'goliath earth_genasi air_genasi fire_genasi water_genasi duskling warforged flamekin rimekin'
- ].map(group=>group.split(' '));
+  ['human','elf','aasimar'],
+  ['dwarf','gnome','halfling'],
+  ['dragonborn','tiefling'],
+  ['goliath','orc']
+ ];
+ const drawHint='Nye trekninger bruker bare de 10 grunnrasene i PHB 2024.';
  // Klassekjennetegnene må synes også når bildet slutter ved brystet.
  const jobs={
   Barbarian:'a rough hide mantle held by a carved bone toggle',
@@ -50,10 +51,14 @@ const Workshop=(()=>{
   const ages=sample(['young adult','middle-aged adult','older adult','mature adult'],4);
   const people=sample(['male','female','male','female'],4);
   const expression=sample(['a curious sidelong glance','a quiet, steady gaze','a thoughtful gaze','a slight tilt of the head','an amused look','a watchful expression','a calm, direct gaze'],4);
+  const available=pools.map(group=>group.filter(k=>!previous.some(c=>c.race===k)));
+  const picks=available.map(group=>group.length?choose(group):null);
+  // En eldre trekning kan ha brukt hele en av de nye gruppene, f.eks. både ork og goliath.
+  const reserve=available.flat().filter(k=>!picks.includes(k));
   return sample([0,1,2,3],4).map((pool,i)=>{
-   const race=choose(pools[pool].filter(k=>!previous.some(c=>c.race===k)));
+   const race=picks[pool]??reserve.splice(Math.floor(Math.random()*reserve.length),1)[0];
    const r=D.races[race],name=r.name.split(' / ')[0].replace(' (humanoidform)','');
-   const who=race==='warforged'?'one weathered warforged':'one '+ages[i]+' '+people[i]+' '+r.en;
+   const who='one '+ages[i]+' '+people[i]+' '+r.en;
    const subject=cap(who)+', '+r.head+', '+expression[i]+'. Keep the complete head silhouette visible and unobstructed.';
    return {race,pool,job:classes[i],name,subject,background:''}
   })
@@ -339,7 +344,7 @@ const Workshop=(()=>{
    '<div class="between"><label class="check"><input type="checkbox" data-wf="withClasses" '+(p.withClasses?'checked':'')+'>Tilfeldige klasser</label>'+
    (random&&p.withClasses?smallBtn('Bytt klasser',()=>draw(true)):'')+'</div>'+
    (random?button('<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3"/><path stroke-linecap="round" stroke-width="2.4" d="M6 6h.1M14 6h.1M6 14h.1M14 14h.1M10 10h.1"/></svg> Trekk fire nye',()=>draw(),'roll')+
-   '<small>Fire ulike raser. Figurene beholdes mens du justerer stilen. Tidligere grupper finner du i historikken.</small>':'')+'</div>'
+   '<small>'+drawHint+' Figurene beholdes mens du justerer stilen. Tidligere grupper finner du i historikken.</small>':'')+'</div>'
  }
  function cardTitle(q,c){return c.name+(c.job&&q.withClasses?' · '+c.job:'')}
  function preview(i,line){
@@ -584,7 +589,7 @@ const Workshop=(()=>{
   if(persist())return true;
   state.live=previous;return false
  }
- return {sheetTools,importPictures,enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
+ return {drawHint,sheetTools,importPictures,enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
    ctrl,sel,area,drawUI,modeUI,applySection,importDialog,reviewTools,inspiration,cardTitle,requestIdeas,refresh,toggleLock,batchEntries,
    clearFilters:()=>{filter='all';roundFilter='';compareId=''},pageHTML,live,activeName,brief,assemble,canDiscord,useBlend,newGroup,jobsFor,rowText,
    current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}

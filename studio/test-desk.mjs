@@ -54,6 +54,7 @@ assert.equal(W.current().stage,1);
 assert.match(tags(),/watercolor/i);
 assert.equal(W.current().cards.length,0);
 F.go(2);four();
+assert.match(F.pageHTML(),/10 grunnrasene i PHB 2024/);
 assert.ok(W.prompts().every(x=>!/(?:--seed|--p |--sw |--sref|warm grey background|light from the left)/i.test(x)));
 const group=copy(W.current().cards);
 F.go(1);W.change('required','Copperpoint\nNatural shadows',false,false);

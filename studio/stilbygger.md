@@ -39,6 +39,10 @@ Et inspirasjonsbilde brukes først som direkte stilreferanse når du velger det 
 
 ## 3. [Prøvetegning](https://youtu.be/cGjHUhZv7-E?t=228)
 
+Nye tilfeldige figurer hentes fra [de ti grunnrasene i Player’s Handbook 2024](https://www.dndbeyond.com/posts/1783-the-10-species-in-the-2024-players-handbook). Utvalget er aasimar, dragefødt, dverg, alv, gnom, goliath, halfling, menneske, ork og tiefling. Det gjelder også figurene i **Blandet prøve**. Underraser trekkes ikke separat. Raseatlaset beholder alle 48 profilene.
+
+Har du et eldre utkast, velg **Trekk fire nye** for å bytte til det nye utvalget. Bytter du bare klasser, beholdes figurene.
+
 Velg **Prøv på fire motiver** for fire navnløse figurer med forskjellige raser og klasser. Du kan slå av **Tilfeldige klasser**, velge **Bytt klasser** for å beholde figurene, eller **Trekk fire nye**. For et helt fritt forsøk velger du **Skriv egne motiver** i oppskriften og fyller ut ett eller flere kort. Senere kan du bytte under **Motiver, regler og innstillinger → Motivserie**.
 
 1. Trykk **Kopier** på ett kort og lim inn prompten i Midjourney V9. Ved en ren tekstprøve fjerner du tidligere stilbilder, profiler og vedlegg.

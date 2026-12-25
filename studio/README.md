@@ -1,6 +1,6 @@
 # Legacy-verkstedet · Midjourney V9
 
-[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-041.md)
+[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-042.md)
 
 Åpne HTML-filen i nettleseren. Tekst og oppslag er innebygd. Bilder fra GitHub og eksterne gallerier krever nett. Du kan gjøre alt i verkstedet uten installasjon. Midjourney og Nano Banana Pro kjøres separat.
 
@@ -10,7 +10,7 @@ Velg **Ny stil** i [stilbyggeren](stilbygger.md), legg til bilder og trykk **Ana
 
 Med et bildeark kan du åpne **Se KI-vurderingen av hver rute**. Trykk **KI-utvalg → Analyser valgte** for å lage en hybrid. Legg arket inn i **Utvalg og bruk** for å sammenligne med en eksisterende stil.
 
-Prøv oppskriften på fire tilfeldige figurer med ulike raser og klasser. Du kan også velge **Skriv egne motiver** og begynne med ett tomt kort. Behold motivene mens du justerer stilordene. Legg til resultatene fra Midjourney, trykk **Sammenlign med referansene** i **Utvalg og bruk** og samle favoritter. Velg **Bruk i verkstedet** når du vil bruke oppskriften i andre faner. Videre endringer i utkastet slår først gjennom ved ny aktivering.
+Prøv oppskriften på fire tilfeldige figurer fra de ti grunnrasene i PHB 2024 med ulike raser og klasser. Du kan også velge **Skriv egne motiver** og begynne med ett tomt kort. Behold motivene mens du justerer stilordene. Legg til resultatene fra Midjourney, trykk **Sammenlign med referansene** i **Utvalg og bruk** og samle favoritter. Velg **Bruk i verkstedet** når du vil bruke oppskriften i andre faner. Videre endringer i utkastet slår først gjennom ved ny aktivering.
 
 ## Tidligere arbeid
 

@@ -222,7 +222,7 @@ const StyleDesk=(()=>{
    '<div class="desk-controls panel stack tight">'+
    line('<b>'+esc(p.preset==='random'?'Fire tilfeldige figurer':name(p))+'</b>','<div class="row">'+mini('Endre stilord',()=>W.go(1))+link('https://www.midjourney.com/imagine','Åpne Midjourney')+'</div>')+
    (p.preset==='random'?'<div class="row desk-roll"><label class="check"><input data-wf="withClasses" type="checkbox" '+(p.withClasses?'checked':'')+'>Tilfeldige klasser</label>'+
-   (p.withClasses?mini('Bytt klasser',()=>W.draw(true)):'')+button('Trekk fire nye',()=>W.draw())+'</div>':'')+
+   (p.withClasses?mini('Bytt klasser',()=>W.draw(true)):'')+button('Trekk fire nye',()=>W.draw())+'</div>'+hint(W.drawHint):'')+
    (p.art.optional.length?optional(p):'')+
    fold('Motiver, regler og innstillinger','<div class="desk-fields">'+opts+'</div>')+
    '<div id="guidecopy">'+(W.reason(s)?note(W.reason(s)):W.brief(s,false,true))+'</div></div>'+

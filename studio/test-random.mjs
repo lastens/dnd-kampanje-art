@@ -22,6 +22,9 @@ function mount(){
  })
 }
 const {D,W}=mount(), p=W.current();
+const phb=new Set('aasimar dragonborn dwarf elf gnome goliath halfling human orc tiefling'.split(' '));
+assert.equal(Object.keys(D.races).length,48);
+for(const k of phb)assert.ok(D.races[k],k);
 assert.equal(p.cards.length,0);
 W.change('required','Graphite on paper',false,true);
 W.go(2);
@@ -43,6 +46,7 @@ function check(workshop){
  assert.deepEqual(Array.from(cards,c=>c.pool).sort(),[0,1,2,3]);
  cards.forEach((card,i)=>{
   const {race,job,subject,name}=card, r=D.races[race], line=lines[i];
+  assert.ok(phb.has(race),race);
   assert.ok(r && name && !card.id);
   assert.match(job,/^[A-Z][a-z]+$/);
   assert.ok(subject.includes(r.en) && subject.includes(r.head),subject);
@@ -58,6 +62,7 @@ assert.equal(p.withClasses,true);
 check(W);
 W.go(2);
 assert.match(W.pageHTML(),/data-wf="withClasses"/);
+assert.match(W.pageHTML(),/10 grunnrasene i PHB 2024/);
 assert.doesNotMatch(W.pageHTML(),named);
 const original=copy(W.prompts()), cast=composition(), oldJobs=jobs();
 classes(false);
@@ -100,14 +105,33 @@ for(let i=0;i<64;i++){
  check(W);
  for(const c of p.cards)assert.ok(!previous.some(old=>c.race===old.race||c.job===old.job));
 }
-assert.equal(racesSeen.size,Object.keys(D.races).length);
+assert.deepEqual(racesSeen,phb);
 assert.equal(jobsSeen.size,12);
+choose('preset','mix');
+assert.equal(p.cards.filter(c=>c.race).length,2);
+assert.ok(p.cards.filter(c=>c.race).every(c=>phb.has(c.race)));
 choose('preset','heroes');
 assert.deepEqual(Array.from(p.cards,c=>c.id),heroes);
 W.prompts().forEach((line,i)=>assert.ok(line.includes(p.cards[i].subject.replace(/\.$/,''))));
 assert.equal(mount().W.current().preset,'heroes');
 choose('preset','random');
 check(W);
+
+// En eldre gruppe kan ha brukt opp begge alternativene i en ny portrettgruppe.
+for(const races of [['dhampir','forest_gnome','faerie','goliath'],['human','orc','dragonborn','goliath'],
+                    ['orc','goliath','dragonborn','tiefling']]){
+ p.cards.forEach((c,i)=>Object.assign(c,{race:races[i],subject:D.races[races[i]].head,name:D.races[races[i]].name}));
+ const old=W.snapshot('Før PHB',false);
+ const other=mount().W;
+ assert.deepEqual(copy(other.prompts()),copy(old.lines));
+ other.draw(true);
+ assert.deepEqual(Array.from(other.current().cards,c=>c.race),races);
+ other.draw();
+ check(other);
+ assert.ok(other.current().cards.every(c=>!races.includes(c.race)));
+ other.restoreRound(old);
+ assert.deepEqual(copy(other.prompts()),copy(old.lines));
+}
 
 // Gamle kort før trekning ble innført. En lagret runde eller et resultat skal også bevares.
 function legacy(edit){
