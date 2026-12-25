@@ -1,20 +1,22 @@
 # Legacy-verkstedet · Midjourney V9
 
-[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-037.md)
+[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-038.md)
 
 Åpne HTML-filen i nettleseren. Tekst og oppslag er innebygd. Bilder fra GitHub og eksterne gallerier krever nett. Du kan gjøre alt i verkstedet uten installasjon. Midjourney og Nano Banana Pro kjøres separat.
 
 ## Lag en egen stil
 
-Åpne [stilbyggeren](stilbygger.md). Velg to bilder, start med lik vekt og kopier én prøveprompt. I Midjourney velger du selv begge bildene under **Styles**. Legg resultatene i **Vurdering**, hent bildearket til chatten og finjuster blandingen. Velg **Godkjenn og bruk stilen** først når den er klar.
+Velg **Ny stil** i [stilbyggeren](stilbygger.md). Beskriv uttrykket med egne ord og trykk **Lag stilforslag**, eller velg **Skriv stilord selv**. Du kan også bruke ett eller flere bilder. Den lokale analysen måler farger og kontrast. Med et nummerert bildeark kan du få hjelp med strek, materialer og skygger i chatten.
 
-## Avansert
+Prøv oppskriften på fire tilfeldige figurer med ulike raser og klasser. Du kan også velge **Skriv egne motiver** og begynne med ett tomt kort. Behold motivene mens du justerer stilordene. Legg til resultatene fra Midjourney, sammenlign runder og samle favoritter. Velg **Bruk i verkstedet** når du vil bruke oppskriften i andre faner. Videre endringer i utkastet slår først gjennom ved ny aktivering.
 
-Velg **Avansert** for tidligere utkast. Start med **Lag stilforslag**. Juster skyveknappene og trykk **Generer stil**. Velg **Fire tilfeldige figurer** og behold samme gruppe når du endrer stilen. Bruk **Bytt klasser** for å prøve nye antrekk eller **Trekk fire nye** for å prøve stilen på andre raser. Lagre runder og samle favoritter. Velg **Bruk i verkstedet** når du vil bruke den gjeldende oppskriften i andre faner. Videre endringer i utkastet slår først gjennom når du velger knappen på nytt. **Gå tilbake til S1** gjenoppretter tidligere arbeidsvalg.
+## Tidligere arbeid
+
+**Mine stiler** åpner utkast i denne nettleseren. **Flere valg → Avansert redigering** viser flere innstillinger for samme utkast. Den separate veiviseren **Flere valg → Bland to bilder** beholder sine egne runder og lagrede blandinger.
 
 ## Fast A/B-prøve med Ashendir
 
-1. Åpne **Stilbygger → Avansert → Fast A/B-prøve → Ashendir ved kartet** og velg **Nettleser**. Lagre bildene 04, 05 og 06. På [Create](https://www.midjourney.com/imagine) velger du V9 og Standard. Slå av Raw, Thinking og Personalization. Tøm Attachments og fjern tidligere stilvalg.
+1. Åpne **Stilbygger → Flere valg → Fast A/B-prøve → Ashendir ved kartet** og velg **Nettleser**. Lagre bildene 04, 05 og 06. På [Create](https://www.midjourney.com/imagine) velger du V9 og Standard. Slå av Raw, Thinking og Personalization. Tøm Attachments og fjern tidligere stilvalg.
 2. Trykk **Kopier felles prompt**. I **Styles → Uploads** velger du smeden og gjeteren med lik vekt. Kjør A. Legg til Felix i Styles og bruk samme tekst i B. Ved bruk av Discord velger du **Discord** og kopierer A og B hver for seg. Der er lenkene med.
 3. Legg begge seriene i chatten med **Kopier vurderingsoppdrag**. Vi vurderer strek, skyggeplan, materialer og lys. Ansikt og kroppsform sjekkes mot feltarket separat. Skriv vurderingen under samme prøvemotiv. Prøv fergestedet og låsen før du velger stilbilder for resten av verktøyene. B er forhåndsvalgt som prøve.
 4. Etter utvelgelsen kan du opprette et [moodboard](https://www.midjourney.com/moodboards). Hold losen utenfor. Bruk versjonskoden fra en bestemt generering under **Arbeidsvalg** og velg losen for kontroll med og uten kode.
@@ -60,6 +62,8 @@ node studio/test-files.mjs
 node studio/test-builder.mjs
 node studio/test-random.mjs
 node studio/test-guide.mjs
+node studio/test-desk.mjs
+node studio/test-palette.mjs
 ```
 
 Byggeskriptet samler stilbyggeren, bildefunksjonene, ordreglene og den offentlige datamodellen i én HTML-fil. Testen kjører promptfunksjonene med simulerte skjemafelt. Den sier ingenting om hvor godt en modell tegner motivet.

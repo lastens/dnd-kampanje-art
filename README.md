@@ -3,9 +3,9 @@ Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Start her
 
-**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [Stilbygger i seks trinn](studio/stilbygger.md) · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg-037.md)
+**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [Fri stilbygger](studio/stilbygger.md) · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg-038.md)
 
-Start med **Stilbygger**. Velg to bilder, prøv en blanding på en navnløs figur og hent et bildeark til vurdering i chatten. Bruk samme blanding på flere raser før du godkjenner den. Under **Avansert** finner du stilord, moodboard, eldre utkast og den faste A/B-prøven.
+Åpne **Stilbygger → Ny stil**. Beskriv stilen med egne ord, legg til inspirasjon hvis du vil, eller skriv stilordene direkte. Prøv samme oppskrift på fire tilfeldige figurer eller egne motiver. Samle favoritter til et moodboard når uttrykket fungerer. Mine stiler viser tidligere utkast. Du finner bildeblanding og den faste A/B-prøven under **Flere valg**.
 
 Vi bruker Glibatrees metoder for å stabilisere tegnestilen, gjenbruke figurer og sette sammen scener. Første ferdige scene er planlagt med Felix og Ashendir ved peisen.
 
@@ -15,7 +15,7 @@ På Midjourneys nettsted brukes **Styles** for tegnestil. **Attachments → Edit
 
 ## Kampanjens visuelle stil og eldre forsøk
 
-Eldre versjoner og referanseparametere i forsøkene under er bevart som historikk. Bruk [S1-V9](studio/stilproeve.md) for nye prøver.
+Eldre versjoner og referanseparametere i forsøkene under er bevart som historikk. Bruk [S1-V9](studio/stilproeve.md) hvis du ønsker den faste sammenligningen.
 
 [Stilmanual med vertshuset som hovedreferanse](docs/stilmanual.md) · [Fire kopierbare Midjourney-prompter](prompts/stilproever.md) · [Framdrift](docs/arbeidsplan.md)
 

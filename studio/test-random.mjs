@@ -21,7 +21,11 @@ function mount(){
   localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}
  })
 }
-const {D,W}=mount(), p=W.current(), initial=copy(p);
+const {D,W}=mount(), p=W.current();
+assert.equal(p.cards.length,0);
+W.change('required','Graphite on paper',false,true);
+W.go(2);
+const initial=copy(p);
 const heroes=['ashendir','magna','thaldric','aeryn'];
 const named=new RegExp('\\b('+D.characters.map(c=>c.id).join('|')+')\\b','i');
 const choose=(field,value)=>W.change(field,value,false,true);

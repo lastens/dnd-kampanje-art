@@ -110,6 +110,15 @@ const StyleEngine = (() => {
     [/solnedgang|sunset/, 'sunset glow']
   ];
 
+  const profiles = {
+    water: ['stroke','wash','paper','edges','light','detail','palette'],
+    paint: ['stroke','paint','edges','detail','light','depth','palette'],
+    ink: ['stroke','contour','ink','shade','contrast','detail','palette'],
+    draw: ['stroke','paper','edges','detail','contrast','palette'],
+    photo: ['focus','grain','contrast','light','depth','palette'],
+    graphic: ['tone','edges','detail','contrast','depth','palette']
+  };
+
   function suggest(goal = '') {
     const input = String(goal ?? '').split(/[,;\n.!?]+(?=\s|$)|[,;\n]/).map(clean).filter(Boolean);
     const g = normalize(input.join(' '));
@@ -150,18 +159,9 @@ const StyleEngine = (() => {
       focus: has(/bokeh|shallow/) ? 0 : has(/deep focus|stor dybdeskarphet/) ? 4 : 2,
       grain: has(/kornet|grainy/) ? 3 : 1
     };
-    const profiles = {
-      water: ['stroke','wash','paper','edges','light','detail','palette'],
-      paint: ['stroke','paint','edges','detail','light','depth','palette'],
-      ink: s1 ? ['contour','shade','ink','wear','palette','depth','light']
-        : ['stroke','contour','ink','shade','contrast','detail','palette'],
-      draw: ['stroke','paper','edges','detail','contrast','palette'],
-      photo: ['focus','grain','contrast','light','depth','palette'],
-      graphic: ['tone','edges','detail','contrast','depth','palette']
-    };
     let ids = caricature
       ? ['stroke','tone','contrast','shape','palette',family === 'water' ? 'wash' : family === 'ink' ? 'contour' : 'edges', family === 'paint' ? 'paint' : 'detail']
-      : profiles[family];
+      : s1 ? ['contour','shade','ink','wear','palette','depth','light'] : profiles[family];
     // La et uttrykkelig ønske få plass selv om mediet har andre standardvalg.
     for (const [id,re] of [
       ['shape', /realisti|overdrev|exaggerat/], ['tone', /klassisk|classic|lek[en]|playful|whimsic/],
@@ -192,26 +192,158 @@ const StyleEngine = (() => {
     return {medium,axes,keywords:unique(keywords)};
   }
 
+  // En fri stil får bare egenskaper som står i idéen. Profilen velger hvilke
+  // ledige kontroller som er mest nyttige, uten å sette dem inn i prompten.
+  const hints = [
+    [/tynn\w* (?:ytter)?(?:strek|linj|kontur)\w*|fine (?:lines?|outlines?)|thin (?:lines?|outlines?)/,'contour',1,'fine outlines','tynne konturer'],
+    [/avsmaln\w* (?:kontur|strek)\w*|tapered (?:lines?|outlines?)/,'contour',2,'tapered outlines','avsmalnende konturer'],
+    [/(?:tykk|kraftig|tydelig|grov)\w* (?:ytter)?(?:strek|linj|kontur)\w*|(?:bold|heavy|thick) (?:lines?|outlines?|contours?)/,'contour',3,'bold outlines','kraftige konturer'],
+    [/myk\w* skygge\w*|soft shadows?/,'shade',1,'soft shadows','myke skygger'],
+    [/kant\w* skygge\w*|cell?[ -]?shad\w*|angular shadows?/,'shade',3],
+    [/(?:harde|skarpe|tydelige) skygge\w*|hard shadows?/,'shade',4,'hard-edged shadows','skarpe skyggefelt'],
+    [/brutte innerstreker|broken interior lines/,'ink',2,'broken interior lines','brutte innerstreker'],
+    [/tett\w* (?:kryss)?skrav\w*|dense (?:cross)?hatching/,'ink',4],
+    [/slitt\w* (?:laer|ler|stoff|material\w*|overflat\w*)|materialslitasje|weathered surfaces|material wear/,'wear',3],
+    [/(?:demp\w* )?jordfarg\w*|(?:muted )?earth(?:y colors| tones)/,'palette',1],
+    [/demp\w* (?:farger|palett|fargepalett|fargetoner)|muted (?:colou?rs?|palette)/,'palette',1,'muted colors','dempede farger'],
+    [/naturlige farger|natural colou?rs/,'palette',2],
+    [/(?:mette\w*|sterke|klare) farger|fargerik\w*|(?:vivid|saturated) colou?rs/,'palette',3],
+    [/neonfarg\w*|neon colou?rs/,'palette',4,'neon colors','neonfarger'],
+    [/flatt? (?:billedrom|bilde)|flat (?:space|perspective)/,'depth',0],
+    [/atmosferisk dybde|atmospheric depth/,'depth',3],
+    [/jevnt lys|even light/,'light',0],
+    [/(?:mykt|diffust|dust) lys|(?:soft|diffuse) light(?:ing)?/,'light',1],
+    [/varme hoylys (?:mot|og) (?:kalde|kjolige) skygger|warm highlights (?:and|against) cool shadows/,'light',3],
+    [/dramatisk lys|dramatic light(?:ing)?|chiaroscuro/,'light',4],
+    [/los[et]?(?: (?:pensel)?strok| strek)?|loose(?: brushwork| strokes)?/,'stroke',1],
+    [/(?:stram|presis)\w* (?:strek|strok|linj)\w*|precise lines?/,'stroke',4],
+    [/klassisk\w*|classical/,'tone',0],
+    [/leken|lekne|playful|whimsical/,'tone',3],
+    [/(?:realistiske|naturlige) proporsjon\w*|(?:realistic|natural) proportions?/,'shape',0],
+    [/overdrev\w* (?:form|proporsjon)\w*|exaggerated proportions?/,'shape',4],
+    [/vatt i vatt|wet.on.wet/,'wash',0],
+    [/glatt papir|smooth paper/,'paper',0],
+    [/papirkorn|paper grain/,'paper',2],
+    [/(?:grovt|rufsete) papir|rough paper/,'paper',4,'rough paper','grovt papir'],
+    [/lasur\w*|translucent glazes/,'paint',0],
+    [/synlige penselstrok|visible brushstrokes/,'paint',2],
+    [/impasto/,'paint',4],
+    [/myk\w* (?:kant|overgang)\w*|soft edges?/,'edges',1],
+    [/skarpe kanter|sharp edges?/,'edges',3,'sharp edges','skarpe kanter'],
+    [/enkle former|simple shapes/,'detail',1],
+    [/fine detaljer|detaljert\w*|detailed/,'detail',3],
+    [/detaljrik\w*|rike detaljer|intricate detail\w*/,'detail',4],
+    [/lav kontrast|low contrast/,'contrast',0],
+    [/(?:hoy|kraftig|sterk|skarp) kontrast\w*|strong contrast|high contrast/,'contrast',3,'high contrast','høy kontrast'],
+    [/bokeh/,'focus',0],
+    [/liten dybdeskarphet|shallow depth of field/,'focus',1],
+    [/stor dybdeskarphet|deep focus/,'focus',4],
+    [/filmkorn|film grain/,'grain',2]
+  ];
+  const freeTerms = [
+    [/svart[ -]?(?:og )?hvit\w*|sort[ -]?(?:og )?hvit\w*|black[ -]and[ -]white|monokrom\w*|monochrome/,'black and white'],
+    [/mork fantasy|dark fantasy/,'dark fantasy'], [/fantasi|fantasy/,'fantasy'],
+    [/kritt|chalk/,'chalk'], [/glodende monstre/,'glowing patterns'],
+    [/karikatur\w*|caricature/,'caricature'], [/handtegnet|hand-drawn/,'hand-drawn'],
+    [/grafisk|graphic/,'graphic'], [/realistisk\w*|realistic/,'realistic'],
+    [/varme hoylys|warm highlights/,'warm highlights'], [/(?:kjolige|kalde) skygger|cool shadows/,'cool shadows'],
+    [/slitt|weathered/,'weathered textures'], [/tegnefilm\w*|cartoon/,'cartoon'],
+    [/rough linework/,'rough linework'], [/uskarp bakgrunn|blurred background/,'blurred background'],
+    [/stovete|dusty/,'dusty'], [/mork\w*|dark/,'dark'], [/minimalistisk\w*|minimalist/,'minimalist'],
+    ...terms
+  ];
+  // Vanlige småord fjernes bare ytterst, slik at f.eks. «mother of pearl»
+  // kan beholdes som en sammenhengende frase.
+  const filler = /^(?:jeg|vil|ha|onsker|gjerne|meg|en|et|med|og|i|pa|av|til|som|stil|uttrykk|the|an|a|and|with|in|of|style|-)$/;
+  const bound = re=>new RegExp('\\b(?:'+re.source+')\\b');
+
+  function axisOptions(ids=Object.keys(scales)) {
+    return ids.map(id=>{
+      const {label,left,right,words}=scales[id];
+      return {id,label,left,right,words:[...words],enabled:false,value:2};
+    });
+  }
+
+  function fromIdea(goal='') {
+    const parts = String(goal??'').normalize('NFC').split(/[,;\n.!?]+(?=\s|$)|[,;\n]|\s+(?=(?:uten|ikke|unngå|avoid|without|no|not)(?:\s|$))/i).map(clean).filter(Boolean);
+    const form = {free:true, medium:'', axes:[], keywords:[], unmatched:[]};
+    if (!parts.length) return form;
+    const axes = new Map();
+    let family = 'graphic';
+    for (const part of parts) {
+      let rest = part, key = normalize(part.replace(/æ/gi,'e'));
+      // Erstatt bare treffet. Behold både skrivemåte og rekkefølge på frie uttrykk.
+      function take(re) {
+        const match = key.match(re);
+        if (!match) return false;
+        const end = match.index + match[0].length;
+        rest = rest.slice(0,match.index)+' '+rest.slice(end);
+        key = key.slice(0,match.index)+' '+key.slice(end);
+        return true;
+      }
+      // Negasjoner skal ikke tolkes som ønsker om det motsatte.
+      if (/^(uten|ikke|unnga|avoid|without|no|not)\b/.test(key)) {
+        form.unmatched.push(part);
+        continue;
+      }
+      for (const [pattern,id,value,en,no] of hints) {
+        if (axes.has(id) || !take(bound(pattern))) continue;
+        const {label,left,right,words} = scales[id];
+        const axis = {id,label,left,right,words:[...words],enabled:true,value};
+        if (en) {axis.words[value]=en;axis.note={value,no}}
+        axes.set(id,axis);
+      }
+      // Ord for en teknikk kan inngå i et lengre medienavn (f.eks. tegneserie).
+      if (take(/karikatur\w*/)) form.keywords.push('caricature');
+      for (const [pattern,english,,group] of media) {
+        if (!take(new RegExp('(?:'+pattern.source+')\\w*(?: book illustration| illustration)?'))) continue;
+        if (!form.medium) {form.medium = english; family = group}
+        else if (form.medium !== english) form.keywords.push(english);
+      }
+      for (const [pattern,english] of freeTerms) {
+        if (take(bound(pattern))) form.keywords.push(english);
+      }
+      const words = rest.trim().split(/\s+/);
+      let start=0,end=words.length;
+      while(start<end && filler.test(normalize(words[start]))) start++;
+      while(end>start && filler.test(normalize(words[end-1]))) end--;
+      const extra = words.slice(start,end).join(' ');
+      if(extra) {
+        form.unmatched.push(extra);
+        form.keywords.push(extra);
+      }
+    }
+    for(const axis of axisOptions(profiles[family]))if(!axes.has(axis.id))axes.set(axis.id,axis);
+    form.axes = [...axes.values()];
+    form.keywords = unique(form.keywords);
+    form.unmatched = unique(form.unmatched);
+    return form;
+  }
+
   function compile(form) {
     const medium = clean(form.medium);
     const tags = [medium];
     const notes = [];
     for (const axis of form.axes || []) {
-      if (!Object.hasOwn(scales,axis.id)) continue;
+      if (axis.enabled === false || !Object.hasOwn(scales,axis.id)) continue;
       const step = Math.max(0,Math.min(4,Math.round(Number(axis.value) || 0)));
       const scale = scales[axis.id];
       tags.push(...clean(axis.words?.[step] ?? scale.words[step]).split(/,\s*/));
-      notes.push(scale.norsk[step]);
+      notes.push(axis.note?.value === step ? axis.note.no : scale.norsk[step]);
     }
     const required = unique(tags);
     const extra = Array.isArray(form.keywords) ? form.keywords : String(form.keywords || '').split(/[,;\n]/);
     const optional = unique(extra.map(clean)).filter(v=>!required.some(s=>s.toLowerCase() === v.toLowerCase()));
+    if (form.free) {
+      required.push(...optional);
+      optional.length=0;
+    }
     const base = media.find(([,en])=>medium.toLowerCase().includes(en.toLowerCase()))?.[2] || 'Illustrasjon';
     const name = medium.toLowerCase().includes(legacy.toLowerCase()) ? 'Håndtegnet fantasytegneserie i tusj'
       : /caricature/i.test(medium) ? (base === 'Illustrasjon' ? 'Karikatur' : base + ' i karikaturstil')
       : /\bfantasy /i.test(medium) ? base + ' i fantasystil' : base;
     const title = name + (/^Black and white /i.test(medium) ? ' i svart-hvitt' : '');
-    const description = title + (notes.length ? ' med ' + notes.slice(0,-1).join(', ') + (notes.length>1 ? ' og ' : '') + notes.at(-1) : '') + '.';
+    const description = form.free && !required.length ? '' : title + (notes.length ? ' med ' + notes.slice(0,-1).join(', ') + (notes.length>1 ? ' og ' : '') + notes.at(-1) : '') + '.';
     const rules = [
       {name:'Figurark', text:'Two views of the same character, a close-up of the face on the left and a full-length figure on the right in a neutral standing pose. Matching features and clothing, both feet visible, soft even shadow beneath the feet, clean solid-color background.'},
       {name:'Scene', text:'One continuous scene with a clear focal action, readable silhouettes and a shared light source.'},
@@ -219,5 +351,5 @@ const StyleEngine = (() => {
     ];
     return {description,required,optional,rules};
   }
-  return {suggest,compile};
+  return {suggest,fromIdea,axisOptions,compile};
 })();

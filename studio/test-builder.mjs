@@ -8,15 +8,22 @@ const js=html.split('<script>')[1].split('</script>')[0].replace('openStore().th
 const mount=()=>{
  const nodes=new Map();
  function get(q){if(!nodes.has(q))nodes.set(q,{value:'',dataset:{}});return nodes.get(q)}
- return runInNewContext(js+'\n({S,Workshop,mj,pref,trial:v=>testPrompt(v)})',{
+ return runInNewContext(js+'\n({S,StyleEngine,Workshop,mj,pref,trial:v=>testPrompt(v)})',{
    location:{hash:'#stil'},clearTimeout(){},setTimeout(){},window:{addEventListener(){},scrollTo(){}},
    document:{addEventListener(){},getElementById:get,querySelector:get},
    localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}
  })
 };
-const {S,Workshop:w,mj,pref,trial}=mount(),p=w.current(),choose=(k,v)=>w.change(k,v,false,false);
+const {S,StyleEngine,Workshop:w,mj,pref,trial}=mount(),p=w.current(),choose=(k,v)=>w.change(k,v,false,false);
 const fixed=trial('A');
 assert.equal(w.live(),null);
+assert.equal(w.tags(w.tpl()),'');
+assert.equal(p.cards.length,0);
+// Last et eksplisitt gammelt utkast. Ny bruker skal ikke ha denne oppskriften.
+p.form=StyleEngine.suggest('Håndtegnet fantasytegneserie i tusj. Avsmalnende konturer, brutte innerstreker og kantede skygger. Dempede jordfarger, varme høylys og kjølige skygger. Naturlige proporsjoner for hver rase.');
+p.art=StyleEngine.compile(p.form);
+p.sw=300;p.stylize=250;
+w.go(2);
 assert.equal(w.tags(w.tpl()),S.suffix);
 assert.equal(new Set(w.prompts()).size,4);
 for(const l of w.prompts()){assert(l.includes(S.suffix));assert(!/--sref|--sw|--p /.test(l))}

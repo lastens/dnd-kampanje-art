@@ -15,19 +15,9 @@ const StyleGuide=(()=>{
   return 'https://www.midjourney.com/jobs/'+match[1].toLowerCase()+'?index='+(query[0]?.slice(-1)||'0')
  }
  const defaults=()=>labels.map((l,i)=>({url:parseJob(D.local.explore?.[i]),name:D.local.examples?.[i]?.name||'Bilde '+l,key:D.local.examples?.[i]?'example:'+i:''}));
- function firstCards(){
-  const group=W.newGroup(),i=group.findIndex(c=>c.pool===1);
-  [group[0],group[i]]=[group[i],group[0]];
-  const ranger=group.find(c=>c.job==='Ranger');
-  if(ranger)ranger.job=group[0].job;
-  group[0]={pool:1,race:'half_orc',job:'Ranger',name:'Halvork',
-   subject:'An adult female half-orc, '+D.races.half_orc.head+', dark braided hair, calm confident expression.',
-   background:group[0].background};
-  return group
- }
  function fresh(){
-  return {refs:defaults(),balance:50,sw:100,stylize:100,seed:'37219',ar:'3:4',withClasses:true,
-   cards:firstCards(),step:0,selected:0,name:'Legacy · Blanding 1',rounds:[],focus:'',saved:[],note:D.local.blendGoal||'',feedback:'',advanced:false}
+  return {refs:labels.map(l=>({name:'Bilde '+l,key:'',url:''})),balance:50,sw:100,stylize:100,seed:'37219',ar:'3:4',withClasses:true,
+   cards:W.newGroup(),step:0,selected:0,name:'Legacy · Blanding 1',rounds:[],focus:'',saved:[],note:'',feedback:'',advanced:false}
  }
  let g=readPref(storage),busy=false;
  if(!Array.isArray(g.refs)||g.refs.length!==2)g=fresh();
@@ -36,7 +26,7 @@ const StyleGuide=(()=>{
   catch{toast('Kunne ikke lagre i nettleseren. Ta vare på bildene og oppskriften.');return false}
  }
  function show(top=false){persist();if(page==='stil'){render();if(top)window.scrollTo(0,0)}}
- function advanced(on=true){g.advanced=on;show(true)}
+
  const example=r=>/^example:[01]$/.test(r.key)?D.local.examples?.[+r.key.slice(-1)]:null;
  const refSrc=r=>example(r)?.file||r.key&&cache[r.key]||'';
  const usable=r=>!!(parseJob(r.url)||refSrc(r));
@@ -186,7 +176,7 @@ const StyleGuide=(()=>{
    hasBoth?'Du kan bytte bilder her eller gå videre med paret du har valgt.':'Bruk bildefiler eller lenker fra Midjourney Explore. Bildene blir i nettleseren.')+
    '<div class="g-pair">'+g.refs.map(card).join('')+'</div>'+
    '<div class="between g-hint"><details class="g-more"><summary>Hva vil du ta med videre?</summary><label>Mål for vurderingen<textarea rows="3" data-guide="note" maxlength="700" placeholder="For eksempel streken fra A og lyset fra B.">'+esc(g.note)+'</textarea></label></details>'+
-   (D.local.explore&&!originals?mini('Hent originalparet',()=>{if(confirm('Gjenopprette begge originalene i dette utkastet?')){g.refs=defaults();g.balance=50;g.feedback='';g.note=D.local.blendGoal||'';show()}}):'')+'</div>'
+   (D.local.explore&&!originals?mini('Hent Explore-paret',()=>{if(confirm('Bruke begge Explore-bildene i denne blandingen?')){g.refs=defaults();g.balance=50;g.feedback='';g.note=D.local.blendGoal||'';show()}}):'')+'</div>'
  }
  function balancePanel(){
   return '<div class="g-blend"><div class="g-pair">'+g.refs.map((r,i)=>'<div class="g-card">'+artCard(r,i)+
@@ -296,11 +286,10 @@ const StyleGuide=(()=>{
    mini('Vis bilder',()=>{if(restore(r.id)){g.step=3;show(true)}})+mini('Gjenbruk',()=>{if(restore(r.id))go(2)})+'</div></div>').join('')+'</div></details>'
  }
  function pageHTML(){
-  if(g.advanced)return '<div class="g-return between">'+action('Enkel stilbygger',()=>advanced(false))+'<span>Avansert har egne stilutkast og tidligere runder.</span></div>'+W.pageHTML();
   const next=['Bland stilene','Lag prøvetegning','Vurder resultatene','Finjuster blandingen','Lagre stil'];
-  return '<div class="guide"><div class="between g-head"><h1>Stilbygger</h1><div class="row">'+
+  return '<div class="guide"><div class="between g-head"><h1>Bland to bilder</h1><div class="row">'+
    (W.live()?'<span class="g-live">'+esc(W.live().name)+' i bruk</span>':'')+
-   action('Avansert',()=>advanced(true))+'</div></div>'+
+   action('Til stilbyggeren',()=>StyleDesk.open('free'))+'</div></div>'+
    '<nav class="g-steps" aria-label="Trinn i stilbyggeren">'+steps.map((s,i)=>action('<span>'+(i+1)+'</span>'+s,()=>go(i),i===g.step?'g-on':i<g.step?'g-done':'')).join('')+
    '</nav><div class="g-body">'+[start,mix,trial,assessment,refine,finalStep][g.step]()+
    '<div class="between g-bottom">'+(g.step?action('Tilbake',()=>go(g.step-1)):'<span class="small">Trinn 1 av 6</span>')+
@@ -345,5 +334,5 @@ const StyleGuide=(()=>{
    }
   }finally{busy=false;el.value=''}
  });
- return {pageHTML,current:()=>g,prompts,go,draw,setBalance,addRound,review,apply,approve,restore,parseJob,setRef,choose,advanced,activeBrief}
+ return {pageHTML,current:()=>g,prompts,go,draw,setBalance,addRound,review,apply,approve,restore,parseJob,setRef,choose,activeBrief}
 })();

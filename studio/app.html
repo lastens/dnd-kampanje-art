@@ -372,7 +372,7 @@ function render(){
  if(page!==location.hash.slice(1)){hd=false;thinking=false}
  ops=[];current={};page=location.hash==='#prove'?'prove':Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'stil';
  $('.nav').innerHTML=Object.entries(names).map(([k,n])=>'<a '+(page===k||(page==='prove'&&k==='stil')?'class="on" aria-current="page"':'')+' href="#'+k+'">'+n+'</a>').join('');
- $('main').innerHTML=({stil:StyleGuide.pageHTML,prove:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();
+ $('main').innerHTML=({stil:StyleDesk.pageHTML,prove:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();
  const need=page==='figur'?[charId]:page==='scene'?scene.cast.map(x=>x.id):page==='utstyr'?[asset(itemId).owner]:[];
  for(const id of need)if(D.crops[id]&&!D.local.views?.[id]?.front&&!cropStore[ownKey(id,'three')]&&!loading.has(id)){
   loading.add(id);sliceSheet(character(id)).then(()=>{if(page==='figur'||page==='scene'||page==='utstyr')rerender()}).catch(()=>toast('Kunne ikke hente feltark. Sjekk tilkoblingen.'))
