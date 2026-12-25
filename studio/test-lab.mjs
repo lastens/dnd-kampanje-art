@@ -56,7 +56,22 @@ const field=(key,v)=>{env.get('lab-'+key).value=String(v)};
 const current=()=>W.current().lab;
 const active=()=>current().runs.find(x=>x.id===current().active);
 assert.equal(W.live(),null);
-assert.ok(env.page().includes('Stilvelger'));
+assert.ok(env.page().includes('Stilgenerator'));
+assert.ok(env.page().includes('Last opp referansebilder'));
+assert.equal(L.params({code:'--sref 123',board:'--p m123'}),' --v 9 --sd --stylize 100 --sref 123 --p m123');
+assert.throws(()=>L.params({code:'123 --q 2',board:''}));
+const generator=current().generator;
+env.get('#gen-status').isConnected=true;
+generator.purpose='En gammel dverg reparerer et vognhjul ved et vertshus i regnet';
+generator.code='123';generator.board='m123';
+await L.generateFour();
+assert.equal(generator.output.english,'An elderly dwarf repairs a wagon wheel by an inn in the rain');
+assert.equal(new Set(generator.output.lines.map(row=>row[1])).size,4);
+for(const [,line] of generator.output.lines){
+ assert.ok(line.endsWith('--sref 123 --p m123'));
+ assert.ok(!line.includes('--sw')&&!line.includes('dverg'))
+}
+current().tab='simple';env.render();
 if(d){
  assert.ok(env.page().includes('Legg til bilde'));current().tab='goal';env.render();
  assert.equal(current().target,'example:'+d.target);
