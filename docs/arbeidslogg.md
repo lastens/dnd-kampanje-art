@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-25 · 032 · Felix i vertshuset som stilreferanse
+
+Lars valgte [den siste versjonen av Felix](../anchors/style-boards/style-anchor-06.png), der han er mindre i forhold til bordet og benken. Original PNG er lagt til i ankerbiblioteket. Neste stilprøve bruker [Ashendirs feltprofil](../atlas/proever/halflinger/ashendir.webp) til proporsjoner, ansikt og klær.
+
 ## 2026-12-25 · 031 · Halflinggjeteren som stilreferanse
 
 Lars valgte [første versjon](../anchors/style-boards/style-anchor-05.png) og vurderte stilen til 96 %. Original PNG er registrert i ankerbiblioteket. Den kortere varianten er ikke valgt. Første gjeter er for langstrakt som anatomisk modell. Neste prøve bruker [Felix’ feltprofil](../atlas/proever/halflinger/felix.webp) til ansikt, proporsjoner og antrekk i vertshuset.

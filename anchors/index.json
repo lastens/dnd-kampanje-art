@@ -3,6 +3,15 @@
   "xywh": "x, y, width, height in original pixels, top left origin",
   "anchors": [
     {
+      "id": "felix-vertshus",
+      "title": "Felix i vertshuset · siste versjon",
+      "role": "Stilreferanse",
+      "use": "Figurstrek, materialer og varmt peislys mot kjølig vinduslys. Bruk figurens eget karakterark til identitet og anatomi.",
+      "file": "anchors/style-boards/style-anchor-06.png",
+      "blob": "f8e1776c51194ceb6f6870b7ae6979f39dd30148",
+      "url": "https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-06.png"
+    },
+    {
       "id": "halflinggjeter",
       "title": "Halflinggjeteren på heia · første versjon",
       "role": "Stilreferanse",

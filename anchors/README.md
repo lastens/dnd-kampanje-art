@@ -4,6 +4,12 @@
 
 Bruk vertshuset som visuell målestokk i nye stilprøver. For karakterer velger du helfigur og eventuelt et nærbilde av samme person. Legg til bare detaljene som er viktige for motivet. Klikk på bildet for direkte bildefil.
 
+## Felix i vertshuset · stilreferanse
+
+[<img src="style-boards/style-anchor-06.png" width="185" alt="Felix ved benken og peisen">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-06.png)
+
+Figurstrek, materialer og varmt peislys mot kjølig vinduslys. Bruk figurens eget karakterark til identitet og anatomi. [Feltprofiler](../atlas/proever/halflinger/README.md).
+
 ## Halflinggjeteren · stilreferanse
 
 [<img src="style-boards/style-anchor-05.png" width="185" alt="Den første gjeteren på heia">](https://raw.githubusercontent.com/lastens/dnd-kampanje-art/main/anchors/style-boards/style-anchor-05.png)
