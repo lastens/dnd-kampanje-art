@@ -71,6 +71,15 @@ for(const [,line] of generator.output.lines){
  assert.ok(line.endsWith('--sref 123 --p m123'));
  assert.ok(!line.includes('--sw')&&!line.includes('dverg'))
 }
+if(d)assert.equal(generator.pics.length,2);
+generator.purpose='Ashendir finner en ukjent runestein i fjæra';
+await L.generateFour();
+assert.equal(generator.output.original,true);
+assert.equal(generator.output.lines.length,4);
+assert.ok(generator.output.lines.every(row=>row[1].includes(generator.purpose)));
+assert.ok(env.page().includes('Oversett og oppdater alle fire'));
+await L.generateFour(true);
+assert.equal(generator.output.lines.length,4);
 current().tab='simple';env.render();
 if(d){
  assert.ok(env.page().includes('Legg til bilde'));current().tab='goal';env.render();

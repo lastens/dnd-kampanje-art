@@ -43,7 +43,12 @@ const StyleLab=(()=>{
   p.lab??={tab:'goal',runs:[]};
   if(!p.lab.simpleReady){p.lab.simpleReady=true;p.lab.tab='simple';W.persist()}
   if(!p.lab.target)p.lab.target=W.inspiration()[0]?.key||p.pics[0]?.key||'';
-  if(!p.lab.generator){p.lab.generator=setup(p.lab.saved?.at(-1)?.locked||(isPreset()?[key(d.target)]:references()));p.lab.tab='designer';W.persist()}
+  if(!p.lab.generator){p.lab.generator=setup(p.lab.saved?.at(-1)?.locked||(isPreset()?[key(d.target),key(d.second)]:references()));p.lab.tab='designer';W.persist()}
+  const g=p.lab.generator;
+  if(!g.refsReady){
+   if(isPreset()&&!p.lab.saved?.length&&!g.output&&g.pics.length===1&&g.pics[0].k===key(d.target)&&g.pics[0].full&&g.pics[0].use.join()==='line,shade')g.pics.push(setup([key(d.target),key(d.second)]).pics[1]);
+   g.refsReady=true;W.persist()
+  }
   return p
  }
  function inspect(k){
@@ -312,7 +317,7 @@ const StyleLab=(()=>{
    '<div class="gen-cards">'+a.pics.map(({k,use,full},i)=>'<article class="gen-ref">'+sample(k)+'<div class="stack tight"><div class="between"><b>'+esc(name(k))+'</b>'+small('Fjern',()=>{a.pics.splice(i,1);invalidate(a);refresh()})+'</div><div class="gen-tags">'+axes.map(([id,t])=>'<label><input type="checkbox" data-ref="'+i+'" value="'+id+'" '+(use.includes(id)?'checked':'')+'>'+t+'</label>').join('')+'</div><small data-summary="'+i+'">Leser bilde …</small><label class="check"><input type="checkbox" data-ref="'+i+'" value="full" '+(full?'checked':'')+'>Bruk også hele bildet i Midjourney</label></div></article>').join('')+'</div>'+
    (available.length?fold('Velg fra biblioteket','<div class="lab-mini">'+available.map(k=>'<figure>'+sample(k,'',()=>{addRefs(a,[k]);refresh()})+'<figcaption>'+esc(name(k))+'</figcaption></figure>').join('')+'</div>'):'')+
    '<small>Valgte trekk beskrives i prompten. Hele bilder kan påvirke alle trekk og må legges i Styles separat.</small></section>'+
-   '<section class="panel stack"><h2>2 · Hva skal bildet vise?</h2><textarea data-gen="purpose" aria-label="Hensikt på norsk" rows="3" placeholder="En gammel dverg reparerer et vognhjul ved et vertshus i regnet">'+esc(a.purpose)+'</textarea>'+
+   '<section class="panel stack"><h2>2 · Hva skal bildet vise?</h2><textarea data-gen="purpose" aria-label="Hensikt på norsk" rows="3" placeholder="En gammel dverg reparerer et vognhjul ved et vertshus i regnet">'+esc(a.purpose)+'</textarea>'+button('Bruk eksempelet',()=>{const n=$('[data-gen="purpose"]');n.value=n.placeholder;n.dispatchEvent(new Event('input',{bubbles:true}));n.focus()})+
    '<div class="lab-switch">'+Object.entries({scene:'Illustrasjon',portrait:'Portrett',action:'Handling',land:'Landskap'}).map(([id,t])=>button(t,()=>{a.kind=id;invalidate(a);refresh()},a.kind===id?'selected':'')).join('')+'</div>'+
    '<div class="pair">'+input('code','Stilreferanse · valgfritt','Tallkode eller --sref …')+input('board','Moodboard · valgfritt','Kode eller --p …')+'</div>'+
    fold('Engelsk tekst eller egen oversettelse',input('en','Bruk denne teksten direkte','English subject'))+
@@ -322,7 +327,7 @@ const StyleLab=(()=>{
  function resultsHTML(a){
   if(!a.output)return '';
   const {lines,full,english,method}=a.output;
-  return '<h2>3 · Velg en prompt</h2><p>'+esc(method)+' · '+esc(english)+'</p>'+
+  return '<h2>3 · Velg en prompt</h2>'+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
    (full.length?'<div class="lab-note">Legg disse bildene i Styles → Uploads før du limer inn teksten. '+esc(full.map(name).join(', '))+' '+button('Hent bilder',()=>StyleFiles.zip(full.map(k=>({name:name(k),url:url(k)})),'Stilbilder'))+'</div>':'<p>Alt følger med teksten. Fjern tidligere stilvalg i Midjourney.</p>')+
    '<div class="pair">'+lines.map(([title,line])=>'<article class="panel stack"><div class="between"><h3>'+esc(title)+'</h3>'+button('Kopier',()=>copy(line),'primary')+'</div><pre>'+esc(line)+'</pre></article>').join('')+'</div>'
  }
@@ -382,17 +387,20 @@ const StyleLab=(()=>{
   }
   return null
  }
+ async function bounded(p,ms,fallback){
+  let timer;
+  try{return await Promise.race([p,new Promise(resolve=>{timer=setTimeout(()=>resolve(fallback),ms)})])}finally{clearTimeout(timer)}
+ }
  async function generateFour(online=false){
-  const a=L().generator,version=++a.version,status=$('#gen-status'),extra=$('#gen-online');
-  delete a.output;$('#gen-output').innerHTML='';W.persist();
+  const a=L().generator,version=a.version=(Number(a.version)||0)+1,status=(online&&$('#retry-status'))||$('#gen-status'),extra=$('#gen-online');
+  if(!online){delete a.output;$('#gen-output').innerHTML='';W.persist()}
   const valid=()=>status.isConnected&&a.version===version;
   extra.hidden=true;status.textContent='Forbereder oversettelse …';
   try{
    const suffix=params(a);
-   const translation=await translate(a,online===true);
+   const translation=online?await translate(a,true):await bounded(translate(a,false),3000,null);
    if(!valid())return;
-   if(!translation){status.textContent='Lokal oversettelse er ikke tilgjengelig. Velg nettoversettelse eller fyll ut engelskfeltet.';extra.hidden=false;return}
-   const [english,method]=translation;
+   const [english,method]=translation||[cleanEnglish(a.purpose),'Utkast uten oversettelse'];
    status.textContent='Analyserer valgte trekk …';
    const rows=await Promise.all(selected(a).map(async x=>({...x,features:(await read(x.k)).features})));
    const words=axes.flatMap(([id])=>{
@@ -403,22 +411,24 @@ const StyleLab=(()=>{
    const full=rows.filter(x=>x.full).map(x=>x.k);
    const ar={scene:'3:2',portrait:'3:4',action:'16:9',land:'16:9'}[a.kind];
    let variants=shots[a.kind].map(x=>english+'. '+x),source='Lokal bildemodell og fire komposisjoner';
-   if(globalThis.LanguageModel){
+   if(translation&&globalThis.LanguageModel){
+    await bounded((async()=>{
     let model;
     try{
      if(await LanguageModel.availability()==='available'){
       model=await LanguageModel.create();
       const raw=await model.prompt('Write exactly four different English fantasy illustration prompts for the same subject. Preserve names and action. Vary framing according to these directions: '+shots[a.kind].join(' / ')+'. No parameters or style terms. Return only a JSON array of four strings. Subject: '+JSON.stringify(english),{signal:AbortSignal.timeout(25000)});
       const items=JSON.parse(raw).map(cleanEnglish);
-      if(items.length===4&&new Set(items).size===4){variants=items;source='Lokal språkmodell'}
+      if(items.length===4&&new Set(items).size===4){if(valid()){variants=items;source='Lokal språkmodell'}}
      }
     }catch{}finally{model?.destroy?.()}
+    })(),5000,null)
    }
    if(!valid())return;
    const lines=variants.map((v,i)=>[(i+1)+' · '+shotNames[a.kind][i],v+'. '+['Fantasy illustration',...words].join(', ')+' --ar '+ar+suffix]);
-   a.output={english,method:method+' · '+source,lines,full};W.persist();refresh();
+   a.output={original:!translation,english,method:method+' · '+source,lines,full};W.persist();refresh();
    $('#gen-output')?.scrollIntoView({block:'start'})
-  }catch(e){if(valid())status.textContent=e.message}
+  }catch(e){if(valid()){status.textContent=online?'Kunne ikke oversette. Utkastene er beholdt. '+e.message:e.message;status.scrollIntoView?.({block:'center'})}}
  }
  document.addEventListener('input',e=>{
   const k=e.target.dataset?.gen;
