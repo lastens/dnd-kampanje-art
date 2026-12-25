@@ -10,7 +10,7 @@ const Workshop=(()=>{
  const modes={text:'Bare stilord',refs:'Stilord og stilbilder',board:'Stilord og moodboard'};
  const formats={'1:1':'1:1 · Kvadrat','3:4':'3:4 · Stående','2:3':'2:3 · Portrett','3:2':'3:2 · Liggende','16:9':'16:9 · Scene'};
  const frame={portrait:'Portrait from the chest up, three-quarter angle, relaxed expression.',body:'Full-length figure, both feet visible, clear silhouette.',free:''};
- const presets={heroes:'Fire portretter',settings:'Fire scener',items:'Fire gjenstander',mix:'Blandet prøve',custom:'Egne motiver'};
+ const presets={random:'Fire tilfeldige figurer',heroes:'Kjente karakterer',settings:'Fire scener',items:'Fire gjenstander',mix:'Blandet prøve',custom:'Egne motiver'};
  const settings=[['Ildstedet','An old innkeeper sets a pewter mug on a scarred oak table.','Warm hearth to the right, cold glass panes to the left, patrons in deep shadow.'],['Fergestedet',S.tests.ferry[2],''],['Ved veien','A stocky adult dwarf repairing a broken wagon wheel.','Bright noon on a summer road, tall grasses and a patched canvas canopy.'],['I dypet','A lean adult deep gnome raises a brass lantern to study a stone carving.','Vast limestone cavern, black water and a thin seam of cold light.']];
  const items=[['Revelåsen',S.tests.lock[2],''],['Flasken','A single angular sea-green glass flask in a knotted leather sleeve.','Dark wood, cool reflected light.'],['Reisekappen','A heavy wool travelling cloak on a wooden peg. Frayed red hem, hammered bronze clasp.','Worn plaster wall in pale daylight.'],['Kompasset','An open brass compass, precise needle, chipped enamel dial.','A single pool of amber sunlight on a navy cloth.']];
  const scenery=['Pale linen behind the sitter, soft side light.','Cool window light against a warm grey wall.','A shaded doorway with the suggestion of sunlit stone.','Quiet dark background, narrow rim light.'];
@@ -18,22 +18,85 @@ const Workshop=(()=>{
   const c=character(id);
   return {name:c.name,id,subject:c.identity,background:scenery[i]}
  }
+ // Visuelle grupper for portrettprøven. Atlasets bokkapitler følger andre skiller.
+ const pools=[
+  'human halfling tallfellow kithkin elf high_elf wood_elf drow lythari half_elf khoravar kalashtar aasimar changeling dhampir reborn',
+  'dwarf gold_dwarf shield_dwarf duergar gnome forest_gnome svirfneblin orc half_orc goblin hobgoblin',
+  'dragonborn kobold lupin shifter bugbear boggart tiefling bariaur lorwyn_elf hexblood faerie lorwyn_changeling',
+  'goliath earth_genasi air_genasi fire_genasi water_genasi duskling warforged flamekin rimekin'
+ ].map(group=>group.split(' '));
+ // Klassekjennetegnene må synes også når bildet slutter ved brystet.
+ const jobs={
+  Barbarian:'a rough hide mantle held by a carved bone toggle',
+  Bard:'a slashed velvet doublet with a small lyre brooch',
+  Cleric:'a linen stole over chain mail, a bronze sun medallion at the collar',
+  Druid:'a woven rush mantle pinned with an oak leaf clasp',
+  Fighter:'a dented steel shoulder plate over a quilted gambeson',
+  Monk:'a wrapped linen robe with a simple knotted cord across the chest',
+  Paladin:'polished plate armor with a small shield emblem embossed on the gorget',
+  Ranger:'a weathered wool cloak, hood down, a leather strap with a leaf-shaped buckle',
+  Rogue:'a dark fitted leather jerkin with a row of discreet metal clasps',
+  Sorcerer:'a silk collar traced with branching embroidery and a small raw crystal clasp',
+  Warlock:'a layered dark mantle with a tarnished crescent clasp',
+  Wizard:'a star-embroidered robe with an astrolabe brooch'
+ };
+ const choose=arr=>arr[Math.floor(Math.random()*arr.length)];
+ function sample(source,n){
+  const bag=source.slice();
+  return Array.from({length:n},()=>bag.splice(Math.floor(Math.random()*bag.length),1)[0])
+ }
+ const jobsFor=cards=>sample(Object.keys(jobs).filter(j=>!cards.some(c=>c.job===j)),4);
+ function newGroup(previous=[]){
+  const classes=jobsFor(previous);
+  const ages=sample(['young adult','middle-aged adult','older adult','mature adult'],4);
+  const people=sample(['male','female','male','female'],4);
+  const expression=sample(['a curious sidelong glance','a quiet, steady gaze','a thoughtful gaze','a slight tilt of the head','an amused look','a watchful expression','a calm, direct gaze'],4);
+  return sample([0,1,2,3],4).map((pool,i)=>{
+   const race=choose(pools[pool].filter(k=>!previous.some(c=>c.race===k)));
+   const r=D.races[race],name=r.name.split(' / ')[0].replace(' (humanoidform)','');
+   const who=race==='warforged'?'one weathered warforged':'one '+ages[i]+' '+people[i]+' '+r.en;
+   const subject=cap(who)+', '+r.head+', '+expression[i]+'. Keep the complete head silhouette visible and unobstructed.';
+   return {race,pool,job:classes[i],name,subject,background:'Plain warm grey background, soft directional light from the left.'}
+  })
+ }
+ function draw(classesOnly=false){
+  if(p.preset!=='random'||(classesOnly&&!p.withClasses))return;
+  snapshot(classesOnly?'Før klassebytte':'Før nytt uttrekk',false);
+  if(classesOnly){
+   const next=jobsFor(p.cards);
+   p.cards.forEach((c,i)=>{c.job=next[i]})
+  }else p.cards=newGroup(p.cards);
+  show()
+ }
  function setOf(k){
-  const portraits=['ashendir','magna','thaldric','aeryn'].map(hero), from=([name,subject,background])=>({name,subject,background});
-  if(k==='heroes')return portraits;
-  if(k==='mix')return [portraits[0],portraits[1],from(settings[1]),from(items[0])];
+  if(k==='random')return newGroup();
+  if(k==='heroes')return ['ashendir','magna','thaldric','aeryn'].map(hero);
+  const from=([name,subject,background])=>({name,subject,background});
+  if(k==='mix')return [...newGroup().slice(0,2),from(settings[1]),from(items[0])];
   if(k==='settings'||k==='items')return (k==='items'?items:settings).map(from);
   return scenery.map((_,i)=>({name:'Motiv '+(i+1),subject:'',background:''}))
  }
  function fresh(first){
   const form=StyleEngine.suggest(first?demo:'');
   return {id:uid(),name:first?'Legacy · Tusj og skygge':'Ny stil',goal:first?demo:'',form,art:StyleEngine.compile(form),showAnchors:first,optional:[],rule:-1,
-   preset:'heroes',cards:setOf('heroes'),frame:'portrait',background:'',ar:'1:1',stylize:250,sw:300,seed:'',mode:'text',board:'',locked:[],pics:[],rounds:[],memo:'',stage:0}
+   preset:'random',withClasses:true,cards:setOf('random'),frame:'portrait',background:'',ar:'1:1',stylize:250,sw:300,seed:'',mode:'text',board:'',locked:[],pics:[],rounds:[],memo:'',stage:0}
+ }
+ // Behold redigerte motiver, tidligere runder, bilder og aktiv stil ved oppgradering.
+ function upgrade(q){
+  if(typeof q.withClasses==='boolean')return;
+  const defaults=setOf('heroes');
+  if(q.preset==='heroes'&&!q.rounds.length&&!q.pics.some(x=>x.role==='result')&&!q.background&&q.frame==='portrait'&&q.rule===-1&&
+     q.cards.length===4&&q.cards.every((c,i)=>Object.keys(defaults[i]).every(k=>c[k]===defaults[i][k]))){
+   q.preset='random';q.cards=newGroup()
+  }
+  q.withClasses=true
  }
  let state=readPref(storage);
  if(!state?.styles?.length)state={styles:[fresh(true)],id:null,live:null};
  const current=()=>state.styles.find(p=>p.id===state.id)||state.styles[0];
+ state.styles.forEach(upgrade);
  let p=current(),filter='all',roundFilter='',compareId='',expanded=false,busy=false;
+ persist();
  function persist(){
   state.id=p.id;
   try{localStorage.setItem(storage,JSON.stringify(state));return true}
@@ -74,7 +137,14 @@ const Workshop=(()=>{
  function rowText(q,i){
   const c=q.cards[i],rule=q.art.rules[q.rule];
   if(!strip(c.subject))return '';
-  return [rule?rule.text:frame[q.frame],c.subject,rule?'':c.background,rule?'':q.background].map(strip).filter(Boolean).join('. ')
+  const anatomy=c.race&&(!rule?q.frame==='body':/full[- ](?:length|body)|head to toe/i.test(rule.text))?cap(D.races[c.race].body):'';
+  const outfit=c.job?(q.withClasses?c.job+' wearing '+jobs[c.job]:'A plain, unadorned linen tunic'):'';
+  let shot=rule?rule.text:frame[q.frame];
+  if(c.race){
+   if(!rule&&q.frame==='portrait')shot='Chest-up portrait, three-quarter view at eye level';
+   if(c.race==='bariaur')shot=shot.replace('both feet','all four hooves').replace('beneath the feet','beneath the hooves')
+  }
+  return [shot,c.subject,anatomy,outfit,rule?'':c.background,rule?'':q.background].map(strip).filter(Boolean).join('. ')
  }
  function prompts(q=p){
   const s=tpl(q);
@@ -172,7 +242,7 @@ const Workshop=(()=>{
     a.rules.map((r,i)=>'<details class="rule" '+(!r.text?'open':'')+'><summary>'+esc(r.name)+'</summary><div class="stack tight">'+ctrl('Navn','rn.'+i,r.name)+area('Instruks på engelsk','rt.'+i,r.text,3)+smallBtn('Fjern regelen',()=>{a.rules.splice(i,1);p.rule=-1;show()})+'</div></details>').join('')+
     '<div class="line stack tight"><h3>Felles stiltekst</h3><pre id="stylepreview">'+esc(tags(tpl()))+'</pre></div>'+button('Lag fire prompter →',()=>{if(expanded&&confirm('Bruke forslaget fra skyveknappene i stedet for teksten som står i oppskriften?'))generate();if(!p.art.required.length)return toast('Skriv minst ett fast stilord.');go(2)},'primary')+'</section></div>'+historyUI()
  }
- const fields=['name','goal','form','art','optional','rule','preset','cards','frame','background','ar','stylize','sw','seed','mode','board','locked','showAnchors'];
+ const fields=['name','goal','form','art','optional','rule','preset','withClasses','cards','frame','background','ar','stylize','sw','seed','mode','board','locked','showAnchors'];
  const freeze=()=>clone(Object.fromEntries(fields.map(f=>[f,p[f]])));
  function snapshot(label='Prøverunde',notify=true){
   const data=freeze(),last=p.rounds.at(-1);
@@ -188,10 +258,10 @@ const Workshop=(()=>{
   return '<details class="panel history" '+(compareId?'open':'')+'><summary>Historikk og sammenligning · '+p.rounds.length+'</summary><div class="stack">'+
    sel('Velg lagret runde','compare',Object.fromEntries([...p.rounds].reverse().map(x=>[x.id,'Runde '+x.n+' · '+x.label+' · '+x.time])),a.id)+
    '<div class="pair"><div class="stack tight"><h3>Runde '+a.n+'</h3><p>'+esc(summary(old))+'</p><pre>'+esc(tags(old))+'</pre><small>Utgått · '+esc(diff(old,now)||'Ingen stilord')+'</small></div><div class="stack tight"><h3>Nå</h3><p>'+esc(summary(now))+'</p><pre>'+esc(tags(now))+'</pre><small>Lagt til · '+esc(diff(now,old)||'Ingen stilord')+'</small></div></div>'+
-   '<div class="row">'+button('Gjenbruk hele runden',()=>{snapshot('Før gjenbruk',false);Object.assign(p,clone(a.data));pref.channel=a.channel;save();compareId='';go(2)})+
-   button('Bruk motivene med dagens stil',()=>{snapshot('Før motivbytte',false);for(const k of ['cards','preset','frame','background','ar','seed'])p[k]=clone(a.data[k]);compareId='';go(2)})+
+   '<div class="row">'+button('Gjenbruk hele runden',()=>{snapshot('Før gjenbruk',false);Object.assign(p,{withClasses:true},clone(a.data));pref.channel=a.channel;save();compareId='';go(2)})+
+   button('Bruk motivene med dagens stil',()=>{snapshot('Før motivbytte',false);p.withClasses=a.data.withClasses??true;for(const k of ['cards','preset','frame','background','ar','seed'])p[k]=clone(a.data[k]);compareId='';go(2)})+
    button('Vis resultatbilder',()=>{roundFilter=a.id;filter='all';go(3)})+'</div>'+
-   '<details><summary>Vis de lagrede promptene</summary><div class="stack tight">'+a.lines.map((t,i)=>t?'<div class="between"><b>'+num(i+1)+' · '+esc(a.data.cards[i].name)+'</b>'+smallBtn('Kopier',()=>copy(t))+'</div><pre>'+esc(t)+'</pre>':'').join('')+'</div></details></div></details>'
+   '<details><summary>Vis de lagrede promptene</summary><div class="stack tight">'+a.lines.map((t,i)=>t?'<div class="between"><b>'+num(i+1)+' · '+esc(cardTitle(a.data,a.data.cards[i]))+'</b>'+smallBtn('Kopier',()=>copy(t))+'</div><pre>'+esc(t)+'</pre>':'').join('')+'</div></details></div></details>'
  }
  function boardField(){
   return ctrl('Kode fra Midjourney','code',p.board,'placeholder="Lim inn --p og koden eller bare koden" maxlength="120"')+
@@ -208,11 +278,22 @@ const Workshop=(()=>{
   return '<div class="panel row spread"><div class="grow"><h3>Bruk samme stil videre</h3><p class="small">Overfører stilord og valgt stilkilde til nye V9-prompter i de andre fanene. Utsnitt styres fortsatt av hvert verktøy.</p></div>'+
    button(same?'✓ I bruk i verkstedet':'Bruk i verkstedet',activate,same?'selected':'primary')+'</div>'
  }
+ function drawUI(){
+  if(p.preset==='heroes')return smallBtn('Prøv fire tilfeldige figurer →',()=>change('preset','random',false,true));
+  if(p.preset!=='random'&&!(p.preset==='mix'&&p.cards.some(c=>c.job)))return '';
+  const random=p.preset==='random';
+  return '<div class="stack tight drawbox">'+
+   '<div class="between"><label class="check"><input type="checkbox" data-wf="withClasses" '+(p.withClasses?'checked':'')+'>Tilfeldige klasser</label>'+
+   (random&&p.withClasses?smallBtn('Bytt klasser',()=>draw(true)):'')+'</div>'+
+   (random?button('<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3"/><path stroke-linecap="round" stroke-width="2.4" d="M6 6h.1M14 6h.1M6 14h.1M14 14h.1M10 10h.1"/></svg> Trekk fire nye',()=>draw(),'roll')+
+   '<small>Fire ulike raser. Figurene beholdes mens du justerer stilen. Tidligere grupper finner du i historikken.</small>':'')+'</div>'
+ }
+ function cardTitle(q,c){return c.name+(c.job&&q.withClasses?' · '+c.job:'')}
  function preview(i,line){
-  return '<article class="panel stack tight card"><div class="between"><h3><span class="gold">'+num(i+1)+'</span> · '+esc(p.cards[i].name)+'</h3>'+button(icon('copy')+'Kopier',()=>{
+  return '<article class="panel stack tight card"><div class="between"><h3><span class="gold">'+num(i+1)+'</span> · '+esc(cardTitle(p,p.cards[i]))+'</h3>'+button(icon('copy')+'Kopier',()=>{
     const t=prompts()[i];if(!t)return toast(reason(tpl())||'Skriv et motiv først.');snapshot('Prøverunde',false);copy(t)
    },'primary')+'</div><details '+(!p.cards[i].subject?'open':'')+'><summary>Endre motiv og bakgrunn</summary><div class="stack tight">'+
-   sel('Fra biblioteket','character.'+i,{none:'Eget motiv',...opts(D.characters)},p.cards[i].id||'none')+
+   (p.cards[i].race?'':sel('Fra biblioteket','character.'+i,{none:'Eget motiv',...opts(D.characters)},p.cards[i].id||'none'))+
    ctrl('Tittel','cn.'+i,p.cards[i].name,'maxlength="60"')+
    area('Motiv og handling · engelsk','cs.'+i,p.cards[i].subject,4)+
    (p.rule<0?area('Bakgrunn · engelsk','cb.'+i,p.cards[i].background,2):'<small>Aktiv regel styrer bakgrunnen.</small>')+'</div></details>'+
@@ -224,7 +305,7 @@ const Workshop=(()=>{
   const s=tpl(),r=p.art.rules[p.rule],webOnly=!canDiscord(s);
   const lines=prompts();
   return '<div class="workgrid"><section class="panel stack"><h2>Felles for alle fire</h2>'+
-   sel('Motivserie','preset',presets,p.preset)+
+   sel('Motivserie','preset',presets,p.preset)+drawUI()+
    sel('Stilregel','rule',{'-1':'Ingen ekstra regel',...Object.fromEntries(p.art.rules.map((r,i)=>[String(i),r.name]))},p.rule)+
    (r?'<p class="small">'+esc(r.text)+'</p>':sel('Utsnitt','frame',{portrait:'Portrett',body:'Hel figur',free:'Fritt motiv'},p.frame)+area('Felles tillegg · engelsk','background',p.background,2,'F.eks. Each sitter wears a travel cloak.'))+
    '<div class="row">'+sel('Bildeformat','ar',formats,p.ar)+ctrl('Stylize','stylize',p.stylize,'type="number" min="0" max="1000"')+'</div>'+
@@ -283,7 +364,7 @@ const Workshop=(()=>{
  }
  function requestIdeas(){
   modal('Fire egne motiver','<div class="stack"><p>Skriv idéen din på norsk. Kopier oppdraget til chatten og lim inn svaret her, eller rediger motivene direkte i de fire kortene.</p><textarea id="idea4" aria-label="Kort idé" placeholder="Fire reisende i uvær ved elven" rows="3"></textarea>'+
-   button('Kopier oppdrag',()=>copy('Lag fire ulike, konkrete beskrivelser av motiv og handling på engelsk til Midjourney V9. Bruk Legacy-profilene for navngitte personer. Utelat stilord, parametere og lenker. '+(p.art.rules[p.rule]?'Kun figurer, ingen bakgrunn.':'Angi også miljø, lys og plassering.')+' Ønske: '+val('idea4')+' Svar bare med gyldig JSON {"subjects":["…","…","…","…"]}.'),'primary')+
+   button('Kopier oppdrag',()=>copy('Lag fire ulike, konkrete beskrivelser av motiv og handling på engelsk til Midjourney V9. '+(p.preset==='random'?'Bruk disse fire anonyme figurene i samme rekkefølge, inkludert rasetrekk og eventuelle klær: '+p.cards.map(c=>c.subject+(p.withClasses?' '+c.job+' wearing '+jobs[c.job]+'.':'')).join(' / '):'Bruk Legacy-profilene for navngitte personer.')+' Utelat stilord, parametere og lenker. '+(p.art.rules[p.rule]?'Kun figurer, ingen bakgrunn.':'Angi også miljø, lys og plassering.')+' Ønske: '+val('idea4')+' Svar bare med gyldig JSON {"subjects":["…","…","…","…"]}.'),'primary')+
    button('Lim inn fire motiver',()=>{$('dialog').close();importDialog()})+'</div>')
  }
  function board(){
@@ -331,8 +412,12 @@ const Workshop=(()=>{
   if(['required','optional'].includes(k)){p.art[k]=list(v);if(k==='optional')p.optional=p.optional.filter(x=>p.art.optional.includes(x))}
   if(k==='rn')p.art.rules[i].name=v;
   if(k==='rt')p.art.rules[i].text=v;
+  if(k==='withClasses'){
+   if(p.withClasses!==checked){snapshot('Før endret klassevalg',false);p.withClasses=checked}
+   show();return
+  }
   if(k==='preset'){
-   if(v!==p.preset){snapshot('Før ny motivserie',false);p.preset=v;p.cards=setOf(v);p.frame=v==='heroes'?'portrait':'free';p.rule=-1;p.ar=v==='settings'?'16:9':'1:1';p.background=''}
+   if(v!==p.preset){snapshot('Før ny motivserie',false);p.preset=v;p.cards=setOf(v);p.frame=['random','heroes'].includes(v)?'portrait':'free';p.rule=-1;p.ar=v==='settings'?'16:9':'1:1';p.background=''}
   }
   if(k==='frame'||k==='ar'||k==='mode')p[k]=v;
   if(k==='rule'){p.rule=+v;if(p.rule>=0)p.ar=/figurark|to visninger/i.test(p.art.rules[p.rule].name)?'3:2':/scene/i.test(p.art.rules[p.rule].name)?'16:9':p.ar}
@@ -356,7 +441,7 @@ const Workshop=(()=>{
    const select=document.querySelector('[data-wf="style"]');if(select)select.selectedOptions[0].textContent=p.name
   }
   if(final&&k==='rn'){const node=document.querySelector('[data-wf="'+field+'"]');if(node)node.closest('details').querySelector('summary').textContent=v}
-  if(final&&k==='cn'){const node=document.querySelector('[data-wf="'+field+'"]');if(node)node.closest('article').querySelector('h3').textContent=num(i+1)+' · '+v}
+  if(final&&k==='cn'){const node=document.querySelector('[data-wf="'+field+'"]');if(node)node.closest('article').querySelector('h3').textContent=num(i+1)+' · '+cardTitle(p,p.cards[i])}
   if(final&&['code','sw','stylize','seed'].includes(k)){
    const el=document.querySelector('[data-wf="'+field+'"]');if(el)el.value=k==='code'?p.board:p[k]
   }
@@ -379,12 +464,12 @@ const Workshop=(()=>{
    r=role==='result'?((p.stage===3&&p.rounds.find(x=>x.id===roundFilter))||snapshot('Prøverunde',false)):null;
   try{
    const added=await StyleFiles.add(el.files);
-   added.forEach((a,j)=>q.pics.push({...a,name:r?'R'+r.n+' · '+(i>=0?r.data.cards[i].name+' · ':'')+a.name:a.name,role,round:r?.id,card:i,star:false}));
+   added.forEach((a,j)=>q.pics.push({...a,name:r?'R'+r.n+' · '+(i>=0?cardTitle(r.data,r.data.cards[i])+' · ':'')+a.name:a.name,role,round:r?.id,card:i,star:false}));
    if(!added.length)return;const ok=persist();
    if(p===q&&page==='stil'){if(role==='result'){if(p.stage!==3)roundFilter='';filter='all'}render()}
    if(ok&&added.length===total)toast(added.length+(added.length===1?' bilde lagt til':' bilder lagt til')+(r?' · Runde '+r.n:'')+(db?'':' · bare i denne økten'))
   }finally{busy=false;el.value=''}
  });
  return {pageHTML,live,activeName,brief,assemble,canDiscord,
-   current:()=>p,tpl,change,snapshot,prompts,loadReply,reason,activate,tags,generate,go}
+   current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}
 })();

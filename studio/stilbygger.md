@@ -6,10 +6,20 @@
 
 1. **[Stilidé · 00:45](https://youtu.be/cGjHUhZv7-E?t=45)**. Beskriv uttrykket på norsk eller engelsk. Trykk **Lag stilforslag**.
 2. **[Stilord og regler · 02:18](https://youtu.be/cGjHUhZv7-E?t=138)**. Juster skyveknappene og trykk **Generer stil**. Rediger gjerne de engelske uttrykkene direkte. Faste stilord følger alle motivene. Valgfrie ord krysser du av i neste trinn.
-3. **[Fire motiver · 03:48](https://youtu.be/cGjHUhZv7-E?t=228)**. Velg **Fire portretter** og **Bare stilord**. Kopier én prompt om gangen til Midjourney V9. Bruk **Legg til resultater** under hvert motiv. For egne motiver kan du skrive direkte i kortene eller velge **Lag oppdrag til chatten**.
+3. **[Fire motiver · 03:48](https://youtu.be/cGjHUhZv7-E?t=228)**. Velg **Fire tilfeldige figurer** under **Motivserie** og **Bare stilord** under **Kilde til stil**. La **Tilfeldige klasser** stå på. Kopier én prompt om gangen til Midjourney V9. Bruk **Legg til resultater** under hvert motiv.
 4. **[Moodboard · 09:30](https://youtu.be/cGjHUhZv7-E?t=570)**. Bruk hjertet på bilder med samme strek, skygger og materialer på tvers av ansiktene. [Juster én ting](https://youtu.be/cGjHUhZv7-E?t=330) og gjenta motivene. Vil du teste et [stilbilde](https://youtu.be/cGjHUhZv7-E?t=441), velg **Lås som stilbilde** og legg det inn under **Styles → Uploads** i Midjourney.
 
 **Usikker på hvilke bilder som passer sammen?** Åpne **La meg vurdere bildene**. Send det nummererte bildearket og det kopierte oppdraget i chatten. Velg **Lim inn stilforslag fra chatten** og lim inn JSON-svaret mens samme bildeutvalg vises.
+
+## Slik sammenligner du to stilforslag
+
+Trekk én gruppe og behold den mens du endrer én ting om gangen, for eksempel tykkelsen på konturene. De fire portrettene har samme utsnitt, lys og bakgrunn. Sammenlign hvordan øyelokk, kinnskygger og stoff er tegnet. Verkstedet lagrer beskrivelsene i nettleseren. Midjourney kan likevel tegne ulike ansikter fra gang til gang.
+
+- **Tilfeldige klasser** gir fire ulike klasser med synlige detaljer i klærne. Slå av valget hvis du vil sammenligne ansiktene med enkle linkjortler.
+- **Bytt klasser** beholder de fire figurene og gir dem nye klasser og klær.
+- **Trekk fire nye** tester den samme stilen på fire andre raseprofiler. Du kan hente tilbake en gruppe under **Historikk og sammenligning → Gjenbruk hele runden**.
+
+Når streken fungerer på to grupper, velg **Kjente karakterer** for å prøve den på kampanjefigurene. For egne motiver kan du skrive direkte i kortene eller velge **Lag oppdrag til chatten**.
 
 ## Ta stilen i bruk
 

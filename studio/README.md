@@ -1,12 +1,12 @@
 # Legacy-verkstedet · Midjourney V9
 
-[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-035.md)
+[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-036.md)
 
 Åpne HTML-filen i nettleseren. Tekst og oppslag er innebygd. Bilder fra GitHub og eksterne gallerier krever nett. Du kan gjøre alt i verkstedet uten installasjon. Midjourney og Nano Banana Pro kjøres separat.
 
 ## Lag en egen stil
 
-Åpne [stilbyggeren](stilbygger.md) og velg **Lag stilforslag**. Juster skyveknappene og trykk **Generer stil**. Prøv ordene på fire motiver, lagre runder og samle favoritter. Velg **Bruk i verkstedet** når du vil bruke den gjeldende oppskriften i andre faner. Videre endringer i utkastet slår først gjennom når du velger knappen på nytt. **Gå tilbake til S1** gjenoppretter tidligere arbeidsvalg.
+Åpne [stilbyggeren](stilbygger.md) og velg **Lag stilforslag**. Juster skyveknappene og trykk **Generer stil**. Velg **Fire tilfeldige figurer** og behold samme gruppe når du endrer stilen. Bruk **Bytt klasser** for å prøve nye antrekk eller **Trekk fire nye** for å prøve stilen på andre raser. Lagre runder og samle favoritter. Velg **Bruk i verkstedet** når du vil bruke den gjeldende oppskriften i andre faner. Videre endringer i utkastet slår først gjennom når du velger knappen på nytt. **Gå tilbake til S1** gjenoppretter tidligere arbeidsvalg.
 
 ## Fast A/B-prøve med Ashendir
 
@@ -54,6 +54,7 @@ node studio/test.mjs
 node studio/test-engine.mjs
 node studio/test-files.mjs
 node studio/test-builder.mjs
+node studio/test-random.mjs
 ```
 
 Byggeskriptet samler stilbyggeren, bildefunksjonene, ordreglene og den offentlige datamodellen i én HTML-fil. Testen kjører promptfunksjonene med simulerte skjemafelt. Den sier ingenting om hvor godt en modell tegner motivet.
