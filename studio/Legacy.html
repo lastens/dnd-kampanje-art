@@ -60,6 +60,134 @@ dialog{color:var(--ink);width:min(1080px,96vw);max-height:94vh;padding:18px;bord
 .builder .card>.between:first-child h3{flex:1 1 145px}
 .builder .card>.between:first-child button{flex-shrink:0}
 
+/* Seks trinn. Ett arbeidsfelt og én hovedhandling i hvert trinn. */
+.guide{max-width:1100px;margin:0 auto;--soft:#24292d;--goldline:#9b7444}
+.g-head{padding:24px 0 19px}
+.g-head h1{font-size:clamp(2rem,3vw,2.75rem)}
+.g-head button{background:transparent;font-weight:500;color:#ddd5cb}
+.g-live{font-size:.875rem;color:var(--mute)}
+.g-steps{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;border-block:var(--line);padding:6px 0}
+.g-steps button{background:none;border:0;border-radius:4px;padding:8px 7px;color:var(--mute);font-weight:500;font-size:.91rem}
+.g-steps button:hover{background:var(--soft);color:var(--ink)}
+.g-steps button span{font-variant-numeric:tabular-nums;border:1px solid #555b5f;color:#c8c9c9;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;font-size:.875rem}
+.g-steps .g-on{color:var(--gold);font-weight:650}
+.g-steps .g-on span{background:var(--gold);border-color:var(--gold);color:#201709}
+.g-steps .g-done span{color:var(--gold);border-color:var(--goldline)}
+.g-body{max-width:970px;margin:auto}
+.g-heading{padding:24px 0 18px}
+.g-heading h2{font-size:clamp(1.6rem,2.5vw,2.05rem);letter-spacing:-.025em;margin-bottom:6px}
+.g-pair,.g-split,.g-fields,.g-tabs,.g-results{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-split{grid-template-columns:minmax(0,1.35fr) minmax(310px,1fr);align-items:start}
+.g-card{overflow:hidden;background:var(--panel);border:var(--line);border-radius:12px}
+.g-art{width:100%;display:block;border-radius:0;border:0;border-bottom:var(--line);overflow:hidden;position:relative;background:#111315;aspect-ratio:520/190;min-height:0;padding:0}
+.g-art>svg:first-child{display:block;height:100%;width:100%}
+.g-photo{aspect-ratio:auto;height:clamp(224px,32vh,356px)}
+.g-art>img,.g-thumb img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 33%;transition:transform .25s}
+.g-pair .g-card:first-child .g-art>img{object-position:50% 23%}
+.g-pair .g-card:last-child .g-art>img{object-position:50% 12%}
+.g-art:hover img,.g-thumb:hover img{transform:scale(1.035)}
+.g-id,.g-photo>svg,.g-thumb>svg{position:absolute;top:14px;border-radius:7px;background:#111518de;box-shadow:0 0 0 1px #ffffff4d;color:#f8edd8;width:34px;height:34px}
+.g-id{left:14px;display:grid;place-items:center;font:600 1.2rem Georgia,serif}
+.g-photo>svg,.g-thumb>svg{right:14px;padding:8px}
+.g-meta{padding:14px 18px}
+.g-meta h3{font-size:1.42rem}
+.g-meta p{margin:6px 0 9px;font-size:.965rem;line-height:1.42}
+.g-meta details{margin:4px 0 0}
+.g-meta summary{color:var(--mute);font-size:.875rem}
+.g-link{font-size:.9rem}
+.g-more{padding:10px 0}
+.g-more summary,.g-meta summary{padding:3px 0}
+.g-more summary{color:#d1ccc4}
+.g-more[open] summary,.guide summary:hover{color:var(--gold)}
+.g-hint{margin-top:4px}.g-hint .g-more{flex:1}
+.g-bottom{border-top:var(--line);padding:16px 0 4px;margin-top:16px;gap:10px}
+.g-hint+.g-bottom{margin-top:0}
+.g-bottom>span{color:var(--mute)}.g-bottom .primary{min-width:200px}
+@media(min-width:1040px) and (max-height:855px){
+ .g-head{padding:15px 0 13px}.g-heading{padding:15px 0 13px}
+ .g-photo{height:clamp(185px,27vh,225px)}
+ .g-meta{padding:10px 16px}.g-meta p{margin:5px 0}
+ .g-more{padding:6px 0}.g-bottom{padding-top:12px}
+}
+.guide .primary{min-height:46px;font-size:1rem}
+.g-lower:not(:empty){margin-top:20px;border-top:var(--line)}
+.g-slider{max-width:600px;margin:20px auto 0}
+.g-slider label{text-align:center}
+.g-slider input[type=range]{border:0;appearance:none;display:block;cursor:pointer;height:36px;margin:3px 0 0;padding:0;background:transparent}
+.g-slider input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ddb06a,#dca9bd);height:7px;border-radius:5px}
+.g-slider input::-webkit-slider-thumb{appearance:none;background:#fff6de;border:4px solid #a16b32;width:23px;height:23px;margin-top:-8px;border-radius:50%}
+.g-slider input::-moz-range-track{background:linear-gradient(90deg,#ddb06a,#dca9bd);height:7px;border-radius:5px}
+.g-slider input::-moz-range-thumb{background:#fff6de;border:4px solid #a16b32;border-radius:50%}
+.g-slider .between{font-size:.9rem;color:var(--mute)}
+.g-blend .g-photo{height:clamp(180px,27vh,270px)}
+.g-blend .g-meta{font-size:1.05rem}
+.g-blend output{font-weight:650}
+.g-explain{text-align:center;margin:12px auto 0;max-width:600px;font-size:.95rem}
+.g-instruct{background:#1e2022;border:var(--line);padding:20px;border-radius:12px}
+.g-instruct ol{padding-left:23px;margin:4px 0;color:#e3dfd7}
+.g-instruct li{padding:3px 0 7px 4px}
+.g-instruct li::marker{color:var(--gold)}
+.g-names{display:grid;gap:6px;border-block:var(--line);padding:12px 0;margin-bottom:5px}
+.g-names b{float:right;color:var(--gold)}
+.g-instruct details{margin-bottom:6px}
+.g-instruct details p{margin:8px 0}
+.g-tabs,.g-fields{gap:10px}
+.g-tabs button{justify-content:flex-start;text-align:left;color:#e0dbd3;overflow-wrap:anywhere;font-weight:500}
+.g-tabs .g-current{background:#392e21;border-color:#bb8f58;color:#ffcf92}
+.guide pre{max-height:none;font-family:inherit;font-size:1rem;line-height:1.55}
+.g-tabs+section,.g-tabs+.panel{padding:17px}
+.g-fields{margin-bottom:10px}
+.g-summary{display:flex;gap:18px;flex-wrap:wrap}
+.g-summary>.row{flex:1 1 150px}
+.g-return{padding:20px 0 0;color:var(--mute)}
+.g-results{gap:12px}
+.g-result figcaption{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px}
+.g-result>.bare{font-size:.875rem;color:var(--mute)}
+.g-thumb{position:relative;overflow:hidden;padding:0;width:100%;aspect-ratio:3/4}
+.g-thumb img{position:absolute;inset:0}
+.g-thumb>svg{width:25px;height:25px;padding:5px;top:8px;right:8px}
+.guide .tips{margin-bottom:16px}
+.guide select{appearance:none;padding-right:36px}
+.guide button,.guide h3,.guide a,.guide span{overflow-wrap:anywhere}
+@media(max-width:1030px){
+ .g-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}
+ .g-steps button{justify-content:flex-start}
+}
+@media(max-width:760px){
+ .g-split{grid-template-columns:1fr;gap:14px}
+ .g-head{padding:18px 0 12px}
+ .g-pair{gap:10px}
+ .g-photo{height:clamp(185px,45vw,290px)}
+ .g-blend .g-photo{height:clamp(158px,45vw,275px)}
+ .g-meta{padding:12px}
+ .g-meta h3{font-size:1.2rem}
+ .g-meta .between,.g-meta.between{gap:5px}
+ .g-meta .pick{padding:8px;font-size:.875rem}
+ .g-meta p{font-size:.9rem}
+ .g-meta .row{gap:6px}
+ .g-heading{padding:18px 0 14px}
+ .g-tabs button{padding:9px}
+ .g-instruct{padding:16px}
+}
+@media(max-width:540px){
+ .g-head .row{gap:4px}.g-live{display:none}
+ .g-id,.g-photo>svg{top:8px;height:26px;width:26px;font-size:1rem}
+ .g-id{left:8px}.g-photo>svg{right:8px;padding:6px}
+ .g-steps{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 0}
+ .g-steps button{font-size:.875rem;padding:5px 1px;gap:7px;min-height:38px}
+ .g-steps button span{width:22px;height:22px}
+ .g-heading h2{font-size:1.55rem}
+ .g-meta{padding:10px}.g-meta p{line-height:1.37}
+ .g-blend .g-meta{font-size:.94rem;flex-direction:column;align-items:flex-start}
+ .g-bottom .primary{min-width:0;flex:1}
+ .g-bottom>span{display:none}
+ .g-bottom{padding-top:13px}
+ .g-hint .g-more{min-width:100%}
+ .g-art:not(.g-photo){aspect-ratio:1.25}
+ .g-meta .row>*{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.g-art>img,.g-thumb img{transition:none}}
+
 </style>
 </head>
 <body>
@@ -389,7 +517,7 @@ function render(){
  if(page!==location.hash.slice(1)){hd=false;thinking=false}
  ops=[];current={};page=location.hash==='#prove'?'prove':Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'stil';
  $('.nav').innerHTML=Object.entries(names).map(([k,n])=>'<a '+(page===k||(page==='prove'&&k==='stil')?'class="on" aria-current="page"':'')+' href="#'+k+'">'+n+'</a>').join('');
- $('main').innerHTML=({stil:Workshop.pageHTML,prove:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();
+ $('main').innerHTML=({stil:StyleGuide.pageHTML,prove:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();
  const need=page==='figur'?[charId]:page==='scene'?scene.cast.map(x=>x.id):page==='utstyr'?[asset(itemId).owner]:[];
  for(const id of need)if(D.crops[id]&&!D.local.views?.[id]?.front&&!cropStore[ownKey(id,'three')]&&!loading.has(id)){
   loading.add(id);sliceSheet(character(id)).then(()=>{if(page==='figur'||page==='scene'||page==='utstyr')rerender()}).catch(()=>toast('Kunne ikke hente feltark. Sjekk tilkoblingen.'))
@@ -961,7 +1089,7 @@ const Workshop=(()=>{
  const pathFor=k=>k.startsWith('anchor:')?D.anchors[k.slice(7)]:null;
  const urlFor=k=>pathFor(k)?img(pathFor(k)):cache[k]||'';
  const titleFor=k=>k.startsWith('anchor:')?refNames[S.refs.indexOf(k.slice(7))]:(p.pics.find(x=>x.key===k)?.name||'Eget bilde');
- const canDiscord=s=>s.locked.every(k=>!!pathFor(k));
+ const canDiscord=s=>s.mode!=='blend'&&s.locked.every(k=>!!pathFor(k));
  function reason(s){
   if(!s.required.length)return 'Legg inn minst ett fast stilord under «Stilord og regler».';
   if(s.mode==='board'&&!validCode(s.board))return 'Legg inn en gyldig moodboardkode eller velg «Bare stilord».';
@@ -969,6 +1097,8 @@ const Workshop=(()=>{
   return ''
  }
  function assemble(s,subject,ar,{edit=false,hd=false,thinking=false,channel='web',seed=''}={}){
+  if(s.mode==='blend')return strip(subject)+'. --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+
+    ' --sw '+s.sw+(s.stylize!==100?' --stylize '+s.stylize:'')+(seed!==''?' --seed '+seed:'')+(thinking&&!edit?' --thinking':'');
   const b=s.mode==='board'&&validCode(s.board), refs=s.mode==='refs'&&s.locked.length>0;
   const links=refs&&channel==='discord'&&!edit&&canDiscord(s)?' --sref '+s.locked.map(k=>raw+pathFor(k)).join(' '):'';
   return strip(subject)+'. '+tags(s)+' --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+' --stylize '+s.stylize+
@@ -990,8 +1120,9 @@ const Workshop=(()=>{
   const s=tpl(q);
   return q.cards.map((_,i)=>{const t=rowText(q,i);return t&&!reason(s)?assemble(s,t,q.ar,{seed:q.seed,channel:pref.channel}):''})
  }
- function activeName(){const s=live();return s?'V9 · '+esc(s.name)+' · '+esc(modes[s.mode]):''}
+ function activeName(){const s=live();return s?'V9 · '+esc(s.name)+' · '+esc(modes[s.mode]||'Stilblanding'):''}
  function brief(s,edit=false,builder=false){
+  if(s.mode==='blend')return StyleGuide.activeBrief(s,edit);
   const web=pref.channel!=='discord'||edit||!canDiscord(s);
   let desc=s.mode==='board'?'Koden '+esc(s.board)+' følger hver prompt. Fjern gamle stilbilder og andre profiler i Midjourney.':
    s.mode==='refs'?(web?'Velg de låste bildene i <b>Styles → Uploads</b> med lik vekt.':'Stilbildene følger med i Discord-linjen.'):'Bruk kun teksten. Fjern tidligere stilbilder og personlige profiler.';
@@ -1310,8 +1441,404 @@ const Workshop=(()=>{
    if(ok&&added.length===total)toast(added.length+(added.length===1?' bilde lagt til':' bilder lagt til')+(r?' · Runde '+r.n:'')+(db?'':' · bare i denne økten'))
   }finally{busy=false;el.value=''}
  });
- return {pageHTML,live,activeName,brief,assemble,canDiscord,
+ function useBlend(s){
+  const previous=state.live;
+  state.live=s?clone(s):null;
+  if(persist())return true;
+  state.live=previous;return false
+ }
+ return {pageHTML,live,activeName,brief,assemble,canDiscord,useBlend,newGroup,jobsFor,rowText,
    current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}
+})();
+
+// Dekor på lenkekort. Ingen av merkene gjengir motiv eller stil i referansen.
+function guideArt(i){
+ const bg=i?'#102930':'#39201d', ink=i?'#9bc7bf':'#d19061', gold=i?'#f1dba6':'#ffda8d';
+ const repeat=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join('');
+ const ring=(r,a)=>`<circle r="${r}" opacity="${a}"/>`;
+ const spin=(n,f)=>repeat(n,j=>`<g transform="rotate(${j*360/n})">${f(j)}</g>`);
+ const star=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-8Q.8-.8 5 0Q.8.8 0 8Q-.8.8-5 0Q-.8-.8 0-8Z" fill="${gold}" stroke="none"/>`;
+ const peak=(x,y,w,h,flip)=>`<g transform="translate(${x} ${y}) scale(${w/100*(flip?-1:1)} ${h/100})" stroke-linejoin="round">
+  <path d="M-106 100L-81 84-78 79-61 70-39 45-31 43-30 37-23 34-13 15-9 14 0 0 13 25 20 28 29 45 35 47 43 61 59 70 69 83 99 100V220H-106Z" fill="${bg}" stroke-width="1.5"/>
+  <path d="M0 0L-4 24-12 35-15 48-24 52-43 80-26 66-19 62-8 49-4 38 0 36-1 23 4 9ZM-10 19L-24 40-25 37-41 60-61 76-33 58-25 49-17 46Z" fill="${ink}" opacity=".6"/>
+  <path d="M0 4L6 36 4 40 19 65 20 73 29 89M11 25L18 36 24 49 33 56 39 67 57 79M-4 25L-3 36-9 45-10 53-16 56-25 69-37 76-58 95"/>
+  <path opacity=".64" d="${repeat(15,n=>`M${-n*3} ${28+n*4}l-14 20-5 3-7 10m${33+n*4} -29l8 11 2 8 10 9`)}"/>
+ </g>`;
+ const moon=`<path fill="${gold}" d="M14-29A32 32 0 1 0 32 2A23 23 0 1 1 14-29Z"/>
+ <path stroke="${bg}" d="M-7-26A29 29 0 0 0 25 14M-14-19A25 25 0 0 0 17 20" opacity=".55"/>
+ ${star(10,-7,1.45)}${star(23,-19,.6)}${star(1,-21,.4)}${star(22,0,.38)}`;
+ const sun=spin(24,j=>`<path d="M-1.7-24L0-${j%2?32:40} 1.7-24Z" fill="${j%2?gold:'none'}"/>`)+
+ `<circle r="20" fill="${gold}"/><circle r="17" stroke="${bg}" opacity=".54"/>`+ring(22,.9);
+ return `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 520 190" preserveAspectRatio="xMidYMid slice" fill="none" stroke="${ink}" stroke-width=".8">
+ <rect width="520" height="190" stroke="none" fill="${bg}"/>
+ <g transform="translate(260 91)">
+ <g fill="${ink}" stroke="none" opacity=".025">${repeat(9,j=>ring(64+23*j,1))}</g>
+ <g opacity=".23">${repeat(11,j=>`<path d="M-282 ${153-j*12}Q0 ${-55-j*10} 282 ${153-j*12}"/>`)}
+ ${spin(24,()=>'<path d="M0-74V-270"/>')}${ring(102,1)}${ring(109,1)}${ring(178,1)}${ring(184,1)}</g>
+ ${repeat(80,n=>`<circle cx="${(n*89)%520-260}" cy="${(n*n*13+n*37)%146-84}" r="${n%3?.65:1.1}" opacity=".44" fill="${gold}" stroke="none"/>`)}
+ ${ring(72,.6)}${ring(67,.8)}${ring(55,.9)}
+ ${spin(72,j=>`<path d="M0-66v${j%3?3:7}"/>`)}
+ <g stroke="${gold}">
+ ${spin(8,j=>`<path d="M0-54L3-62 0-${j%2?77:82}-3-62Z" fill="${bg}"/><path d="M0-54V-75L3-62Z" fill="${gold}"/>`)}
+ <circle r="48" fill="${bg}"/>${ring(45,.6)}
+ ${i?moon:sun}
+ <path d="M86 0H164M-86 0H-164" opacity=".6"/>
+ ${star(-111,-39,.8)}${star(133,-51,.5)}${star(-170,0,1.2)}${star(170,0,1.2)}${star(117,10,.75)}${star(-92,30,.5)}
+ </g></g>
+ <g transform="${i?'translate(520 0) scale(-1 1)':'translate(0 0)'}">
+ ${peak(167,130,120,72,1)}${peak(341,148,139,76)}${peak(68,98,137,98)}${peak(434,119,162,104,1)}
+ ${peak(114,138,105,74)}${peak(376,158,154,56,1)}${peak(5,147,118,95,1)}${peak(510,146,184,87)}
+ </g></svg>`;
+}
+
+// Enkel bildestyrt arbeidsflyt. De gamle stilutkastene ligger separat i Workshop.
+const StyleGuide=(()=>{
+ const storage='legacy-blanding-1', W=Workshop, clone=x=>JSON.parse(JSON.stringify(x));
+ const steps=['Inspirasjon','Stilblanding','Prøvetegning','Vurdering','Finsliping','Lagre stil'];
+ const labels=['A','B'], create='https://www.midjourney.com/imagine';
+ const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+ const numeric=(v,min,max)=>Math.min(max,Math.max(min,Math.round(Number(v)||0)));
+ const validBalance=v=>Number.isInteger(v)&&v>=0&&v<=100&&v%10===0;
+ const title=(c,q=g)=>c.name+(q.withClasses?' · '+c.job:'');
+ function parseJob(s){
+  const match=String(s||'').trim().match(/^https:\/\/(?:www\.)?midjourney\.com\/jobs\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\/?(?:\?([^#\s]*))?(?:#[^\s]*)?$/i);
+  if(!match)return '';
+  const query=(match[2]||'').split('&').filter(t=>/^index(?:=|$)/i.test(t));
+  if(query.length>1||query.length&&!/^index=[0-3]$/i.test(query[0]))return '';
+  return 'https://www.midjourney.com/jobs/'+match[1].toLowerCase()+'?index='+(query[0]?.slice(-1)||'0')
+ }
+ const defaults=()=>labels.map((l,i)=>({url:parseJob(D.local.explore?.[i]),name:D.local.examples?.[i]?.name||'Bilde '+l,key:D.local.examples?.[i]?'example:'+i:''}));
+ function firstCards(){
+  const group=W.newGroup(),i=group.findIndex(c=>c.pool===1);
+  [group[0],group[i]]=[group[i],group[0]];
+  const ranger=group.find(c=>c.job==='Ranger');
+  if(ranger)ranger.job=group[0].job;
+  group[0]={pool:1,race:'half_orc',job:'Ranger',name:'Halvork',
+   subject:'An adult female half-orc, '+D.races.half_orc.head+', dark braided hair, calm confident expression.',
+   background:group[0].background};
+  return group
+ }
+ function fresh(){
+  return {refs:defaults(),balance:50,sw:100,stylize:100,seed:'37219',ar:'3:4',withClasses:true,
+   cards:firstCards(),step:0,selected:0,name:'Legacy · Blanding 1',rounds:[],focus:'',saved:[],note:D.local.blendGoal||'',feedback:'',advanced:false}
+ }
+ let g=readPref(storage),busy=false;
+ if(!Array.isArray(g.refs)||g.refs.length!==2)g=fresh();
+ function persist(){
+  try{localStorage.setItem(storage,JSON.stringify(g));return true}
+  catch{toast('Kunne ikke lagre i nettleseren. Ta vare på bildene og oppskriften.');return false}
+ }
+ function show(top=false){persist();if(page==='stil'){render();if(top)window.scrollTo(0,0)}}
+ function advanced(on=true){g.advanced=on;show(true)}
+ const example=r=>/^example:[01]$/.test(r.key)?D.local.examples?.[+r.key.slice(-1)]:null;
+ const refSrc=r=>example(r)?.file||r.key&&cache[r.key]||'';
+ const usable=r=>!!(parseJob(r.url)||refSrc(r));
+ function weights(q){return [q.balance,100-q.balance]}
+ const activeRefs=q=>q.refs.map((ref,i)=>({ref,i,w:weights(q)[i]})).filter(x=>x.w);
+ const ready=q=>activeRefs(q).every(x=>usable(x.ref));
+ function release(key){
+  if(!key||[g,...g.rounds,...g.saved,W.live()].some(q=>q?.refs?.some(r=>r.key===key)))return;
+  StyleFiles.remove(key)
+ }
+ function setRef(i,ref){
+  if(i!==0&&i!==1)return false;
+  const url=parseJob(ref.url),key=ref.key||'',other=g.refs[1-i];
+  if((ref.url&&!url)||(url&&url===other.url)||(key&&(!refSrc(ref)||key===other.key)))return false;
+  const old=g.refs[i].key;
+  if(old!==key&&g.note===D.local.blendGoal)g.note='';
+  g.refs[i]={url,key,name:String(ref.name||'').trim().slice(0,65)||'Bilde '+labels[i]};
+  g.feedback='';show();release(old);return true
+ }
+ function setBalance(n){if(!validBalance(n))return false;g.balance=n;persist();return true}
+ function choose(i){if(Number.isInteger(i)&&i>=0&&i<4){g.selected=i;show()}}
+ function draw(onlyJobs=false){
+  if(onlyJobs){
+   const jobs=W.jobsFor(g.cards);
+   g.cards.forEach((c,i)=>c.job=jobs[i])
+  }else{g.cards=W.newGroup(g.cards);g.selected=0}
+  show()
+ }
+ const config=['refs','balance','sw','stylize','seed','ar','cards','withClasses','note'];
+ const recipe=q=>clone(Object.fromEntries(config.map(k=>[k,q[k]])));
+ function template(q){
+  return {mode:'blend',name:q.name,refs:clone(q.refs),balance:q.balance,sw:q.sw,stylize:q.stylize,
+   required:[],optional:[],locked:[],ar:q.ar,board:'',description:q.note}
+ }
+ function prompts(q=g){
+  const test={...q,art:{rules:[]},rule:-1,frame:'portrait',background:''};
+  return q.cards.map((_,i)=>W.assemble(template(q),W.rowText(test,i),q.ar,{seed:q.seed}))
+ }
+ function addRound(){
+  const data=recipe(g),prev=g.rounds.at(-1);
+  let r=prev;
+  if(!r||JSON.stringify(recipe(prev))!==JSON.stringify(data)){
+   r={...data,id:id(),n:g.rounds.length+1,lines:prompts(),pics:[],feedback:'',selected:g.selected};
+   g.rounds.push(r)
+  }
+  r.selected=g.selected;g.focus=r.id;persist();return r
+ }
+ const currentRound=()=>g.rounds.find(r=>r.id===g.focus);
+ function restore(key){
+  const r=g.rounds.find(x=>x.id===key);
+  if(!r)return false;
+  Object.assign(g,recipe(r),{focus:r.id,selected:r.selected,feedback:r.feedback||''});show();return true
+ }
+ function go(step){
+  if(!Number.isInteger(step)||step<0||step>5)return;
+  if(step>0&&!ready(g)){toast('Legg til en Explore-lenke eller bildefil for hvert bilde du vil bruke.');return}
+  if(step===3&&g.step!==3&&(g.step!==4||!currentRound()))addRound();
+  g.step=step;show(true)
+ }
+ function approve(){
+  if(!ready(g)||!g.name.trim()){toast('Velg stilbilder og gi stilen et navn.');return false}
+  const s=template(g),last=g.saved.at(-1);
+  if(!last||JSON.stringify(template(last))!==JSON.stringify(s)){
+   g.saved.push({...recipe(g),id:id(),name:g.name,selected:g.selected});
+   if(!persist()){g.saved.pop();return false}
+  }
+  if(!W.useBlend(s))return false;
+  show();toast('Stilen er lagret og i bruk i hele verkstedet.');return true
+ }
+ function review(r=currentRound()){
+  if(!r)return [];
+  const entries=r.pics.map((p,i)=>({url:refSrc(p),name:'Prøve '+(i+1)+' · '+title(r.cards[p.card],r)}));
+  for(const {ref,i} of activeRefs(r))if(refSrc(ref))entries.push({url:refSrc(ref),name:'Referanse '+labels[i]});
+  return entries
+ }
+ function apply(a){
+  const r=currentRound();
+  if(!r||!validBalance(a?.balance)||typeof a.feedback!=='string'||!a.feedback.trim()||a.feedback.length>1800||
+   !Array.isArray(a.favorites)||!a.favorites.every(n=>Number.isInteger(n)&&n>0&&n<=r.pics.length))throw Error('Ugyldig vurdering');
+  if(!ready({...r,balance:a.balance}))throw Error('Bilde mangler');
+  r.pics.forEach((p,i)=>p.star=a.favorites.includes(i+1));
+  r.feedback=a.feedback.trim();
+  Object.assign(g,recipe(r),{feedback:r.feedback,balance:a.balance,selected:r.selected});
+  g.step=4;show(true)
+ }
+ function briefText(q){
+  return activeRefs(q).map(({ref,i,w})=>labels[i]+' · '+ref.name+' ('+w+' %)'+(ref.url?' '+ref.url:'')).join('\n')
+ }
+ function task(r){
+  const missing=activeRefs(r).filter(x=>!refSrc(x.ref)).map(x=>labels[x.i]);
+  return ['Vurder stilblandingen i Legacy. Bildene 1–'+r.pics.length+' er prøvetegninger. Referansene er merket A og B og skal aldri være favoritter.',
+   missing.length?'Referanse '+missing.join(' og ')+' følger separat. Be om manglende bilder hvis du ikke ser dem.':'Referansebildene ligger sist på arket.',
+   briefText(r),'Samlet stilvekt '+r.sw+'. '+(r.note?'Mitt mål er '+r.note:''),
+   'Velg de beste eksemplene på en felles strek, skyggene under kinn og hake, materialer og lys. Se bort fra personlikhet. Foreslå én justering i blandingen, eller behold den. Balance er ønsket andel A i hele tiere fra 0 til 100, resten er B. Favorites er numre på prøver, eventuelt tom liste.',
+   'Avslutt med JSON til stilbyggeren i dette formatet, med din egen konkrete vurdering på norsk.',
+   JSON.stringify({balance:r.balance,feedback:'Kort begrunnelse og neste grep',favorites:[]})].join('\n')
+ }
+ const filePick=(name,role,index=0,many=false)=>'<label class="pick">'+icon('plus')+esc(name)+'<input type="file" data-guidefile="'+role+'" data-i="'+index+'" accept="image/png,image/jpeg,image/webp" '+(many?'multiple':'')+'></label>';
+ const action=(name,f,style='')=>button(name,f,style);
+ const mini=(name,f)=>action(name,f,'bare');
+ const external=(url,s,cls='')=>'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+s+'</a>';
+ const openMJ=()=>external(create,'Åpne Midjourney','btn');
+ const field=(name,k,val,extra='')=>'<label>'+esc(name)+'<input data-guide="'+k+'" value="'+esc(val)+'" '+extra+'></label>';
+ const ratio=q=>'A '+q.balance+' % · B '+(100-q.balance)+' %';
+ const names=q=>activeRefs(q).map(({ref,i,w})=>'<span>'+labels[i]+' · '+(ref.url?external(ref.url,esc(ref.name)):esc(ref.name))+' <b>'+w+' %</b></span>').join('');
+ function activeBrief(q,edit=false){
+  return '<div class="stack tight"><p>Velg stilbildene i <b>Styles</b> og still inn forholdet manuelt. '+(edit?'':'La Attachments stå tomt.')+'</p>'+
+   '<div class="row">'+activeRefs(q).map(({ref,i,w})=>'<div class="row">'+(refSrc(ref)?tile(refSrc(ref),ref.name):'')+'<span>'+labels[i]+' · '+(ref.url?external(ref.url,esc(ref.name)):esc(ref.name))+' · '+w+' %'+(!usable(ref)?' · bildefil mangler':'')+'</span></div>').join('')+
+   '</div><a class="small" href="#stil">Åpne stilbyggeren</a></div>'
+ }
+ function artCard(ref,i){
+  const thumb=refSrc(ref),label='<span class="g-id">'+labels[i]+'</span>';
+  if(thumb)return action('<img alt="'+esc(ref.name)+'" src="'+esc(thumb)+'">'+label+icon('expand'),()=>view(thumb,ref.name),'g-art g-photo');
+  const cover=guideArt(i)+label;
+  return ref.url?external(ref.url,cover,'g-art'):action(cover,()=>editRef(i),'g-art')
+ }
+ function editRef(i){
+  const ref=g.refs[i];
+  modal('Stilbilde '+labels[i],'<div class="stack"><label>Lenke fra Midjourney Explore<input type="url" id="g-url" value="'+esc(ref.url)+'" placeholder="https://www.midjourney.com/jobs/…"></label>'+
+   '<label>Navn på bildet<input id="g-label" maxlength="65" value="'+esc(ref.name)+'"></label><p>Endrer du lenken, fjernes den lokale forhåndsvisningen fra dette kortet.</p>'+
+   action('Bruk bildet',()=>{
+    const url=val('g-url'),key=parseJob(url)===ref.url?ref.key:'';
+    if((!url&&!key)||!setRef(i,{url,key,name:val('g-label')})){
+     $('#g-error').textContent='Bruk en egen Midjourney-lenke til hvert bilde. Kopier hele adressen med /jobs/ fra Explore.';return
+    }
+    $('dialog').close()
+   },'primary')+'<p id="g-error" role="alert"></p></div>')
+ }
+ function card(ref,i){
+  const info=example(ref);
+  return '<article class="g-card">'+artCard(ref,i)+'<div class="g-meta">'+
+   '<div class="between"><h3>'+esc(ref.name)+'</h3>'+
+   (ref.url?external(ref.url,'Åpne i Explore','g-link'):'')+'</div>'+
+   '<p>'+(info?esc(info.detail):refSrc(ref)?'Vis bildet i full størrelse ved å trykke på det.':ref.url?'Lenke til Explore. Legg ved bildet for å få det med på vurderingsarket.':'Velg en bildefil eller legg inn lenken fra Explore.')+'</p>'+
+   (info?'<details><summary>Bytt bilde</summary><div class="row">':'<div class="row">')+
+   filePick(refSrc(ref)?'Velg annen fil':'Velg bildefil','ref',i)+mini(ref.url?'Endre lenke':'Legg inn lenke',()=>editRef(i))+
+   (ref.key&&!info?mini('Fjern fil',()=>setRef(i,{...ref,key:''})):maybeDownload(ref))+
+   '</div>'+(info?'</details>':'')+'</div></article>'
+ }
+ function maybeDownload(r){
+  return refSrc(r)?mini('Last ned original',()=>saveRef(refSrc(r),r.name)):''
+ }
+ function heading(h,p){return '<div class="g-heading"><h2>'+esc(h)+'</h2><p>'+esc(p)+'</p></div>'}
+ function start(){
+  const hasBoth=g.refs.every(usable),originals=D.local.examples&&g.refs.every(example);
+  return heading(hasBoth?'Dine to stilbilder':'Velg to stilbilder',originals?'Begge bildene er klare. Trykk på et bilde for å studere streken, eller gå rett til blandingen.':
+   hasBoth?'Du kan bytte bilder her eller gå videre med paret du har valgt.':'Bruk bildefiler eller lenker fra Midjourney Explore. Bildene blir i nettleseren.')+
+   '<div class="g-pair">'+g.refs.map(card).join('')+'</div>'+
+   '<div class="between g-hint"><details class="g-more"><summary>Hva vil du ta med videre?</summary><label>Mål for vurderingen<textarea rows="3" data-guide="note" maxlength="700" placeholder="For eksempel streken fra A og lyset fra B.">'+esc(g.note)+'</textarea></label></details>'+
+   (D.local.explore&&!originals?mini('Hent originalparet',()=>{if(confirm('Gjenopprette begge originalene i dette utkastet?')){g.refs=defaults();g.balance=50;g.feedback='';g.note=D.local.blendGoal||'';show()}}):'')+'</div>'
+ }
+ function balancePanel(){
+  return '<div class="g-blend"><div class="g-pair">'+g.refs.map((r,i)=>'<div class="g-card">'+artCard(r,i)+
+   '<div class="between g-meta"><strong>'+esc(r.name)+'</strong><output class="gold" id="g-val'+i+'">'+weights(g)[i]+' %</output></div></div>').join('')+'</div>'+
+   '<div class="g-slider"><label for="g-mix">Fordeling mellom stilene</label>'+
+   '<input id="g-mix" data-guide="mix" type="range" min="0" max="100" step="10" value="'+(100-g.balance)+'" aria-valuetext="'+ratio(g)+'">'+
+   '<div class="between"><span>Mer A</span>'+mini('Lik vekt',()=>{setBalance(50);show()})+'<span>Mer B</span></div></div></div>'
+ }
+ function mix(){
+  return heading('Hvor mye av hver stil?', 'Start med lik vekt. Flytt bryteren mot bildet du vil se mer av.')+balancePanel()+
+   '<p class="g-explain">Du stiller inn det samme forholdet under <b>Styles</b> i Midjourney. Prosentene viser ønsket vekt. Resultatet ser du etter prøvetegningen.</p>'
+ }
+ const advancedFields=()=>'<details class="g-more"><summary>Avansert · innstillinger for prøven</summary><div class="g-fields">'+
+  '<label>Bildeformat<select data-guide="ar">'+options({'3:4':'3:4 · Portrett','2:3':'2:3 · Stående','1:1':'1:1 · Kvadrat','16:9':'16:9 · Bredt'},g.ar)+'</select></label>'+
+  field('Samlet stilvekt','sw',g.sw,'type="number" min="0" max="1000"')+field('Stylize','stylize',g.stylize,'type="number" min="0" max="1000"')+
+  field('Seed','seed',g.seed,'inputmode="numeric" placeholder="Tilfeldig"')+
+  '</div><small>Stilvekten styrer styrken på hele blandingen. Utsnitt og seed gjelder bare prøvetegningene.</small></details>';
+ function mjGuide(q){
+  const refs=activeRefs(q),linked=refs.some(x=>x.ref.url),local=refs.some(x=>!x.ref.url);
+  return '<section class="g-instruct stack tight"><h3>I Midjourney</h3><ol>'+
+   (refs.some(x=>x.ref.url)?'<li>Trykk på hjertet i Explore for '+refs.filter(x=>x.ref.url).map(({ref,i})=>external(ref.url,'bilde '+labels[i])).join(' og ')+'.</li>':'')+
+   '<li>Åpne <b>Create</b>. Under <b>Styles</b> velger du '+[linked&&'<b>Liked images</b>',local&&'<b>Uploads</b>'].filter(Boolean).join(' og ')+
+   '. Bruk bare '+(refs.length===2?'disse to bildene':'dette bildet')+'.</li>'+
+   '<li>Still inn '+(refs.length===2?(q.balance===50?'like mye av hvert bilde':'mer av '+(q.balance>50?'A':'B')+' med bryterne ved bildene'):'bare '+labels[refs[0].i])+
+   '. Lim inn prompten og kjør én gang.</li></ol><div class="g-names">'+names(q)+'</div>'+
+   '<details '+(local?'open':'')+'><summary>'+(local?'Hent stilbilder':'Mangler bildet i Liked images?')+'</summary><p>Lagre bildet her og legg det inn via <b>Styles · Uploads</b>. La Attachments stå tomt og slå av Personalization.</p>'+
+   '<div class="row">'+refs.filter(x=>refSrc(x.ref)).map(({ref,i})=>mini('Last ned '+labels[i],()=>saveRef(refSrc(ref),ref.name))).join('')+'</div></details>'+openMJ()+'</section>'
+ }
+ function trial(){
+  return heading('Prøv stilen på én figur','Start med det første portrettet. De tre andre er klare når du vil se om streken holder.')+
+   '<div class="g-split"><section class="stack"><div class="g-tabs">'+g.cards.map((c,i)=>action(esc(title(c)),()=>choose(i),i===g.selected?'g-current':'')).join('')+'</div>'+
+   '<div class="panel stack"><div class="between"><h3>'+esc(title(g.cards[g.selected]))+'</h3><span class="kicker">Midjourney V9</span></div>'+
+   '<pre id="g-line">'+esc(prompts()[g.selected])+'</pre>'+
+   action(icon('copy')+' Kopier prompt',()=>copy(addRound().lines[g.selected]),'primary')+'</div>'+
+   '<details class="g-more"><summary>Velg andre figurer eller klasser</summary><div class="row"><label class="check"><input type="checkbox" data-guide="classes" '+(g.withClasses?'checked':'')+'>Tilfeldige klasser</label>'+
+   (g.withClasses?action('Bytt klasser',()=>{addRound();draw(true)}):'')+action('Trekk fire nye',()=>{addRound();draw()})+'</div></details>'+advancedFields()+
+   '</section>'+mjGuide(g)+'</div>'
+ }
+ function results(r,editable=true){
+  return '<div class="g-results">'+r.pics.map((pic,i)=>'<figure class="g-result">'+(refSrc(pic)?
+   action('<img alt="Prøve '+(i+1)+'" src="'+esc(refSrc(pic))+'">'+icon('expand'),()=>view(refSrc(pic),pic.name),'g-thumb'):'<p>Fil mangler i nettleseren</p>')+
+   '<figcaption>Prøve '+(i+1)+(editable?action(pic.star?'♥ Valgt':'♡ Velg',()=>{pic.star=!pic.star;show()},'bare'):(pic.star?' ♥':''))+'</figcaption>'+
+   (editable?mini('Fjern',()=>{if(confirm('Fjerne prøve '+(i+1)+' fra runden?')){r.pics.splice(i,1);r.feedback='';g.feedback='';show();StyleFiles.remove(pic.key)}}):'')+'</figure>').join('')+'</div>'
+ }
+ function importReview(r){
+  modal('Svar fra chatten','<div class="stack"><p>Lim inn svaret med kodeblokken. Jeg henter ut anbefalt blanding og favoritter.</p>'+
+   '<textarea rows="7" aria-label="Vurdering fra chatten" id="g-reply"></textarea><p id="g-error" role="alert"></p>'+
+   action('Bruk vurderingen',()=>{
+    const s=val('g-reply');
+    try{
+     if(r!==currentRound())throw Error();
+     apply(JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1)));$('dialog').close()
+    }catch{$('#g-error').textContent='Sjekk at svaret har balance, feedback og favorites for akkurat denne runden. Bruk hele tiere fra 0 til 100.'}
+   },'primary')+'</div>')
+ }
+ function assessment(){
+  const r=currentRound();
+  if(!r)return heading('Ingen prøve ennå','Gå til Prøvetegning for å kopiere første prompt.');
+  const both=activeRefs(r).every(({ref})=>refSrc(ref));
+  return heading('Se hvilke bilder som treffer','Legg inn resultatene fra Midjourney. Jeg kan vurdere streken for deg i chatten.')+
+   '<div class="g-split"><section class="stack"><div class="panel stack"><div class="between"><h3>Runde '+r.n+'</h3><span class="gold">'+ratio(r)+'</span></div>'+
+   '<label>Motiv for nye bilder<select data-guide="which">'+options(Object.fromEntries(r.cards.map((c,i)=>[i,title(c,r)])),String(r.selected))+'</select></label>'+
+   filePick('Legg til resultater','result',r.selected,true)+
+   (r.pics.length?results(r):'<p>Velg ett eller flere enkeltbilder i PNG, JPG eller WebP.</p>')+'</div>'+
+   (r.feedback?'<p class="tips">'+esc(r.feedback)+'</p>':'')+'</section>'+
+   '<section class="g-instruct stack"><h3>Få min vurdering</h3>'+
+   '<p>Last ned arket og legg det ved her i chatten sammen med oppdraget. '+(both?'Stilbildene følger med.':'Legg ved referansene som mangler på arket.')+'</p>'+
+   (r.pics.length?action(icon('save')+' Last ned bildeark',()=>StyleFiles.review(review(r),'Legacy-runde-'+r.n),'primary')+
+    action(icon('copy')+' Kopier oppdrag',()=>copy(task(r)))+action('Lim inn vurdering',()=>importReview(r)):'<p>Når du legger til bilder, kan du hente et nummerert ark.</p>')+
+   '<small>Du bestemmer hva du sender. Ingenting deles automatisk.</small></section></div>'
+ }
+ function refine(){
+  const r=currentRound();
+  return heading('Juster én ting om gangen','Behold de samme figurene mens du justerer blandingen. Kjør den samme prompten på nytt.')+
+   (g.feedback?'<p class="tips">'+esc(g.feedback)+'</p>':'')+
+   '<div class="g-split"><section>'+balancePanel()+'</section><section class="g-instruct stack"><h3>Forrige prøve</h3>'+
+   (r?'<p>Runde '+r.n+' · '+ratio(r)+'</p>'+(r.pics.length?results(r,false):'<p>Ingen resultater i denne runden ennå.</p>')+
+    mini('Hent tilbake denne blandingen',()=>restore(r.id)):'<p>Du har ikke lagret noen runder ennå.</p>')+
+   action('Prøv samme motiv igjen',()=>go(2),'primary')+'</section></div>'
+ }
+ function finalStep(){
+  const active=JSON.stringify(W.live())===JSON.stringify(template(g));
+  return heading('Gi stilen et navn','Når du godkjenner blandingen, blir den tilgjengelig i raseatlaset, karakterbiblioteket, arsenalet og scener.')+
+   '<div class="g-split"><section class="panel stack">'+field('Stilnavn','name',g.name,'maxlength="65"')+
+   '<div class="g-summary">'+g.refs.map((r,i)=>'<div class="row">'+(refSrc(r)?tile(refSrc(r),r.name):'')+
+   '<div class="grow"><b>'+labels[i]+' · '+esc(r.name)+'</b><p>'+weights(g)[i]+' %</p></div></div>').join('')+'</div>'+
+   (g.note?'<p>'+esc(g.note)+'</p>':'')+
+   action(active?'Lagret og i bruk':'Godkjenn og bruk stilen',approve,'primary g-approve')+
+   (active?'<p>Stilen er aktiv. '+['atlas','figur','utstyr','scene'].map(k=>'<a href="#'+k+'">'+esc(namesOfTools(k))+'</a>').join(' · ')+'</p>':'')+
+   mini('Kopier oppskriften',()=>copy(g.name+'\n'+briefText(g)+'\nStyle weight '+g.sw+' · Stylize '+g.stylize+'\n'+g.note))+'</section>'+
+   '<section class="g-instruct stack"><h3>Videre bruk</h3><p>Verkstedet husker blandingen i denne nettleseren. Du velger de samme bildene og vektene under Styles når du lager nye bilder i Midjourney.</p>'+
+   (savedUI()||'<p>Lagrede blandinger vises her.</p>')+
+   (W.live()?mini('Gå tilbake til S1',()=>{if(W.useBlend(null))show()}):'')+'</section></div>'
+ }
+ const namesOfTools=k=>({atlas:'Raseatlas',figur:'Karakterer',utstyr:'Arsenal',scene:'Scener'})[k];
+ function savedUI(){
+  if(!g.saved.length)return '';
+  return '<details class="g-more"><summary>Lagrede stiler · '+g.saved.length+'</summary><div class="stack tight">'+[...g.saved].reverse().map(s=>
+   '<div class="between"><span>'+esc(s.name)+' · '+ratio(s)+'</span>'+mini('Åpne',()=>{
+    Object.assign(g,recipe(s),{selected:s.selected,name:s.name,feedback:'',focus:'',step:1});show(true)
+   })+'</div>').join('')+'</div></details>'
+ }
+ function history(){
+  if(!g.rounds.length)return '';
+  return '<details class="g-more"><summary>Tidligere runder · '+g.rounds.length+'</summary><div class="stack tight">'+[...g.rounds].reverse().map(r=>
+   '<div class="between"><span>Runde '+r.n+' · '+ratio(r)+' · '+r.pics.length+' bilder</span><div class="row">'+
+   mini('Vis bilder',()=>{if(restore(r.id)){g.step=3;show(true)}})+mini('Gjenbruk',()=>{if(restore(r.id))go(2)})+'</div></div>').join('')+'</div></details>'
+ }
+ function pageHTML(){
+  if(g.advanced)return '<div class="g-return between">'+action('Enkel stilbygger',()=>advanced(false))+'<span>Avansert har egne stilutkast og tidligere runder.</span></div>'+W.pageHTML();
+  const next=['Bland stilene','Lag prøvetegning','Vurder resultatene','Finjuster blandingen','Lagre stil'];
+  return '<div class="guide"><div class="between g-head"><h1>Stilbygger</h1><div class="row">'+
+   (W.live()?'<span class="g-live">'+esc(W.live().name)+' i bruk</span>':'')+
+   action('Avansert',()=>advanced(true))+'</div></div>'+
+   '<nav class="g-steps" aria-label="Trinn i stilbyggeren">'+steps.map((s,i)=>action('<span>'+(i+1)+'</span>'+s,()=>go(i),i===g.step?'g-on':i<g.step?'g-done':'')).join('')+
+   '</nav><div class="g-body">'+[start,mix,trial,assessment,refine,finalStep][g.step]()+
+   '<div class="between g-bottom">'+(g.step?action('Tilbake',()=>go(g.step-1)):'<span class="small">Trinn 1 av 6</span>')+
+   (g.step<5?action(next[g.step],()=>go(g.step+1),g.step===4?'':'primary'):mini('Start en ny blanding',()=>{
+    if(!confirm('Lage et nytt utkast? Lagrede blandinger og tidligere runder beholdes.'))return;
+    const {rounds,saved}=g;g={...fresh(),rounds,saved,name:'Legacy · Blanding '+(saved.length+1)};show(true)
+   }))+'</div><div class="g-lower">'+history()+(g.step!==5?savedUI():'')+'</div></div></div>'
+ }
+ document.addEventListener('input',e=>{
+  const el=e.target,k=el.dataset?.guide;if(!k)return;
+  if(k==='mix'){
+   setBalance(100-Number(el.value));el.setAttribute('aria-valuetext',ratio(g));
+   weights(g).forEach((w,i)=>$('#g-val'+i).textContent=w+' %')
+  }
+  if(k==='note'||k==='name'){g[k]=el.value.slice(0,k==='name'?65:700);if(k==='name')$('.g-approve').textContent='Godkjenn og bruk stilen'}
+  if(['seed','sw','stylize'].includes(k)){
+   g[k]=k==='seed'?(el.value.trim()===''?'':String(numeric(el.value,0,4294967295))):numeric(el.value,0,1000);
+   $('#g-line').textContent=prompts()[g.selected]
+  }
+  persist()
+ });
+ document.addEventListener('change',async e=>{
+  const el=e.target,k=el.dataset?.guide,role=el.dataset?.guidefile;
+  if(k==='ar'){g.ar=el.value;$('#g-line').textContent=prompts()[g.selected];persist()}
+  if(k==='classes'){addRound();g.withClasses=el.checked;show()}
+  if(k==='which'){currentRound().selected=g.selected=+el.value;persist()}
+  if(['seed','sw','stylize'].includes(k))el.value=g[k];
+  if(!role||!el.files?.length)return;
+  if(busy)return toast('Vent på forrige bilde.');
+  const r=currentRound(),i=role==='result'?r?.selected:+el.dataset.i,target=g;
+  busy=true;
+  try{
+   const added=await StyleFiles.add(el.files);
+   if(!added.length)return;
+   if(role==='ref'){
+    const old=target.refs[i],isNew=!!old.key;
+    if(g===target)setRef(i,{...old,key:added[0].key,url:isNew?'':old.url,name:added[0].name});
+    else StyleFiles.remove(added[0].key)
+   }else if(r){
+    for(const photo of added)r.pics.push({...photo,card:i,star:false});
+    r.feedback='';if(currentRound()===r)g.feedback='';show()
+   }
+  }finally{busy=false;el.value=''}
+ });
+ return {pageHTML,current:()=>g,prompts,go,draw,setBalance,addRound,review,apply,approve,restore,parseJob,setRef,choose,advanced,activeBrief}
 })();
 
 openStore().then(render);

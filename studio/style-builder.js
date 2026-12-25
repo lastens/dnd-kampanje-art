@@ -121,7 +121,7 @@ const Workshop=(()=>{
  const pathFor=k=>k.startsWith('anchor:')?D.anchors[k.slice(7)]:null;
  const urlFor=k=>pathFor(k)?img(pathFor(k)):cache[k]||'';
  const titleFor=k=>k.startsWith('anchor:')?refNames[S.refs.indexOf(k.slice(7))]:(p.pics.find(x=>x.key===k)?.name||'Eget bilde');
- const canDiscord=s=>s.locked.every(k=>!!pathFor(k));
+ const canDiscord=s=>s.mode!=='blend'&&s.locked.every(k=>!!pathFor(k));
  function reason(s){
   if(!s.required.length)return 'Legg inn minst ett fast stilord under «Stilord og regler».';
   if(s.mode==='board'&&!validCode(s.board))return 'Legg inn en gyldig moodboardkode eller velg «Bare stilord».';
@@ -129,6 +129,8 @@ const Workshop=(()=>{
   return ''
  }
  function assemble(s,subject,ar,{edit=false,hd=false,thinking=false,channel='web',seed=''}={}){
+  if(s.mode==='blend')return strip(subject)+'. --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+
+    ' --sw '+s.sw+(s.stylize!==100?' --stylize '+s.stylize:'')+(seed!==''?' --seed '+seed:'')+(thinking&&!edit?' --thinking':'');
   const b=s.mode==='board'&&validCode(s.board), refs=s.mode==='refs'&&s.locked.length>0;
   const links=refs&&channel==='discord'&&!edit&&canDiscord(s)?' --sref '+s.locked.map(k=>raw+pathFor(k)).join(' '):'';
   return strip(subject)+'. '+tags(s)+' --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+' --stylize '+s.stylize+
@@ -150,8 +152,9 @@ const Workshop=(()=>{
   const s=tpl(q);
   return q.cards.map((_,i)=>{const t=rowText(q,i);return t&&!reason(s)?assemble(s,t,q.ar,{seed:q.seed,channel:pref.channel}):''})
  }
- function activeName(){const s=live();return s?'V9 · '+esc(s.name)+' · '+esc(modes[s.mode]):''}
+ function activeName(){const s=live();return s?'V9 · '+esc(s.name)+' · '+esc(modes[s.mode]||'Stilblanding'):''}
  function brief(s,edit=false,builder=false){
+  if(s.mode==='blend')return StyleGuide.activeBrief(s,edit);
   const web=pref.channel!=='discord'||edit||!canDiscord(s);
   let desc=s.mode==='board'?'Koden '+esc(s.board)+' følger hver prompt. Fjern gamle stilbilder og andre profiler i Midjourney.':
    s.mode==='refs'?(web?'Velg de låste bildene i <b>Styles → Uploads</b> med lik vekt.':'Stilbildene følger med i Discord-linjen.'):'Bruk kun teksten. Fjern tidligere stilbilder og personlige profiler.';
@@ -470,6 +473,12 @@ const Workshop=(()=>{
    if(ok&&added.length===total)toast(added.length+(added.length===1?' bilde lagt til':' bilder lagt til')+(r?' · Runde '+r.n:'')+(db?'':' · bare i denne økten'))
   }finally{busy=false;el.value=''}
  });
- return {pageHTML,live,activeName,brief,assemble,canDiscord,
+ function useBlend(s){
+  const previous=state.live;
+  state.live=s?clone(s):null;
+  if(persist())return true;
+  state.live=previous;return false
+ }
+ return {pageHTML,live,activeName,brief,assemble,canDiscord,useBlend,newGroup,jobsFor,rowText,
    current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}
 })();

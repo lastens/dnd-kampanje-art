@@ -3,9 +3,9 @@ Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Start her
 
-**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [Stilbygger med fire motiver](studio/stilbygger.md) · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg-036.md)
+**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [Stilbygger i seks trinn](studio/stilbygger.md) · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg-037.md)
 
-Start med **Stilbygger**. Lag en egen stil fra en idé, juster stilordene, prøv dem på fire tilfeldige figurer fra ulike raser og velg bilder til en tavle. Du kan bytte klasser eller slå dem av. **Bruk i verkstedet** tar den valgte oppskriften i bruk i nettleseren. Den faste A/B-prøven er fortsatt tilgjengelig.
+Start med **Stilbygger**. Velg to bilder, prøv en blanding på en navnløs figur og hent et bildeark til vurdering i chatten. Bruk samme blanding på flere raser før du godkjenner den. Under **Avansert** finner du stilord, moodboard, eldre utkast og den faste A/B-prøven.
 
 Vi bruker Glibatrees metoder for å stabilisere tegnestilen, gjenbruke figurer og sette sammen scener. Første ferdige scene er planlagt med Felix og Ashendir ved peisen.
 

@@ -39,9 +39,9 @@ def render(extra=None):
     values['local'] = extra or {}
     raw = json.dumps(values,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     source = (s / 'app.html').read_text(encoding='utf-8')
-    scripts = ['style-engine.js', 'style-files.js', 'style-builder.js']
+    scripts = ['style-engine.js', 'style-files.js', 'style-builder.js', 'guide-art.js', 'style-guide.js']
     js = '\n'.join((s / fn).read_text(encoding='utf-8') for fn in scripts)
-    css = (s / 'style-builder.css').read_text(encoding='utf-8')
+    css = '\n'.join((s / fn).read_text(encoding='utf-8') for fn in ('style-builder.css','style-guide.css'))
     return (source.replace('/*STYLE-BUILDER-CSS*/', css)
                   .replace('/*STYLE-BUILDER-JS*/', js)
                   .replace('/*DATA*/null', raw))
