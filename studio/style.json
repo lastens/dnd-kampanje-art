@@ -3,15 +3,21 @@
   "status": "Prøve",
   "suffix": "Expressive hand-inked fantasy comic illustration, bold tapered black contours, angular cel-shaded shadows, broken interior ink lines, restrained crosshatching, beautifully observed material wear, muted earthy colors, rich atmospheric depth, warm highlights against cool shadows",
   "refs": ["dvergsmed", "halflinggjeter", "felix-vertshus"],
-  "v": 7,
+  "v": 9,
+  "resolution": "sd",
+  "edit_model": "8.2",
+  "edition": "S1-V9",
+  "tested_with_images": false,
+  "style_only": true,
+  "checked": "2026-12-25",
   "sw": 300,
   "stylize": 250,
   "seed": 37219,
   "tests": {
-    "ash": ["Ashendir ved kartet", "3:4", "One adult male halfling cartographer, 94 cm tall, about five heads high, upright and lean. Stern steel-grey eyes, angular jaw, narrow copper sideburns, two long red braids over his shoulders. Brown leather coat over a dark riveted breastplate, high boots. He studies a half-open parchment map by the hearth. Full figure, clear silhouette, both soles visible beside a 45 cm bench on the same floor seam. Cool window light from the left, firelight from the right.", "anchors/characters/ashendir-hode.jpg"],
-    "shepherd": ["Gjeter i dagslys", "3:4", "A solitary adult male halfling shepherd pauses on a windswept heath, one hand resting on an ashwood crook. Compact adult proportions, about five head lengths tall. Weathered jaw, small ear tips close to the skull, natural eyes, visible neck and proportionate boots. Full figure in a patched russet coat. Pale sun on wet grass under slate clouds.", ""],
-    "ferry": ["Fergested i regn", "16:9", "An empty timber ferry landing on a green river in cold rain. A taut wet hemp rope runs from a low bollard to a broad flat ferry. Rusted iron ring, wet cut posts, distant pines in mist. Wide view from the bank, low diffuse light from the left.", ""],
-    "lock": ["Revelåsen", "1:1", "Close-up of a single weathered brass padlock shaped like a fox head on a cracked oak coffer, a forged iron shackle, tiny green deposits along recessed edges, a narrow cool glint across the rubbed brass muzzle, angled sunlight from upper left.", ""],
-    "pilot": ["Losen · utenfor utvalget", "3:4", "A weathered human woman working as a harbour pilot ties a thick rope around a bollard on the quay. Waist-up view, strong hands in the foreground, windburned cheeks, short dark hair, faded blue wool jacket. A thin strip of dawn light cuts through the cold morning fog.", ""]
+    "ash": ["Ashendir ved kartet", "3:4", "One adult male halfling cartographer, 94 cm tall, about five heads high, upright and lean. Stern steel-grey eyes, angular jaw, narrow copper sideburns, two long red braids over his shoulders. Brown leather coat over a dark riveted breastplate, high boots. He studies a half-open parchment map by the hearth. Full figure, clear silhouette, both soles visible beside a 45 cm bench on the same floor seam. Cool window light from the left, firelight from the right."],
+    "shepherd": ["Gjeter i dagslys", "3:4", "A solitary adult male halfling shepherd pauses on a windswept heath, one hand resting on an ashwood crook. Compact adult proportions, about five head lengths tall. Weathered jaw, small ear tips close to the skull, natural eyes, visible neck and proportionate boots. Full figure in a patched russet coat. Pale sun on wet grass under slate clouds."],
+    "ferry": ["Fergested i regn", "16:9", "An empty timber ferry landing on a green river in cold rain. A taut wet hemp rope runs from a low bollard to a broad flat ferry. Rusted iron ring, wet cut posts, distant pines in mist. Wide view from the bank, low diffuse light from the left."],
+    "lock": ["Revelåsen", "1:1", "Close-up of a single weathered brass padlock shaped like a fox head on a cracked oak coffer, a forged iron shackle, tiny green deposits along recessed edges, a narrow cool glint across the rubbed brass muzzle, angled sunlight from upper left."],
+    "pilot": ["Losen · utenfor utvalget", "3:4", "A weathered human woman working as a harbour pilot ties a thick rope around a bollard on the quay. Waist-up view, strong hands in the foreground, windburned cheeks, short dark hair, faded blue wool jacket. A thin strip of dawn light cuts through the cold morning fog."]
   }
 }

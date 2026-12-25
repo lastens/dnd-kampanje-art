@@ -2,7 +2,7 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Legacy · Illustrasjonsverksted</title>
+<title>Legacy · Midjourney V9</title>
 <style>
 :root{color-scheme:dark;--bg:#131619;--panel:#1c2024;--light:#24292d;--border:#373c40;--ink:#f4eee2;--mute:#b6babd;--gold:#edbd79;--deep:#201707;--line:1px solid var(--border);font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box;min-width:0}body,h1,h2,h3,p,figure{margin:0}body{min-height:100vh}button,input,textarea,select{font:inherit;color:inherit;accent-color:var(--gold)}
@@ -38,6 +38,10 @@ dialog{color:var(--ink);width:min(1080px,96vw);max-height:94vh;padding:18px;bord
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 19px;background:var(--ink);color:var(--deep);border-radius:8px;z-index:12;box-shadow:0 6px 35px #0007;max-width:92vw;width:max-content}#toast:empty{display:none}
 @media(max-width:1040px){.top{padding-top:15px;gap:0}.nav{order:2}.nav{width:100%;gap:22px}.nav a{padding:13px 0}.split{grid-template-columns:1fr}.art{aspect-ratio:.8}.wrap{max-width:880px}.art img{object-position:50% 28%}}
 @media(max-width:650px){.wrap{width:92vw}.intro{margin:22px 0 18px}.intro p{font-size:.9375rem}.top{padding-top:11px}.brand{font-size:1.34rem}.pair{grid-template-columns:1fr;gap:14px}.split,.stack{gap:14px}.stack.tight{gap:8px}.panel{padding:15px}.gallery{gap:6px}.art{aspect-ratio:.59}.art span{font:500 .87rem system-ui;padding:25px 6px 8px}.art small,.art svg{display:none}.art img{object-position:49% 40%}.views{grid-template-columns:repeat(3,minmax(0,1fr))}.views .tile{height:194px}.nav{gap:19px}.nav a{font-size:.91rem}.control{gap:7px}.control button{padding:9px}.row{gap:8px}.intro>.tag{display:none}.caption{font-size:.875rem}h2{font-size:1.42rem}.headlink{font-size:.83rem}.top .btn{min-height:36px;padding:6px 10px;order:1}}
+.toggle{display:inline-flex;gap:2px;padding:3px;background:#111417;border:var(--line);border-radius:8px}.toggle button{padding:6px 12px;background:none;border:0;min-height:34px;color:var(--mute);font-size:.86rem}.toggle button[aria-pressed=true]{color:var(--ink);background:#383e43}.toggle button:hover{color:var(--gold)}
+.saves{margin-top:-5px}.saves button{padding:5px 2px;min-height:36px;color:var(--gold);font-size:.85rem}.step{display:flex;align-items:baseline;gap:12px}.step b:first-child{color:var(--gold);font-size:.94rem;line-height:1.7}.step p{font-size:.93rem}
+.guide{margin-bottom:20px}.guide h3{margin-bottom:4px}.guide p{font-size:.93rem}.hint a{white-space:normal}.hint img{width:38px;height:41px;border-radius:4px;object-fit:cover}
+@media(max-width:480px){.saves button{font-size:.8rem}.saves svg{width:14px}.toggle button{padding:7px 9px}.hint .bare{font-size:.85rem}.kicker{letter-spacing:.08em}}
 </style>
 </head>
 <body>
@@ -66,32 +70,60 @@ const img=(p)=>D.local.paths?.includes(p)?p:raw+p;
 const textOnly=s=>s.replace(/--[a-zA-Z]+\b/g,'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();
 const note=s=>'<p class="tips small">'+esc(s)+'</p>';
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const names={stil:'Stilverksted',atlas:'Raseatlas',figur:'Karakterer',utstyr:'Arsenal',scene:'Scener',tips:'Metode'};
+const names={stil:'Stilverksted',atlas:'Raseatlas',figur:'Karakterer',utstyr:'Arsenal',scene:'Scener',tips:'V9 i praksis'};
 const angles={front:'Forfra',three:'Trekvart',side:'Profil',back:'Bakfra',face:'Ansikt',detail:'Detalj',sheet:'Feltark'};
 const en={front:'direct front view',three:'three-quarter view',side:'strict side profile',back:'direct rear view',face:'tight facial study',detail:'close study of construction and surface finish',sheet:'reference sheet'};
 let page,tid,current={},ops=[],cache={},db,trial='ash',race='halfling',charId='ashendir',itemId='brombar-heavy-crossbow';
 const character=id=>D.characters.find(c=>c.id===id), asset=id=>D.items.find(i=>i.id===id), size=c=>c.cm?c.cm+' cm':'Foreløpig mål';
 const intro=(title,sub,tag='')=>'<div class="between intro"><div><h1>'+title+'</h1><p>'+sub+'</p></div>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div>';
-let pref={variant:'B',board:'',...readPref()};
-function readPref(){try{return JSON.parse(localStorage.getItem('legacy-s1'))||{}}catch{return {}}}
-function save(){try{localStorage.setItem('legacy-s1',JSON.stringify(pref))}catch{toast('Valget gjelder bare denne økten.')}}
+const oldPrefs=readPref('legacy-s1'),prefKey='legacy-s1-v9';
+let pref={variant:'B',channel:'web',board:'',scene:oldPrefs.scene,magic:oldPrefs.magic,...readPref(prefKey)};
+function readPref(key){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
+function save(){try{localStorage.setItem(prefKey,JSON.stringify(pref))}catch{toast('Valget gjelder bare denne økten.')}}
 function toast(s){clearTimeout(tid);$('#toast').textContent=s;tid=setTimeout(()=>$('#toast').textContent='',3400)}
 function modal(title,content){$('#dialogTitle').textContent=title;$('#dialogBody').innerHTML=content;$('dialog').showModal()}
 async function copy(t){if(!t)return;try{await navigator.clipboard.writeText(t);toast('Kopiert')}catch{modal('Merk og kopier teksten','<textarea rows="10" id="manual">'+esc(t)+'</textarea>');$('#manual').select()}}
 function button(t,f,style=''){return '<button class="'+style+'" data-op="'+(ops.push(f)-1)+'">'+t+'</button>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(b)ops[b.dataset.op]?.()});
 function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()}
+async function saveRef(url,title){
+ try{const f=await (await fetch(url)).blob();if(!f.type.startsWith('image/'))throw Error();const u=URL.createObjectURL(f);download(u,title+'.'+f.type.split('/')[1]);setTimeout(()=>URL.revokeObjectURL(u),30000)}catch{window.open(url,'_blank','noopener')}
+}
 function view(url,title){
- modal(title,'<div class="viewer"><img alt="'+esc(title)+'" src="'+esc(url)+'" onclick="this.classList.toggle(\'zoom\')"></div><div class="between"><small>Trykk på bildet for full størrelse.</small>'+button('Lagre bilde',async()=>{try{const f=await (await fetch(url)).blob();if(!f.type.startsWith('image/'))throw Error();const u=URL.createObjectURL(f);download(u,title+'.'+f.type.split('/')[1]);setTimeout(()=>URL.revokeObjectURL(u),30000)}catch{window.open(url,'_blank','noopener')}})+'</div>')
+ modal(title,'<div class="viewer"><img alt="'+esc(title)+'" src="'+esc(url)+'" onclick="this.classList.toggle(\'zoom\')"></div><div class="between"><small>Trykk på bildet for full størrelse.</small>'+button('Lagre bilde',()=>saveRef(url,title))+'</div>')
 }
 function tile(url,title){return button('<img alt="'+esc(title)+'" src="'+esc(url)+'">',()=>view(url,title),'tile')}
 function art(id,title,sub){let url=img(D.anchors[id]);return button('<img alt="'+title+'" src="'+url+'">'+icon('expand')+'<span>'+title+'<small>'+sub+'</small></span>',()=>view(url,title),'art')}
-function mj(subject,ar='3:4',oref='',variant=pref.variant,seed=false,board=pref.board,control=false){
- const refs=S.refs.slice(0,variant==='A'?2:3).map(k=>raw+D.anchors[k]).join(' ');
- return textOnly(subject).replace(/[., ]+$/,'')+'. '+S.suffix+' --ar '+ar+' --v '+S.v+' --stylize '+S.stylize+((board||control)?'':' --sw '+S.sw)+' --sref '+refs+(seed?' --seed '+S.seed:'')+(board?' --p '+board:'')+(oref?' --oref '+raw+oref+' --ow 100':'')
+const refNames=['Dvergsmeden','Gjeteren','Felix'];
+const refList=v=>S.refs.slice(0,v==='A'?2:3);
+const editMode=()=>val('mode')==='edit';
+let thinking=false,hd=false;
+function mj(subject,ar='3:4',{variant=pref.variant,seed=false,board=pref.board,control=false,edit=false}={}){
+ const links=pref.channel==='discord'&&!edit?' --sref '+refList(variant).map(k=>raw+D.anchors[k]).join(' '):'';
+ return textOnly(subject).replace(/[., ]+$/,'')+'. '+S.suffix+' --ar '+ar+' --v '+S.v+' --'+(hd&&!seed&&!edit?'hd':S.resolution)+' --stylize '+S.stylize+((board||control)?'':' --sw '+S.sw)+links+(seed?' --seed '+S.seed:'')+(board?' --p '+board:'')+(thinking&&!seed&&!edit?' --thinking':'')
 }
-function promptBox(id,title='Midjourney',open=true){return '<div class="stack tight"><div class="between"><h3>'+esc(title)+'</h3><button class="primary" onclick="copy(current.'+id+')">'+icon('copy')+'Kopier</button></div><details '+(open?'open':'')+'><summary>Vis prompt</summary><pre id="'+id+'"></pre></details></div>'}
-function output(id,t){current[id]=t;$('#'+id).textContent=t}
+function channelSwitch(){
+ return '<div class="toggle" role="group" aria-label="Kopier til">'+['web','discord'].map((k,i)=>'<button aria-pressed="'+(pref.channel===k)+'" onclick="pref.channel=\''+k+'\';save();rerender()">'+(i?'Discord':'Nettleser')+'</button>').join('')+'</div>'
+}
+function styleLinks(){
+ return '<div class="row hint">'+refList(pref.variant).map((id,i)=>{const url=img(D.anchors[id]);return button('<img src="'+url+'" alt="">'+refNames[i],()=>view(url,refNames[i]),'bare')}).join('')+'</div>'
+}
+function promptBox(id,title='Midjourney',open=true){
+ const isMJ=id.endsWith('MJ');
+ return '<div class="stack tight">'+(isMJ?'<div class="stack tight line" id="delivery"></div>':'')+'<div class="between"><h3>'+esc(title)+'</h3><button class="primary" onclick="copy(current.'+id+')">'+icon('copy')+'Kopier</button></div><details '+(open?'open':'')+'><summary>Vis prompt</summary><pre id="'+id+'"></pre></details></div>'
+}
+function output(id,t){
+ current[id]=t;$('#'+id).textContent=t;
+ if(id.endsWith('MJ')){
+  const pane=$('#delivery'),edit=editMode(),web=edit||pref.channel==='web',stamp=JSON.stringify([edit,web,pref.variant,pref.board]);
+  if(pane.dataset.stamp===stamp)return;
+  pane.dataset.stamp=stamp;
+  pane.innerHTML='<div class="between"><span class="kicker">'+(edit?'V9 · Edit-modell '+S.edit_model:'Midjourney V9')+'</span>'+(edit?'<span class="small">Nettleser</span>':channelSwitch())+'</div>'+
+  (web?'<p class="small">Velg disse bildene i <b>Styles → Uploads</b> med lik vekt.'+(edit?'':' La Attachments stå tomt.')+'</p>'+styleLinks():'<p class="small">Stilbildene ligger i prompten som lenker. Bruk /imagine uten ekstra vedlegg.</p>')+
+  (edit?'':'<div class="row"><label class="check"><input type="checkbox" id="thinking" onchange="thinking=this.checked;update()" '+(thinking?'checked':'')+'>Thinking</label><label class="check"><input type="checkbox" id="hd" onchange="hd=this.checked;update()" '+(hd?'checked':'')+'>HD</label><a class="small" href="#tips">V9 i praksis</a></div><small>Standard er valgt når begge er av. Thinking og HD bruker mer GPU-tid. Sjekk valgene i Midjourney før kjøring.</small>')+
+  (pref.board?'<small>Moodboard med versjonskode i teksten. Ingen ekstra stilvekt.</small>':'')
+ }
+}
 function trigger(id){return 'oninput="update()" id="'+id+'"'}
 function entry(id,label,str,rows=2){return '<label>'+label+'<textarea rows="'+rows+'" '+trigger(id)+'>'+esc(str)+'</textarea></label>'}
 function picker(key,label,cl=''){return '<label class="pick '+cl+'">'+icon('plus')+esc(label)+'<input type="file" accept="image/png,image/jpeg,image/webp" data-key="'+esc(key)+'"></label>'}
@@ -114,28 +146,40 @@ document.addEventListener('change',async e=>{
 });
 function remove(key){return button('Fjern egen fil',()=>{if(confirm('Fjerne den lokale kopien?'))storeImage(key,null)},'bare small')}
 function imageSlot(key,label){return '<div class="stack tight">'+(cache[key]?tile(cache[key],label)+'<div class="between">'+label+remove(key)+'</div>':picker(key,label,'drop'))+'</div>'}
-const testName=()=>S.tests[trial][0], caseKey=()=>trial+(trial==='pilot'?':'+(pref.board||'none'):'');
+const testName=()=>S.tests[trial][0], caseKey=()=>S.edition+':'+trial+(trial==='pilot'?':'+(pref.board||'none'):'');
 function testPrompt(variant){
- const [,ar,subject,oref]=S.tests[trial],pilot=trial==='pilot';
- return mj(subject,ar,oref,pilot?'B':variant,true,pilot&&variant==='B'?pref.board:'',pilot)
+ const [,ar,subject]=S.tests[trial],pilot=trial==='pilot';
+ if(pilot&&variant==='B'&&!pref.board)return '';
+ return mj(subject,ar,{variant:pilot?'B':variant,seed:true,board:pilot&&variant==='B'?pref.board:'',control:pilot})
 }
+const step=(n,t)=>'<div class="step"><b>'+n+'</b><p>'+t+'</p></div>';
 function comparePrompts(){
- const p=trial==='pilot';
- return ['A','B'].map((v,i)=>'<div class="control line"><div><b>'+v+' · '+(p?(i?'Med moodboard':'Uten moodboard'):(i?'Med Felix':'Uten Felix'))+'</b><p class="small">'+(p?(i?esc(pref.board||'Trenger versjonskode'):'Samme tre stilbilder'):(i?'Alle tre stilbildene':'Smeden og gjeteren'))+'</p></div>'+(p&&i&&!pref.board?'<button disabled>Kopier B</button>':button(icon('copy')+'Kopier '+v,()=>copy(testPrompt(v)),i?'primary':''))+'</div>').join('')
+ const p=trial==='pilot',web=pref.channel==='web',shared=web&&!p;
+ const heads='<div class="between"><span class="kicker">Midjourney V9</span>'+channelSwitch()+'</div>';
+ const setup=web?'Velg <b>V9 · Standard</b>. Slå av Raw, Thinking og Personalization. Tøm Attachments og tidligere stilvalg.':'Bruk <b>/imagine</b> med Raw, Thinking og personalisering av. Stilbildene er med i teksten.';
+ const copyRows=shared?step('A','Velg <b>Dvergsmeden + Gjeteren</b> i <b>Styles → Uploads</b> med lik vekt. Lim inn teksten og kjør.')+step('B','Legg til <b>Felix</b> i Styles. Behold de to første bildene og bruk samme tekst en gang til.')+button(icon('copy')+'Kopier felles prompt',()=>copy(testPrompt('A')),'primary'):
+ ['A','B'].map((v,i)=>'<div class="control line"><div><b>'+v+' · '+(p?(i?'Med moodboard':'Uten moodboard'):(i?'Med Felix':'Uten Felix'))+'</b><p class="small">'+(p?(i?esc(pref.board||'Legg inn en versjonskode nedenfor'):'Alle tre stilbildene'):(i?'Alle tre stilbildene':'Smeden og gjeteren'))+'</p></div>'+(!testPrompt(v)?'<button disabled>Kopier B</button>':button(icon('copy')+'Kopier '+v,()=>copy(testPrompt(v)),i?'primary':''))+'</div>').join('');
+ return heads+step('1',setup)+(p&&web?step('2','Legg alle tre bildene i <b>Styles → Uploads</b> i begge jobber. Hold losen utenfor tavlen.'):'')+copyRows+
+ '<details><summary>Se tekst og innstillinger</summary><div class="stack tight">'+(shared?['A']:['A','B']).filter(v=>testPrompt(v)).map(v=>'<b>'+(shared?'Felles for A og B':'Serie '+v)+'</b><pre>'+esc(testPrompt(v))+'</pre>').join('')+'</div></details>'
+}
+function previousTrial(){
+ const key=trial+(trial==='pilot'?':'+(oldPrefs.board||'none'):''),memo=oldPrefs.notes?.[key];
+ const pictures=['A','B'].map(v=>cache[key+'-'+v]?tile(cache[key+'-'+v],'Tidligere prøve '+v):'').join('');
+ return pictures||memo?'<details class="panel"><summary>Tidligere prøve · V7</summary><p>'+esc(memo)+'</p><div class="pair">'+pictures+'</div></details>':''
 }
 function stylePage(){
- const pilot=trial==='pilot',t=S.tests[trial],key=caseKey(),review='Bruk $legacy-verksted. Vurder '+testName()+' i S1. Første serie er A, andre er B. Nummerer fra venstre mot høyre. '+(pilot?'B bruker moodboardet.':'Bare B bruker Felix som stilbilde.')+' Velg beste strek og beste brukbare motiv. Sjekk ansikt og anatomi separat. Gi én konkret rettelse.';
- return intro('Stilverksted','Finn streken som fungerer på tvers av figurer, utstyr og scener.','S1 · Under utprøving')+
+ const pilot=trial==='pilot',key=caseKey(),review='Bruk $legacy-verksted. Vurder '+testName()+' i S1-V9. Første serie er A, andre er B. Nummerer fra venstre mot høyre. '+(pilot?'B bruker moodboardet.':'Bare B bruker Felix som stilbilde.')+' Velg beste strek og beste brukbare motiv. Sjekk ansikt og anatomi separat. Gi én konkret rettelse.';
+ return intro('Stilverksted','Finn streken som fungerer på tvers av figurer, utstyr og scener.','S1 · V9 · Under utprøving')+
  '<div class="stack"><div class="split"><section class="stack"><div class="gallery">'+art('dvergsmed','Dvergsmeden','Kontur og skygge')+art('halflinggjeter','Gjeteren','Stoff og dagslys')+art('felix-vertshus','Felix','Lær og peislys')+'</div>'+
+ '<div class="gallery saves">'+S.refs.map((id,i)=>button(icon('save')+'Lagre 0'+(4+i),()=>saveRef(img(D.anchors[id]),'0'+(4+i)+'-'+refNames[i]))).join('')+'</div>'+
  '<div class="caption"><b class="gold">Min vurdering</b> · Behold smedens kraftige ytterstrek og smale, brutte streker i foldene. Bruk gjeteren og Felix til slitasje, nagler og lys. La ansiktene få roligere flater. Kroppsformen hentes fra feltarket.</div></section>'+
- '<section class="panel stack"><div class="between"><h2>Sammenlign A og B</h2><span class="kicker">Midjourney V7</span></div>'+select('Prøvemotiv','trial',Object.fromEntries(Object.entries(S.tests).map(([k,v])=>[k,v[0]])),trial,'trial=this.value;render()')+
- (t[3]?'<div class="row">'+button('<img class="avatar" alt="Ashendir" src="'+img(t[3])+'">',()=>view(img(t[3]),'Ashendir · ansikt'),'bare')+'<div class="grow"><b>Samme Ashendir i begge</b><p class="small">Originalansiktet er med. Sjekk identitet og kropp mot <a href="#figur" onclick="charId=\'ashendir\'">feltarket</a>.</p></div></div>':'<p class="small">'+(pilot?'Legg inn koden under arbeidsvalg. Losen holdes utenfor bildesamlingen.':'Motivet og seed er like i begge seriene. Bare B har Felix som stilreferanse.')+'</p>')+comparePrompts()+
- '<details><summary>Se tekst og innstillinger</summary><div class="stack tight">'+['A','B'].filter(v=>v==='A'||!pilot||pref.board).map(v=>'<b>Serie '+v+'</b><pre>'+esc(testPrompt(v))+'</pre>').join('')+'</div></details><small>Slå av annen personalisering. Kjør én jobb per linje. Ikke legg til de samme bildene en gang til.</small></section></div>'+
+ '<section class="panel stack"><div class="between"><h2>Sammenlign A og B</h2><a class="small" href="#tips">V9 i praksis</a></div>'+select('Prøvemotiv','trial',Object.fromEntries(Object.entries(S.tests).map(([k,v])=>[k,v[0]])),trial,'trial=this.value;render()')+comparePrompts()+
+ '<small>'+(pilot?'Kun B får moodboardkode. Begge kjøres uten ekstra stilvekt.':'Vi tester bare tegnestilen. '+(trial==='ash'?'Bruk <a href="#figur" onclick="charId=\'ashendir\'">Ashendirs feltark</a> til kontroll etterpå.':'Samme seed brukes i begge jobbene.'))+'</small></section></div>'+previousTrial()+
  '<section class="panel stack"><div class="between"><h2>Få bildene vurdert</h2>'+button(icon('copy')+'Kopier vurderingsoppdrag',()=>copy(review))+'</div><p>Legg begge seriene i chatten med <b>Legacy-verkstedet</b>. Jeg velger beste variant, viser hvor streken avviker og foreslår én rettelse. Her kan du også legge dem ved siden av hverandre lokalt.</p><div class="pair">'+imageSlot(key+'-A','Serie A · velg bilde')+imageSlot(key+'-B','Serie B · velg bilde')+'</div>'+
  '<label>Vurdering av '+esc(testName())+'<textarea rows="2" placeholder="Lim inn vurderingen eller noter valget her." oninput="pref.notes={...pref.notes,[caseKey()]:this.value};save()">'+esc(pref.notes?.[key]||'')+'</textarea></label></section>'+
  '<details class="panel" '+(pilot?'open':'')+'><summary>Arbeidsvalg for de andre verktøyene · '+variantLabel()+'</summary><div class="pair">'+select('Stilbilder','variant',{A:'A · Smeden og gjeteren',B:'B · Alle tre'},pref.variant,'pref.variant=this.value;save();render()')+'<label>Valgfri versjonskode fra Midjourney<input id="board" maxlength="100" placeholder="Bare koden etter --p" value="'+esc(pref.board)+'"></label></div><div class="row" style="margin-top:12px">'+button('Lagre kode',()=>{const b=val('board').replace(/^--p\s+/,'');if(b&&!/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(b))return toast('Lim inn én versjonskode.');pref.board=b;save();render();toast('Arbeidsvalg lagret')})+'<small>Tomt felt slår av moodboardet. A/B-prøvene er faste. Bare losen tester koden.</small></div></details></div>'
 }
-function variantLabel(){return 'S1 '+pref.variant+(pref.board?' · moodboard '+esc(pref.board):' · V7')}
+function variantLabel(){return 'S1 · V9 · '+pref.variant+(pref.board?' · moodboard '+esc(pref.board):'')}
 function atlasPage(){
  let r=D.races[race],groups=Object.entries(D.races),figs=r.studies.map(k=>D.studies[k]),cat=r.catalog;
  const prior=r.parent?'Grunnrasens eksempel':'Illustrert eksempel';
@@ -188,25 +232,37 @@ function profilePage(){
  '<div class="split"><section class="panel stack">'+select('Karakter','person',opts(D.characters),charId,'charId=this.value;render()')+
  '<div class="between"><h2>'+esc(c.name)+'</h2><span class="tag">'+esc(size(c))+'</span></div><p><a href="#atlas" onclick="race=character(charId).race">'+esc(r.name)+'</a> · '+esc(c.notes)+'</p>'+collection(c)+
  '<div class="stack tight line"><h3>Personlig utstyr</h3><div class="row">'+related.map(a=>button(esc(a.name),()=>{itemId=a.id;location.hash='utstyr'})).join('')+'</div></div></section>'+
- '<section class="panel stack"><h2>Ny visning</h2>'+select('Utsnitt','angle',{pair:'Ansikt og helfigur',...angles,sheet:'Fire vinkler'},'pair')+select('Antrekk og utstyr','wear',{field:'Feltantrekk',armed:'Feltantrekk med utstyr',clean:'Nøytralt prøveantrekk',custom:'Annet antrekk for denne prøven'},'field')+
+ '<section class="panel stack"><h2>Ny visning</h2>'+modeSelector(true)+select('Utsnitt','angle',{pair:'Ansikt og helfigur',...angles,sheet:'Fire vinkler'},'pair')+select('Antrekk og utstyr','wear',{field:'Feltantrekk',armed:'Feltantrekk med utstyr',clean:'Nøytralt prøveantrekk',custom:'Annet antrekk for denne prøven'},'field')+
  '<div id="customWear" hidden>'+entry('customText','Beskriv antrekket på engelsk','')+'</div>'+entry('pose','Uttrykk eller handling på engelsk','')+'<div id="charRef"></div>'+promptBox('charMJ')+'</section></div>'
 }
-function refFor(c){
- const k=val('angle'),choices=c.race?(k==='face'?['face','three','front']:['three','front','face']):['side','front'];
- if(c.race && Object.keys(cache).some(k=>k.startsWith('user:'+c.id+':')))return '';
- const auto=choices.find(a=>c.views[a]&&!cache[ownKey(c.id,a)]&&(c.race||c.id==='blue-lantern'));
- return auto?c.views[auto]:''
+function modeSelector(person){
+ return select('Arbeidsmåte','mode',{new:'Ny tegning · V9',edit:person?'Bevar karakter · Edit':'Bevar utstyr · Edit'},person?'edit':'new')
+}
+function pickView(c,keys){
+ return keys.find(k=>cache[ownKey(c.id,k)])||keys.find(k=>source(c,k))
+}
+function attachment(c,k,n,what){
+ const label='Bilde '+n+' · '+what;
+ return k?'<div class="row hint">'+button('<img src="'+esc(source(c,k))+'" alt="">'+esc(label)+' · '+allAngles[k],()=>view(source(c,k),c.name+' · '+allAngles[k]),'bare')+'</div>':'<small>'+esc(label)+' · Legg ved et godkjent enkeltbilde fra eget bibliotek.</small>'
+}
+function editHelp(){
+ return '<p class="small">På Create velger du <b>Attachments → Edit with prompt</b>. Følg bildenummereringen under. Midjourney bruker V'+S.edit_model+' Edit selv med V9 valgt. Sjekk synligheten i Midjourney før opplasting.</p>'
 }
 function charPrompt(){
- const c=character(charId),v=val('angle'),gear=val('wear'),r=D.races[c.race],ref=refFor(c);
+ const c=character(charId),v=val('angle'),gear=val('wear'),r=D.races[c.race],edit=val('mode')==='edit';
  $('#customWear').hidden=gear!=='custom';
  let frame={pair:'One character shown twice, expressive face close-up on the left, exact same person standing head to toe on the right',sheet:'One character repeated in four aligned full-length views, front, three-quarter, profile and back, identical clothing and baseline',face:'Single close-up portrait from the shoulders up',detail:'Close study of hands, cuffs and fastenings'}[v]||'A single standing figure, '+en[v]+', entire silhouette visible from head to feet';
  let wear=gear==='clean'?({brombar:'Bare chest, brown knee-length trousers, belt, bare feet.',ashendir:'Natural linen shirt, brown cropped trousers, belt and bare feet.',magna:'Loose unbleached shirt, brown trousers, frayed cloth strips around lower legs and bare feet.'}[c.id]||'Plain fitted linen tunic and trousers.'):gear==='custom'?textOnly(val('customText')):c.outfit+(gear==='armed'?' '+c.gear:'');
  if(c.id==='magna'&&!/strips/.test(wear))wear+=' Frayed cloth wraps on both lower legs and feet, toes exposed.';
  const anatomy=c.race==='halfling'?'Adult proportions, about five heads tall, visible neck and natural-sized eyes.':cap(r.body)+'.';
  const t=frame+'. '+c.identity+' '+(v==='face'?'':anatomy+' '+wear)+' '+textOnly(val('pose'))+' Plain pale grey background, consistent side lighting, no lettering';
- $('#charRef').innerHTML=note(ref?'Én offentlig personreferanse er med i prompten. For en annen vinkel fjerner du --oref og --ow og legger inn ønsket enkeltbilde i Omni Reference.':'Åpne og lagre ett vinkelbilde ovenfor. Legg det i Omni Reference i Midjourney før du kjører prompten. Ingen privat bildelenke er med.');
- return mj(t,v==='pair'?'3:2':v==='sheet'?'16:9':'3:4',ref)
+ const hint=$('#charRef'),k=pickView(c,v==='face'?['face','three','front','side','base1']:gear==='clean'?['base2','base1','three','front','face']:gear==='armed'?['wornthree','wornfront','three','front','face']:['three','front','side','face','base2']);
+ const stamp=[edit,k,source(c,k||'three')].join('|');
+ if(hint.dataset.stamp!==stamp){
+  hint.innerHTML=edit?editHelp()+attachment(c,k,1,c.name):note('Du får en ny tolkning av personen fra tekst. Sammenlign med feltarket før du bruker bildet videre.');
+  hint.dataset.stamp=stamp
+ }
+ return mj((edit?'Use Image 1 for this person only. Preserve facial identity, age, build and body proportions. ':'')+t,v==='pair'?'3:2':v==='sheet'?'16:9':'3:4',{edit})
 }
 const variants=()=>pref.magic||{};
 function onBody(i){
@@ -226,8 +282,8 @@ function arsenalPage(){
  '<div class="stack tight line"><h3>Magiske varianter</h3><p class="small">Lagre effekten under eget navn. Grunnmodellen beholdes.</p><div class="row">'+
  Object.entries(variants()).filter(([,v])=>v.id===itemId).map(([k,v])=>button(esc(v.name),()=>{$('#variantName').value=v.name;$('#enchant').value=v.effect;update()})).join('')+'</div><label>Navn<input id="variantName" maxlength="55" oninput="update()" placeholder="Navn på varianten"></label>'+entry('enchant','Endring på engelsk','')+
  button('Lagre som egen variant',()=>{const name=val('variantName'),effect=textOnly(val('enchant'));if(!name||!effect)return toast('Skriv navn og endring.');const k=itemId+':'+name;if(variants()[k])return toast('Navnet er allerede i bruk.');pref.magic={...variants(),[k]:{id:itemId,name,effect}};save();render();$('#variantName').value=name;$('#enchant').value=effect;update();toast('Varianten er lagt til')})+'</div></section>'+
- '<section class="panel stack"><h2>Tegn utstyret</h2>'+select('Vinkel eller bruk','gearAngle',{side:'Ren side',front:'Forfra',three:'Trekvart',back:'Bakfra',detail:'Fester og detaljer',sheet:'Fire vinkler på ett ark',...(owner?{worn:'Båret av '+owner.name}:{})},'side')+
- '<p class="small">Start med én sidevisning. Velg en godkjent enkeltvisning som Omni Reference ved neste vinkel. Kontroller fester og størrelsesforhold før gjenstanden tas i bruk.</p><div id="gearHint"></div>'+promptBox('gearMJ')+promptBox('gearNB','Nano Banana Pro · detalj',false)+'<div id="magicImages"></div>'+'</section></div>'
+ '<section class="panel stack"><h2>Tegn utstyret</h2>'+modeSelector(false)+select('Vinkel eller bruk','gearAngle',{side:'Ren side',front:'Forfra',three:'Trekvart',back:'Bakfra',detail:'Fester og detaljer',sheet:'Fire vinkler på ett ark',...(owner?{worn:'Båret av '+owner.name}:{})},'side')+
+ '<p class="small">Start med én sidevisning. Velg «Bevar utstyr» når du har godkjent en enkeltvisning. Kontroller fester og størrelsesforhold før gjenstanden tas i bruk.</p><div id="gearHint"></div>'+promptBox('gearMJ')+promptBox('gearNB','Nano Banana Pro · detalj',false)+'<div id="magicImages"></div>'+'</section></div>'
 }
 function gearPrompts(){
  const i=asset(itemId),c=character(i.owner),v=val('gearAngle'),fx=textOnly(val('enchant')),worn=v==='worn';
@@ -236,8 +292,14 @@ function gearPrompts(){
  $('#magicImages').innerHTML=saved&&saved.effect===fx?'<div class="line stack tight"><h3>'+esc(saved.name)+'</h3><p class="small">Egne bilder for denne varianten</p><div class="views">'+Object.entries({...angles,kit:'Grunnmodell'}).map(([k,l])=>{const key='variant:'+variantKey+':'+k;return cache[key]?'<figure>'+tile(cache[key],saved.name+' · '+l)+'<figcaption>'+l+' '+remove(key)+'</figcaption></figure>':''}).join('')+'</div>'+picker(label,'Lagre variant · '+allAngles[slot])+'</div>':'';
  const framing=worn?'Full-length three-quarter rear view of '+c.identity+' '+c.outfit+' '+i.worn:v==='sheet'?'Four evenly spaced orthographic studies of one identical object in a row, front, side, three-quarter and rear, equal scale, unchanged construction':'Single isolated object, '+en[v]+(v==='detail'?', fastening clearly visible':', entire outline in frame');
  const extra=fx?' Preserve the exact base construction. Magical variant with '+fx:'';
- $('#gearHint').innerHTML=note(worn?'Bruk personen som Omni Reference. Legg til utstyret i et eget trinn hvis størrelsen glipper.':'Bruk kun en isolert gjenstand som formreferanse. Et feltark viser hvordan den bæres.');
- output('gearMJ',mj(i.description+' '+framing+'. '+(worn?'':'Neutral grey ground, no hands, no lettering. ')+extra,v==='sheet'?'16:9':worn?'3:4':'1:1',worn?refFor(c):''));
+ const edit=val('mode')==='edit',hint=$('#gearHint'),k=pickView(i,['kit','side','front','three','back']),person=worn?pickView(c,['back','three','front','side']):'';
+ const stamp=[edit,worn,k,person,source(i,k||'kit')].join('|');
+ if(hint.dataset.stamp!==stamp){
+  hint.innerHTML=edit?editHelp()+(worn?attachment(c,person,1,c.name):'')+attachment(i,k,worn?2:1,i.name):note('V9 tegner fra beskrivelsen. Sjekk grunnformen før du lager en ny vinkel eller en magisk variant.');
+  hint.dataset.stamp=stamp
+ }
+ const editText=!edit?'':worn?'Keep the wearer from Image 1. Fit the exact object from Image 2 to that person. Preserve identity and object geometry. ':'Show the same object as in Image 1. Preserve its geometry, proportions, materials and fastenings. ';
+ output('gearMJ',mj(editText+i.description+' '+framing+'. '+(worn?'':'Neutral grey ground, no hands, no lettering. ')+extra,v==='sheet'?'16:9':worn?'3:4':'1:1',{edit}));
  output('gearNB',worn?'Image 1 is the full figure. Fit only the object from Image 2. '+i.description+' '+i.worn+extra+' Preserve the face, scale, pose, other gear and background. Match contact shadows and local line weight.':'Edit the approved object in Image 1. '+i.description+' '+(fx?'Change only its magical finish. '+fx:'Refine only the joints, fastenings and contact shadows.')+' Keep the outline, orientation, proportions, material colours, wear, framing and lighting unchanged.')
 }
 let scene=pref.scene||{place:'Inside a timber-framed inn. A stone fireplace on the right, a cold leaded window on the left. An oak bench with a seat 45 cm high beside the figures, on the same flagstone seam.',action:'A quiet disagreement by the hearth. The shorter speaker gestures with one open hand. The taller listener looks down at him, one hand on his belt.',cast:[{id:'felix',v:'three',pos:'left, turned toward the right'},{id:'ashendir',v:'side',pos:'right, facing left'}]};
@@ -273,14 +335,23 @@ function scenePrompts(){
  output('sceneNB','Image 1 is the composition master. '+brief+' Replace exactly '+cast.length+(cast.length===1?' figure':' figures')+' in place. Preserve framing, gestures, eye contact, environment and ink style. Use the subsequent images for identity, anatomy and clothing only.\n\n'+cast.join('\n\n')+'\n\n'+depth+' Heights are standing crown heights excluding headgear. Match local light and occlusion, ground each figure with contact shadows. Do not copy reference backgrounds or duplicate figures.')
 }
 function methods(){
- return intro('Metode og kilder','Fra den første stilprøven til en ferdig scene.')+'<div class="pair"><div class="stack panel"><h2>Finn stiluttrykket</h2><p>Kjør A og B med samme motiv. I B kommer Felix inn som tredje stilbilde. Hold resten fast. En seed er nyttig i en parprøve, men låser verken stil eller identitet.</p><p>Velg ut fra forskjellen mellom ytre og indre streker, skyggeformer, materialer og lys. Se etter samme uttrykk på fergestedet og låsen. Hold losen utenfor utvalget.</p><p>Bruk høyst ett godt bilde per motiv i en samling. I Midjourney kan du opprette et moodboard, hente versjonskoden fra en jobb og prøve losen med og uten koden. Verkstedet fjerner stilvekt ved bruk av moodboard.</p>'+
+ const doc=(p,label)=>link('https://docs.midjourney.com/hc/en-us/articles/'+p,label);
+ return intro('V9 i praksis','Velg hvilken oppgave hvert bilde skal løse.','Kontrollert 25.12.2026')+
+ '<section class="panel stack guide"><div class="between"><h2>Tre måter å bruke et bilde på</h2>'+link(repo+'studio/midjourney-v9.md','Les V9-guiden')+'</div>'+
+ '<div class="refbar"><div><h3>Stil</h3><p><b>Styles → Uploads</b> gir strek, farger og lys. Bruk smeden og gjeteren i A. Legg til Felix i B. Stilvekten er samlet for bildene.</p></div>'+
+ '<div><h3>Gjenkjennelse</h3><p><b>Attachments → Edit with prompt</b> bruker V8.2 Edit selv med V9 valgt. Velg opptil fire bilder. Start med én person eller gjenstand og endre én ting om gangen.</p></div>'+
+ '<div><h3>Inspirasjon</h3><p><b>Attachments → Use for inspiration</b> gir friere tolkning av motiv, farger og komposisjon. Beskriv resultatet du vil ha. La vedlegg stå tomt under stilprøven.</p></div></div>'+
+ '<div class="row small">'+doc('32199405667853-Version','Versjoner')+doc('32180011136653-Style-Reference','Styles')+doc('48495453462797-Edit-Model','Edit')+doc('32040250122381-Inspiration-Images','Inspirasjon')+'</div></section>'+
+ '<div class="pair guide"><section class="panel stack"><h2>Fra skisse til ferdig bilde</h2>'+step('1','Beskriv hvem som gjør hva, plasseringen i bildet og lyset. V9 kan følge lengre beskrivelser. Prøv <b>Thinking</b> separat hvis en vanskelig handling glipper.')+step('2','<b>Draft</b> gir 24 små forslag på nett. Bruk <b>Standard</b> for fire bilder om gangen i stilprøven. To serier gir åtte bilder å vurdere.')+step('3','<b>Run batch as HD</b> lager nye bilder som kan endre detaljer. Velg <b>4K Upscale</b> for å forstørre ett valgt bilde. Kontroller ansikt og hender igjen.')+doc('35577175650957-Resolution','Oppløsning og oppskalering')+'</section>'+
+ '<section class="panel stack"><h2>Behold det som fungerer</h2><p>Åpne et bilde i Create eller Organize. I <b>Describe changes to make</b> beskriver du bare endringen. Bruk Select for å avgrense et område, Reframe for utsnitt eller Add for flere bilder.</p><pre>Turn the same crossbow to a side view. Preserve the stock angle, stirrup and sling mounts.</pre><p class="small">En privat side gir ingen beskyttelse når du selv laster opp bilder til Midjourney. Sjekk synligheten før du bruker egne filer.</p><div class="row small">'+doc('33329329805581-Modifying-Your-Creations','Redigering')+doc('28014645615373-Keeping-Your-Creations-Private','Personvern')+'</div></section></div>'+
+ '<div class="pair"><div class="stack panel"><h2>Finn stiluttrykket</h2><p>Kjør A og B med samme motiv. I B kommer Felix inn som tredje stilbilde. Hold resten fast. En seed er nyttig i en parprøve, men låser verken stil eller identitet.</p><p>Velg ut fra forskjellen mellom ytre og indre streker, skyggeformer, materialer og lys. Se etter samme uttrykk på fergestedet og låsen. Hold losen utenfor utvalget.</p><p>Bruk høyst ett godt bilde per motiv i en samling. I Midjourney kan du opprette et moodboard, hente versjonskoden fra en jobb og prøve losen med og uten koden. Verkstedet fjerner stilvekt ved bruk av moodboard.</p>'+
  link('https://youtu.be/cGjHUhZv7-E','Glibatree · Felles tegnestil')+link('https://www.midjourney.com/moodboards','Midjourney · Moodboards')+link('https://docs.midjourney.com/hc/en-us/articles/39193335040013-Moodboards','Versjonskoder og parametere')+
  '<h2>Klargjør personen</h2><p>Lag ansikt og helfigur i samme bilde. Velg ett ansikt, del opp arket og bygg vinkelbiblioteket. Har du en kort vending som video, velg stillbilder der ansikt, hender og utstyr holder formen.</p>'+
  link('https://youtu.be/5ISpGjtDijk?t=711','Glibatree · Del opp arket ved 11:51')+link('https://youtu.be/5ISpGjtDijk?t=883','Glibatree · Velg stillbilder ved 14:43')+link('https://glibatree.com/proven-consistent-character-method/','Metoden for karakterer')+'</div>'+
  '<div class="stack panel"><h2>Bygg situasjonen</h2>'+tile(img(D.anchors.vertshus),'Vertshuset · lys og perspektiv')+'<p>Bruk en komposisjon med anonyme figurer i riktige positurer. Knytt én referanse til hver plass i bildet. Ved en 45 cm høy benk på samme dybde blir Felix 1,91 setehøyder og Ashendir 2,09.</p>'+
  link('https://youtu.be/_tX0XDRCVsA','Glibatree · Flere personer i samme scene')+link('https://youtu.be/mLx__Erg0nk?t=351','Velg riktig vinkel ved 5:51')+
  '<h2>Rett én detalj</h2><p>Ta et utsnitt med plass rundt feilen. Legg ved et tydelig bilde av ønsket detalj. Behold kantene, korriger kontakten og legg bare det rettede området tilbake. Sammenlign med forrige versjon før du går videre.</p>'+
- link('https://youtu.be/mLx__Erg0nk?t=827','Glibatree · Avgrens området ved 13:47')+link('https://glibatree.com/imagerag/','ImageRAG')+link('https://docs.midjourney.com/hc/en-us/articles/36285124473997-Omni-Reference','Midjourney · Én Omni Reference i V7')+link('https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference','Midjourney · Stilreferanser')+
+ link('https://youtu.be/mLx__Erg0nk?t=827','Glibatree · Avgrens området ved 13:47')+link('https://glibatree.com/imagerag/','ImageRAG')+link('https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference','Midjourney · Stilreferanser')+
  '<small>Verkstedet lager prompter og organiserer referanser. Kopier til ønsket tjeneste. Egne filer og notater blir i denne nettleseren. Behold originalene separat.</small></div></div>'
 }
 function update(){
@@ -294,6 +365,7 @@ function rerender(){
  render();for(const [id,value,checked] of vals){let el=document.getElementById(id);if(el){el.value=value;if(el.type==='checkbox')el.checked=checked}}update()
 }
 function render(){
+ if(page!==location.hash.slice(1)){hd=false;thinking=false}
  ops=[];current={};page=Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'stil';
  $('.nav').innerHTML=Object.entries(names).map(([k,n])=>'<a '+(page===k?'class="on" aria-current="page"':'')+' href="#'+k+'">'+n+'</a>').join('');
  $('main').innerHTML=({stil:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();

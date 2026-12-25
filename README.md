@@ -3,13 +3,17 @@ Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Start her
 
-**[Legacy-verkstedet](studio/README.md)** · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste vurdering](docs/arbeidslogg.md)
+**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg-034.md)
 
 Vi bruker Glibatrees metoder for å stabilisere tegnestilen, gjenbruke figurer og sette sammen scener. Første ferdige scene er planlagt med Felix og Ashendir ved peisen.
 
-[Last ned verkstedet](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) og åpne det i nettleseren. Ny prøve S1 bruker dvergsmeden, gjeteren og Felix. Den eksisterende produksjonsmalen er uendret.
+[Last ned verkstedet](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) og åpne det i nettleseren. I stilprøven S1-V9 bruker A dvergsmeden og gjeteren. B legger til Felix. Den eksisterende produksjonsmalen er uendret.
 
-## Kampanjens visuelle stil
+På Midjourneys nettsted brukes **Styles** for tegnestil. **Attachments → Edit with prompt** bruker V8.2 Edit Model, selv med V9 valgt. I stilprøven holdes vedlegg tomme. Bruk feltarkene til å kontrollere identitet og proporsjoner separat. [Prøveinnstillingene](studio/style.json) er forslag fram til vi har vurdert resultatene.
+
+## Kampanjens visuelle stil og eldre forsøk
+
+Eldre versjoner og referanseparametere i forsøkene under er bevart som historikk. Bruk [S1-V9](studio/stilproeve.md) for nye prøver.
 
 [Stilmanual med vertshuset som hovedreferanse](docs/stilmanual.md) · [Fire kopierbare Midjourney-prompter](prompts/stilproever.md) · [Framdrift](docs/arbeidsplan.md)
 
@@ -17,7 +21,7 @@ Prøveutgave 1.0 beskriver nye NPC-er, stilkonvertering, utstyrsbytte og scener.
 
 ## Ankerbibliotek
 
-[Åpne bildegalleriet](anchors/README.md) · [Seks Midjourney-prøver](anchors/midjourney.md) · [Ankerregister](anchors/index.json)
+[Åpne bildegalleriet](anchors/README.md) · [Seks eldre Midjourney-prøver](anchors/midjourney.md) · [Ankerregister](anchors/index.json)
 
 Biblioteket gir manuelle valg for hvert motiv. Den installerte ferdigheten følger fortsatt den aktive stilmalen.
 
@@ -31,7 +35,7 @@ Bruk atlaset som tegnereferanse for voksne figurer. Hver profil har bilder, kjen
 
 [Arbeidsplan og testinstrukser](docs/arbeidsplan.md) · [Arbeidslogg](docs/arbeidslogg.md) · [Instrukser for prosjektarbeid](AGENTS.md)
 
-## Bruk
+## Produksjonsmal
 
 Rediger [stilmalen](prompts/master-style.md) på main for å endre stiltekst, bildelenker eller spillerkarakterer. Behold markørene og rekkefølgen på stilbildene. Legg til én rad per spillerkarakter med navn, kjennetegn og en offentlig, direkte bildelenke. Første stilbilde er også karakterreferansen for Ashendir.
 
@@ -43,4 +47,4 @@ Den installerte ferdigheten leser malen ved hver motivbestilling. Ved utilgjenge
 - [Karakterer](anchors/characters), [våpen](anchors/weapons) og [antrekk](anchors/outfits) samler referanser og tekniske utsnitt.
 - [NPC-er](campaign-assets/npcs), [steder](campaign-assets/locations) og [gjenstander](campaign-assets/items) samler kampanjebilder.
 
-Bildene er offentlige. Bare lenker i stilmalen brukes automatisk.
+Bildene er offentlige. Produksjonsmalen bruker stilbilder 01–03. Verkstedet tester 04–06.

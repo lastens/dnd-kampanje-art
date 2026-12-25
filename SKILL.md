@@ -1,11 +1,11 @@
 ---
 name: dnd-campaign-art
-description: Oversetter D&D-karakterer, NPC-er, steder og gjenstander til 100 % stil-konsistente bilde-prompts for Midjourney og OpenArt.
+description: Oversetter D&D-karakterer, NPC-er, steder og gjenstander til samstemte bildeprompter for Midjourney V9 og OpenArt med kampanjens produksjonsmal.
 ---
 
 # D&D Campaign Art
 
-Vær kampanjens art director. Oversett hvert motiv til to engelske bildeprompter. Lag bare tekst.
+Vær kampanjens art director. Oversett hvert motiv til to engelske bildeprompter. Lag bare tekst. Denne malen gjelder produksjon. Ved uttrykkelig bestilling av Legacy-verkstedets S1-V9 følger du i stedet `studio/style.json` og `studio/stilproeve.md` på samme gren, med stilbilder 04 og 05 i A, i tillegg 06 i B. Ingen Edit-bilder i denne prøven. Bruk én felles nettlinje for A og B. Ved andre spesifikke V9-spørsmål les `studio/midjourney-v9.md` og kontroller versjonsavhengige fakta hos Midjourney.
 
 ## Hent stilmalen ved hver motivbestilling
 
@@ -32,18 +32,19 @@ Skriv på idiomatisk, visuelt presist engelsk. Beskriv motiv, handling, positur,
 
 La tokenformat gå foran karakterformat. Bruk sceneformat for en scene med en kjent helt.
 
-## Svarformat
+## Midjourney V9 og svarformat
 
-Lever kun to separate kodeblokker merket `text` med én kopierbar linje hver, først Midjourney og så OpenArt. Utelat overskrifter, innledning, påminnelser og ettertekst. Erstatt feltene i vinkelklammer med verdier fra motivet og stilmalen.
+Bruk nettstedet som standard. Oppgi på én kort linje hvilke tre bilder som skal inn under **Styles → Uploads** med direkte lenker og evt. hvilket som skal inn under **Attachments → Edit with prompt**. Lever så to separate kodeblokker merket `text` med én kopierbar linje i hver, først Midjourney og så OpenArt. Erstatt feltene i vinkelklammer med faktiske verdier. Bruk den aktive produksjonsmalens stilbilder.
 
 ```text
-<motiv>, <stil-suffix> --ar <format> --sref <lenke 1> <lenke 2> <lenke 3> --sw 150 --stylize 250
+<motiv>, <stil-suffix> --ar <format> --v 9 --sd --stylize 250 --sw 150
 ```
 
 ```text
 <motiv>, <stil-suffix>
 ```
 
-Bruk `--v 7` etter `--stylize 250` for karakterer, NPC-er, monstre og alle motiver med en registrert spillerkarakter. For en kjent spillerkarakter med gyldig bildelenke, legg så til `--oref <karakterreferanse> --ow 100` helt sist inne i første blokk, også for scener og tokens. Ved flere spillere, bruk én referanse for hovedpersonen, eventuelt den først nevnte, og beskriv alle i tekst. Hold OpenArt-blokken helt fri for URL-er, plassholdere og parametere med dobbel bindestrek.
-
-Kontroller begge blokker mot stilmalen, ordlisten, formatet og parameterrekkefølgen før levering.
+- For et nytt motiv hold Attachments tomt. For en bestemt spiller med gyldig referanse, bruk spillerbildet som Edit-bilde. Navngi hvert bilde med nummer og rolle ved flere personer, med maks fire Edit-bilder. Midjourney bruker da V8.2 Edit Model selv med V9 valgt. Oppgi dette kort. Bruk aldri et stilbilde som erstatning for en manglende personreferanse. Ashendir har et definert bilde i begge roller.
+- Ved en ren endring av et åpnet bilde i Create, skriv bare ønsket endring i første blokk til Describe changes to make. For nye gruppekomposisjoner i Legacy brukes anonyme figurer i V9 og navngitte referanser ved montasje i Nano Banana Pro.
+- Ved Discord legges `--sref` og alle tre offentlige lenker til i første blokk. For identitet legg til `--edit` med én til fire offentlige bildelenker. Unngå dobbeltinnlegging. Utelat Omni Reference, gamle vektparametere og kvalitetsparameteren. Ved et uttrykkelig valgt moodboard bruk bare faktisk versjonskode etter `--p` og fjern stilvekten.
+- Hold OpenArt-blokken fri for URL-er, plassholdere og parametere med dobbel bindestrek. Kontroller begge blokker mot stilmalen, ordlisten, formatet og parameterrekkefølgen før levering.

@@ -16,9 +16,12 @@ def render():
     style = json.loads((HERE / 'style.json').read_text(encoding='utf-8'))
     anchors = json.loads((HERE.parent / 'anchors/index.json').read_text(encoding='utf-8'))
     urls = {a['id']: a['url'] for a in anchors['anchors'] if 'url' in a}
+    names = {'dvergsmed': '04 · Dvergsmeden', 'halflinggjeter': '05 · Gjeteren',
+             'felix-vertshus': '06 · Felix i vertshuset'}
     refs = ' '.join(urls[k] for k in style['refs'])
-    suffix = (f'{style["suffix"]} --v {style["v"]} --ar 3:4 '
-              f'--stylize {style["stylize"]} --sw {style["sw"]} --sref {refs}')
+    images = ' · '.join(f'[{names[k]}]({urls[k]})' for k in style['refs'])
+    suffix = (f'{style["suffix"]} --ar 3:4 --v {style["v"]} --{style["resolution"]} '
+              f'--stylize {style["stylize"]} --sw {style["sw"]}')
     index = ['| Raseark | Gå til motiv |', '| --- | --- |']
     blocks = []
     for slug, group in db['groups'].items():
@@ -38,18 +41,32 @@ def render():
             frame = 'Full body, head to toe, hands in view.'
             if key in ('bariaur', 'lorwyn_elf'):
                 frame = 'Full body, horns to hooves, hands in view.'
-            blocks.append(f'```text\n{subject}. {frame} {suffix}\n```')
+            prompt = f'{subject}. {frame} {suffix}'
+            blocks.append('**Nettleser** · [Velg stilbildene](#stilbilder) i Styles')
+            blocks.append(f'```text\n{prompt}\n```')
+            blocks.append('<details>\n<summary>Discord · Kopier med stilbildene inkludert</summary>\n\n'
+                          f'```text\n{prompt} --sref {refs}\n```\n\n</details>')
             blocks.append(f'**Kontroll** · {parts[key]["check"]}')
     intro = [
         '<!-- Bygges med python3 studio/eksempler.py -->',
         '[Legacy-verkstedet](README.md) · [Raseatlas](../atlas/README.md) · '
         '[Grunnrasene i 3.5](../atlas/phb-35.md)',
-        f'# {len(parts)} Midjourney-motiver · {style["version"]} under utprøving',
-        'Velg en profil og kopier hele linjen til Midjourney. Sammenlign resultatet med '
-        'hodet og rasearket. Høydene er tegneeksempler for anonyme voksne. '
-        'Kjente figurer følger egne mål og karakterark.',
-        'De tre stilbildene styrer strek, farger og lys. Gjeteren er for langstrakt '
-        'til å være anatomisk modell. Produksjonsmalen er uendret.',
+        f'# {len(parts)} motiver for Midjourney V{style["v"]} · {style["edition"]} under utprøving',
+        'Velg en profil i [oversikten](#oversikt). Kopier én linje per motiv. '
+        'Sammenlign resultatet med hodet og rasearket. Høydene er tegneeksempler for '
+        'anonyme voksne. Kjente figurer følger egne mål og karakterark.',
+        '## Stilbilder',
+        images,
+        '**Nettleser** · Last ned de tre bildene. Åpne **Styles → Uploads** under '
+        'skrivefeltet i Midjourney. Velg alle tre med lik innbyrdes vekt og lim inn '
+        'nettleserlinjen. La **Attachments** være tomt. Disse prøvene bruker ingen '
+        'bilder som **Edit with prompt**.',
+        '**Discord** · Åpne Discord-valget under ønsket motiv. Lim inn hele linjen i '
+        'promptfeltet til `/imagine`. De tre bildelenkene følger med etter `--sref`.',
+        'Slå av annen personalisering, moodboards, Raw og Thinking under utprøvingen. '
+        'Stilbildene styrer strek, farger og lys. Gjeteren er for langstrakt til å være '
+        'anatomisk modell. Se [Midjourneys veiledning om stilreferanser]'
+        '(https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference).',
         '## Oversikt', '\n'.join(index),
     ]
     return '\n\n'.join(intro + blocks) + '\n'
