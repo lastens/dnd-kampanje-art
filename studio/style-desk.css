@@ -94,3 +94,9 @@
  .desk-actions {flex-direction:column-reverse;align-items:stretch}
  .desk-actions .primary{flex:0 1 auto}
 }
+.wide-colors{display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px;border-block:var(--line);padding:12px 0}
+.wide-colors small{flex-basis:100%;line-height:1.45}
+.wide-pairs,.wide-pairs span{display:flex}
+.wide-pairs{gap:7px}
+.wide-pairs span{border-radius:4px;overflow:hidden;border:1px solid #ffffff30}
+.wide-pairs i{width:19px;height:19px}

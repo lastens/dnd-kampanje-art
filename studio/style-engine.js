@@ -319,6 +319,7 @@ const StyleEngine = (() => {
       }
       rest=rest.replace(distinctive,()=>{form.keywords.push(features);return ' '});
       let key=normalize(rest.replace(/æ/gi,'e'));
+      if(take(bound(/(?:bred(?:ere)?|variert|rikere|storre) (?:farge)?palett|flere farger|mer fargevariasjon|(?:broad(?:er)?|wide(?:r)?|varied) (?:colou?r )?palette/)))form.wide=true;
       for (const [pattern,id,value,en,no] of hints) {
         if (axes.has(id) || !take(bound(pattern))) continue;
         const {label,left,right,words} = scales[id];
@@ -381,5 +382,21 @@ const StyleEngine = (() => {
     ];
     return {description,required,optional,rules};
   }
-  return {suggest,fromIdea,axisOptions,compile,promptText,savedLine};
+  // Fargebredde styrer hvilke kulører som kan møtes. Metningen styres separat.
+  const wideText='broad color palette with distinct warm and cool hues across materials and clear local colors';
+  const wideNote='Bred fargepalett med tydelig forskjell på varme og kjølige materialfarger';
+  function wideArt(art,measured){
+    function expand(terms){
+      return unique(terms.map(t=>{
+        if(t===measured||t===wideText)return '';
+        const palette=t.match(/^(muted|balanced|saturated) (?:palette of .+|[\w -]+ palette(?: with .+ accents)?)$/i);
+        if(palette)return palette[1].toLowerCase()==='balanced'?'':palette[1]+' colors';
+        if(/^muted earthy colors$/i.test(t))return 'muted colors';
+        if(/^(?:(?:limited|warm|cool|restricted) (?:colou?r )?(?:palette|scheme)|monochrome(?: grayscale values)?|near-monochrome values with a subtle tint|grayscale tones|black and white)$/i.test(t))return '';
+        return t
+      }).filter(Boolean))
+    }
+    return {...art,required:[...expand(art.required),wideText],optional:expand(art.optional)}
+  }
+  return {suggest,fromIdea,axisOptions,compile,promptText,savedLine,wideArt,wideText,wideNote};
 })();

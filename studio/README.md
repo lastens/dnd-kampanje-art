@@ -1,6 +1,6 @@
 # Legacy-verkstedet · Midjourney V9
 
-[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-042.md)
+[Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-043.md)
 
 Åpne HTML-filen i nettleseren. Tekst og oppslag er innebygd. Bilder fra GitHub og eksterne gallerier krever nett. Du kan gjøre alt i verkstedet uten installasjon. Midjourney og Nano Banana Pro kjøres separat.
 
@@ -66,6 +66,7 @@ node studio/test-random.mjs
 node studio/test-guide.mjs
 node studio/test-desk.mjs
 node studio/test-palette.mjs
+node studio/test-colors.mjs
 node studio/test-vision.mjs
 node studio/test-grid.mjs studio/Legacy.html
 node studio/test-sheet.mjs studio/Legacy.html

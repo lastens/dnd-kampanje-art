@@ -143,8 +143,25 @@ const Workshop=(()=>{
    const q=clone(p);q.id=uid();q.name+=' · Kopi';q.stage=1;state.styles.push(q);useStyle(q)
   }else{const q=fresh();state.styles.push(q);useStyle(q)}
  }
+ // Originalordene forblir urørt når paletten slås av og på.
+ function effectiveArt(q,optional=q.art.optional){
+  const art={...q.art,optional};
+  if(!q.wide)return art;
+  const result=StyleEngine.wideArt(art,q.palette?.words?.[0]);
+  // Bytt bare beskrivelsen vi selv har laget. Ta vare på frie notater.
+  if(q.vision?.rows?.length){
+   const {rows,goal,choices}=q.vision;
+   if(art.description===StyleVision.suggest(rows,goal,choices).art.description)
+    result.description=StyleVision.suggest(rows,goal,choices,true).art.description
+  }
+  return result
+ }
+ function exportStyle(name=p.name){
+  return {name,...effectiveArt(p),...(p.wide?{wide:true}:{}),mode:p.mode,board:p.board,stylize:p.stylize,sw:p.sw}
+ }
  function tpl(q=p){
-  return clone({id:q.id,name:q.name,description:q.art.description,required:q.art.required,optional:q.optional.filter(t=>q.art.optional.includes(t)),
+  const art=effectiveArt(q,q.optional.filter(t=>q.art.optional.includes(t)));
+  return clone({id:q.id,name:q.name,description:art.description,required:art.required,optional:art.optional,
    ar:q.ar,mode:q.mode,board:q.mode==='board'?q.board:'',locked:q.mode==='refs'?q.locked:[],sw:q.sw,stylize:q.stylize})
  }
  const tags=s=>[...new Set([...s.required,...s.optional].map(strip).filter(Boolean))].join(', ');
@@ -168,6 +185,18 @@ const Workshop=(()=>{
   return strip(subject)+'.'+(tags(s)?' '+tags(s):'')+' --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+' --stylize '+s.stylize+
    (refs&&!b?' --sw '+s.sw:'')+links+(seed!==''?' --seed '+seed:'')+(b?' --p '+s.board:'')+(thinking&&!edit?' --thinking':'')
  }
+ const outfitColors=[
+  ['Petrolblått og safran','deep teal','saffron yellow','#267c86','#efb542'],
+  ['Skoggrønt og korall','forest green','coral red','#398365','#e47763'],
+  ['Koboltblått og kobber','cobalt blue','warm copper','#4869c5','#cf8656'],
+  ['Plomme og turkis','plum violet','turquoise','#9e5b99','#4ebfb6']
+ ];
+ function paletteControl(wide,proposal=false){
+  const pairs=wide&&!proposal&&['random','mix'].includes(p.preset);
+  return '<div class="wide-colors"><label class="check"><input type="checkbox" data-wf="'+(proposal?'proposalWide':'wide')+'" '+(wide?'checked':'')+'>Bredere fargepalett</label>'+
+   (pairs?'<div class="wide-pairs">'+outfitColors.slice(0,p.preset==='mix'?2:4).map(([name,,,a,b],i)=>'<span title="'+name+'" role="img" aria-label="Motiv '+(i+1)+' · '+name+'"><i style="background:'+a+'"></i><i style="background:'+b+'"></i></span>').join('')+'</div>':'')+
+   '<small>'+(wide?'Kombinerer varme og kjølige farger. '+(pairs?'Hver prøvefigur får sitt eget fargepar på klærne.':'Strek og lys beholdes.'):'Varier fargene på tvers av materialer uten å øke metningen.')+'</small></div>'
+ }
  function rowText(q,i){
   const c=q.cards[i],rule=q.art.rules[q.rule];
   if(!c||!strip(c.subject))return '';
@@ -178,7 +207,9 @@ const Workshop=(()=>{
    if(!rule&&q.frame==='portrait')shot='Chest-up portrait, three-quarter view at eye level';
    if(c.race==='bariaur')shot=shot.replace('both feet','all four hooves').replace('beneath the feet','beneath the hooves')
   }
-  return [shot,c.subject,anatomy,outfit,rule?'':c.background,rule?'':q.background].map(strip).filter(Boolean).join('. ')
+  const pair=q.wide&&c.race&&['random','mix'].includes(q.preset)&&outfitColors[i];
+  const colors=pair?'Clothing in '+pair[1]+' with '+pair[2]+' accents, distinct from the natural skin tones':'';
+  return [shot,c.subject,anatomy,outfit,colors,rule?'':c.background,rule?'':q.background].map(strip).filter(Boolean).join('. ')
  }
  function prompts(q=p){
   const s=tpl(q);
@@ -260,13 +291,13 @@ const Workshop=(()=>{
    (pics.length?reviewTools(pics,'inspo'):'')+'</section>'+
    '<section class="panel stack"><div class="between"><h2>Hva vil du treffe?</h2><span class="kicker">V9</span></div>'+ctrl('Stilnavn','name',p.name,'maxlength="65"')+
    area('Inspirasjon og mål','goal',p.goal,5,'F.eks. en løs akvarell med tynn pennestrek, varme farger og leken anatomi.')+
-   button('Lag stilforslag →',()=>{if(!p.goal.trim())return toast('Beskriv ønsket stil med noen ord.');p.form=StyleEngine.fromIdea(p.goal);expanded=true;go(1)},'primary')+
+   button('Lag stilforslag →',()=>{if(!p.goal.trim())return toast('Beskriv ønsket stil med noen ord.');p.form=StyleEngine.fromIdea(p.goal);if(p.form.wide)p.wide=true;expanded=true;go(1)},'primary')+
    '<small>Forslaget bygger på teksten. Gå tilbake til stilbyggeren for å analysere bildene med lokal KI.</small>'+
    smallBtn('Gå til lagrede stilord',()=>go(1))+'</section></div>'
  }
  function generate(){
   const a=StyleEngine.compile(p.form);
-  if(!a.required.length)return toast('Legg til noen stilord.');
+  if(!a.required.length&&!p.wide)return toast('Legg til noen stilord.');
   if(JSON.stringify(a)!==JSON.stringify(p.art))snapshot('Før ny stil',false);
   delete p.proposal;delete p.vision;p.art=a;p.optional=[];p.rule=-1;expanded=false;show();toast('Stilord og regler er oppdatert')
  }
@@ -282,15 +313,15 @@ const Workshop=(()=>{
   return '<div class="pair">'+sliders()+'<section class="panel stack"><div class="between"><h2>'+esc(p.name)+'</h2><span class="kicker">'+'Stiloppskrift'+'</span></div>'+
     '<div id="pendingstyle" '+(expanded?'':'hidden')+'>'+note('Trykk «Generer stil» for å overføre justeringene fra skyveknappene.')+'</div>'+
     area('Stilbeskrivelse · notat','desc',a.description,3)+
-    area('Faste stilord · ett uttrykk per linje','required',a.required.join('\n'),6)+
-    '<small>De faste uttrykkene brukes ordrett i hver prompt. Skriv på engelsk og behold motivet utenfor.</small>'+
+    area(p.wide?'Stilord før fargevalg · ett uttrykk per linje':'Faste stilord · ett uttrykk per linje','required',a.required.join('\n'),6)+
+    paletteControl(p.wide)+
     area('Valgfrie stilord · ett uttrykk per linje','optional',a.optional.join('\n'),3)+
     '<div class="between line"><h3>Regler for motivet</h3>'+smallBtn('+ Ny regel',()=>{a.rules.push({name:'Egen regel',text:''});show()})+'</div>'+
     '<small>Velg en regel når du lager de fire promptene. Den erstatter utsnitt og bakgrunn i denne runden.</small>'+
     a.rules.map((r,i)=>'<details class="rule" '+(!r.text?'open':'')+'><summary>'+esc(r.name)+'</summary><div class="stack tight">'+ctrl('Navn','rn.'+i,r.name)+area('Instruks på engelsk','rt.'+i,r.text,3)+smallBtn('Fjern regelen',()=>{a.rules.splice(i,1);p.rule=-1;show()})+'</div></details>').join('')+
     '<div class="line stack tight"><h3>Felles stiltekst</h3><pre id="stylepreview">'+esc(tags(tpl()))+'</pre></div>'+button('Lag fire prompter →',()=>{if(expanded&&confirm('Bruke forslaget fra skyveknappene i stedet for teksten som står i oppskriften?'))generate();if(reason(tpl()))return toast(reason(tpl()));go(2)},'primary')+'</section></div>'+historyUI()
  }
- const fields=['vision','palette','sourceSignature','fromChat','name','goal','form','art','optional','rule','preset','withClasses','cards','frame','background','ar','stylize','sw','seed','mode','board','locked','showAnchors'];
+ const fields=['vision','palette','wide','sourceSignature','fromChat','name','goal','form','art','optional','rule','preset','withClasses','cards','frame','background','ar','stylize','sw','seed','mode','board','locked','showAnchors'];
  const freeze=()=>clone(Object.fromEntries(fields.map(f=>[f,p[f]])));
  function snapshot(label='Prøverunde',notify=true){
   const data=freeze(),last=p.rounds.at(-1);
@@ -300,7 +331,7 @@ const Workshop=(()=>{
  }
  function restoreRound(a){
   snapshot('Før gjenbruk',false);
-  Object.assign(p,{withClasses:true,vision:null,proposal:null,palette:null,sourceSignature:'',fromChat:false},clone(a.data));
+  Object.assign(p,{withClasses:true,wide:false,vision:null,proposal:null,palette:null,sourceSignature:'',fromChat:false},clone(a.data));
   if(p.vision){
    const results=p.pics.filter(x=>x.role!=='inspiration');
    p.pics=[...p.vision.rows.map(({key,name,tile})=>({key,name,tile,role:'inspiration'})),...results];
@@ -363,12 +394,12 @@ const Workshop=(()=>{
   const s=tpl(),r=p.art.rules[p.rule],webOnly=!canDiscord(s);
   const lines=prompts();
   return '<div class="workgrid"><section class="panel stack"><h2>Felles for alle fire</h2>'+
-   sel('Motivserie','preset',presets,p.preset)+drawUI()+
+   sel('Motivserie','preset',presets,p.preset)+drawUI()+paletteControl(p.wide)+
    sel('Stilregel','rule',{'-1':'Ingen ekstra regel',...Object.fromEntries(p.art.rules.map((r,i)=>[String(i),r.name]))},p.rule)+
    (r?'<p class="small">'+esc(r.text)+'</p>':sel('Utsnitt','frame',{portrait:'Portrett',body:'Hel figur',free:'Fritt motiv'},p.frame)+area('Felles tillegg · engelsk','background',p.background,2,'F.eks. Each sitter wears a travel cloak.'))+
    '<div class="row">'+sel('Bildeformat','ar',formats,p.ar)+ctrl('Stylize','stylize',p.stylize,'type="number" min="0" max="1000"')+'</div>'+
    modeUI()+(p.mode==='refs'?ctrl('Samlet stilvekt','sw',p.sw,'type="number" min="0" max="1000"'):'')+
-   '<details><summary>Faste stilord og seed</summary><div class="stack tight"><p class="small">'+esc(p.art.required.join(', '))+'</p>'+ctrl('Valgfri seed for gjentakelser','seed',p.seed,'type="number" min="0" max="4294967295" placeholder="Tilfeldig"')+smallBtn('Endre stilord',()=>go(1))+'</div></details>'+
+   '<details><summary>Faste stilord og seed</summary><div class="stack tight"><p class="small">'+esc(s.required.join(', '))+'</p>'+ctrl('Valgfri seed for gjentakelser','seed',p.seed,'type="number" min="0" max="4294967295" placeholder="Tilfeldig"')+smallBtn('Endre stilord',()=>go(1))+'</div></details>'+
    (p.art.optional.length?'<div class="stack tight"><b>Valgfrie stilord</b>'+p.art.optional.map((x,i)=>'<label class="check"><input type="checkbox" data-wf="opt.'+i+'" '+(p.optional.includes(x)?'checked':'')+'>'+esc(x)+'</label>').join('')+'</div>':'')+
    button('Lagre runde',()=>{snapshot();show()})+
    smallBtn('Lag oppdrag til chatten',()=>requestIdeas())+'</section>'+
@@ -415,7 +446,8 @@ const Workshop=(()=>{
   }
   if(a.required){
    delete p.proposal;delete p.vision;
-   p.art.required=a.required.map(strip);p.fromChat=true;
+   p.wide=a.wide===true;
+   p.art.required=a.required.map(strip).filter(t=>!p.wide||t!==StyleEngine.wideText);p.fromChat=true;
    p.sourceSignature=JSON.stringify([p.goal.trim(),inspiration().map(x=>x.key)]);
    p.form=StyleEngine.fromIdea('')
   }
@@ -453,7 +485,7 @@ const Workshop=(()=>{
  }
  function pageHTML(){
   return '<div class="builder">'+bar()+[idea,words,presetsUI,board][p.stage]()+
-   '<div class="between endline"><small>Stilene lagres i denne nettleseren. Midjourney lager bildene.</small><div class="row">'+smallBtn('Kopier stiloppskrift',()=>copy(JSON.stringify({name:p.name,description:p.art.description,required:p.art.required,optional:p.art.optional,rules:p.art.rules,mode:p.mode,board:p.board,stylize:p.stylize,sw:p.sw},null,2)))+
+   '<div class="between endline"><small>Stilene lagres i denne nettleseren. Midjourney lager bildene.</small><div class="row">'+smallBtn('Kopier stiloppskrift',()=>copy(JSON.stringify(exportStyle(),null,2)))+
    smallBtn('Lim inn fra chatten',()=>importDialog())+link(repo+'studio/stilbygger.md','Bruksanvisning')+'</div></div></div>'
  }
  function refresh(){
@@ -477,6 +509,18 @@ const Workshop=(()=>{
   if(['required','optional'].includes(k)){p.art[k]=list(v);if(k==='optional')p.optional=p.optional.filter(x=>p.art.optional.includes(x))}
   if(k==='rn')p.art.rules[i].name=v;
   if(k==='rt')p.art.rules[i].text=v;
+  if(k==='proposalWide'&&p.proposal){
+   p.proposal.wide=checked;show();return
+  }
+  if(k==='wide'){
+   if(!!p.wide!==checked&&p.cards.length)snapshot('Før endret fargepalett',false);
+   p.wide=checked;
+   if(p.vision){
+    p.vision.wide=checked;
+    if(checked)p.vision.target.wide=true;else delete p.vision.target.wide
+   }
+   show();return
+  }
   if(k==='withClasses'){
    if(p.withClasses!==checked){snapshot('Før endret klassevalg',false);p.withClasses=checked}
    show();return
@@ -589,7 +633,7 @@ const Workshop=(()=>{
   if(persist())return true;
   state.live=previous;return false
  }
- return {drawHint,sheetTools,importPictures,enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
+ return {paletteControl,exportStyle,drawHint,sheetTools,importPictures,enterDesk,restoreRound,styles:()=>state.styles,addStyle,useStyle,persist,show,pick,urlFor,pic,choices,removePic,sliders,preview,historyUI,board,boardField,
    ctrl,sel,area,drawUI,modeUI,applySection,importDialog,reviewTools,inspiration,cardTitle,requestIdeas,refresh,toggleLock,batchEntries,
    clearFilters:()=>{filter='all';roundFilter='';compareId=''},pageHTML,live,activeName,brief,assemble,canDiscord,useBlend,newGroup,jobsFor,rowText,
    current:()=>p,tpl,change,snapshot,draw,prompts,loadReply,reason,activate,tags,generate,go}

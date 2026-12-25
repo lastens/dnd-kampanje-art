@@ -134,6 +134,13 @@ const StyleVision=(()=>{
   return {line,shade,surface,light:[tone+' og '+strength+' kontrast',t+' with '+c+' tonal contrast'],palette:colorText(a)}
  }
  const distance=(a,b,k)=>Math.abs(a[k]-b[k]);
+ // Rustrødt, brunt og oker er alle varme. Tell motvekt fra kjølige kulører,
+ // uten å gi ekstra uttelling for å øke metningen eller kopiere en bestemt nyanse.
+ function rangeGap(a){
+  const cool=a.hist.slice(4,10).reduce((s,x)=>s+x,0);
+  const warm=a.hist[0]+a.hist[1]+a.hist[2]+a.hist[3]+a.hist[10];
+  return 1-clamp(Math.min(warm,cool)/Math.max(.035,(warm+cool)*.22))
+ }
  function gap(a,b,id){
   switch(id){
    case 'line':return .5*distance(a,b,'ink')+.5*distance(a,b,'bold');
@@ -141,6 +148,7 @@ const StyleVision=(()=>{
    case 'surface':return .82*distance(a,b,'texture')+.18*distance(a,b,'fine');
    case 'light':return .36*distance(a,b,'value')+.38*distance(a,b,'contrast')+.13*(distance(a,b,'dark')+distance(a,b,'bright'));
    case 'palette':{
+    if(b.wide)return rangeGap(a);
     const base=.45*distance(a,b,'sat')+.55*clamp(a.hist.reduce((s,x,i)=>s+Math.abs(x-b.hist[i]),0));
     const colored=x=>x.sat>=.055&&x.hist.some(v=>v>=.012);
     return colored(a)===colored(b)?base:.35+.65*base
@@ -172,23 +180,31 @@ const StyleVision=(()=>{
   }
   return {target,parts}
  }
- function suggest(rows,goal='',choices={}){
+ function suggest(rows,goal='',choices={},wide=false){
   const {target,parts}=compose(rows,choices);
   const form=StyleEngine.fromIdea(goal),art=StyleEngine.compile(form);
+  if(wide)target.wide=true;
   for(const part of parts){
    part.custom=form.axes.some(a=>part.axes.includes(a.id)&&a.enabled);
    if(!part.custom)art.required.push(part.en)
+   if(wide&&part.id==='palette'){
+    part.wide=true;part.custom=false;part.no=StyleEngine.wideNote
+   }
   }
   art.required=[...new Set(art.required.map(StyleEngine.promptText).filter(Boolean))];
   const terms=parts.filter(x=>!x.custom).map(x=>x.no.toLowerCase());
   const summary=terms.length>1?'Kombiner '+join(terms.slice(0,3))+(terms.length>3?'. Bruk '+join(terms.slice(3)):'')+'.':terms.length?'Bruk '+terms[0]+'.':'';
   art.description=[art.description,summary].filter(Boolean).join(' ');
-  return {target,parts,form,art}
+  return {target,parts,form,art:wide?StyleEngine.wideArt(art):art}
  }
  function compare(a,target){
   const parts=dimensions.map(([id,label],i)=>({id,label,d:gap(a,target,id),weight:[.28,.24,.21,.15,.12][i]}));
   const score=parts.reduce((s,x)=>s+x.d*x.weight,0);
   const notes=describe(a),goal=describe(target);
+  if(target.wide){
+   goal.palette=[StyleEngine.wideNote,StyleEngine.wideText];
+   notes.palette=[rangeGap(a)<.23?StyleEngine.wideNote:'Liten variasjon mellom varme og kjølige farger']
+  }
   const strongest=parts.reduce((a,b)=>a.d<b.d?a:b);
   const mismatches=parts.filter(p=>notes[p.id][0]!==goal[p.id][0]);
   const weakest=(mismatches.length?mismatches:parts).reduce((a,b)=>a.d*a.weight>b.d*b.weight?a:b);
@@ -197,7 +213,7 @@ const StyleVision=(()=>{
    shade:target.hard>a.hard?'strongly separated shadow planes with crisp transitions':'gradual transitions between light and shade',
    surface:target.texture>a.texture?'closely spaced fine surface marks and subtle material grain':'restrained texture across broad unbroken surfaces',
    light:Math.abs(target.value-a.value)>.12?(target.value>a.value?'bright luminous midtones':'deep subdued midtones'):(target.contrast>a.contrast?'bright highlights against deep shadows':'a compressed tonal range with soft contrast'),
-   palette:'limited color scheme, '+goal.palette[1]
+   palette:goal.palette[1]
   };
   return {score,hit:strongest.label+' · '+notes[strongest.id][0].toLowerCase(),
     difference:weakest.label+' · '+notes[weakest.id][0].toLowerCase(),

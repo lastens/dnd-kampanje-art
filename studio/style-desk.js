@@ -8,7 +8,7 @@ const StyleDesk=(()=>{
  const line=(s,f)=>'<div class="between">'+s+f+'</div>';
  const lead=(s,t)=>'<div class="desk-title"><h2>'+esc(s)+'</h2><p>'+esc(t)+'</p></div>';
  let mode='free',pending=false;
- const defined=p=>p.art.required.length||p.locked.length||p.board;
+ const defined=p=>p.wide||p.art.required.length||p.locked.length||p.board;
  const name=p=>p.name||p.goal.trim().slice(0,42)||p.art.required[0]?.slice(0,45)||'Uten navn';
  const source=p=>JSON.stringify([p.goal.trim(),W.inspiration().map(x=>x.key)]);
  function open(which){
@@ -37,7 +37,7 @@ const StyleDesk=(()=>{
    button('Importer stil eller motiver',()=>{$('dialog').close();W.importDialog()})+
    button('Kopier stiloppskrift',()=>{
     const p=current();$('dialog').close();
-    copy(JSON.stringify({name:name(p),...p.art,mode:p.mode,board:p.board,stylize:p.stylize,sw:p.sw},null,2))
+    copy(JSON.stringify(W.exportStyle(name(p)),null,2))
    })+
    link(repo+'studio/stilbygger.md','Bruksanvisning')+'</div>')
  }
@@ -107,7 +107,7 @@ const StyleDesk=(()=>{
    }
    if(p.art.rules.length||(!p.goal.trim()&&!urls.length))art.rules=clone(p.art.rules);
    delete p.proposal;delete p.vision;
-   Object.assign(p,{art,form,palette,optional:[],sourceSignature:sig,fromChat:false});
+   Object.assign(p,{art,form,palette,wide:!!form.wide,optional:[],sourceSignature:sig,fromChat:false});
    W.go(1);
    if(urls.length&&palette?.count!==urls.length)toast('Kunne lese '+(palette?.count||0)+' av '+urls.length+' bilder. Du kan også bruke vurdering i chatten.')
   }finally{
@@ -184,8 +184,8 @@ const StyleDesk=(()=>{
   return lead('Lag din egen stiloppskrift','Stilordene følger alle motivene. La navn, klær og handling vente til prøvetegningen.')+
    StyleAnalysis.summary(p)+
    '<div class="desk-grid"><section class="panel stack">'+
-    W.area('Faste stilord på engelsk · ett per linje','required',a.required.join('\n'),Math.min(9,Math.max(4,a.required.length+1)),'Skriv et uttrykk og trykk Enter for å legge til flere.')+
-    unresolved(p)+
+    W.area(p.wide?'Stilord før fargevalg · ett per linje':'Faste stilord på engelsk · ett per linje','required',a.required.join('\n'),Math.min(9,Math.max(4,a.required.length+1)),'Skriv et uttrykk og trykk Enter for å legge til flere.')+
+    W.paletteControl(p.wide)+unresolved(p)+
     '<div class="desk-rules">'+rules(p)+'</div>'+
     '<div class="desk-preview"><span class="kicker">Felles stiltekst</span><pre id="stylepreview">'+esc(W.tags(W.tpl()))+'</pre></div>'+
     button('Prøv på fire motiver',()=>go(2),'primary')+
@@ -223,7 +223,7 @@ const StyleDesk=(()=>{
    line('<b>'+esc(p.preset==='random'?'Fire tilfeldige figurer':name(p))+'</b>','<div class="row">'+mini('Endre stilord',()=>W.go(1))+link('https://www.midjourney.com/imagine','Åpne Midjourney')+'</div>')+
    (p.preset==='random'?'<div class="row desk-roll"><label class="check"><input data-wf="withClasses" type="checkbox" '+(p.withClasses?'checked':'')+'>Tilfeldige klasser</label>'+
    (p.withClasses?mini('Bytt klasser',()=>W.draw(true)):'')+button('Trekk fire nye',()=>W.draw())+'</div>'+hint(W.drawHint):'')+
-   (p.art.optional.length?optional(p):'')+
+   W.paletteControl(p.wide)+(p.art.optional.length?optional(p):'')+
    fold('Motiver, regler og innstillinger','<div class="desk-fields">'+opts+'</div>')+
    '<div id="guidecopy">'+(W.reason(s)?note(W.reason(s)):W.brief(s,false,true))+'</div></div>'+
    '<div class="pair promptset">'+lines.map((l,i)=>W.preview(i,l)).join('')+'</div>'+

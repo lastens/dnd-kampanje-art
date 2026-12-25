@@ -50,20 +50,26 @@ const StyleAnalysis=(()=>{
   return processSet(items,'Analyserer bilde',async x=>({
    key:x.key,name:x.name,tile:x.tile,features:await V.read(W.urlFor(x.key))
   }),rows=>{
-   p.proposal={version,signature:sig(),rows,choices:{},goal:p.goal.trim()};
+   const form=StyleEngine.fromIdea(p.goal);
+   const explicit=form.axes.some(x=>x.id==='palette'&&x.enabled)||
+    form.keywords.some(x=>/palette|black and white|monochrome/i.test(x));
+   const colored=rows.filter(r=>r.features.sat>=.055&&r.features.hist.some(v=>v>=.012)).length;
+   const wide=!!form.wide||(!explicit&&(p.wide??(colored>=2)));
+   p.proposal={version,signature:sig(),rows,choices:{},goal:p.goal.trim(),wide};
    W.go(1)
   })
  }
- function suggestion(a){return V.suggest(a.rows,a.goal,a.choices)}
+ function suggestion(a){return V.suggest(a.rows,a.goal,a.choices,a.wide)}
  function apply(){
   const p=W.current(),a=p.proposal;
   if(!current(a))return toast('Bildene eller idéen har endret seg. Analyser på nytt.');
-  const {art,form,target}=suggestion(a);
+  const {art,form,target}=V.suggest(a.rows,a.goal,a.choices);
+  if(a.wide)target.wide=true;
   if(p.art.required.length||p.cards.length||p.vision)W.snapshot('Før bildeanalyse',false);
   if(p.art.rules.length)art.rules=clone(p.art.rules);
   // Behold manuelt opprettede valgfrie ord som valgfrie. Unngå dobbelt palettforslag.
   art.optional=unique(p.art.optional.filter(t=>!p.palette?.words?.includes(t)&&!art.required.includes(t)));
-  Object.assign(p,{art,form,optional:[],palette:null,sourceSignature:sig(),fromChat:false,
+  Object.assign(p,{art,form,wide:!!a.wide,optional:[],palette:null,sourceSignature:sig(),fromChat:false,
    vision:{...a,target,overrides:{}}});
   delete p.proposal;
   W.go(1)
@@ -113,6 +119,7 @@ const StyleAnalysis=(()=>{
   return candidates.sort((a,b)=>b.dist-a.dist).slice(0,2).map(x=>x.text).join(' ')||'Modellen finner ingen klare forskjeller i disse egenskapene.'
  }
  function source(part,n){
+  if(part.wide)return 'Bredere fargepalett';
   if(part.custom)return 'Fra idéen din';
   if(part.selected||n===1)return 'Bilde '+(part.near+1);
   if(part.match)return 'Alle bildene';
@@ -150,18 +157,23 @@ const StyleAnalysis=(()=>{
   return '<section class="v-analysis stack"><div class="desk-title"><span class="kicker">Lokal KI · '+a.rows.length+' '+(multi?'bilder analysert':'bilde analysert')+'</span>'+
    '<h2>'+ (multi?'Anbefalt hybridstil':'Anbefalt stil')+'</h2><p>'+esc(r.art.description)+'</p></div>'+
    '<div class="panel stack v-proposal"><div class="row v-strip'+(a.rows.length>4?' v-many':'')+'">'+a.rows.map((row,i)=>{const url=W.urlFor(row.key);return url?button('<img src="'+esc(url)+'" alt="Bilde '+(i+1)+'"><span aria-hidden="true">'+(i+1)+'</span>',()=>view(url,row.name),'v-mini'):''}).join('')+'</div>'+
+   W.paletteControl(a.wide,true)+
    '<div class="desk-preview">'+(a.rows.some(row=>row.tile)?'<p class="sheet-source">'+a.rows.map((row,i)=>row.tile?'Bilde '+(i+1)+' fra rute '+Number(row.tile):'').filter(Boolean).join(' · ')+'</p>':'')+'<b>Felles stiltekst for Midjourney</b><pre>'+esc(r.art.required.join(', '))+'</pre></div>'+
    (r.form.unmatched.length?note('Verkstedet kjente ikke igjen disse uttrykkene. Du kan legge dem til på engelsk etterpå. '+r.form.unmatched.join(' · ')):'')+
    '<div class="between">'+button('Avbryt',cancel,'bare')+button('Bruk '+(multi?'hybridstilen':'stilforslaget'),apply,'primary')+'</div>'+
    (old?'<small>Gjeldende oppskrift lagres i historikken når du bruker forslaget. Motivene beholdes.</small>':'')+'</div>'+
    (multi&&r.parts.some(p=>!p.custom)?'<details class="desk-fold v-choices"><summary>Velg hvilke bilder som styrer hvert trekk</summary><div class="v-select">'+r.parts.filter(p=>!p.custom).map(part=>'<label>'+part.label+'<select data-vision="'+part.id+'"><option value="">Automatisk</option>'+
-   a.rows.map((row,i)=>'<option value="'+i+'" '+(a.choices[part.id]===i?'selected':'')+'>Bilde '+(i+1)+' · '+esc(V.describe(row.features)[part.id][0])+'</option>').join('')+'</select></label>').join('')+'</div></details>':'')+
+   a.rows.map((row,i)=>'<option value="'+i+'" '+(a.choices[part.id]===i&&!part.wide?'selected':'')+'>Bilde '+(i+1)+' · '+esc(V.describe(row.features)[part.id][0])+'</option>').join('')+'</select></label>').join('')+'</div></details>':'')+
    explanation(a,r)+'</section>'
  }
  function choose(id,value){
   const a=W.current().proposal;
   if(!current(a)||!V.dimensions.some(([k])=>k===id))return;
-  if(value==='')delete a.choices[id];else if(Number.isInteger(+value)&&a.rows[+value])a.choices[id]=+value;
+  if(value==='')delete a.choices[id];
+  else if(Number.isInteger(+value)&&a.rows[+value]){
+   a.choices[id]=+value;
+   if(id==='palette')a.wide=false
+  }
   W.show();document.querySelector('[data-vision="'+id+'"]')?.focus?.({preventScroll:true})
  }
  document.addEventListener('change',e=>{if(e.target.dataset?.vision)choose(e.target.dataset.vision,e.target.value)});
@@ -205,7 +217,10 @@ const StyleAnalysis=(()=>{
    if(!best||rating.score<best.rating.score)best={x,rating,index:shown.indexOf(x)+1,origin:ref.origin}
   }
   const has=shown.some(x=>baseline(p,x));
-  const info=has?'Sammenlign med bildeprofilen fra hver runde. Eldre runder uten profil bruker dagens referanser. Endringer i stilteksten måles ikke.':'Analyser inspirasjonsbildene og bruk stilforslaget først.';
+  const broad=shown.some(x=>baseline(p,x)?.a.target?.wide);
+  const info=!has?'Analyser inspirasjonsbildene og bruk stilforslaget først.':
+   broad?'Ved bred palett vurderes balansen mellom varme og kjølige farger i hele bildet. Bakgrunnen kan påvirke vurderingen.':
+   'Sammenlign med bildeprofilen fra hver runde. Eldre runder uten profil bruker dagens referanser. Endringer i stilteksten måles ikke.';
   const mixed=new Set(shown.map(x=>baseline(p,x)?.a.target).filter(Boolean).map(v=>JSON.stringify(v))).size>1;
   const action=has?button('Sammenlign med referansene',()=>compareSet(shown),'primary v-trigger'):button('Til stilidé',()=>W.go(0));
   const verdict=mixed&&best?note('Ulike referanser i utvalget. Velg én runde for å finne nærmeste treff.'):best&&(!unrated||unrated===failed)?'<div class="v-best"><b>'+(best.rating.verdict==='Avvik'?'Ingen klare treff. Nærmest er bilde ':'Nærmest i utvalget er bilde ')+best.index+(best.x.tile?' · Rute '+Number(best.x.tile):'')+'</b><p>'+esc(best.origin)+' · '+esc(best.x.name)+'</p>'+

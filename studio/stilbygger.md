@@ -37,6 +37,14 @@ I eksisterende utkast med inspirasjonsbilder kan du trykke **Analyser stil** fra
 
 Et inspirasjonsbilde brukes først som direkte stilreferanse når du velger det under **Bruk bilder som stilreferanse**. Du må da også velge bildet i [Styles hos Midjourney](https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference).
 
+### Bredere fargepalett
+
+Kryss av for **Bredere fargepalett** under **Oppskrift** eller **Prøvetegning**. Behold de samme figurene og kopier promptene på nytt. Stilbyggeren ber om både varme og kjølige farger på ulike materialer. Du kan justere metningen separat. Fjern krysset for å få tilbake den opprinnelige paletten.
+
+Ved en ny bildeanalyse med minst to fargebilder foreslås bred palett automatisk hvis du ikke har valgt en palett. Velger du ett bestemt bilde som fargekilde, slås forslaget av. Fargesammenligningen måler hele bildet, så en stor farget bakgrunn kan påvirke vurderingen.
+
+De fire tilfeldige figurene får hvert sitt fargepar på klærne. Prøv for eksempel petrolblått med safrangule detaljer eller koboltblått med kobber. Hudtoner følger fortsatt rasebeskrivelsen. Fargeparene gjelder bare tilfeldige prøvefigurer. Den aktive stilen endres først når du velger **Bruk i verkstedet**.
+
 ## 3. [Prøvetegning](https://youtu.be/cGjHUhZv7-E?t=228)
 
 Nye tilfeldige figurer hentes fra [de ti grunnrasene i Player’s Handbook 2024](https://www.dndbeyond.com/posts/1783-the-10-species-in-the-2024-players-handbook). Utvalget er aasimar, dragefødt, dverg, alv, gnom, goliath, halfling, menneske, ork og tiefling. Det gjelder også figurene i **Blandet prøve**. Underraser trekkes ikke separat. Raseatlaset beholder alle 48 profilene.
