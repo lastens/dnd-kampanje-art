@@ -38,7 +38,13 @@ def render(extra=None):
     values = data()
     values['local'] = extra or {}
     raw = json.dumps(values,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    return (s / 'app.html').read_text(encoding='utf-8').replace('/*DATA*/null', raw)
+    source = (s / 'app.html').read_text(encoding='utf-8')
+    scripts = ['style-engine.js', 'style-files.js', 'style-builder.js']
+    js = '\n'.join((s / fn).read_text(encoding='utf-8') for fn in scripts)
+    css = (s / 'style-builder.css').read_text(encoding='utf-8')
+    return (source.replace('/*STYLE-BUILDER-CSS*/', css)
+                  .replace('/*STYLE-BUILDER-JS*/', js)
+                  .replace('/*DATA*/null', raw))
 
 if __name__ == '__main__':
     out = s / 'Legacy.html'

@@ -42,6 +42,17 @@ dialog{color:var(--ink);width:min(1080px,96vw);max-height:94vh;padding:18px;bord
 .saves{margin-top:-5px}.saves button{padding:5px 2px;min-height:36px;color:var(--gold);font-size:.85rem}.step{display:flex;align-items:baseline;gap:12px}.step b:first-child{color:var(--gold);font-size:.94rem;line-height:1.7}.step p{font-size:.93rem}
 .guide{margin-bottom:20px}.guide h3{margin-bottom:4px}.guide p{font-size:.93rem}.hint a{white-space:normal}.hint img{width:38px;height:41px;border-radius:4px;object-fit:cover}
 @media(max-width:480px){.saves button{font-size:.8rem}.saves svg{width:14px}.toggle button{padding:7px 9px}.hint .bare{font-size:.85rem}.kicker{letter-spacing:.08em}}
+/* Style builder */
+.builder .studiohead{margin-bottom:21px}.styletools{flex-wrap:wrap;align-items:end}.styletools .grow{min-width:195px;max-width:330px}.builder .styletools button{height:45px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.steps button{background:#1b2025;color:var(--mute);min-height:52px;justify-content:flex-start;padding:10px 17px;gap:13px;font-size:.97rem}.steps button span{font:600 .86rem ui-monospace,monospace;color:#bd955f}.steps .chosen,.builder .selected{background:#362b1f;border-color:#996839;color:#ffcf92}.steps button:hover,.builder .selected:hover{border-color:var(--gold)}.steps button.chosen span{color:#ffca80}
+.subnav{margin:14px 0 25px;font-size:.88rem}.subnav .row{gap:18px}.builder .samples,.builder .results{grid-template-columns:repeat(3,minmax(0,1fr))}.builder .sample{align-self:stretch;align-content:space-between}.builder .sample .art{aspect-ratio:.75}.sample .row{gap:6px;align-items:center}.sample .row button{padding:6px 9px;min-height:34px;font-size:.84rem}.sample .row .bare{padding:3px 2px}.sample .row .bare svg{margin-right:-4px}.sample .row .bare:last-child{margin-left:auto}.builder figcaption{margin:0;overflow-wrap:anywhere}.builder .bare:hover{color:#ffdb99}.builder h2,.builder h3{overflow-wrap:anywhere}.builder .results .tile{background:#111518;border:var(--line);aspect-ratio:1}.builder .results .tile img,.mosaic .tile img{background:transparent}
+.builder .axis input{margin:8px 0 0;width:100%;cursor:pointer}.builder .axis small:not([id]){font-size:.795rem}.builder .axis b{font-weight:600}.builder .axis small[id]{color:var(--gold);text-align:right}.builder .axis{padding:11px 0 0;border-top:var(--line)}.builder .axis .between{gap:3px 15px}
+.builder .rule{border-left:2px solid #5f503e;padding:4px 12px}.builder .history,.builder .spread{margin-top:22px}.builder .spread>.grow{flex:1 1 300px}.builder .spread h3{margin-bottom:7px}.builder .endline{border-top:var(--line);padding-top:17px;margin-top:25px;font-size:.88rem}
+.workgrid{display:grid;grid-template-columns:minmax(260px,30%) minmax(0,1fr);gap:24px;align-items:start}.workgrid .row label{flex:1 1 100px}.builder .promptset{align-items:stretch;gap:14px}.builder .card{padding:16px;grid-template-rows:auto auto 1fr auto}.card pre{max-height:268px;overflow-y:auto;font-size:.82rem;color:#dbd6cc}.card .primary{min-height:36px;padding:7px 10px}.card .between{gap:8px}.card h3{font-size:1.13rem}.lockthumb{width:34px;height:39px;object-fit:cover;border-radius:3px}.builder .mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.mosaic button{aspect-ratio:1;background:#16181a}.builder .empty{padding:44px 32px}.builder .empty button{justify-self:start}.builder details summary{line-height:1.45}.builder pre{line-height:1.52}.builder .promptset label.pick{font-size:.84rem;padding:8px 11px}.builder .panel small{line-height:1.48}.builder button:focus-visible{outline-offset:1px}
+@media(max-width:1120px){.workgrid{grid-template-columns:280px 1fr}.builder .promptset{grid-template-columns:1fr}.card pre{max-height:230px}.builder .subnav{margin-bottom:14px}}
+@media(max-width:790px){.workgrid{grid-template-columns:1fr;gap:18px}.steps{grid-template-columns:repeat(2,1fr);gap:6px}.steps button{padding:9px 10px;font-size:.9rem;min-height:43px;gap:6px}.builder .studiohead,.builder .styletools{gap:8px}.builder .styletools{width:100%}.styletools .grow{min-width:120px;max-width:none}.builder .styletools button{font-size:.85rem;padding:9px}.builder .results{grid-template-columns:repeat(2,1fr)}.builder .subnav .row{gap:6px 15px}.builder .subnav{gap:6px}.builder .axis small[id]{font-size:.81rem}.builder .endline .row{gap:8px 16px}.builder .sample .row{align-items:stretch}.builder .sample .row button{flex:1 1 auto}}
+@media(max-width:520px){.builder .sample .row button{font-size:.79rem;padding:5px}.builder .sample .row .bare{margin-left:0}.builder .samples{gap:8px}.steps button{font-size:.84rem}.builder .sample .art{aspect-ratio:.61}.builder .samples .sample .row button{width:100%;font-size:.74rem}.builder .axis .between{align-items:baseline}.builder .studiohead h1{font-size:2.16rem}.builder .studiohead p{margin-top:4px}.builder .sample .art span{overflow-wrap:anywhere;max-height:50%;overflow:hidden}.builder .mosaic{grid-template-columns:repeat(3,1fr)}}
+
 </style>
 </head>
 <body>
@@ -70,7 +81,7 @@ const img=(p)=>D.local.paths?.includes(p)?p:raw+p;
 const textOnly=s=>s.replace(/--[a-zA-Z]+\b/g,'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();
 const note=s=>'<p class="tips small">'+esc(s)+'</p>';
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const names={stil:'Stilverksted',atlas:'Raseatlas',figur:'Karakterer',utstyr:'Arsenal',scene:'Scener',tips:'V9 i praksis'};
+const names={stil:'Stilbygger',atlas:'Raseatlas',figur:'Karakterer',utstyr:'Arsenal',scene:'Scener',tips:'V9 i praksis'};
 const angles={front:'Forfra',three:'Trekvart',side:'Profil',back:'Bakfra',face:'Ansikt',detail:'Detalj',sheet:'Feltark'};
 const en={front:'direct front view',three:'three-quarter view',side:'strict side profile',back:'direct rear view',face:'tight facial study',detail:'close study of construction and surface finish',sheet:'reference sheet'};
 let page,tid,current={},ops=[],cache={},db,trial='ash',race='halfling',charId='ashendir',itemId='brombar-heavy-crossbow';
@@ -99,6 +110,7 @@ const refList=v=>S.refs.slice(0,v==='A'?2:3);
 const editMode=()=>val('mode')==='edit';
 let thinking=false,hd=false;
 function mj(subject,ar='3:4',{variant=pref.variant,seed=false,board=pref.board,control=false,edit=false}={}){
+ if(!seed&&Workshop.live())return Workshop.assemble(Workshop.live(),subject,ar,{edit,hd,thinking,channel:pref.channel});
  const links=pref.channel==='discord'&&!edit?' --sref '+refList(variant).map(k=>raw+D.anchors[k]).join(' '):'';
  return textOnly(subject).replace(/[., ]+$/,'')+'. '+S.suffix+' --ar '+ar+' --v '+S.v+' --'+(hd&&!seed&&!edit?'hd':S.resolution)+' --stylize '+S.stylize+((board||control)?'':' --sw '+S.sw)+links+(seed?' --seed '+S.seed:'')+(board?' --p '+board:'')+(thinking&&!seed&&!edit?' --thinking':'')
 }
@@ -115,13 +127,14 @@ function promptBox(id,title='Midjourney',open=true){
 function output(id,t){
  current[id]=t;$('#'+id).textContent=t;
  if(id.endsWith('MJ')){
-  const pane=$('#delivery'),edit=editMode(),web=edit||pref.channel==='web',stamp=JSON.stringify([edit,web,pref.variant,pref.board]);
+  const active=Workshop.live(),manual=active&&!Workshop.canDiscord(active);
+  const pane=$('#delivery'),edit=editMode(),web=edit||manual||pref.channel==='web',stamp=JSON.stringify([edit,web,pref.variant,pref.board,active]);
   if(pane.dataset.stamp===stamp)return;
   pane.dataset.stamp=stamp;
-  pane.innerHTML='<div class="between"><span class="kicker">'+(edit?'V9 · Edit-modell '+S.edit_model:'Midjourney V9')+'</span>'+(edit?'<span class="small">Nettleser</span>':channelSwitch())+'</div>'+
-  (web?'<p class="small">Velg disse bildene i <b>Styles → Uploads</b> med lik vekt.'+(edit?'':' La Attachments stå tomt.')+'</p>'+styleLinks():'<p class="small">Stilbildene ligger i prompten som lenker. Bruk /imagine uten ekstra vedlegg.</p>')+
+  pane.innerHTML='<div class="between"><span class="kicker">'+(edit?'V9 · Edit-modell '+S.edit_model:'Midjourney V9')+'</span>'+(edit||manual?'<span class="small">Nettleser</span>':channelSwitch())+'</div>'+
+  (active?Workshop.brief(active,edit):web?'<p class="small">Velg disse bildene i <b>Styles → Uploads</b> med lik vekt.'+(edit?'':' La Attachments stå tomt.')+'</p>'+styleLinks():'<p class="small">Stilbildene ligger i prompten som lenker. Bruk /imagine uten ekstra vedlegg.</p>')+
   (edit?'':'<div class="row"><label class="check"><input type="checkbox" id="thinking" onchange="thinking=this.checked;update()" '+(thinking?'checked':'')+'>Thinking</label><label class="check"><input type="checkbox" id="hd" onchange="hd=this.checked;update()" '+(hd?'checked':'')+'>HD</label><a class="small" href="#tips">V9 i praksis</a></div><small>Standard er valgt når begge er av. Thinking og HD bruker mer GPU-tid. Sjekk valgene i Midjourney før kjøring.</small>')+
-  (pref.board?'<small>Moodboard med versjonskode i teksten. Ingen ekstra stilvekt.</small>':'')
+  (!active&&pref.board?'<small>Moodboard med versjonskode i teksten. Ingen ekstra stilvekt.</small>':'')
  }
 }
 function trigger(id){return 'oninput="update()" id="'+id+'"'}
@@ -169,7 +182,7 @@ function previousTrial(){
 }
 function stylePage(){
  const pilot=trial==='pilot',key=caseKey(),review='Bruk $legacy-verksted. Vurder '+testName()+' i S1-V9. Første serie er A, andre er B. Nummerer fra venstre mot høyre. '+(pilot?'B bruker moodboardet.':'Bare B bruker Felix som stilbilde.')+' Velg beste strek og beste brukbare motiv. Sjekk ansikt og anatomi separat. Gi én konkret rettelse.';
- return intro('Stilverksted','Finn streken som fungerer på tvers av figurer, utstyr og scener.','S1 · V9 · Under utprøving')+
+ return '<div class="row" style="margin-top:18px"><a href="#stil">← Til stilbyggeren</a><small>Fast kontroll · uavhengig av egne stiler</small></div>'+intro('Fast A/B-prøve','Finn streken som fungerer på tvers av figurer, utstyr og scener.','S1 · V9 · Under utprøving')+
  '<div class="stack"><div class="split"><section class="stack"><div class="gallery">'+art('dvergsmed','Dvergsmeden','Kontur og skygge')+art('halflinggjeter','Gjeteren','Stoff og dagslys')+art('felix-vertshus','Felix','Lær og peislys')+'</div>'+
  '<div class="gallery saves">'+S.refs.map((id,i)=>button(icon('save')+'Lagre 0'+(4+i),()=>saveRef(img(D.anchors[id]),'0'+(4+i)+'-'+refNames[i]))).join('')+'</div>'+
  '<div class="caption"><b class="gold">Min vurdering</b> · Behold smedens kraftige ytterstrek og smale, brutte streker i foldene. Bruk gjeteren og Felix til slitasje, nagler og lys. La ansiktene få roligere flater. Kroppsformen hentes fra feltarket.</div></section>'+
@@ -177,9 +190,9 @@ function stylePage(){
  '<small>'+(pilot?'Kun B får moodboardkode. Begge kjøres uten ekstra stilvekt.':'Vi tester bare tegnestilen. '+(trial==='ash'?'Bruk <a href="#figur" onclick="charId=\'ashendir\'">Ashendirs feltark</a> til kontroll etterpå.':'Samme seed brukes i begge jobbene.'))+'</small></section></div>'+previousTrial()+
  '<section class="panel stack"><div class="between"><h2>Få bildene vurdert</h2>'+button(icon('copy')+'Kopier vurderingsoppdrag',()=>copy(review))+'</div><p>Legg begge seriene i chatten med <b>Legacy-verkstedet</b>. Jeg velger beste variant, viser hvor streken avviker og foreslår én rettelse. Her kan du også legge dem ved siden av hverandre lokalt.</p><div class="pair">'+imageSlot(key+'-A','Serie A · velg bilde')+imageSlot(key+'-B','Serie B · velg bilde')+'</div>'+
  '<label>Vurdering av '+esc(testName())+'<textarea rows="2" placeholder="Lim inn vurderingen eller noter valget her." oninput="pref.notes={...pref.notes,[caseKey()]:this.value};save()">'+esc(pref.notes?.[key]||'')+'</textarea></label></section>'+
- '<details class="panel" '+(pilot?'open':'')+'><summary>Arbeidsvalg for de andre verktøyene · '+variantLabel()+'</summary><div class="pair">'+select('Stilbilder','variant',{A:'A · Smeden og gjeteren',B:'B · Alle tre'},pref.variant,'pref.variant=this.value;save();render()')+'<label>Valgfri versjonskode fra Midjourney<input id="board" maxlength="100" placeholder="Bare koden etter --p" value="'+esc(pref.board)+'"></label></div><div class="row" style="margin-top:12px">'+button('Lagre kode',()=>{const b=val('board').replace(/^--p\s+/,'');if(b&&!/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(b))return toast('Lim inn én versjonskode.');pref.board=b;save();render();toast('Arbeidsvalg lagret')})+'<small>Tomt felt slår av moodboardet. A/B-prøvene er faste. Bare losen tester koden.</small></div></details></div>'
+ '<details class="panel" '+(pilot?'open':'')+'><summary>Arbeidsvalg for S1 · '+variantLabel(true)+'</summary><div class="pair">'+select('Stilbilder','variant',{A:'A · Smeden og gjeteren',B:'B · Alle tre'},pref.variant,'pref.variant=this.value;save();render()')+'<label>Valgfri versjonskode fra Midjourney<input id="board" maxlength="100" placeholder="Bare koden etter --p" value="'+esc(pref.board)+'"></label></div><div class="row" style="margin-top:12px">'+button('Lagre kode',()=>{const b=val('board').replace(/^--p\s+/,'');if(b&&!/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(b))return toast('Lim inn én versjonskode.');pref.board=b;save();render();toast('Arbeidsvalg lagret')})+'<small>Tomt felt slår av moodboardet. A/B-prøvene er faste. Bare losen tester koden.</small></div></details></div>'
 }
-function variantLabel(){return 'S1 · V9 · '+pref.variant+(pref.board?' · moodboard '+esc(pref.board):'')}
+function variantLabel(fixed=false){return (!fixed&&Workshop.activeName())||'S1 · V9 · '+pref.variant+(pref.board?' · moodboard '+esc(pref.board):'')}
 function atlasPage(){
  let r=D.races[race],groups=Object.entries(D.races),figs=r.studies.map(k=>D.studies[k]),cat=r.catalog;
  const prior=r.parent?'Grunnrasens eksempel':'Illustrert eksempel';
@@ -337,6 +350,7 @@ function scenePrompts(){
 function methods(){
  const doc=(p,label)=>link('https://docs.midjourney.com/hc/en-us/articles/'+p,label);
  return intro('V9 i praksis','Velg hvilken oppgave hvert bilde skal løse.','Kontrollert 25.12.2026')+
+ '<section class="panel stack guide"><h2>Fra idé til egen stil</h2><p>I <a href="#stil">stilbyggeren</a> lager du en oppskrift med faste og valgfrie stilord. Prøv den på fire forskjellige motiver. Bytt én ting om gangen, og velg hvilke resultater som skal bli referanser. Den <a href="#prove">faste A/B-prøven</a> bruker alltid de opprinnelige S1-innstillingene.</p><div class="row small">'+link(repo+'studio/stilbygger.md','Bruksanvisning')+link('https://youtu.be/cGjHUhZv7-E?t=138','Se skjemaet')+link('https://youtu.be/cGjHUhZv7-E?t=810','Se egne regler')+'</div></section>'+
  '<section class="panel stack guide"><div class="between"><h2>Tre måter å bruke et bilde på</h2>'+link(repo+'studio/midjourney-v9.md','Les V9-guiden')+'</div>'+
  '<div class="refbar"><div><h3>Stil</h3><p><b>Styles → Uploads</b> gir strek, farger og lys. Bruk smeden og gjeteren i A. Legg til Felix i B. Stilvekten er samlet for bildene.</p></div>'+
  '<div><h3>Gjenkjennelse</h3><p><b>Attachments → Edit with prompt</b> bruker V8.2 Edit selv med V9 valgt. Velg opptil fire bilder. Start med én person eller gjenstand og endre én ting om gangen.</p></div>'+
@@ -366,9 +380,9 @@ function rerender(){
 }
 function render(){
  if(page!==location.hash.slice(1)){hd=false;thinking=false}
- ops=[];current={};page=Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'stil';
- $('.nav').innerHTML=Object.entries(names).map(([k,n])=>'<a '+(page===k?'class="on" aria-current="page"':'')+' href="#'+k+'">'+n+'</a>').join('');
- $('main').innerHTML=({stil:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();
+ ops=[];current={};page=location.hash==='#prove'?'prove':Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'stil';
+ $('.nav').innerHTML=Object.entries(names).map(([k,n])=>'<a '+(page===k||(page==='prove'&&k==='stil')?'class="on" aria-current="page"':'')+' href="#'+k+'">'+n+'</a>').join('');
+ $('main').innerHTML=({stil:Workshop.pageHTML,prove:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();
  const need=page==='figur'?[charId]:page==='scene'?scene.cast.map(x=>x.id):page==='utstyr'?[asset(itemId).owner]:[];
  for(const id of need)if(D.crops[id]&&!D.local.views?.[id]?.front&&!cropStore[ownKey(id,'three')]&&!loading.has(id)){
   loading.add(id);sliceSheet(character(id)).then(()=>{if(page==='figur'||page==='scene'||page==='utstyr')rerender()}).catch(()=>toast('Kunne ikke hente feltark. Sjekk tilkoblingen.'))
@@ -378,6 +392,836 @@ const loading=new Set();
 D.items.push(...(D.local.extra||[]));
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);$('.nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})});
 document.addEventListener('error',event=>{let el=event.target;if(el.tagName==='IMG'&&el.closest('button.tile')){let b=el.closest('button');b.textContent='Se kilde under';b.disabled=true;b.style.height='92px';b.style.background='#2b3035'}},true);
+// Lokal, regelbasert stilhjelp. Hvert trinn har et engelsk promptuttrykk og en norsk lesetekst.
+const StyleEngine = (() => {
+  function scale(label, left, right, tags, norsk) {
+    return {label, left, right, words: tags.split('|'), norsk: norsk.split('|')};
+  }
+  const scales = {
+    contour: scale('Konturer', 'Tynne', 'Kraftige',
+      'hairline contours|fine tapered outlines|varied contour weight|bold tapered black contours|heavy brush outlines',
+      'hårfine konturer|tynne, avsmalnende konturer|variert strektykkelse|kraftige, avsmalnende svarte konturer|tunge penselkonturer'),
+    shade: scale('Skyggekanter', 'Myke', 'Kantede',
+      'softly diffused shadows|feathered shadow edges|simplified shadow shapes|angular cel-shaded shadows|sharp geometric blocks of shadow',
+      'diffuse skygger|myke skyggekanter|forenklede skyggeformer|kantede skyggeflater|skarpe, geometriske skyggefelt'),
+    ink: scale('Innerstreker', 'Sparsomme', 'Tette',
+      'clean open forms|sparse broken interior lines|broken interior ink lines, restrained crosshatching|layered ink hatching|dense engraved crosshatching',
+      'åpne flater|få brutte innerstreker|brutte innerstreker med lett krysskravering|skravering i flere lag|tett krysskravering'),
+    wear: scale('Materialer', 'Nye', 'Slitte',
+      'pristine surfaces|subtle surface texture|fine material grain|beautifully observed material wear|deep scratches and frayed edges',
+      'plettfrie overflater|diskret overflatestruktur|fin materialstruktur|tydelige spor av bruk i materialene|dype riper og frynsete kanter'),
+    palette: scale('Fargemetning', 'Nesten grå', 'Intens',
+      'nearly desaturated colors|muted earthy colors|balanced natural colors|vivid saturated colors|electric high-chroma colors',
+      'nesten grå farger|dempede jordfarger|naturlige farger|mettede farger|intense, lysende farger'),
+    depth: scale('Romfølelse', 'Flat', 'Dyp',
+      'flat graphic space|shallow pictorial space|distinct overlapping planes|rich atmospheric depth|far distance fading into haze',
+      'flatt billedrom|liten dybde|tydelige overlappende plan|rik atmosfærisk dybde|fjerne former som svinner i dis'),
+    light: scale('Lys og skygge', 'Jevnt', 'Dramatisk',
+      'even ambient light|soft diffuse illumination|gentle directional light|warm highlights against cool shadows|dramatic chiaroscuro',
+      'jevnt lys|mykt, diffust lys|rolig retningslys|varme høylys mot kjølige skygger|dramatisk lys og mørke'),
+    stroke: scale('Strøk', 'Løse', 'Stramme',
+      'spontaneous sweeping strokes|loose gestural strokes|rhythmic flowing strokes|controlled precise strokes|meticulous tightly drawn marks',
+      'frie, sveipende strøk|løse, raske strøk|rytmiske strøk|kontrollerte strøk|stramme, presise strøk'),
+    tone: scale('Uttrykk', 'Klassisk', 'Lekent',
+      'formal classical styling|restrained elegance|lively expressive styling|playful whimsical shapes|exuberant comic shapes',
+      'klassisk formspråk|avdempet eleganse|levende uttrykk|lekne former|overstrømmende humor'),
+    shape: scale('Proporsjoner', 'Realistiske', 'Overdrevne',
+      'closely observed realistic proportions|natural proportions with subtle stylization|gently exaggerated features|distinctive caricatured proportions|wildly exaggerated shapes and proportions',
+      'realistiske proporsjoner|naturlige proporsjoner med lett stilisering|forsiktig overdrevne trekk|tydelige karikaturtrekk|svært overdrevne proporsjoner'),
+    wash: scale('Akvarell', 'Vått', 'Tørt',
+      'wet-on-wet pigment blooms|flowing soft-edged washes|layered transparent washes|crisp wet-on-dry washes|broken drybrush marks',
+      'vått i vått|flytende laveringer|gjennomsiktige lag|skarpe laveringer på tørt papir|brutte tørrpenselstrøk'),
+    paper: scale('Papirkorn', 'Glatt', 'Grovt',
+      'smooth hot-pressed paper|fine paper tooth|visible paper grain|textured cold-pressed paper|coarse handmade paper fibers',
+      'glatt papir|svakt papirkorn|synlig papirkorn|strukturert akvarellpapir|grovt, håndlaget papir'),
+    paint: scale('Malingslag', 'Tynne', 'Tykke',
+      'thin translucent glazes|smooth blended layers|visible layered brushwork|thick textured brushwork|sculptural impasto',
+      'tynne lasurer|jevne overganger|synlige penselstrøk i lag|tykke penselstrøk|tykke relieffer i malingen'),
+    edges: scale('Formkanter', 'Myke', 'Skarpe',
+      'misty dissolving edges|soft blended edges|selective lost and found edges|clearly defined shapes|razor-sharp cutout shapes',
+      'oppløste kanter|myke overganger|veksling mellom myke og skarpe kanter|tydelig avgrensede former|skarpe, utskårne former'),
+    detail: scale('Detaljnivå', 'Enkelt', 'Detaljrikt',
+      'minimal abstract shapes|broad simplified forms|selective focal detail|finely observed details|intricate detail throughout',
+      'enkle abstrakte former|store, enkle former|detaljer i fokusområdet|fine detaljer|rike detaljer i hele bildet'),
+    contrast: scale('Kontrast', 'Myk', 'Kraftig',
+      'delicate low contrast|soft tonal transitions|balanced tonal contrast|strong light and dark masses|stark graphic contrast',
+      'svært lav kontrast|myke toneoverganger|balansert kontrast|tydelige lyse og mørke felt|skarp grafisk kontrast'),
+    focus: scale('Dybdeskarphet', 'Liten', 'Stor',
+      'very shallow focus with soft bokeh|shallow depth of field|selective focus|broad depth of field|deep focus from foreground to horizon',
+      'svært liten dybdeskarphet|liten dybdeskarphet|selektiv skarphet|stor dybdeskarphet|skarphet fra forgrunn til horisont'),
+    grain: scale('Filmkorn', 'Rent', 'Grovt',
+      'clean smooth tones|very fine film grain|subtle analog grain|pronounced film grain|coarse gritty film grain',
+      'rene flater|svært fine filmkorn|diskrete filmkorn|tydelige filmkorn|grove filmkorn')
+  };
+
+  // Mer spesifikke medier prøves før samlebetegnelser som «tegning».
+  const media = [
+    [/akvarell|watercolou?r|water colou?r/, 'Watercolor illustration', 'Akvarell', 'water'],
+    [/gouache|guasj/, 'Gouache painting', 'Gouachemaleri', 'paint'],
+    [/oljemal|oil paint|oils\b/, 'Oil painting', 'Oljemaleri', 'paint'],
+    [/akryl|acrylic/, 'Acrylic painting', 'Akrylmaleri', 'paint'],
+    [/kullteg|charcoal/, 'Charcoal drawing', 'Kulltegning', 'draw'],
+    [/fargeblyant|colou?red pencil/, 'Colored pencil illustration', 'Fargeblyanttegning', 'draw'],
+    [/blyant|grafitt|pencil|graphite/, 'Graphite pencil drawing', 'Blyanttegning', 'draw'],
+    [/tresnitt|woodcut|linosnitt|linocut/, 'Block print illustration', 'Grafisk trykk', 'ink'],
+    [/tusj|\bink(?:ed|ing)?\b|penn og blekk|blekkteg|blekkstrek/, 'Pen and ink drawing', 'Tusjtegning', 'ink'],
+    [/malerisk|maleri|paint|penselstr/, 'Painterly illustration', 'Malerisk illustrasjon', 'paint'],
+    [/fotografi|foto\b|photo(?:graph\w*)?\b/, 'Fine art photography', 'Fotografi', 'photo'],
+    [/manga|anime/, 'Manga illustration', 'Manga', 'ink'],
+    [/tegneserie|comic\b|comics\b|graphic novel/, 'Comic book illustration', 'Tegneserie', 'ink'],
+    [/vektor|vector/, 'Vector illustration', 'Vektorillustrasjon', 'graphic'],
+    [/pixel art|pikselkunst/, 'Pixel art', 'Pikselkunst', 'graphic'],
+    [/skisse|sketch|tegning|drawing/, 'Hand-drawn illustration', 'Håndtegnet illustrasjon', 'draw']
+  ];
+  const legacy = 'Expressive hand-inked fantasy comic illustration';
+  const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/æ/g,'ae');
+  const clean = s => String(s ?? '')
+    .replace(/<[^>]*>|[<>]|(?:[a-z]+:\/\/|www\.|\/\/)\S*|(?:javascript|data):\S*|--[^,;\n]*/gi,' ')
+    .replace(/\s+/g,' ').trim();
+  const unique = list => [...new Map(list.filter(Boolean).map(s=>[s.toLowerCase(),s])).values()];
+
+  // Små, konkrete tillegg som ikke dekkes av en egen skyveknapp.
+  const terms = [
+    [/hver rase|each (?:fantasy )?(?:race|ancestry)|ancestry-specific/, 'natural proportions specific to each fantasy ancestry'],
+    [/pastellfarg|pastel (?:colou?r|palette)/, 'pale pastel palette'],
+    [/begrenset (?:farge)?palett|limited palette/, 'limited color palette'],
+    [/varme (?:farger|fargetoner)|warm palette/, 'warm color palette'],
+    [/kjolige farger|kalde farger|cool palette/, 'cool color palette'],
+    [/blekksol|tusjsprut|ink splatter/, 'ink splatters'],
+    [/torrpensel|dry.?brush/, 'dry brush texture'],
+    [/prikketeknikk|punkttegning|stippling/, 'fine stippling'],
+    [/motlys|backlit|backlighting/, 'backlighting'],
+    [/kantlys|rim light/, 'thin rim light'],
+    [/gullblad|bladgull|gold leaf/, 'gold leaf accents'],
+    [/vannsprut|malingssprut|paint splatter/, 'paint splashes'],
+    [/trykkraste|rasterprikk|halftone/, 'halftone dots'],
+    [/sprukket maling|craquelure/, 'fine craquelure'],
+    [/nordisk|nordic/, 'Nordic design motifs'],
+    [/eventyrbok|storybook/, 'storybook styling'],
+    [/gotisk|gothic/, 'Gothic detailing'],
+    [/art nouveau|jugendstil/, 'Art Nouveau ornament'],
+    [/art deco/, 'Art Deco geometry'],
+    [/solnedgang|sunset/, 'sunset glow']
+  ];
+
+  function suggest(goal = '') {
+    const input = String(goal ?? '').split(/[,;\n.!?]+(?=\s|$)|[,;\n]/).map(clean).filter(Boolean);
+    const g = normalize(input.join(' '));
+    const has = re => re.test(g);
+    const [pattern, base, , family] = media.find(([re])=>has(re)) || [null,'Illustration','','graphic'];
+    const caricature = has(/karikatur|caricatur/);
+    const comic = has(/tegneserie|comic\b|comics\b|graphic novel/);
+    const fantasy = has(/fantasy|fantasi|d&d|dungeons? (?:and|&) dragons?/);
+    const s1 = comic && fantasy && family === 'ink';
+    const subject = caricature ? (!pattern ? 'Caricature' : base + ' in caricature style')
+      : s1 ? legacy : fantasy ? 'Fantasy ' + base.toLowerCase() : base;
+    const keywords = terms.filter(([re])=>has(re)).map(([,en])=>en);
+    const bw = /(?:svart|sort)(?: og |.?)(?:hvit)|black[ -]and[ -]white|monochrom|monokrom/;
+    const mono = has(bw) || (!has(/farge|colou?r/) && /Graphite|Charcoal/.test(base));
+    const medium = mono ? 'Black and white ' + subject.toLowerCase() : subject;
+    if (family === 'water' && has(/tusj|\bink\b/)) keywords.push('fine ink accents');
+    if (comic && !s1 && !/Comic/.test(base)) keywords.push('comic book styling');
+    if (has(/tresnitt|woodcut/)) keywords.push('woodcut texture');
+    if (has(/linosnitt|linocut/)) keywords.push('linocut marks');
+
+    const values = {
+      contour: has(/tynn|fine line|thin|delicate outline/) ? 1 : has(/tykk|heavy|thick/) ? 4 : s1 || has(/avsmaln|bold|kraftig/) ? 3 : 2,
+      shade: has(/myk|soft/) ? 1 : has(/kantede|angular|cel.shad/) || s1 ? 3 : 2,
+      ink: has(/uten skrav|no hatch/) ? 0 : has(/tett|dense/) ? 4 : has(/sparsom|sparse/) ? 1 : 2,
+      wear: has(/\bnye?\b|pristine/) ? 0 : has(/svaert slitt|frayed/) ? 4 : s1 || has(/slitt|weathered|wear/) ? 3 : 2,
+      palette: has(/pastel/) ? 2 : has(/demp|jordfarg|muted|earthy/) ? 1 : has(/neon|electric/) ? 4 : has(/mettet|sterke farger|fargerik|vivid|colou?rful|saturated/) ? 3 : s1 ? 1 : 2,
+      depth: has(/\bflat/) ? 0 : has(/\btake\b|haze/) ? 4 : s1 || has(/dybde|atmospher/) ? 3 : 2,
+      light: has(/dramati|chiaroscuro/) ? 4 : has(/jevnt lys|even light/) ? 0 : has(/diffus|soft light|mykt lys/) ? 1 : s1 || has(/varme hoylys|warm highlights/) ? 3 : 2,
+      stroke: has(/stram|tight|precise|presis/) ? 4 : has(/\blos[et]?\b|loose|ledig|skisse|sketch/) ? 1 : 2,
+      tone: has(/klassisk|classic/) ? 0 : has(/lek[en]|playful|whimsic/) || caricature ? 3 : 2,
+      shape: has(/realisti|natural proportion|naturlige proporsjon/) ? 0 : has(/overdrev|exaggerat/) ? 4 : caricature ? 3 : 1,
+      wash: has(/vatt i vatt|wet.on.wet/) ? 0 : has(/torrpensel|dry.?brush/) ? 4 : has(/flytende|watery|loose/) ? 1 : 2,
+      paper: has(/glatt|smooth/) ? 0 : has(/grovt|coarse|rough/) ? 4 : 2,
+      paint: has(/impasto/) ? 4 : has(/tykk|thick/) ? 3 : has(/lasur|glaz/) ? 0 : 2,
+      edges: has(/myk|soft|dus[e t]/) ? 1 : has(/skarp|sharp|crisp/) ? 3 : 2,
+      detail: has(/minimal/) ? 0 : has(/enk[el]|simple/) ? 1 : has(/detalj|detailed|intricate/) ? 3 : 2,
+      contrast: has(/myk|soft|low contrast/) ? 1 : has(/kraftig|sterk|bold|high contrast/) ? 3 : 2,
+      focus: has(/bokeh|shallow/) ? 0 : has(/deep focus|stor dybdeskarphet/) ? 4 : 2,
+      grain: has(/kornet|grainy/) ? 3 : 1
+    };
+    const profiles = {
+      water: ['stroke','wash','paper','edges','light','detail','palette'],
+      paint: ['stroke','paint','edges','detail','light','depth','palette'],
+      ink: s1 ? ['contour','shade','ink','wear','palette','depth','light']
+        : ['stroke','contour','ink','shade','contrast','detail','palette'],
+      draw: ['stroke','paper','edges','detail','contrast','palette'],
+      photo: ['focus','grain','contrast','light','depth','palette'],
+      graphic: ['tone','edges','detail','contrast','depth','palette']
+    };
+    let ids = caricature
+      ? ['stroke','tone','contrast','shape','palette',family === 'water' ? 'wash' : family === 'ink' ? 'contour' : 'edges', family === 'paint' ? 'paint' : 'detail']
+      : profiles[family];
+    // La et uttrykkelig ønske få plass selv om mediet har andre standardvalg.
+    for (const [id,re] of [
+      ['shape', /realisti|overdrev|exaggerat/], ['tone', /klassisk|classic|lek[en]|playful|whimsic/],
+      ['stroke', /\blos[et]?\b|stram|loose|tight/], ['light', /hoylys|highlights|dramatisk lys|chiaroscuro/]
+    ]) {
+      if (!has(re) || ids.includes(id)) continue;
+      if (ids.length < 7) ids.push(id);
+      else {
+        const replace = ['detail','wear','depth','paper','edges','contrast'].find(k=>ids.includes(k));
+        if (replace) ids[ids.indexOf(replace)] = id;
+      }
+    }
+    if (mono) ids = ids.map(id=>id === 'palette' ? 'contrast' : id);
+    const axes = [...new Set(ids)].map(id=>{
+      const {label,left,right,words} = scales[id];
+      return {id,label,left,right,value:values[id],words:[...words]};
+    });
+
+    // Ta med frie engelske stikkord. Vanlige norske beskrivelser blir oversatt av reglene over.
+    for (const phrase of input.flatMap(t=>t.split(/\s+with\s+/i))) {
+      const key = normalize(phrase);
+      if (bw.test(key) || terms.some(([re])=>re.test(key)) || media.some(([re])=>re.test(key))) continue;
+      if (/[æøå]/i.test(phrase) || /\b(og|med|for|jeg|en|et|som|i|av|fra|til|den|skal|gjerne|vil|tynne?|tykke?|sterke?|slitt|skarp[et]?|detaljert)\b/.test(key)) continue;
+      if (/karikatur|caricatur|d&d|fantasy|demp|jordfarg|strek|kontur|skygge|farge|proporsjon|klassisk|lek[en]|stram|kantede|realistisk|overdrev|myk|kraftig|malingslag/.test(key)) continue;
+      if (/^(loose|tight|classic|classical|playful|soft|bold|realistic|exaggerated|muted|vivid|detailed|earthy|warm highlights|cool shadows)$/i.test(key)) continue;
+      if (!axes.some(a=>a.words.includes(key))) keywords.push(phrase);
+    }
+    return {medium,axes,keywords:unique(keywords)};
+  }
+
+  function compile(form) {
+    const medium = clean(form.medium);
+    const tags = [medium];
+    const notes = [];
+    for (const axis of form.axes || []) {
+      if (!Object.hasOwn(scales,axis.id)) continue;
+      const step = Math.max(0,Math.min(4,Math.round(Number(axis.value) || 0)));
+      const scale = scales[axis.id];
+      tags.push(...clean(axis.words?.[step] ?? scale.words[step]).split(/,\s*/));
+      notes.push(scale.norsk[step]);
+    }
+    const required = unique(tags);
+    const extra = Array.isArray(form.keywords) ? form.keywords : String(form.keywords || '').split(/[,;\n]/);
+    const optional = unique(extra.map(clean)).filter(v=>!required.some(s=>s.toLowerCase() === v.toLowerCase()));
+    const base = media.find(([,en])=>medium.toLowerCase().includes(en.toLowerCase()))?.[2] || 'Illustrasjon';
+    const name = medium.toLowerCase().includes(legacy.toLowerCase()) ? 'Håndtegnet fantasytegneserie i tusj'
+      : /caricature/i.test(medium) ? (base === 'Illustrasjon' ? 'Karikatur' : base + ' i karikaturstil')
+      : /\bfantasy /i.test(medium) ? base + ' i fantasystil' : base;
+    const title = name + (/^Black and white /i.test(medium) ? ' i svart-hvitt' : '');
+    const description = title + (notes.length ? ' med ' + notes.slice(0,-1).join(', ') + (notes.length>1 ? ' og ' : '') + notes.at(-1) : '') + '.';
+    const rules = [
+      {name:'Figurark', text:'Two views of the same character, a close-up of the face on the left and a full-length figure on the right in a neutral standing pose. Matching features and clothing, both feet visible, soft even shadow beneath the feet, clean solid-color background.'},
+      {name:'Scene', text:'One continuous scene with a clear focal action, readable silhouettes and a shared light source.'},
+      {name:'Enkel bakgrunn', text:'Plain neutral backdrop with a subtle contact shadow and ample clear space around the subject.'}
+    ];
+    return {description,required,optional,rules};
+  }
+  return {suggest,compile};
+})();
+
+// Stilgalleriet bruker samme bildelager som resten av verkstedet. Ingen opplasting.
+const StyleFiles=(()=>{
+ const number=(n,total)=>String(n).padStart(Math.max(2,String(total).length),'0');
+ function safeName(value){
+  const name=String(value||'').normalize('NFC').split(/[\\/]/).pop()
+   .replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'')
+   .replace(/[:*?"<>|]+/g,'-').trim().replace(/\.(png|jpe?g|webp|zip)$/i,'')
+   .replace(/^[. ]+|[. ]+$/g,'').replace(/\s+/g,' ');
+  const short=Array.from(name).slice(0,55).join('').trim()||'Legacy';
+  return /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(short)?'_'+short:short;
+ }
+ async function format(blob){
+  const a=new Uint8Array(await blob.slice(0,12).arrayBuffer());
+  if(a[0]===255&&a[1]===216&&a[2]===255)return 'jpg';
+  if([137,80,78,71,13,10,26,10].every((v,i)=>a[i]===v))return 'png';
+  if(String.fromCharCode(...a.slice(0,4),...a.slice(8,12))==='RIFFWEBP')return 'webp';
+  throw Error('Ukjent bildeformat');
+ }
+ async function decode(url){
+  const image=new Image();
+  image.src=url;
+  await image.decode();
+  if(!image.naturalWidth||!image.naturalHeight)throw Error('Uleselig bilde');
+  return image;
+ }
+ function store(key,file){
+  if(!db)return;
+  return new Promise((ok,fail)=>{
+   const tx=db.transaction('art','readwrite'),art=tx.objectStore('art');
+   tx.oncomplete=ok;
+   tx.onabort=tx.onerror=fail;
+   if(file)art.put(file,key);else art.delete(key);
+  });
+ }
+ async function add(files){
+  const added=[];
+  let invalid=0,failed=0;
+  for(const file of Array.from(files||[])){
+   let url;
+   try{
+    if(file.size>24e6||!file.size||(file.type&&!/^image\/(png|jpe?g|webp)$/i.test(file.type)))throw Error();
+    await format(file);
+    url=URL.createObjectURL(file);
+    await decode(url);
+   }catch{
+    if(url)URL.revokeObjectURL(url);
+    invalid++;continue;
+   }
+   try{
+    const key='builder:'+(crypto.randomUUID?.()||crypto.getRandomValues(new Uint32Array(4)).join('-'));
+    await store(key,file);
+    cache[key]=url;
+    added.push({key,name:file.name});
+   }catch{URL.revokeObjectURL(url);failed++}
+  }
+  const notices=[];
+  if(invalid)notices.push(invalid+' utelatt. Velg lesbare PNG-, JPG- eller WebP-bilder på maks 24 MB.');
+  if(failed)notices.push(failed+' kunne ikke lagres. Sjekk ledig plass.');
+  if(!db&&added.length)notices.push('Bildene er bare tilgjengelige i denne økten.');
+  if(notices.length)toast(notices.join(' '));
+  return added;
+ }
+ async function remove(key){
+  if(typeof key!=='string'||!key.startsWith('builder:'))return false;
+  try{await store(key,null)}
+  catch{toast('Kunne ikke fjerne bildet fra nettleseren.');return false}
+  if(cache[key])URL.revokeObjectURL(cache[key]);
+  delete cache[key];
+  return true;
+ }
+
+ // ZIP med lagringsmetode 0. Originalene ligger som Blob-deler uten ny bildekoding.
+ const crcTable=Uint32Array.from({length:256},(_,n)=>{
+  for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0);
+  return n;
+ });
+ function archive(){
+  const parts=[],directory=[],now=new Date();
+  let offset=0,dirSize=0;
+  async function append(name,blob){
+   const bytes=new TextEncoder().encode(name);
+   if(directory.length>=65534||offset+blob.size+dirSize+2*bytes.length+98>=0xffffffff)throw RangeError();
+   let crc=0xffffffff;
+   for(const b of new Uint8Array(await blob.arrayBuffer()))crc=(crc>>>8)^crcTable[(crc^b)&255];
+   const header=new Uint8Array(30+bytes.length),h=new DataView(header.buffer);
+   h.setUint32(0,0x04034b50,true);
+   h.setUint16(4,20,true);
+   h.setUint16(6,0x800,true); // UTF-8
+   h.setUint16(10,(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),true);
+   h.setUint16(12,((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),true);
+   h.setUint32(14,~crc,true);
+   h.setUint32(18,blob.size,true);
+   h.setUint32(22,blob.size,true);
+   h.setUint16(26,bytes.length,true);
+   header.set(bytes,30);
+   const entry=new Uint8Array(46+bytes.length),d=new DataView(entry.buffer);
+   d.setUint32(0,0x02014b50,true);
+   d.setUint16(4,20,true);
+   entry.set(header.subarray(4,30),6);
+   d.setUint32(42,offset,true);
+   entry.set(bytes,46);
+   parts.push(header,blob);
+   directory.push(entry);
+   offset+=header.length+blob.size;
+   dirSize+=entry.length;
+  }
+  function finish(){
+   const end=new DataView(new ArrayBuffer(22));
+   end.setUint32(0,0x06054b50,true);
+   end.setUint16(8,directory.length,true);
+   end.setUint16(10,directory.length,true);
+   end.setUint32(12,dirSize,true);
+   end.setUint32(16,offset,true);
+   return new Blob([...parts,...directory,end],{type:'application/zip'});
+  }
+  return {append,finish};
+ }
+
+ async function read(url){
+  if(!url)throw Error();
+  // Enkelte nettlesere sperrer fetch fra fil til fil. Bruk kun kjente offentlige ankere som reserve.
+  const fallback=typeof D!=='undefined'&&url.startsWith('anchors/style-boards/')&&Object.values(D.anchors).includes(url);
+  for(const source of fallback?[url,raw+url]:[url]){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+   try{
+    const r=await fetch(source,{credentials:'same-origin',referrerPolicy:'no-referrer',signal:controller.signal});
+    if(!r.ok)continue;
+    const blob=await r.blob();
+    return {blob,ext:await format(blob)};
+   }catch{}finally{clearTimeout(timer)}
+  }
+  throw Error('Kan ikke lese bildekilden');
+ }
+ function sheet(first,end,total,page,pages){
+  const count=end-first,cols=[1,2,4].includes(count)?2:[3,5,6,9].includes(count)?3:4;
+  const size=cols===2?960:cols===3?750:620,gap=22,pad=32,band=66,top=105;
+  const canvas=document.createElement('canvas');
+  canvas.width=pad*2+cols*size+(cols-1)*gap;
+  canvas.height=top+Math.ceil(count/cols)*(size+band+gap)-gap+pad;
+  const ctx=canvas.getContext('2d',{alpha:false});
+  ctx.fillStyle='#15181b';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#edbd79';ctx.font='bold 37px Georgia,serif';
+  ctx.fillText('Legacy  ·  Stilvurdering',pad,65);
+  ctx.textAlign='right';ctx.fillStyle='#f4eee2';ctx.font='30px system-ui,sans-serif';
+  const range=count===1?number(end,total):number(first+1,total)+'–'+number(end,total);
+  ctx.fillText('Bilde '+range+' av '+total+'     /     Ark '+page+' av '+pages,canvas.width-pad,65);
+  ctx.textAlign='left';ctx.imageSmoothingQuality='high';
+  function draw(i,name,image){
+   const k=i-first,row=Math.floor(k/cols),inRow=Math.min(cols,count-row*cols);
+   const x=pad+(k%cols+(cols-inRow)/2)*(size+gap),y=top+row*(size+band+gap);
+   ctx.fillStyle='#292d30';ctx.fillRect(x,y,size,size+band);
+   if(image){
+    const ratio=size/Math.max(image.naturalWidth,image.naturalHeight);
+    const w=Math.round(image.naturalWidth*ratio),h=Math.round(image.naturalHeight*ratio);
+    ctx.drawImage(image,x+Math.floor((size-w)/2),y+Math.floor((size-h)/2),w,h);
+   }else{
+    ctx.font='30px system-ui,sans-serif';ctx.fillStyle='#edbd79';
+    ctx.fillText('Bildet er utilgjengelig',x+28,y+size/2);
+   }
+   ctx.fillStyle='#222529';ctx.fillRect(x,y+size,size,band);
+   ctx.font='bold 30px system-ui,sans-serif';ctx.fillStyle='#edbd79';
+   const id=number(i+1,total),left=ctx.measureText(id).width+40;
+   ctx.fillText(id,x+18,y+size+44);
+   ctx.font='28px system-ui,sans-serif';ctx.fillStyle='#f4eee2';
+   const chars=Array.from(name);
+   while(chars.length&&ctx.measureText(name).width>size-left-18){
+    chars.pop();name=chars.join('')+'…';
+   }
+   ctx.fillText(name,x+left,y+size+44);
+  }
+  async function finish(){
+   try{return await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(),'image/jpeg',.94))}
+   finally{canvas.width=canvas.height=0}
+  }
+  return {draw,finish};
+ }
+ async function exportFiles(entries,filename,review){
+  const total=entries.length;
+  if(!total){toast('Velg minst ett bilde.');return false}
+  const pages=review?Math.ceil(total/12):1,packed=!review||pages>1;
+  const output=archive(),missing=[],base=safeName(filename);
+  let image;
+  try{
+   for(let page=1;page<=pages;page++){
+    const first=Math.floor((page-1)*total/pages),end=Math.floor(page*total/pages);
+    const grid=review&&sheet(first,end,total,page,pages);
+    for(let i=first;i<end;i++){
+     const entry=entries[i],name=safeName(entry.name),id=number(i+1,total);
+     let file,picture,url;
+     try{
+      file=await read(entry.url);
+      if(grid){url=URL.createObjectURL(file.blob);picture=await decode(url)}
+     }catch{missing.push(id)}
+     finally{if(url)URL.revokeObjectURL(url)}
+     if(grid)grid.draw(i,name,picture);
+     else if(file)await output.append(id+'-'+name+'.'+file.ext,file.blob);
+    }
+    if(grid){
+     image=await grid.finish();
+     if(packed)await output.append(number(page,pages)+'-'+base+'.jpg',image);
+    }
+   }
+   if(missing.length===total){toast('Ingen bilder kunne leses. Sjekk nett, bildetilgang og lokale filer.');return false}
+   const url=URL.createObjectURL(packed?output.finish():image);
+   try{download(url,base+(missing.length?'-ufullstendig':'')+(packed?'.zip':'.jpg'))}
+   finally{setTimeout(()=>URL.revokeObjectURL(url),60000)}
+   if(missing.length)toast('Mangler bilde '+missing.slice(0,8).join(', ')+(missing.length>8?' …':'')+'. Sjekk nett og bildetilgang.');
+   return true;
+  }catch{toast('Nedlastingen mislyktes. Prøv med færre bilder.');return false}
+ }
+ const zip=(entries,filename)=>exportFiles(entries,filename,false);
+ const review=(entries,filename)=>exportFiles(entries,filename,true);
+ return {add,remove,zip,review};
+})();
+
+// Data for each style stays in the current browser. No connection to a Midjourney account.
+const Workshop=(()=>{
+ const storage='legacy-verksted-stiler-1',uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+ const demo='Håndtegnet fantasytegneserie i tusj. Avsmalnende konturer, brutte innerstreker og kantede skygger. Dempede jordfarger, varme høylys og kjølige skygger. Naturlige proporsjoner for hver rase.';
+ const num=n=>String(n).padStart(2,'0'),clone=x=>JSON.parse(JSON.stringify(x)),strip=x=>textOnly(String(x||'')).replace(/^[,. ]+|[,. ]+$/g,'');
+ const list=t=>[...new Set(t.split(/\n|;/).map(strip).filter(Boolean))];
+ const validCode=x=>/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/.test(x);
+ const names=['Stilidé','Stilord og regler','Fire motiver','Moodboard'];
+ const introText=['Beskriv uttrykket og samle inspirasjon.','Juster uttrykket før du prøver det på ulike motiver.','Behold stilordene og varier motivet.','Velg bilder med felles strek på tvers av ulike motiver.'];
+ const modes={text:'Bare stilord',refs:'Stilord og stilbilder',board:'Stilord og moodboard'};
+ const formats={'1:1':'1:1 · Kvadrat','3:4':'3:4 · Stående','2:3':'2:3 · Portrett','3:2':'3:2 · Liggende','16:9':'16:9 · Scene'};
+ const frame={portrait:'Portrait from the chest up, three-quarter angle, relaxed expression.',body:'Full-length figure, both feet visible, clear silhouette.',free:''};
+ const presets={heroes:'Fire portretter',settings:'Fire scener',items:'Fire gjenstander',mix:'Blandet prøve',custom:'Egne motiver'};
+ const settings=[['Ildstedet','An old innkeeper sets a pewter mug on a scarred oak table.','Warm hearth to the right, cold glass panes to the left, patrons in deep shadow.'],['Fergestedet',S.tests.ferry[2],''],['Ved veien','A stocky adult dwarf repairing a broken wagon wheel.','Bright noon on a summer road, tall grasses and a patched canvas canopy.'],['I dypet','A lean adult deep gnome raises a brass lantern to study a stone carving.','Vast limestone cavern, black water and a thin seam of cold light.']];
+ const items=[['Revelåsen',S.tests.lock[2],''],['Flasken','A single angular sea-green glass flask in a knotted leather sleeve.','Dark wood, cool reflected light.'],['Reisekappen','A heavy wool travelling cloak on a wooden peg. Frayed red hem, hammered bronze clasp.','Worn plaster wall in pale daylight.'],['Kompasset','An open brass compass, precise needle, chipped enamel dial.','A single pool of amber sunlight on a navy cloth.']];
+ const scenery=['Pale linen behind the sitter, soft side light.','Cool window light against a warm grey wall.','A shaded doorway with the suggestion of sunlit stone.','Quiet dark background, narrow rim light.'];
+ function hero(id,i){
+  const c=character(id);
+  return {name:c.name,id,subject:c.identity,background:scenery[i]}
+ }
+ function setOf(k){
+  const portraits=['ashendir','magna','thaldric','aeryn'].map(hero), from=([name,subject,background])=>({name,subject,background});
+  if(k==='heroes')return portraits;
+  if(k==='mix')return [portraits[0],portraits[1],from(settings[1]),from(items[0])];
+  if(k==='settings'||k==='items')return (k==='items'?items:settings).map(from);
+  return scenery.map((_,i)=>({name:'Motiv '+(i+1),subject:'',background:''}))
+ }
+ function fresh(first){
+  const form=StyleEngine.suggest(first?demo:'');
+  return {id:uid(),name:first?'Legacy · Tusj og skygge':'Ny stil',goal:first?demo:'',form,art:StyleEngine.compile(form),showAnchors:first,optional:[],rule:-1,
+   preset:'heroes',cards:setOf('heroes'),frame:'portrait',background:'',ar:'1:1',stylize:250,sw:300,seed:'',mode:'text',board:'',locked:[],pics:[],rounds:[],memo:'',stage:0}
+ }
+ let state=readPref(storage);
+ if(!state?.styles?.length)state={styles:[fresh(true)],id:null,live:null};
+ const current=()=>state.styles.find(p=>p.id===state.id)||state.styles[0];
+ let p=current(),filter='all',roundFilter='',compareId='',expanded=false,busy=false;
+ function persist(){
+  state.id=p.id;
+  try{localStorage.setItem(storage,JSON.stringify(state));return true}
+  catch{toast('Nettleseren kunne ikke lagre. Ta vare på stilteksten før du lukker siden.');return false}
+ }
+ function show(stage=p.stage,top=false){
+  p.stage=stage;persist();render();if(top)window.scrollTo(0,0)
+ }
+ function useStyle(s){p=s;filter='all';roundFilter=compareId='';expanded=false;show(p.stage,true)}
+ const go=i=>show(i,true);
+ function addStyle(copy=false){
+  if(copy){
+   const q=clone(p);q.id=uid();q.name+=' · Kopi';q.stage=1;state.styles.push(q);useStyle(q)
+  }else{const q=fresh(false);state.styles.push(q);useStyle(q)}
+ }
+ function tpl(q=p){
+  return clone({id:q.id,name:q.name,description:q.art.description,required:q.art.required,optional:q.optional.filter(t=>q.art.optional.includes(t)),
+   ar:q.ar,mode:q.mode,board:q.mode==='board'?q.board:'',locked:q.mode==='refs'?q.locked:[],sw:q.sw,stylize:q.stylize})
+ }
+ const tags=s=>[...new Set([...s.required,...s.optional].map(strip).filter(Boolean))].join(', ');
+ const live=()=>state.live;
+ const pathFor=k=>k.startsWith('anchor:')?D.anchors[k.slice(7)]:null;
+ const urlFor=k=>pathFor(k)?img(pathFor(k)):cache[k]||'';
+ const titleFor=k=>k.startsWith('anchor:')?refNames[S.refs.indexOf(k.slice(7))]:(p.pics.find(x=>x.key===k)?.name||'Eget bilde');
+ const canDiscord=s=>s.locked.every(k=>!!pathFor(k));
+ function reason(s){
+  if(!s.required.length)return 'Legg inn minst ett fast stilord under «Stilord og regler».';
+  if(s.mode==='board'&&!validCode(s.board))return 'Legg inn en gyldig moodboardkode eller velg «Bare stilord».';
+  if(s.mode==='refs'&&!s.locked.length)return 'Velg minst ett stilbilde, eller velg «Bare stilord».';
+  return ''
+ }
+ function assemble(s,subject,ar,{edit=false,hd=false,thinking=false,channel='web',seed=''}={}){
+  const b=s.mode==='board'&&validCode(s.board), refs=s.mode==='refs'&&s.locked.length>0;
+  const links=refs&&channel==='discord'&&!edit&&canDiscord(s)?' --sref '+s.locked.map(k=>raw+pathFor(k)).join(' '):'';
+  return strip(subject)+'. '+tags(s)+' --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+' --stylize '+s.stylize+
+   (refs&&!b?' --sw '+s.sw:'')+links+(seed!==''?' --seed '+seed:'')+(b?' --p '+s.board:'')+(thinking&&!edit?' --thinking':'')
+ }
+ function rowText(q,i){
+  const c=q.cards[i],rule=q.art.rules[q.rule];
+  if(!strip(c.subject))return '';
+  return [rule?rule.text:frame[q.frame],c.subject,rule?'':c.background,rule?'':q.background].map(strip).filter(Boolean).join('. ')
+ }
+ function prompts(q=p){
+  const s=tpl(q);
+  return q.cards.map((_,i)=>{const t=rowText(q,i);return t&&!reason(s)?assemble(s,t,q.ar,{seed:q.seed,channel:pref.channel}):''})
+ }
+ function activeName(){const s=live();return s?'V9 · '+esc(s.name)+' · '+esc(modes[s.mode]):''}
+ function brief(s,edit=false,builder=false){
+  const web=pref.channel!=='discord'||edit||!canDiscord(s);
+  let desc=s.mode==='board'?'Koden '+esc(s.board)+' følger hver prompt. Fjern gamle stilbilder og andre profiler i Midjourney.':
+   s.mode==='refs'?(web?'Velg de låste bildene i <b>Styles → Uploads</b> med lik vekt.':'Stilbildene følger med i Discord-linjen.'):'Bruk kun teksten. Fjern tidligere stilbilder og personlige profiler.';
+  if(web&&!edit)desc+=' La Attachments stå tomt.';
+  if(!canDiscord(s)&&!edit)desc+=' Egne stilbilder må legges ved i nettleseren.';
+  const thumbs=s.locked.map((k,i)=>urlFor(k)?button('<img src="'+esc(urlFor(k))+'" alt="">'+(i+1),()=>view(urlFor(k),titleFor(k)),'bare'):'<small>Mangler bilde '+(i+1)+'</small>').join('');
+  return '<div class="stack tight"><p class="small">'+desc+'</p>'+(thumbs&&web?'<div class="row hint">'+thumbs+'</div>':'')+(builder?'':'<a class="small" href="#stil">Endre stil i stilbyggeren</a>')+'</div>'
+ }
+ function activate(){
+  const s=tpl();
+  if(reason(s))return toast(reason(s));
+  if(s.locked.some(k=>!urlFor(k)))return toast('Et stilbilde mangler i denne nettleseren.');
+  state.live=s;const ok=persist();render();if(ok)toast('Aktiv stil i raseatlaset, karakterbiblioteket, arsenalet og scener')
+ }
+ const ctrl=(label,field,value,attr='')=>'<label>'+esc(label)+'<input data-wf="'+field+'" value="'+esc(value)+'" '+attr+'></label>';
+ const area=(label,field,value,n=3,ph='')=>'<label>'+esc(label)+'<textarea data-wf="'+field+'" rows="'+n+'" placeholder="'+esc(ph)+'">'+esc(value)+'</textarea></label>';
+ const sel=(label,field,values,now)=>'<label class="grow">'+esc(label)+'<select data-wf="'+field+'">'+options(values,now)+'</select></label>';
+ const smallBtn=(name,fn)=>button(name,fn,'bare small');
+ const dashed=(s)=>'<span class="small muted">'+esc(s)+'</span>';
+ function bar(){
+  const s=live();
+  return '<div class="between intro studiohead"><div><h1>Stilbygger</h1><p>'+introText[p.stage]+'</p></div><div class="row styletools">'+
+    sel('Stil','style',Object.fromEntries(state.styles.map(q=>[q.id,q.name])),p.id)+button('+ Ny stil',()=>addStyle())+button('Dupliser',()=>addStyle(true))+'</div></div>'+
+    '<div class="steps">'+names.map((n,i)=>button('<span>'+num(i+1)+'</span>'+n,()=>go(i),i===p.stage?'chosen':'')).join('')+'</div>'+
+    '<div class="between subnav"><div class="row">'+(s?'<span class="small">Aktiv i verkstedet · <b class="gold">'+esc(s.name)+'</b></span>'+smallBtn('Gå tilbake til S1',()=>{state.live=null;show()}):dashed('S1 er i bruk i resten av verkstedet.'))+'</div><div class="row"><a href="#prove">Fast A/B-prøve</a>'+link('https://youtu.be/cGjHUhZv7-E?t='+[45,138,228,570][p.stage],'Vis i videoen ↗')+'</div></div>'
+ }
+ function pick(label,role,card=-1){
+  return '<label class="pick">'+icon('plus')+esc(label)+'<input type="file" accept="image/png,image/jpeg,image/webp" multiple data-wupload="'+role+'" data-card="'+card+'"></label>'
+ }
+ const anchors=()=>p.showAnchors?S.refs.map((a,i)=>({key:'anchor:'+a,name:refNames[i],role:'inspiration'})):[];
+ const inspiration=()=>[...anchors(),...p.pics.filter(x=>x.role==='inspiration')];
+ function toggleLock(k){
+  const a=p.locked;
+  if(a.includes(k))a.splice(a.indexOf(k),1);else a.push(k);
+  p.mode=a.length?'refs':'text';show()
+ }
+ function pic(item,big=false){
+  const k=item.key,src=urlFor(k),title=item.name,own=!pathFor(k),liked=item.star;
+  return '<figure class="stack tight sample">'+(src?(big?button('<img src="'+esc(src)+'" alt="'+esc(title)+'"><span>'+esc(title)+'</span>'+icon('expand'),()=>view(src,title),'art'):tile(src,title)):'<p>Bildefilen mangler i denne nettleseren.</p>')+
+   (!big?'<figcaption>'+esc(title)+'</figcaption>':'')+'<div class="row">'+(own&&item.role==='result'?button(liked?'♥ Favoritt':'♡ Favoritt',()=>{item.star=!liked;show()},liked?'fav selected':'fav'):'')+
+   button(p.locked.includes(k)?'✓ Låst':'Lås som stilbilde',()=>toggleLock(k),p.locked.includes(k)?'selected small':'small')+
+   (own?smallBtn('Fjern',async()=>{
+    if(!confirm('Fjerne «'+title+'» fra denne stilen? Originalfilen beholdes.'))return;
+    p.pics=p.pics.filter(x=>x.key!==k);p.locked=p.locked.filter(x=>x!==k);
+    if(!p.locked.length&&p.mode==='refs')p.mode='text';
+    if(!state.styles.some(q=>q.pics.some(x=>x.key===k)||q.rounds.some(r=>r.template.locked.includes(k)))&&!live()?.locked.includes(k))await StyleFiles.remove(k);
+    show()
+   }):smallBtn(icon('save')+' Lagre',()=>saveRef(src,title)))+'</div></figure>'
+ }
+ function idea(){
+  const pics=inspiration();
+  return '<div class="split"><section class="stack"><div class="between"><h2>Inspirasjon</h2>'+pick('Legg til bilder','inspiration')+'</div>'+
+   (pics.length?'<div class="gallery samples">'+pics.map(x=>pic(x,true)).join('')+'</div>':'<div class="panel stack"><h3>Start med et bilde du liker</h3><p>Legg inn egne referanser eller beskriv stilen med ord. Bildene lagres i denne nettleseren.</p></div>')+
+   '<div class="between">'+smallBtn(p.showAnchors?'Skjul de tre Legacy-bildene':'Vis de tre Legacy-bildene',()=>{
+    p.showAnchors=!p.showAnchors;if(!p.showAnchors){p.locked=p.locked.filter(x=>!pathFor(x));if(!p.locked.length&&p.mode==='refs')p.mode='text'}show()
+   })+link('https://www.midjourney.com/explore','Finn inspirasjon i Explore ↗')+'</div>'+
+   '<p class="small">Inspirasjonsbildene er visuelle holdepunkter. Start med stilord alene. Lås et bilde når du vil prøve det som stilreferanse i Midjourney.</p>'+
+   (pics.length?reviewTools(pics,'inspo'):'')+'</section>'+
+   '<section class="panel stack"><div class="between"><h2>Hva vil du treffe?</h2><span class="kicker">V9</span></div>'+ctrl('Stilnavn','name',p.name,'maxlength="65"')+
+   area('Inspirasjon og mål','goal',p.goal,5,'F.eks. en løs akvarell med tynn pennestrek, varme farger og leken anatomi.')+
+   button('Lag stilforslag →',()=>{if(!p.goal.trim())return toast('Beskriv ønsket stil med noen ord.');p.form=StyleEngine.suggest(p.goal);expanded=true;go(1)},'primary')+
+   '<small>Forslaget bygger på teksten. Vil du ha en vurdering av bildene, kan du sende meg bildearket i chatten.</small>'+
+   smallBtn('Gå til lagrede stilord',()=>go(1))+'</section></div>'
+ }
+ function generate(){
+  const a=StyleEngine.compile(p.form);
+  if(!a.required.length)return toast('Legg til noen stilord.');
+  if(JSON.stringify(a)!==JSON.stringify(p.art))snapshot('Før ny stil',false);
+  p.art=a;p.optional=[];p.rule=-1;expanded=false;show();toast('Stilord og regler er oppdatert')
+ }
+ function sliders(){
+  return '<section class="panel stack"><div class="between"><h2>Juster uttrykket</h2><span class="kicker">Forslag</span></div>'+
+   ctrl('Medium · engelsk','medium',p.form.medium)+p.form.axes.map((a,i)=>
+    '<div class="axis"><div class="between"><b>'+esc(a.label)+'</b><small id="axis'+i+'">'+esc(a.words[a.value])+'</small></div><input aria-label="'+esc(a.label)+'" type="range" min="0" max="4" data-wf="axis.'+i+'" value="'+a.value+'"><div class="between"><small>'+esc(a.left)+'</small><small>'+esc(a.right)+'</small></div></div>').join('')+
+   area('Ekstra stikkord · ett per linje','keywords',p.form.keywords.join('\n'),2)+
+   button('Generer stil',generate,'primary')+'<small>Oppdaterer stilbeskrivelsen, stilordene og reglene. Forrige oppskrift blir lagret i historikken hvis den endres.</small></section>'
+ }
+ function words(){
+  const a=p.art;
+  return '<div class="pair">'+sliders()+'<section class="panel stack"><div class="between"><h2>'+esc(p.name)+'</h2><span class="kicker">'+'Stiloppskrift'+'</span></div>'+
+    '<div id="pendingstyle" '+(expanded?'':'hidden')+'>'+note('Trykk «Generer stil» for å overføre justeringene fra skyveknappene.')+'</div>'+
+    area('Stilbeskrivelse · notat','desc',a.description,3)+
+    area('Faste stilord · ett uttrykk per linje','required',a.required.join('\n'),6)+
+    '<small>De faste uttrykkene brukes ordrett i hver prompt. Skriv på engelsk og behold motivet utenfor.</small>'+
+    area('Valgfrie stilord · ett uttrykk per linje','optional',a.optional.join('\n'),3)+
+    '<div class="between line"><h3>Regler for motivet</h3>'+smallBtn('+ Ny regel',()=>{a.rules.push({name:'Egen regel',text:''});show()})+'</div>'+
+    '<small>Velg en regel når du lager de fire promptene. Den erstatter utsnitt og bakgrunn i denne runden.</small>'+
+    a.rules.map((r,i)=>'<details class="rule" '+(!r.text?'open':'')+'><summary>'+esc(r.name)+'</summary><div class="stack tight">'+ctrl('Navn','rn.'+i,r.name)+area('Instruks på engelsk','rt.'+i,r.text,3)+smallBtn('Fjern regelen',()=>{a.rules.splice(i,1);p.rule=-1;show()})+'</div></details>').join('')+
+    '<div class="line stack tight"><h3>Felles stiltekst</h3><pre id="stylepreview">'+esc(tags(tpl()))+'</pre></div>'+button('Lag fire prompter →',()=>{if(expanded&&confirm('Bruke forslaget fra skyveknappene i stedet for teksten som står i oppskriften?'))generate();if(!p.art.required.length)return toast('Skriv minst ett fast stilord.');go(2)},'primary')+'</section></div>'+historyUI()
+ }
+ const fields=['name','goal','form','art','optional','rule','preset','cards','frame','background','ar','stylize','sw','seed','mode','board','locked','showAnchors'];
+ const freeze=()=>clone(Object.fromEntries(fields.map(f=>[f,p[f]])));
+ function snapshot(label='Prøverunde',notify=true){
+  const data=freeze(),last=p.rounds.at(-1);
+  if(last&&JSON.stringify(last.data)===JSON.stringify(data)&&last.channel===pref.channel){if(notify)toast('Denne runden er allerede lagret');return last}
+  const r={id:uid(),n:p.rounds.length+1,label,channel:pref.channel,template:tpl(),data,lines:prompts(),time:new Date().toLocaleString('nb-NO',{dateStyle:'short',timeStyle:'short'})};
+  p.rounds.push(r);const ok=persist();if(ok&&notify)toast('Runde '+r.n+' lagret');return r
+ }
+ function historyUI(){
+  if(!p.rounds.length)return '';
+  const a=p.rounds.find(x=>x.id===compareId)||p.rounds.at(-1),old=a.template,now=tpl();
+  const diff=(s,t)=>[...s.required,...s.optional].filter(x=>![...t.required,...t.optional].includes(x)).join(' · ');
+  const summary=(s)=>modes[s.mode]+' · '+s.ar+' · stylize '+s.stylize+(s.board?' · '+s.board:'')+(s.locked.length?' · '+s.locked.length+' bilder · sw '+s.sw:'');
+  return '<details class="panel history" '+(compareId?'open':'')+'><summary>Historikk og sammenligning · '+p.rounds.length+'</summary><div class="stack">'+
+   sel('Velg lagret runde','compare',Object.fromEntries([...p.rounds].reverse().map(x=>[x.id,'Runde '+x.n+' · '+x.label+' · '+x.time])),a.id)+
+   '<div class="pair"><div class="stack tight"><h3>Runde '+a.n+'</h3><p>'+esc(summary(old))+'</p><pre>'+esc(tags(old))+'</pre><small>Utgått · '+esc(diff(old,now)||'Ingen stilord')+'</small></div><div class="stack tight"><h3>Nå</h3><p>'+esc(summary(now))+'</p><pre>'+esc(tags(now))+'</pre><small>Lagt til · '+esc(diff(now,old)||'Ingen stilord')+'</small></div></div>'+
+   '<div class="row">'+button('Gjenbruk hele runden',()=>{snapshot('Før gjenbruk',false);Object.assign(p,clone(a.data));pref.channel=a.channel;save();compareId='';go(2)})+
+   button('Bruk motivene med dagens stil',()=>{snapshot('Før motivbytte',false);for(const k of ['cards','preset','frame','background','ar','seed'])p[k]=clone(a.data[k]);compareId='';go(2)})+
+   button('Vis resultatbilder',()=>{roundFilter=a.id;filter='all';go(3)})+'</div>'+
+   '<details><summary>Vis de lagrede promptene</summary><div class="stack tight">'+a.lines.map((t,i)=>t?'<div class="between"><b>'+num(i+1)+' · '+esc(a.data.cards[i].name)+'</b>'+smallBtn('Kopier',()=>copy(t))+'</div><pre>'+esc(t)+'</pre>':'').join('')+'</div></details></div></details>'
+ }
+ function boardField(){
+  return ctrl('Kode fra Midjourney','code',p.board,'placeholder="Lim inn --p og koden eller bare koden" maxlength="120"')+
+    '<small>Bruk ID for å følge tavlen eller koden fra én jobb for en bestemt versjon. Verkstedet legger til --p og fjerner stilvekten.</small>'
+ }
+ function modeUI(){
+  return sel('Kilde til stil','mode',modes,p.mode)+(p.mode==='board'?boardField():'')+(p.mode==='refs'?
+   '<div class="stack tight"><small>Bildene du låser, følger oppskriften til du selv fjerner dem.</small><div class="row">'+
+   [...inspiration(),...p.pics.filter(x=>x.role==='result'&&(x.star||p.locked.includes(x.key)))].map(x=>button((urlFor(x.key)?'<img class="lockthumb" src="'+esc(urlFor(x.key))+'" alt="">':'')+(p.locked.includes(x.key)?'✓ ':'')+esc(x.name),()=>toggleLock(x.key),p.locked.includes(x.key)?'selected small':'small')).join('')+'</div>'+
+   smallBtn('Velg blant alle resultatene →',()=>go(3))+'</div>':'')
+ }
+ function applySection(){
+  const same=JSON.stringify(tpl())===JSON.stringify(live());
+  return '<div class="panel row spread"><div class="grow"><h3>Bruk samme stil videre</h3><p class="small">Overfører stilord og valgt stilkilde til nye V9-prompter i de andre fanene. Utsnitt styres fortsatt av hvert verktøy.</p></div>'+
+   button(same?'✓ I bruk i verkstedet':'Bruk i verkstedet',activate,same?'selected':'primary')+'</div>'
+ }
+ function preview(i,line){
+  return '<article class="panel stack tight card"><div class="between"><h3><span class="gold">'+num(i+1)+'</span> · '+esc(p.cards[i].name)+'</h3>'+button(icon('copy')+'Kopier',()=>{
+    const t=prompts()[i];if(!t)return toast(reason(tpl())||'Skriv et motiv først.');snapshot('Prøverunde',false);copy(t)
+   },'primary')+'</div><details '+(!p.cards[i].subject?'open':'')+'><summary>Endre motiv og bakgrunn</summary><div class="stack tight">'+
+   sel('Fra biblioteket','character.'+i,{none:'Eget motiv',...opts(D.characters)},p.cards[i].id||'none')+
+   ctrl('Tittel','cn.'+i,p.cards[i].name,'maxlength="60"')+
+   area('Motiv og handling · engelsk','cs.'+i,p.cards[i].subject,4)+
+   (p.rule<0?area('Bakgrunn · engelsk','cb.'+i,p.cards[i].background,2):'<small>Aktiv regel styrer bakgrunnen.</small>')+'</div></details>'+
+   '<pre id="out'+i+'">'+esc(line||reason(tpl())||'Fyll inn motivet ovenfor.')+'</pre>'+
+   '<div class="between">'+pick('Legg til resultater','result',i)+
+   smallBtn('Vis i utvalget →',()=>{filter='all';roundFilter='';go(3)})+'</div></article>'
+ }
+ function presetsUI(){
+  const s=tpl(),r=p.art.rules[p.rule],webOnly=!canDiscord(s);
+  const lines=prompts();
+  return '<div class="workgrid"><section class="panel stack"><h2>Felles for alle fire</h2>'+
+   sel('Motivserie','preset',presets,p.preset)+
+   sel('Stilregel','rule',{'-1':'Ingen ekstra regel',...Object.fromEntries(p.art.rules.map((r,i)=>[String(i),r.name]))},p.rule)+
+   (r?'<p class="small">'+esc(r.text)+'</p>':sel('Utsnitt','frame',{portrait:'Portrett',body:'Hel figur',free:'Fritt motiv'},p.frame)+area('Felles tillegg · engelsk','background',p.background,2,'F.eks. Each sitter wears a travel cloak.'))+
+   '<div class="row">'+sel('Bildeformat','ar',formats,p.ar)+ctrl('Stylize','stylize',p.stylize,'type="number" min="0" max="1000"')+'</div>'+
+   modeUI()+(p.mode==='refs'?ctrl('Samlet stilvekt','sw',p.sw,'type="number" min="0" max="1000"'):'')+
+   '<details><summary>Faste stilord og seed</summary><div class="stack tight"><p class="small">'+esc(p.art.required.join(', '))+'</p>'+ctrl('Valgfri seed for gjentakelser','seed',p.seed,'type="number" min="0" max="4294967295" placeholder="Tilfeldig"')+smallBtn('Endre stilord',()=>go(1))+'</div></details>'+
+   (p.art.optional.length?'<div class="stack tight"><b>Valgfrie stilord</b>'+p.art.optional.map((x,i)=>'<label class="check"><input type="checkbox" data-wf="opt.'+i+'" '+(p.optional.includes(x)?'checked':'')+'>'+esc(x)+'</label>').join('')+'</div>':'')+
+   button('Lagre runde',()=>{snapshot();show()})+
+   smallBtn('Lag oppdrag til chatten',()=>requestIdeas())+'</section>'+
+   '<section class="stack"><div class="between"><h2>Midjourney V9</h2>'+(webOnly?dashed('Nettleser'):channelSwitch())+'</div>'+
+   '<div id="guidecopy">'+(reason(s)?note(reason(s)):brief(s,false,true))+'</div>'+
+   '<div class="pair promptset">'+lines.map((t,i)=>preview(i,t)).join('')+'</div>'+
+   '<div class="between"><small>Kopier én og én til Midjourney. Hver kopiering lagrer runden. Last opp enkeltbilder fra resultatet.</small>'+
+   button('Til moodboard →',()=>go(3))+'</div></section></div>'+historyUI()+applySection()
+ }
+ function batchEntries(pics){
+  return pics.filter(x=>urlFor(x.key)).map(x=>({name:x.name,url:urlFor(x.key)}))
+ }
+ function reviewTools(pics,role){
+  const inspo=role==='inspo',e=batchEntries(pics);
+  const msg=()=>[
+   'Jeg jobber i Legacy-stilbyggeren. Se på de '+e.length+' nummererte bildene i vedlagte bildeark. '+(inspo?'Utled en gjenbrukbar stil fra referansene.':'Velg selv hvilke bilder som matcher stilen og hvilke som bør ut av moodboardet. Oppgi bildenumre og konkrete grunner.'),
+   'Mål: '+p.goal,'Stilord: '+tags(tpl()),'Sammenlign kontur og innerstrek, skyggeplan, materialer, lys og dybde. Skill stilen fra identitet og anatomi. Gi én konkret endring.',
+   'Avslutt med en ren JSON-blokk som kan importeres i stilbyggeren. description er norsk, required og optional inneholder engelske stiluttrykk uten parametere. '+(inspo?'':'favorites er én-basert bilderekkefølge på dette arket. '),
+   '{"description":"…","required":["…"],"optional":["…"]'+(inspo?'':',"favorites":[1]')+'}'
+  ].join('\n');
+  return '<details class="panel"><summary>La meg vurdere bildene · '+e.length+'</summary><div class="stack tight"><p class="small">Last ned ett nummerert ark og legg det ved i chatten med oppdraget. Du kan lime svaret inn igjen her. Bildene sendes bare når du gjør det selv.</p>'+
+   '<div class="row">'+button(icon('save')+' Last ned bildeark',()=>StyleFiles.review(e,'Legacy-vurdering'))+button(icon('copy')+' Kopier oppdrag',()=>copy(msg()))+'</div>'+
+   smallBtn('Lim inn stilforslag fra chatten',()=>importDialog(inspo?[]:pics.filter(x=>urlFor(x.key))))+'</div></details>'
+ }
+ function importDialog(pics=[]){
+  modal('Hent stil eller fire motiver','<div class="stack"><p>Lim inn JSON fra chatten. Den forrige runden blir lagret. Bare oppgitte felt endres.</p><textarea id="reply" rows="8" aria-label="Svar fra chatten"></textarea>'+
+   button('Bruk forslaget',()=>{try{let a=JSON.parse(val('reply').replace(/^\x60{3}(?:json)?\s*|\x60{3}$/gi,''));loadReply(a,pics);$('dialog').close();go(a.subjects?2:1)}catch{toast('Kontroller JSON, de fire motivene og eventuelle bildenumre.')}},'primary')+'</div>')
+ }
+ function loadReply(a,pics){
+  const strings=x=>Array.isArray(x)&&x.length<=50&&x.every(v=>typeof v==='string'&&v.length<=700&&!!strip(v));
+  if(!a||(!a.subjects&&!a.required&&!a.favorites))throw Error();
+  if(a.subjects&&(!strings(a.subjects)||a.subjects.length!==4))throw Error();
+  if(a.required&&(!strings(a.required)||!a.required.length))throw Error();
+  if(a.optional&&!strings(a.optional))throw Error();
+  if(a.favorites&&(!pics.length||!Array.isArray(a.favorites)||!a.favorites.every(i=>Number.isInteger(i)&&i>0&&i<=pics.length)))throw Error();
+  if(a.rules&&(!Array.isArray(a.rules)||a.rules.length>20||!a.rules.every(x=>typeof x?.name==='string'&&typeof x?.text==='string')))throw Error();
+  snapshot('Før innliming',false);
+  if(a.rules){p.art.rules=a.rules.map(x=>({name:x.name.slice(0,60),text:strip(x.text).slice(0,1600)}));p.rule=-1}
+  if(a.required&&a.rules&&typeof a.name==='string'){
+   p.name=a.name.trim().slice(0,65)||p.name;p.stylize=Number.isInteger(a.stylize)?Math.min(1000,Math.max(0,a.stylize)):250;
+   p.sw=Number.isInteger(a.sw)?Math.min(1000,Math.max(0,a.sw)):300;
+   p.board=typeof a.board==='string'&&validCode(a.board)?a.board:'';
+   p.mode=a.mode==='board'&&p.board?'board':'text'
+  }
+  if(a.required)p.art.required=a.required.map(strip);
+  if(a.optional){p.art.optional=a.optional.map(strip);p.optional=[]}
+  if(typeof a.description==='string')p.art.description=a.description.slice(0,1200);
+  if(a.favorites) pics.forEach((x,i)=>{x.star=a.favorites.includes(i+1)});
+  if(a.subjects){p.cards=setOf('custom');a.subjects.forEach((s,i)=>p.cards[i].subject=strip(s));p.preset='custom';p.frame='free';p.background=''}
+  expanded=false;persist()
+ }
+ function requestIdeas(){
+  modal('Fire egne motiver','<div class="stack"><p>Skriv idéen din på norsk. Kopier oppdraget til chatten og lim inn svaret her, eller rediger motivene direkte i de fire kortene.</p><textarea id="idea4" aria-label="Kort idé" placeholder="Fire reisende i uvær ved elven" rows="3"></textarea>'+
+   button('Kopier oppdrag',()=>copy('Lag fire ulike, konkrete beskrivelser av motiv og handling på engelsk til Midjourney V9. Bruk Legacy-profilene for navngitte personer. Utelat stilord, parametere og lenker. '+(p.art.rules[p.rule]?'Kun figurer, ingen bakgrunn.':'Angi også miljø, lys og plassering.')+' Ønske: '+val('idea4')+' Svar bare med gyldig JSON {"subjects":["…","…","…","…"]}.'),'primary')+
+   button('Lim inn fire motiver',()=>{$('dialog').close();importDialog()})+'</div>')
+ }
+ function board(){
+  const pics=p.pics.filter(x=>x.role==='result'),favs=pics.filter(x=>x.star),shown=pics.filter(x=>(!roundFilter||x.round===roundFilter)&&(filter==='all'||(filter==='favs'?x.star:p.locked.includes(x.key))));
+  return '<div class="split"><section class="stack"><div class="between"><h2>Resultatbilder · '+pics.length+'</h2>'+pick('Legg til bilder','result')+'</div>'+
+   '<div class="row">'+sel('Vis bilder','filter',{all:'Alle bilder',favs:'Favoritter ('+favs.length+')',refs:'Låste resultater'},filter)+sel('Fra runde','round',{'':'Alle runder',...Object.fromEntries(p.rounds.map(r=>[r.id,'Runde '+r.n+' · '+r.label]))},roundFilter)+'</div>'+
+   (shown.length?reviewTools(shown,'result')+'<div class="gallery results">'+shown.map(x=>pic(x)).join('')+'</div>':
+    '<div class="panel stack empty"><h3>'+(pics.length?'Ingen bilder i dette utvalget':'Her samler du resultatene')+'</h3><p>Legg inn enkeltbilder fra Midjourney. Trykk på hjertet for å ta med et bilde i tavlen. Lås et bilde hvis du vil bruke det som stilreferanse i neste runde.</p>'+button('Se de fire promptene',()=>go(2))+'</div>')+
+   area('Vurdering og neste justering','memo',p.memo,3)+
+   '<div class="row">'+button('Juster stilord',()=>go(1))+button('Gjenta motivene',()=>go(2))+'</div></section>'+
+   '<section class="panel stack"><div class="between"><h2>Mitt moodboard</h2><span class="tag">'+favs.length+' favoritter</span></div>'+
+   (favs.length?'<div class="mosaic">'+favs.map(x=>urlFor(x.key)?tile(urlFor(x.key),x.name):'').join('')+'</div>':'')+
+   step('1','Velg bilder med samme uttrykk, men ulikt lys, farger og motiv. La losen være en uavhengig kontroll.')+
+   (favs.length?button(icon('save')+' Hent favoritter som ZIP',()=>StyleFiles.zip(favs.map(x=>({url:urlFor(x.key),name:x.name})),p.name+'-moodboard')):'')+
+   step('2','Pakk ut filene og velg <b>Create Moodboard</b> hos Midjourney. Last opp favorittene, eller velg dem direkte fra eget galleri.')+
+   link('https://www.midjourney.com/moodboards','Åpne Moodboards ↗')+step('3','Kopier koden fra Midjourney og lim den inn her. Velg så hvordan du vil bruke stilen videre.')+
+   boardField()+sel('Stil i neste runde','mode',modes,p.mode)+
+   '<div id="guidecopy">'+(reason(tpl())?note(reason(tpl())):brief(tpl(),false,true))+'</div>'+
+   button('Til de fire promptene →',()=>go(2))+
+   '<small>Bildene er lagret i denne nettleseren. Du overfører dem selv til Midjourney. Ta vare på originalene.</small></section></div>'+historyUI()+applySection()
+ }
+ function pageHTML(){
+  return '<div class="builder">'+bar()+[idea,words,presetsUI,board][p.stage]()+
+   '<div class="between endline"><small>Stilene lagres i denne nettleseren. Midjourney lager bildene.</small><div class="row">'+smallBtn('Kopier stiloppskrift',()=>copy(JSON.stringify({name:p.name,description:p.art.description,required:p.art.required,optional:p.art.optional,rules:p.art.rules,mode:p.mode,board:p.board,stylize:p.stylize,sw:p.sw},null,2)))+
+   smallBtn('Lim inn fra chatten',()=>importDialog())+link(repo+'studio/stilbygger.md','Bruksanvisning')+'</div></div></div>'
+ }
+ function refresh(){
+  const el=$('#stylepreview');if(el)el.textContent=tags(tpl());
+  const active=$('.spread button');
+  if(active){const same=JSON.stringify(tpl())===JSON.stringify(live());active.textContent=same?'✓ I bruk i verkstedet':'Bruk i verkstedet';active.className=same?'selected':'primary'}
+  const lines=prompts();lines.forEach((l,i)=>{const el=$('#out'+i);if(el)el.textContent=l||reason(tpl())||'Fyll inn motivet ovenfor.'})
+ }
+ function change(field,v,checked,final){
+  const [k,z]=field.split('.'),i=Number(z);
+  if(k==='style'){useStyle(state.styles.find(x=>x.id===v)||p);return}
+  if(k==='name')p.name=v.trim()||'Uten navn';
+  if(['goal','memo','background'].includes(k))p[k]=v;
+  if(k==='axis'){const a=p.form.axes[i];a.value=+v;const e=$('#axis'+i);if(e)e.textContent=a.words[a.value]}
+  if(k==='medium')p.form.medium=v;
+  if(k==='keywords')p.form.keywords=list(v);
+  if(['axis','medium','keywords'].includes(k)){
+   expanded=true;const changeNote=$('#pendingstyle');if(changeNote)changeNote.hidden=false
+  }
+  if(k==='desc')p.art.description=v;
+  if(['required','optional'].includes(k)){p.art[k]=list(v);if(k==='optional')p.optional=p.optional.filter(x=>p.art.optional.includes(x))}
+  if(k==='rn')p.art.rules[i].name=v;
+  if(k==='rt')p.art.rules[i].text=v;
+  if(k==='preset'){
+   if(v!==p.preset){snapshot('Før ny motivserie',false);p.preset=v;p.cards=setOf(v);p.frame=v==='heroes'?'portrait':'free';p.rule=-1;p.ar=v==='settings'?'16:9':'1:1';p.background=''}
+  }
+  if(k==='frame'||k==='ar'||k==='mode')p[k]=v;
+  if(k==='rule'){p.rule=+v;if(p.rule>=0)p.ar=/figurark|to visninger/i.test(p.art.rules[p.rule].name)?'3:2':/scene/i.test(p.art.rules[p.rule].name)?'16:9':p.ar}
+  if(k==='stylize'||k==='sw')p[k]=Math.min(1000,Math.max(0,Math.round(+v)||0));
+  if(k==='seed')p.seed=v===''?'':String(Math.min(4294967295,Math.max(0,Math.round(+v)||0)));
+  if(k==='code'){
+   const code=v.trim().replace(/^--p\s+/i,'');p.board=code;
+   if(code&&validCode(code))p.mode='board';else if(!code&&p.mode==='board')p.mode='text'
+  }
+  if(k==='opt'){const a=p.art.optional[i];p.optional=p.optional.filter(x=>x!==a);if(checked)p.optional.push(a)}
+  if(k==='character')p.cards[i]=v==='none'?setOf('custom')[i]:hero(v,i);
+  if(k==='cs'){p.cards[i].subject=v;delete p.cards[i].id}
+  if(k==='cb')p.cards[i].background=v;
+  if(k==='cn')p.cards[i].name=v;
+  if(k==='filter')filter=v;
+  if(k==='round')roundFilter=v;
+  if(k==='compare')compareId=v;
+  persist();
+  if(['preset','frame','ar','rule','mode','opt','character','filter','round','compare'].includes(k)){show();return}
+  if(final&&k==='name'){
+   const select=document.querySelector('[data-wf="style"]');if(select)select.selectedOptions[0].textContent=p.name
+  }
+  if(final&&k==='rn'){const node=document.querySelector('[data-wf="'+field+'"]');if(node)node.closest('details').querySelector('summary').textContent=v}
+  if(final&&k==='cn'){const node=document.querySelector('[data-wf="'+field+'"]');if(node)node.closest('article').querySelector('h3').textContent=num(i+1)+' · '+v}
+  if(final&&['code','sw','stylize','seed'].includes(k)){
+   const el=document.querySelector('[data-wf="'+field+'"]');if(el)el.value=k==='code'?p.board:p[k]
+  }
+  if(k==='code'){
+    const node=document.querySelector('[data-wf="mode"]');if(node)node.value=p.mode;
+    const g=$('#guidecopy');if(g)g.innerHTML=reason(tpl())?note(reason(tpl())):brief(tpl(),false,true);
+  }
+  refresh()
+ }
+ document.addEventListener('input',e=>{
+  const el=e.target;if(!el.dataset.wf||el.tagName==='SELECT'||el.type==='checkbox')return;
+  change(el.dataset.wf,el.value,el.checked,false)
+ });
+ document.addEventListener('change',async e=>{
+  const el=e.target;
+  if(el.dataset.wf){change(el.dataset.wf,el.value,el.checked,true);return}
+  if(!el.dataset.wupload||!el.files?.length)return;
+  if(busy)return toast('Vent til forrige opplasting er ferdig.');
+  busy=true;const q=p,role=el.dataset.wupload,i=+el.dataset.card,total=el.files.length,
+   r=role==='result'?((p.stage===3&&p.rounds.find(x=>x.id===roundFilter))||snapshot('Prøverunde',false)):null;
+  try{
+   const added=await StyleFiles.add(el.files);
+   added.forEach((a,j)=>q.pics.push({...a,name:r?'R'+r.n+' · '+(i>=0?r.data.cards[i].name+' · ':'')+a.name:a.name,role,round:r?.id,card:i,star:false}));
+   if(!added.length)return;const ok=persist();
+   if(p===q&&page==='stil'){if(role==='result'){if(p.stage!==3)roundFilter='';filter='all'}render()}
+   if(ok&&added.length===total)toast(added.length+(added.length===1?' bilde lagt til':' bilder lagt til')+(r?' · Runde '+r.n:'')+(db?'':' · bare i denne økten'))
+  }finally{busy=false;el.value=''}
+ });
+ return {pageHTML,live,activeName,brief,assemble,canDiscord,
+   current:()=>p,tpl,change,snapshot,prompts,loadReply,reason,activate,tags,generate,go}
+})();
+
 openStore().then(render);
 </script>
 </body></html>
