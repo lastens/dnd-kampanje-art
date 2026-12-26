@@ -2,7 +2,7 @@
 
 **26. desember 2026 · Neste oppgave [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i den private Siten «Legacy-verkstedet», versjon 20.** [Irons publiseringslogg](arbeidslogg-078-site.md) dokumenterer at videreføringen er publisert. Koden for denne versjonen ligger i privat kilderepositorium. Filene i `studio/` er historisk referanse. Fortsett i eksisterende Site med samme tilgang.
+**Start i den private Siten «Legacy-verkstedet», versjon 21.** [Publiseringslogg v20](arbeidslogg-078-site.md) og [rettelse v21](arbeidslogg-080.md) dokumenterer videreføringen og gjenopprettingen av referanser i trinn 2–4. Koden for denne versjonen ligger i privat kilderepositorium. Filene i `studio/` er historisk referanse. Fortsett i eksisterende Site med samme tilgang.
 
 Iron har verifisert tom kø og henting av Ashendir og Felix i den publiserte integrasjonen. Lagring, revisjonskontroll og en syntetisk vurdering er prøvd isolert. Neste kontroll gjelder ekte Midjourney-resultater, rangering og retur av vurderingen. Bruk «Send til KI-vurdering» i Sites og deretter «Vurder siste runde» i chatten. Knappen oppretter en privat oppgave.
 
