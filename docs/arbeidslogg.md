@@ -4,6 +4,12 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-26 · 083 · Ny motivprøve · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Ny motivprøve opprettet fra kandidaten med 8,6/10 i privat Site. Fire nye prompter er klare. Kontrollert skylagring og låste stilvekter (Ashendir og Felix 1:1, --sw 100). Konturforslaget er utsatt. Ingen endring av aktiv stil. Fire tidligere vurderinger er ferdige. Ny bildeprøve gjenstår. Bruk de to første resultatene per motiv før rangering og vurder alle innsendte bilder.
+
+Se [082](arbeidslogg-082.md) · [081](arbeidslogg-081.md) · [080](arbeidslogg-080.md).
+
 ## 2026-12-26 · [079 · Overlevering til Iron](arbeidslogg-079.md)
 
 **26.12.2026 · Privat Site v20 er publisert. Neste steg er [#10 – test hele arbeidsflyten i Chrome](https://github.com/lastens/dnd-kampanje-art/issues/10).** Les [overleveringen til Iron](sites-overlevering.md). GitHub er kildearkiv. Videreutvikling på Pages og Supabase er avsluttet. Ingen ny stil er godkjent.
