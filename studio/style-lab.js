@@ -318,22 +318,27 @@ const StyleLab=(()=>{
    '<div class="gen-cards">'+a.pics.map(({k,use,full},i)=>'<article class="gen-ref">'+sample(k)+'<div class="stack tight"><div class="between"><b>'+esc(name(k))+'</b>'+small('Fjern',()=>{a.pics.splice(i,1);invalidate(a);refresh()})+'</div><div class="gen-tags">'+axes.map(([id,t])=>'<label><input type="checkbox" data-ref="'+i+'" value="'+id+'" '+(use.includes(id)?'checked':'')+'>'+t+'</label>').join('')+'</div><small data-summary="'+i+'">Leser bilde …</small><label class="check"><input type="checkbox" data-ref="'+i+'" value="full" '+(full?'checked':'')+'>Bruk også hele bildet i Midjourney</label></div></article>').join('')+'</div>'+
    (available.length?fold('Velg fra biblioteket','<div class="lab-mini">'+available.map(k=>'<figure>'+sample(k,'',()=>{addRefs(a,[k]);refresh()})+'<figcaption>'+esc(name(k))+'</figcaption></figure>').join('')+'</div>'):'')+
    '<small>Valgte trekk beskrives i prompten. Hele bilder kan påvirke alle trekk og må legges i Styles separat.</small></section>'+
-   '<section class="panel stack"><h2>2 · Hva skal bildet vise?</h2><textarea data-gen="purpose" aria-label="Hensikt på norsk" rows="3" placeholder="En gammel dverg reparerer et vognhjul ved et vertshus i regnet">'+esc(a.purpose)+'</textarea>'+button('Bruk eksempelet',()=>{const n=$('[data-gen="purpose"]');n.value=n.placeholder;n.dispatchEvent(new Event('input',{bubbles:true}));n.focus()})+
-   '<div class="lab-switch">'+Object.entries({scene:'Illustrasjon',portrait:'Portrett',action:'Handling',land:'Landskap'}).map(([id,t])=>button(t,()=>{a.kind=id;invalidate(a);refresh()},a.kind===id?'selected':'')).join('')+'</div>'+
+   '<section class="panel stack"><h2>2 · Hva skal bildet vise?</h2><textarea data-gen="purpose" aria-label="Hensikt på norsk" rows="3" placeholder="'+(a.kind==='sheet'?'En alv':a.kind==='portrait'?'En alv med grønn kappe':'En gammel dverg reparerer et vognhjul ved et vertshus i regnet')+'">'+esc(a.purpose)+'</textarea>'+button('Bruk eksempelet',()=>{const n=$('[data-gen="purpose"]');n.value=n.placeholder;n.dispatchEvent(new Event('input',{bubbles:true}));n.focus()})+
+   '<div class="lab-switch">'+Object.entries({scene:'Illustrasjon',portrait:'Portrett',sheet:'Figurark som gnomen',action:'Handling',land:'Landskap'}).map(([id,t])=>button(t,()=>{a.kind=id;invalidate(a);refresh()},a.kind===id?'selected':'')).join('')+'</div>'+
+   (a.kind==='sheet'?'<div class="lab-note">Samme figur i helfigur forfra og i høyrevendt profil på ett ark. Fire varianter med likt oppsett.</div>':'')+
+   '<label><input type="checkbox" id="auto-net" '+(a.net?'checked':'')+'> Tillat automatisk nettoversettelse ved behov</label><small>Først prøver vi lokalt. Med dette valget sendes bare motivteksten til MyMemory hvis lokal oversettelse mangler. Valget huskes for denne stilen.</small>'+
    '<div class="pair">'+input('code','Stilreferanse · valgfritt','Tallkode eller --sref …')+input('board','Moodboard · valgfritt','Kode eller --p …')+'</div>'+
    fold('Engelsk tekst eller egen oversettelse',input('en','Bruk denne teksten direkte','English subject'))+
-   '<div class="between"><small>Tomt motivfelt bruker eksempelet · fire utsnitt</small>'+button('Lag fire prompter',generateFour,'primary')+'</div><p role="status" id="gen-status"></p><div id="gen-online" hidden>'+button('Oversett teksten via MyMemory',()=>generateFour(true))+'<small> Kun hensikten sendes til en ekstern tjeneste. Unngå private opplysninger.</small></div></section>'+
+   '<div class="between"><small>Tomt motivfelt bruker eksempelet · fire engelske prompter</small>'+button('Lag fire prompter',generateFour,'primary')+'</div><p role="status" id="gen-status"></p><div id="gen-online" hidden>'+button('Oversett teksten via MyMemory',()=>generateFour(true))+'<small> Kun hensikten sendes til en ekstern tjeneste. Unngå private opplysninger.</small></div></section>'+
    '</div><section tabindex="-1" id="gen-output" class="stack">'+resultsHTML(a)+'</section></div>'
  }
  function resultsHTML(a){
-  if(!a.output)return '';
+  if(!a.output||a.output.original)return '';
   const {lines,full,english,method}=a.output;
   return '<div class="between"><h2>3 · Velg en prompt</h2>'+button('Tilbake til motiv og bilder',()=>{showing=null;refresh('designer',true)})+'</div>'+ (a.output.warning?'<p class="lab-note">'+esc(a.output.warning)+'</p>':'')+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
    (full.length?'<div class="lab-note">Legg disse bildene i Styles → Uploads før du limer inn teksten. '+esc(full.map(name).join(', '))+' '+button('Hent bilder',()=>StyleFiles.zip(full.map(k=>({name:name(k),url:url(k)})),'Stilbilder'))+'</div>':'<p>Alt følger med teksten. Fjern tidligere stilvalg i Midjourney.</p>')+
    '<div class="pair">'+lines.map(([title,line])=>'<article class="panel stack"><div class="between"><h3>'+esc(title)+'</h3>'+button('Kopier',()=>copy(line),'primary')+'</div><pre>'+esc(line)+'</pre></article>').join('')+'</div>'
  }
- const shotNames={scene:['Øyehøyde','Skrått fra siden','Ovenfra','Oversikt'],portrait:['Brystbilde','Profil','Forfra','Halvfigur'],land:['Panorama','Bakkenivå','Fugleperspektiv','Dybde'],action:['Fra siden','Lav vinkel','Ovenfra','Totalbilde']};
+ const sheetLayout='Full body character turnaround sheet, exactly two side by side views of the same individual at identical scale. Left: straight front view. Right: strict right facing side profile. Neutral standing pose, arms relaxed, identical face, clothing and proportions. Entire head and both boots visible with margins, aligned soles, plain warm grey background, no lettering';
+ const sheetHint=/\b(?:i |med |på )?(?:det )?samme (?:oppsett(?:et)?|format|positur) som (?:på )?(?:bildet av )?gnomen\b|\bsom (?:på )?gnom(?:en|bildet|referansen)\b|\b(?:figurark|karakterark|forfra og (?:i |fra )?(?:profil|siden))\b/gi;
+ const shotNames={sheet:['Ren kontur','Tydelige skygger','Tekstil og sømmer','Varmt og kjølig lys'],scene:['Øyehøyde','Skrått fra siden','Ovenfra','Oversikt'],portrait:['Brystbilde','Profil','Forfra','Halvfigur'],land:['Panorama','Bakkenivå','Fugleperspektiv','Dybde'],action:['Fra siden','Lav vinkel','Ovenfra','Totalbilde']};
  const shots={
+  sheet:['Crisp silhouette with delicate interior ink lines','Broad clean cel shadows with restrained highlights','Subtle stitching and fine fabric folds','Warm highlights and cool reflected light'].map(x=>sheetLayout+'. '+x),
   scene:['Eye level composition, clear focal point','Three quarter view, layered foreground and background','High angle looking down, distinct spatial relationships','Wide establishing shot, atmospheric depth'],
   portrait:['Chest up, three quarter view at eye level','Close profile, clear silhouette','Front view, direct gaze, shoulders visible','Half length portrait, slight low angle'],
   land:['Wide panorama from an elevated viewpoint','Ground level view framed by natural foreground shapes','Bird’s eye view, clear paths and landmarks','Long lens composition with overlapping distant planes'],
@@ -353,21 +358,30 @@ const StyleLab=(()=>{
  // Kun kjente fraser oversettes her. Fri tekst går videre til en oversetter.
  function localEnglish(text){
   const words={
-   'på en brygge':'on a pier','i et vertshus':'inside an inn','i skogen':'in the forest','i regnet':'in the rain','ved solnedgang':'at sunset','i sollys':'in sunlight','om natten':'at night','i måneskinn':'in moonlight','ved et bål':'beside a campfire','ved et bord':'at a table','ved peisen':'by the fireplace','i kamp':'in battle','ser på':'looks at','holder vakt':'stands guard','kaster en forbannelse':'casts a curse','en gammel':'an elderly','en eldre':'an elderly','en ung':'a young','en kvinnelig':'a female','en mannlig':'a male',
+   'høyalv':'high elf','skogalv':'wood elf','mørkalv':'dark elf','alvekvinne':'female elf','alvemann':'male elf','alven':'the elf','langt':'long','kort':'short','hår':'hair','sølvhvitt':'silver white','hvitt':'white','svart':'black','mørkt':'dark','lyst':'fair','brunt':'brown','rødt':'red','blondt':'blond','øyne':'eyes','grønne':'green','grå':'grey','blått':'blue','spisse ører':'pointed ears','i en':'in a','enkel':'simple','skjorte':'shirt','bukser':'trousers','støvler':'boots','skinnrustning':'leather armor','en ukjent runestein':'an unfamiliar runestone','i fjæra':'on the rocky shore','en runestein':'a runestone','på en brygge':'on a pier','i et vertshus':'inside an inn','i skogen':'in the forest','i regnet':'in the rain','ved solnedgang':'at sunset','i sollys':'in sunlight','om natten':'at night','i måneskinn':'in moonlight','ved et bål':'beside a campfire','ved et bord':'at a table','ved peisen':'by the fireplace','i kamp':'in battle','ser på':'looks at','holder vakt':'stands guard','kaster en forbannelse':'casts a curse','en gammel':'an elderly','en eldre':'an elderly','en ung':'a young','en kvinnelig':'a female','en mannlig':'a male',
    'en':'a','et':'a','ei':'a','to':'two','tre':'three','gammel':'elderly','ung':'young','eldre':'elderly','kvinnelig':'female','mannlig':'male','dverg':'dwarf','dverger':'dwarves','alv':'elf','alver':'elves','halving':'halfling','småfolk':'halflings','ork':'orc','orker':'orcs','gnom':'gnome','gnomer':'gnomes','menneske':'human','drage':'dragon','dragefødt':'dragonborn','dragonborn':'dragonborn','kriger':'warrior','magiker':'mage','trollmann':'wizard','munk':'monk','jeg er':'I am','jeger':'hunter','druide':'druid','smed':'blacksmith','ridder':'knight','vertshus':'inn','skogen':'the forest','skog':'forest','slott':'castle','fjell':'mountains','elv':'river','elva':'the river','båt':'boat','landsby':'village','brønn':'well','brønnen':'the well','bro':'bridge','kart':'map','sverd':'sword','øks':'axe','kappe':'cloak','grønn':'green','rød':'red','blå':'blue','mørk':'dark','lys':'light','rustning':'armor','skjold':'shield','vognhjul':'wagon wheel','med':'with','og':'and','som':'who','på':'on','i':'in','ved':'by','fra':'from','til':'to','mot':'against','bak':'behind','under':'under','gjennom':'through','foran':'in front of','over':'over','reparerer':'repairs','sitter':'sits','står':'stands','går':'walks','løper':'runs','holder':'holds','studerer':'studies','leser':'reads','kjemper':'fights','slåss':'fighting','snakker':'talking','diskuterer':'arguing','angriper':'attacks','tegner':'draws','seiler':'sails','finner':'finds'
   };
   let left=text.toLowerCase().replace(/^(?:jeg (?:vil ha|ønsker)|tegn|lag|vis)\s+/,'').replace(/^(?:en illustrasjon|et bilde|et portrett|en tegning) av /,'').replace(/[.!]$/,'').trim();
   const parts=[],keys=Object.keys(words).sort((a,b)=>b.length-a.length);
   while(left){
    const k=keys.find(x=>left===x||left.startsWith(x+' '));
-   if(!k)return '';
+   if(!k){
+    const token=text.match(/^[A-ZÆØÅ][a-zæøå]+(?= )/)?.[0];
+    if(!parts.length&&token&&left.startsWith(token.toLowerCase()+' ')&&/^(finner|står|går|sitter|holder|studerer|reparerer) /.test(left.slice(token.length+1))){parts.push(token);left=left.slice(token.length).trim();continue}
+    return ''
+   }
    parts.push(words[k]);left=left.slice(k.length).trim()
   }
   return parts.join(' ').replace(/\ba ([aeiou])/gi,'an $1').replace(/^./,c=>c.toUpperCase())
  }
+ function checkedTranslation(input,result){
+  const out=cleanEnglish(result);
+  if(out.toLowerCase()===input.toLowerCase()||/\b(?:og|med|alv|gnom|dverg|som|fra|på|myMemory|quota)\b/i.test(out))throw Error('Oversettelsen ble ufullstendig. Prøv igjen eller bruk engelskfeltet.');
+  return out
+ }
  async function translate(a,online){
   if(a.en.trim())return [cleanEnglish(a.en),'Egen engelsk tekst'];
-  const text=a.purpose.trim();
+  const text=cleanEnglish(a.purpose);
   if(!text)throw Error('Skriv hva bildet skal vise.');
   const local=localEnglish(text);
   if(local)return [local,'Lokal ordliste'];
@@ -376,14 +390,14 @@ const StyleLab=(()=>{
    const response=await fetch('https://api.mymemory.translated.net/get?langpair=nb%7Cen&q='+encodeURIComponent(text),{referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(18000)});
    const data=await response.json();
    if(!response.ok||Number(data.responseStatus)!==200||!data.responseData?.translatedText)throw Error('Oversettelsen mislyktes. Prøv igjen eller bruk engelskfeltet.');
-   return [cleanEnglish(data.responseData.translatedText),'MyMemory']
+   return [checkedTranslation(text,data.responseData.translatedText),'MyMemory']
   }
   if(globalThis.Translator)for(const sourceLanguage of ['nb','no']){
    try{
     const options={sourceLanguage,targetLanguage:'en'};
     if(await Translator.availability(options)==='unavailable')continue;
     const tr=await Translator.create(options);
-    try{return [cleanEnglish(await tr.translate(text)),'Nettleserens oversettelse']}finally{tr.destroy?.()}
+    try{return [checkedTranslation(text,await tr.translate(text)),'Nettleserens oversettelse']}finally{tr.destroy?.()}
    }catch{}
   }
   return null
@@ -405,9 +419,19 @@ const StyleLab=(()=>{
   extra.hidden=true;status.textContent='Forbereder oversettelse …';
   try{
    const suffix=params(a);
-   const translation=online?await translate(a,true):await bounded(translate(a,false),3000,null);
+   const hint=!!a.purpose.match(sheetHint);
+   const kind=hint?'sheet':a.kind;
+   const subject={...a,purpose:hint?a.purpose.replace(sheetHint,' ').replace(/^(?:lag |tegn )?(?:et )?(?:portrett(?:er)? |av )*(?:av )?/i,'').replace(/^[ ,.:]+|[ ,.:!]+$/g,'').trim():a.purpose};
+   if(!subject.purpose&&!a.en.trim())throw Error('Skriv hvem figurarket skal vise, for eksempel «En alv».');
+   let translation=await bounded(translate(subject,false),3600,null);
    if(!valid())return;
-   const [english,method]=translation||[cleanEnglish(a.purpose),'Utkast uten oversettelse'];
+   if(!translation&&(a.net||online)){
+    status.textContent='Oversetter motivet til engelsk …';
+    try{translation=await translate(subject,true)}catch{throw Error('Nettoversettelsen lyktes ikke. Prøv igjen eller legg inn engelsk tekst.')}
+   }
+   if(!translation){extra.hidden=false;throw Error('Lokal oversettelse mangler. Tillat automatisk nettoversettelse eller oversett én gang nedenfor.')}
+   if(!valid())return;
+   const [english,method]=translation;
    status.textContent='Analyserer valgte trekk …';
    const failed=[];
    const rows=(await Promise.all(selected(a).map(async x=>{
@@ -423,27 +447,28 @@ const StyleLab=(()=>{
    });
    if(!rows.some(x=>x.use.includes('palette')))words.push('varied warm and cool local colors');
    const full=rows.filter(x=>x.full).map(x=>x.k);
-   const ar={scene:'3:2',portrait:'3:4',action:'16:9',land:'16:9'}[a.kind];
-   let variants=shots[a.kind].map(x=>english+'. '+x),source='Lokal bildemodell og fire komposisjoner';
-   if(translation&&globalThis.LanguageModel){
+   const ar={sheet:'1:1',scene:'3:2',portrait:'3:4',action:'16:9',land:'16:9'}[kind];
+   let variants=shots[kind].map(x=>(kind==='sheet'&&/\belf\b/i.test(english)?english+', adult elven proportions, high cheekbones, slender jaw, elongated ears tapering up and back':english)+'. '+x),source='Lokal bildemodell og fire komposisjoner';
+   if(kind!=='sheet'&&globalThis.LanguageModel){
     await bounded((async()=>{
     let model;
     try{
      if(await LanguageModel.availability()==='available'){
       model=await LanguageModel.create();
-      const raw=await model.prompt('Write exactly four different English fantasy illustration prompts for the same subject. Preserve names and action. Vary framing according to these directions: '+shots[a.kind].join(' / ')+'. No parameters or style terms. Return only a JSON array of four strings. Subject: '+JSON.stringify(english),{signal:AbortSignal.timeout(25000)});
-      const items=JSON.parse(raw).map(cleanEnglish);
+      const raw=await model.prompt('Write exactly four different English fantasy illustration prompts for the same subject. Preserve names and action. Vary framing according to these directions: '+shots[kind].join(' / ')+'. No parameters or style terms. Return only a JSON array of four strings. Subject: '+JSON.stringify(english),{signal:AbortSignal.timeout(25000)});
+      const items=JSON.parse(raw).map(x=>checkedTranslation('',x));
       if(items.length===4&&new Set(items).size===4){if(valid()){variants=items;source='Lokal språkmodell'}}
      }
     }catch{}finally{model?.destroy?.()}
     })(),5000,null)
    }
    if(!valid())return;
-   const lines=variants.map((v,i)=>[(i+1)+' · '+shotNames[a.kind][i],v+'. '+['Fantasy illustration',...words].join(', ')+' --ar '+ar+suffix]);
+   const lines=variants.map((v,i)=>[(i+1)+' · '+shotNames[kind][i],v+'. '+['Fantasy illustration',...words].join(', ')+' --ar '+ar+suffix]);
+   if(hint)a.kind='sheet';
    showing=a;
    a.output={warning:failed.length?'Kunne ikke lese '+failed.join(', ')+'. Disse bildene er utelatt. Gå tilbake og last dem opp på nytt.':'',original:!translation,english,method:method+' · '+source,lines,full};W.persist();refresh();
    $('#gen-output')?.focus?.({preventScroll:true});$('#gen-output')?.scrollIntoView({block:'start'})
-  }catch(e){if(valid()){status.textContent=online?'Kunne ikke oversette. Utkastene er beholdt. '+e.message:e.message;status.scrollIntoView?.({block:'center'})}}
+  }catch(e){if(valid()){status.textContent=e.message;status.scrollIntoView?.({block:'center'})}}
  }
  document.addEventListener('input',e=>{
   const k=e.target.dataset?.gen;
@@ -455,6 +480,7 @@ const StyleLab=(()=>{
  });
  document.addEventListener('change',e=>{
   const el=e.target;
+  if(el.id==='auto-net'){L().generator.net=el.checked;W.persist();return}
   if(page!=='stilvelger'||el.dataset?.ref===undefined)return;
   const a=L().generator,r=a.pics[+el.dataset.ref];
   if(el.value==='full')r.full=el.checked;

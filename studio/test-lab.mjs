@@ -74,12 +74,20 @@ for(const [,line] of generator.output.lines){
 if(d)assert.equal(generator.pics.length,2);
 generator.purpose='Ashendir finner en ukjent runestein i fjæra';
 await L.generateFour();
-assert.equal(generator.output.original,true);
+assert.equal(generator.output.english,'Ashendir finds an unfamiliar runestone on the rocky shore');
+generator.kind='portrait';
+generator.purpose='En alv i samme oppsett som gnomen';
+await L.generateFour();
 assert.equal(generator.output.lines.length,4);
-assert.ok(generator.output.lines.every(row=>row[1].includes(generator.purpose)));
-assert.ok(env.page().includes('Oversett og oppdater alle fire'));
-await L.generateFour(true);
-assert.equal(generator.output.lines.length,4);
+for(const [,line] of generator.output.lines){
+ assert.ok(line.startsWith('An elf')&&line.includes('strict right facing')&&line.includes('--ar 1:1'));
+ assert.ok(!line.includes('gnome'))
+}
+generator.kind='scene';
+generator.purpose='Helt ukjent motivtekst';
+await L.generateFour();
+assert.ok(!generator.output);
+assert.equal(env.get('#gen-online').hidden,false);
 current().tab='simple';env.render();
 if(d){
  assert.ok(env.page().includes('Legg til bilde'));current().tab='goal';env.render();
