@@ -247,7 +247,7 @@ const StyleLab=(()=>{
    '<p>Mål · '+esc(name(run.target))+' · '+(run.refs.length?'Samlet stilvekt '+run.sw:'Ingen stilbilder')+'</p>'+
    (group[0].style.board?note('Behold --p '+esc(group[0].style.board)+' i alle varianter.'):'')+
    (run.refs.some(k=>!url(k))?note('Mangler stilbilder · '+esc(run.refs.filter(k=>!url(k)).map(name).join(', '))):'')+
-   W.brief(group[0].style,false,true,'web')+(run.control?'':'<p>Stilkoden i B følger teksten. Fjern den før du kjører A. Bekreft oppsettet når du har lagt inn resultatene.</p>')+'</section>'+
+   W.brief(group[0].style,false,true,'web')+(run.control?'':'<p>A er uten stilkode. B legger til --sref '+esc(run.code)+(!run.refs.length&&!group[0].style.board?' med stilvekt --sw '+run.sw:'')+'. Bekreft oppsettet når du har lagt inn resultatene.</p>')+'</section>'+
    (family.length?'<div class="lab-switch">'+family.map(c=>button(esc(c.motif.name)+(c.groups[0].keys.length?' · '+c.groups[0].keys.length:''),()=>{l.active=c.id;refresh()},c===run?'selected':'')).join('')+'</div><p>Hold fergemannen utenfor stiltavlen. Bruk den siste scenen til å sjekke om uttrykket holder på et nytt motiv.</p>':'')+
    '<div class="'+(run.control?'':'pair')+'">'+group.map((g,i)=>groupCard(run,g,i)).join('')+'</div>'+
    (run.control?'<div class="lab-note" data-check></div>':'<div class="lab-note stack tight"><div data-decision role="status">Kontrollerer grunnlaget …</div>'+
@@ -512,7 +512,11 @@ const StyleLab=(()=>{
    if(hint)a.kind='sheet';
    showing=a;
    a.output={warning:failed.length?'Kunne ikke lese '+failed.join(', ')+'. Disse bildene er utelatt. Gå tilbake og last dem opp på nytt.':'',original:!translation,english,method:method+' · '+source,lines,full};
-   recordTrial(a,rows,words,ar,suffix);W.persist();refresh();
+   recordTrial(a,rows,words,ar,suffix);
+   if(!W.persist()){
+    a.output.warning='Prøven ble ikke lagret i nettleseren. Kopier promptene før du lukker siden. '+a.output.warning
+   }
+   refresh();
    $('#gen-output')?.focus?.({preventScroll:true});$('#gen-output')?.scrollIntoView({block:'start'})
   }catch(e){if(valid()){status.textContent=e.message;status.scrollIntoView?.({block:'center'})}}
  }
