@@ -590,13 +590,15 @@ const Cloud=(()=>{
  const el=id=>document.getElementById(id),msg=t=>el('notice').textContent=t;
  let jwt,uid,rev=0,known=new Set(),dirty=false,changes=0,refresh,expires;
  const dbname=()=> 'legacy-web-'+uid;
- const mark=()=>{dirty=true;changes++;msg('Lokale endringer · husk å lagre i skyen')};
+
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
  const prefs={getItem:k=>localStorage.getItem(uid+':'+k),setItem(k,v){if(this.getItem(k)!==v){localStorage.setItem(uid+':'+k,v);mark()}}};
- function session(x){jwt=x.access_token;uid=x.user.id;refresh=x.refresh_token;expires=Date.now()+x.expires_in*1000}
+ function session(x){jwt=x.access_token;uid=x.user.id;refresh=x.refresh_token;expires=Date.now()+x.expires_in*1000;
+  if(refresh)localStorage.setItem(remember,JSON.stringify({user:{id:uid},access_token:jwt,refresh_token:refresh,until:expires}))}
  async function api(path,method='GET',body){
   if(jwt&&Date.now()>expires-60000&&!path.startsWith('/auth/')){
-   session(await (await api('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:refresh})).json())
+   if(!renewing)renewing=api('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:refresh}).then(r=>r.json()).then(session).finally(()=>{renewing=null});
+   await renewing
   }
   const blob=body instanceof Blob;
   const r=await fetch(base+path,{method,headers:{apikey,...(jwt?{Authorization:'Bearer '+jwt}:{}),...(body?{'Content-Type':blob?'application/octet-stream':'application/json'}:{})},body:blob?body:JSON.stringify(body)});
@@ -630,7 +632,7 @@ const Cloud=(()=>{
   }finally{db.close()}
  }
  async function upload(data,hash){
-  if(((await head())?.rev||0)!==rev)throw Error('Nyere versjon i skyen. Ta lokal kopi før du åpner den.');
+  if(await latest()!==rev)collision();
   const unique=new Map(data.files.map(f=>[f.sha,f]));
   await each([...unique.values()].filter(f=>!known.has(f.sha)),async f=>{
    try{await api(object(f.sha,true),'POST',f.blob)}catch(err){if(!await api(object(f.sha)).catch(()=>null))throw err}
@@ -638,24 +640,112 @@ const Cloud=(()=>{
    known.add(f.sha)
   });
   const manifest=JSON.stringify({version:1,prefs:data.prefs,files:data.files.map(({blob,...f})=>f)});
-  await api('/rest/v1/legacy_versions','POST',{rev:rev+1,manifest});
+  try{await api('/rest/v1/legacy_versions','POST',{rev:rev+1,manifest})}
+  catch(e){const existing=await head();if(existing?.rev!==rev+1||existing.manifest!==manifest){if(existing&&existing.rev>rev)collision();throw e}}
   rev++;
-  const check=await head();if(check.rev!==rev||check.manifest!==manifest)throw Error('Kontroller versjonen før videre arbeid')
+  if(await latest()!==rev)collision()
  }
+ let memo=new Map(),renewing,timer,writing,archive,active=false,checking=false,hold,conflict=false;
+ function recover(){
+  if(el('recover'))return;
+  const b=document.createElement('button');b.id='recover';b.textContent='Åpne nyeste skyversjon';
+  b.onclick=async()=>{
+   if(!confirm('Laste ned en kopi av lokale endringer og åpne skyversjonen? Den lokale kopien må eventuelt sammenlignes manuelt.'))return;
+   const blob=await archive.pack();await archive.read(blob);
+   const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='Legacy-lokal-'+Date.now()+'.legacy';link.click();
+   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+   if(confirm('Er sikkerhetskopien lagret? Trykk OK for å erstatte lokale endringer med skyversjonen.')){localStorage.removeItem(pending());dirty=false;location.reload()}
+  };el('cloud').append(b)
+ }
+ const pending=()=>uid+':unsynced', remember='legacy-session-v2';
+ function schedule(delay=1600){clearTimeout(timer);if(active&&!conflict)timer=setTimeout(()=>flush().catch(()=>{}),delay)}
+ function mark(){
+  if(!active)return;
+  dirty=true;changes++;localStorage.setItem(pending(),String(rev));
+  msg(conflict?'Nyere versjon i skyen · ta en lokal kopi':'Endringer på enheten · lagrer automatisk …');schedule()
+ }
+ const latest=async()=> (await (await api('/rest/v1/legacy_versions?select=rev&order=rev.desc&limit=1')).json())[0]?.rev||0;
+ function collision(){
+  conflict=true;clearTimeout(timer);recover();
+  throw Error('Nyere versjon i skyen. Lokale endringer beholdes. Last ned en full sikkerhetskopi før du bytter versjon.')
+ }
+ async function flush(){
+  if(!active)throw Error('Vent til innlastingen er ferdig.');
+  if(writing){await writing;if(dirty)return flush();return}
+  if(conflict)collision();
+  if(!dirty){msg('Lagret · versjon '+rev);return}
+  clearTimeout(timer);el('push').disabled=true;
+  const stamp=changes;
+  writing=(async()=>{
+   msg('Lagrer i skyen …');
+   if(await latest()!==rev)collision();
+   const data=await archive.snapshot(memo);
+   if(stamp!==changes)return;
+   await upload(data,archive.hash);
+   dirty=stamp!==changes;
+   if(!dirty)memo=new Map(data.files.map(f=>[f.key,f.sha]));
+   if(dirty)localStorage.setItem(pending(),String(rev));else localStorage.removeItem(pending());
+   msg(dirty?'Lagrer nye endringer …':'Lagret · versjon '+rev)
+  })();
+  let failed=false;
+  try{await writing}catch(e){
+   failed=true;msg(conflict?e.message:'Ikke lagret i skyen · '+e.message+' Prøver igjen.');throw e
+  }finally{writing=null;el('push').disabled=false;if(dirty)schedule(failed?20000:1000)}
+ }
+ async function sync(){
+  if(!active||checking||document.hidden||conflict)return;
+  if(dirty){schedule(100);return}
+  checking=true;
+  try{
+   if(await latest()>rev&&!dirty&&!writing){
+    if(document.querySelector('dialog[open],input:focus,textarea:focus,select:focus')){msg('Ny versjon tilgjengelig · fullfør redigeringen');return}
+    location.reload()
+   }
+  }catch{msg('Ingen kontakt med skyen · sjekker igjen')}
+  finally{checking=false}
+ }
+ window.addEventListener('online',sync);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)flush().catch(()=>{});else sync()});
  async function start(data,A){
-  await install(data,A.hash);
+  const unsaved=localStorage.getItem(pending());
+  if(unsaved===null)await install(data,A.hash);
+  else {conflict=Number(unsaved)!==rev;dirty=true}
   known=new Set(data.files.map(f=>f.sha));
   el('importer').hidden=true;
-  const archive=await boot(prefs,dbname(),mark);
-  document.body.classList.add('ready');dirty=false;
-  const push=el('push');push.hidden=false;msg('Åpnet versjon '+rev);
-  push.onclick=async()=>{
-   push.disabled=true;const stamp=changes;
-   try{await upload(await archive.read(await archive.pack()),archive.hash);dirty=changes!==stamp;msg(dirty?'Flere endringer · lagre igjen':'Lagret · versjon '+rev)}
-   catch(e){msg(e.message)}finally{push.disabled=false}
+  if(unsaved===null)memo=new Map(data.files.map(f=>[f.key,f.sha]));
+  archive=await boot(prefs,dbname(),()=>{memo.clear();mark()});
+  document.body.classList.add('ready');active=true;
+  const push=el('push');push.hidden=false;push.textContent='Lagre nå';
+  push.onclick=()=>flush().catch(()=>{});
+  msg(conflict?'Nyere skyversjon · lokale endringer beholdt. Ta en sikkerhetskopi.':dirty?'Gjenopptar lagring …':'Automatisk lagring · versjon '+rev);
+  if(conflict)recover();else if(dirty)schedule();
+  setInterval(sync,45000)
+ }
+ async function connect(x){
+  session(x);el('login').hidden=true;el('out').hidden=false;
+  if(navigator.locks){
+   const acquired=await new Promise(ok=>navigator.locks.request('legacy-edit-'+uid,{ifAvailable:true},lock=>{
+    ok(!!lock);if(lock)return new Promise(resolve=>hold=resolve)
+   }));
+   if(!acquired){msg('Verkstedet er åpent i en annen fane. Lukk den og last inn på nytt.');el('out').hidden=true;return}
+  }
+  const A=reader(),row=await head();
+  if(row){rev=row.rev;await start(JSON.parse(row.manifest),A)}
+  else{
+   msg('Ingen lagrede versjoner. Velg .legacy-filen fra PC-en.');
+   el('importer').hidden=false;
+   el('importer').querySelector('input').onchange=async ev=>{
+    const input=ev.target;input.disabled=true;
+    try{const d=await A.read(input.files[0]);if(!d.prefs['legacy-verksted-stiler-1'])throw Error('Mangler stiler');await upload(d,A.hash);await start(d,A)}
+    catch(e){msg(e.message);input.disabled=false;input.value=''}
+   }
   }
  }
- el('out').onclick=async()=>{if(dirty&&!confirm('Forlate uten å lagre i skyen?'))return;dirty=false;await api('/auth/v1/logout?scope=local','POST').catch(()=>{});location.reload()};
+ el('out').onclick=async()=>{
+  if(dirty&&!confirm('Lokale endringer beholdes på denne enheten. Logge ut?'))return;
+  active=false;clearTimeout(timer);dirty=false;localStorage.removeItem(remember);
+  await api('/auth/v1/logout?scope=local','POST').catch(()=>{});localStorage.removeItem(remember);location.reload()
+ };
  el('login').onsubmit=async e=>{
   e.preventDefault();const form=e.target,[email,password]=form.elements;
   if(jwt)return;
@@ -665,19 +755,41 @@ const Cloud=(()=>{
    const x=await (await api(create?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',{email:email.value.trim(),password:password.value})).json();
    password.value='';
    if(!x.access_token)return msg('Bekreft e-posten din og logg inn her.');
-   session(x);form.hidden=true;el('out').hidden=false;
-   const A=reader(),row=await head();
-   if(row){rev=row.rev;await start(JSON.parse(row.manifest),A)}
-   else{
-    msg('Ingen lagrede versjoner. Velg .legacy-filen fra PC-en.');
-    el('importer').hidden=false;
-    el('importer').querySelector('input').onchange=async ev=>{
-     const input=ev.target;input.disabled=true;
-     try{const d=await A.read(input.files[0]);if(!d.prefs['legacy-verksted-stiler-1'])throw Error('Mangler stiler');await upload(d,A.hash);await start(d,A)}
-     catch(e){msg(e.message);input.disabled=false;input.value=''}
-    }
-   }
+   await connect(x)
   }catch(e){msg(e.message)}
+ };
+ async function resume(){
+  const saved=localStorage.getItem(remember);if(!saved)return;
+  el('login').hidden=true;msg('Henter siste lagring …');
+  try{
+   const x=JSON.parse(saved);
+   if(x.until>Date.now()+60000)await connect({...x,expires_in:(x.until-Date.now())/1000});
+   else await connect(await (await api('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:x.refresh_token})).json())
+  }catch(e){if(!jwt){el('login').hidden=false;msg('Logg inn igjen.')}else msg(e.message)}
+ }
+ window.addEventListener('DOMContentLoaded',resume);
+ window.addEventListener('storage',e=>{if(e.key===remember&&!e.newValue&&active){active=false;clearTimeout(timer);dirty=false;location.reload()}});
+ const jobPath='/rest/v1/legacy_reviews';
+ async function lookup(id){
+  return (await (await api(jobPath+'?id=eq.'+id+'&select=status,result,rev')).json())[0]
+ }
+ window.legacyQueue=async(id,trial,count,send)=>{
+  if(send&&count>32)throw Error('Maks 32 bilder per automatisk vurdering.');
+  if(send){
+   do{await flush()}while(dirty);
+   if(await latest()!==rev)collision();
+   if(dirty)throw Error('Runden er endret. Prøv igjen.');
+   const job=await lookup(id);
+   if(!job)try{await api(jobPath,'POST',{id,trial,count_images:count,rev})}
+   catch(e){const found=await lookup(id);if(!found)throw e}
+  }
+  const row=await lookup(id);
+  if((row?.status==='queued'||row?.status==='failed')&&send){
+   const response=await (await api('/functions/v1/legacy-review','POST',{id})).json();
+   if(response.state==='missing_key')throw Error('Oppgaven er lagret. OpenAI-nøkkel mangler i Supabase. Trykk igjen når nøkkelen er lagt inn.');
+   return lookup(id)
+  }
+  return row
  };
 })();
 </script>
@@ -5090,11 +5202,66 @@ Kunstnerisk kvalitet gjelder komposisjon, lesbar silhuett, lys, materialer og h�
   return '<h3>KI-vurdering · '+rows.length+' bilder</h3><small>'+(!prev?'Snitt av vurderte bilder':old?'Lagret → nytt snitt':'Runde '+roundNo(parent)+' → runde '+roundNo(t))+'</small><div class="row">'+
    Object.keys(aiCriteria).map(k=>'<span>'+aiCriteria[k]+' <b>'+(prev?mean(prev,k)+' → ':'')+mean(rows,k)+'</b></span>').join('')+'</div>'
  }
+ function reviewIdentity(t,rows){
+  return JSON.stringify([aiContext(t,rows),t.recipeId,t.attachments,rows.map(({item})=>[item.rank||null,!!item.rejected,item.note||''])])
+ }
+ function queuePanel(t,rows){
+  if(!window.legacyQueue)return '';
+  const token='review-'+uid();
+  async function checkJob(send){
+   const identity=reviewIdentity(t,rows),context=aiContext(t,rows);
+   const box=document.getElementById(token);
+   if(!box)return;
+   if(box.dataset.busy){if(send)box.dataset.send='1';return}
+   const status=box.querySelector('[role=status]'),sendBtn=box.querySelector('button');
+   box.dataset.busy='1';if(send)sendBtn.disabled=true;
+   if(send)status.textContent='Lagrer runden før innsending …';
+   try{
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(identity));
+    const id=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+    if(identity!==reviewIdentity(t,rows))throw Error('Rangeringen er endret. Åpne finjustering igjen.');
+    const job=await window.legacyQueue(id,t.id,rows.length,send);
+    if(!box.isConnected||identity!==reviewIdentity(t,rows))return;
+    if(!job){sendBtn.disabled=false;status.textContent='';return}
+    sendBtn.disabled=!['queued','failed'].includes(job.status);
+    if(job.status==='done'){
+     const scores=validateAI({runde:id,bilder:job.result.bilder},id,rows.length);
+     if(t.ai?.jobId!==id){
+      const old=t.ai;
+      scores.forEach((v,i)=>{const s=job.result.bilder.find(b=>b.nr===i+1)?.stil;if(s&&typeof s.grunn==='string'&&(s.poeng===null||Number.isFinite(s.poeng)&&s.poeng>=0&&s.poeng<=10))v.stil=s});
+      t.ai={context,rows:scores,source:'KI-vurdering',jobId:id,suggestion:String(job.result.forslag||'')};
+      if(!W.persist()){t.ai=old;throw Error('Kunne ikke lagre KI-svaret.')}
+      showReview();return
+     }
+     status.textContent='Vurdering mottatt. '+(t.ai.suggestion||'');
+     const details=document.createElement('details'),title=document.createElement('summary');
+     title.textContent='Stiltreff og begrunnelser per bilde';details.append(title);
+     scores.forEach((r,i)=>{const p=document.createElement('p');p.textContent='Bilde '+(i+1)+' · '+(r.stil?.poeng==null?'Ikke vurdert':points(r.stil.poeng)+'/10')+' '+(r.stil?.grunn||'');details.append(p)});
+     status.append(details);
+    }else if(job.status==='failed'){
+     status.textContent='Vurderingen feilet. '+(job.result?.error==='api-429'?'Kontroller API-kvoten. ':'')+'Ny kjøring kan koste ekstra.';
+     sendBtn.textContent='Prøv KI-vurdering igjen';
+    }
+    else{
+     status.textContent=(job.status==='processing'?'Vurderes':'I kø · trykk for å starte KI')+' · '+rows.length+' bilder · versjon '+job.rev;
+     if(job.status==='processing')setTimeout(()=>checkJob(false),15000)
+    }
+   }catch(e){status.textContent=e.message;sendBtn.disabled=false}
+   finally{delete box.dataset.busy;if(box.dataset.send){delete box.dataset.send;checkJob(true)}}
+  }
+  setTimeout(()=>{
+   const box=document.getElementById(token);if(!box)return;
+   box.addEventListener('ranks-changed',()=>{box.querySelector('button').disabled=false;checkJob(false)});
+   checkJob(false)
+  },0);
+  return '<section data-queue-panel id="'+token+'" class="stack">'+button('Send til KI-vurdering',()=>checkJob(true),'primary')+'<small>'+rows.length+' bilder med prompter, stilreferanser og rangering. OpenAI API faktureres separat. Vent til det står «Vurderes» før du lukker siden.</small><div role="status" aria-live="polite"></div></section>'
+ }
+
  function quickPack(t){
   const rows=t.batches.flatMap(b=>b.items.map(item=>({b,item})));
-  return '<div class="lab-note stack">'+button('Last ned bilder og vurdering til KI',()=>runAI(t,rows,'zip'),'primary')+
+  return '<div class="lab-note stack">'+queuePanel(t,rows)+(window.legacyQueue?'<details><summary>Manuell vurdering med ZIP og JSON</summary>':'')+button('Last ned bilder og vurdering til KI',()=>runAI(t,rows,'zip'),'primary')+
    '<small>Legg ZIP-filen ved i ChatGPT. Den inneholder '+rows.length+' bilder, prompter, rangering og dine kommentarer. Ingenting sendes automatisk.</small><label>Les inn KI-svar · vurdering.json<input type="file" id="ai-file" accept=".json"></label><div role="status" id="pack-status"></div>'+
-   (t.ai?.context===aiContext(t,rows)?'<div id="score-summary">'+summaryAI(t,t.ai.rows)+'</div>':'')+'</div>'
+   (window.legacyQueue?'</details>':'')+(t.ai?.context===aiContext(t,rows)?'<div id="score-summary">'+summaryAI(t,t.ai.rows)+'</div>':'')+'</div>'
  }
  function aiPanel(t,all){
   return '<section class="lab-note stack"><h3>KI-vurdering · 0–10</h3><small>Kunstnerisk kvalitet, anatomi og treff på bestillingen. Sjekk brukt prompt før du starter.</small>'+
@@ -6058,6 +6225,7 @@ const StyleFlow=(()=>{
    x.rejected=n<0&&!x.rejected;
    x.rank=n>0&&x.rank!==n?n:null;
    if(!W.persist())items.forEach((y,k)=>{[y.rank,y.rejected]=old[k]});
+   document.querySelector('[data-queue-panel]')?.dispatchEvent(new Event('ranks-changed'));
    items.forEach(y=>{
     const field=Array.from(document.querySelectorAll('[data-rank]')).find(el=>el.dataset.rank===y.key);
     if(field)field.value=y.rejected?'out':y.rank||''
@@ -6087,6 +6255,7 @@ const StyleFlow=(()=>{
   if(other)other.rank=x.rank||null;
   x.rank=rank;x.rejected=el.value==='out';
   if(!W.persist())toast('Kunne ikke lagre rangeringen.');
+  document.querySelector('[data-queue-panel]')?.dispatchEvent(new Event('ranks-changed'));
   for(const field of document.querySelectorAll('[data-rank]')){
    const row=items.find(y=>y.key===field.dataset.rank);
    if(row)field.value=row.rejected?'out':row.rank||''
@@ -6207,7 +6376,7 @@ const LegacyArchive=(()=>{
  async function hash(blob){
   return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')
  }
- async function pack(){
+ async function snapshot(cached){
   if(!db)throw Error('Bildelageret er utilgjengelig');
   const prefs=Object.fromEntries(keys.map(k=>[k,legacyPrefs.getItem(k)]));
   const parts=[],files=[];
@@ -6216,7 +6385,11 @@ const LegacyArchive=(()=>{
    tx.onabort=()=>fail(Error('Lesefeil'));tx.oncomplete=ok;
    r.onsuccess=()=>{const c=r.result;if(c){const b=c.value;parts.push(b);files.push({key:c.key,type:b.type,size:b.size,name:b.name,modified:b.lastModified});c.continue()}}
   });
-  for(const [i,b] of parts.entries())files[i].sha=await hash(b);
+  for(const [i,b] of parts.entries())files[i].sha=cached?.get(files[i].key)||await hash(b);
+  return {prefs,files:files.map((f,i)=>({...f,blob:parts[i]}))}
+ }
+ async function pack(){
+  const {prefs,files:items}=await snapshot(),parts=items.map(f=>f.blob),files=items.map(({blob,...f})=>f);
   const header=new Blob([JSON.stringify({version:1,prefs,files})]);
   return new Blob([String(header.size).padStart(12,'0'),await hash(header),header,...parts],{type:'application/octet-stream'})
  }
@@ -6246,7 +6419,7 @@ const LegacyArchive=(()=>{
   }catch(e){toast('Kopiering feilet. '+e.message)}
   finally{btn.disabled=false;btn.textContent='Last ned full sikkerhetskopi'}
  };
- return {pack,read,keys,hash}
+ return {pack,read,keys,snapshot,hash}
 })();
 
 openStore().then(()=>{
