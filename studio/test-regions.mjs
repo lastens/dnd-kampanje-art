@@ -60,6 +60,9 @@ for(const [size,border] of [[360,23],[240,0],[180,40],[90,12]]){
  assert.equal(R.paint(raster(),picture,x.resultBox,64).data.length,64*64*4)
 }
 const changed=R.compare(R.read(illustration(360,0,true)),base);
+assert.equal(initial.scores,null);
+assert.ok(changed.scores.total>=0&&changed.scores.total<10);
+assert.equal(changed.scores.total,(changed.scores.line+changed.scores.shade+changed.scores.surface)/3);
 assert.equal(changed.verdict,'Avvik');
 assert.ok(!changed.same&&changed.advice);
 assert.equal(changed.advice.split('.').length,2,'Ett forslag om gangen');
@@ -73,6 +76,7 @@ assert.throws(()=>R.compare({},base),/Analyser/);
 const small={...base,width:260,height:260,signature:base.signature.map(n=>n+50)};
 const large={...base,width:1024,height:1024};
 assert.equal(R.compare(small,large).verdict,'Uklart');
+assert.equal(R.compare(small,large).scores,null);
 assert.equal(R.compare(small,large).advice,'');
 console.log('OK · Utsnitt, like størrelser, lys ramme, liten prøve, egen palett, myke flater og ett råd');
 if(args.length){

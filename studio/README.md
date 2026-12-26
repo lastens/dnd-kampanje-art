@@ -1,5 +1,20 @@
 # Legacy-verkstedet · Midjourney V9
 
+**26.12.2026 · Privat Site v20 er publisert. Neste steg er [#10 – test hele arbeidsflyten i Chrome](https://github.com/lastens/dnd-kampanje-art/issues/10).** Les [overleveringen til Iron](../docs/sites-overlevering.md). GitHub er kildearkiv. Videreutvikling på Pages og Supabase er avsluttet. Ingen ny stil er godkjent.
+
+**Stilverkstedet i Legacy.html**
+
+Åpne `#stilvelger`. Den samlede arbeidsflyten bygger på
+[Glibatrees metode for stiloppskrifter](https://www.youtube.com/watch?v=BeOl7JwCL7g).
+
+1. **Stilreferanser.** Beskriv stilen og velg hvilke trekk hvert bilde skal bidra med. Kontroller forslaget før du tar det i bruk. Stilord lages lokalt med bildemålinger og ordliste.
+2. **Stiloppskrift.** Bruk faste stilord på alle motiver. Velg tillegg per motivtype og skriv motivregler på engelsk. Et moodboard kan erstatte hele stilbilder.
+3. **Prøvetegninger.** Prøv samme oppskrift på et portrett, en hverdagsscene, et landskap og en actionscene. Kopier promptene, legg ved angitte bilder i Midjourney og last opp resultatene ved riktig motiv.
+4. **Finjustering.** Sammenlign resultatene, velg favoritter og tilpass en kopi av oppskriften. Sammenlign den nye runden med utgangspunktet. Tekniske målinger og KI-vurdering ligger under Avansert.
+5. **Godkjent stil.** Når alle motivene har minst ett resultat, kan du godkjenne den prøvde oppskriften. Velg motivtype og skriv et nytt motiv for å gjenbruke stilen.
+
+Tidligere runder finnes i «Stiler og historikk». Detaljredigering og forsøk med fire varianter av én figur ligger under «Avanserte valg». Bruk samme filplassering og nettleserprofil for å beholde tilgang til lokalt lagrede bilder.
+
 **Fra Midjourney til neste prøverunde**
 
 1. Kopier én prompt. Legg ved eventuelle bilder som er oppført under Styles.

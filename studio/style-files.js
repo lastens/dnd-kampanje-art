@@ -227,5 +227,15 @@ const StyleFiles=(()=>{
  }
  const zip=(entries,filename)=>exportFiles(entries,filename,false);
  const review=(entries,filename,analysis)=>exportFiles(entries,filename,true,analysis);
- return {add,remove,zip,review,format,decode};
+ async function aiArchive(entries,task,ranking){
+  const output=archive();
+  for(const entry of entries){
+   const {blob,ext}=await read(entry.url);
+   await output.append(entry.name+'.'+ext,blob)
+  }
+  if(ranking)await output.append('rangering.json',new Blob([JSON.stringify(ranking,null,2)],{type:'application/json'}));
+  await output.append('oppdrag.txt',new Blob([task],{type:'text/plain;charset=utf-8'}));
+  return output.finish()
+ }
+ return {add,remove,zip,review,format,decode,aiArchive};
 })();

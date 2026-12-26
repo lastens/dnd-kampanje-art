@@ -50,7 +50,7 @@ function boot(hash){
  scope.render();
  return {...scope,get,click,page,dialog,location,decision,winners}
 }
-let env=boot('#stilvelger');
+let env=boot('#laboratorium');
 let {W,L,d}=env;
 const field=(key,v)=>{env.get('lab-'+key).value=String(v)};
 const current=()=>W.current().lab;
@@ -233,7 +233,7 @@ env.click('Last ned stiltavle');
 assert.ok(packed.includes(W.urlFor(pic)));
 assert.ok(!packed.includes(W.urlFor(four.at(-1).groups[0].keys[0])));
 const saved=clone(current());
-env=boot('#stilvelger');({W,L}=env);
+env=boot('#laboratorium');({W,L}=env);
 assert.ok(JSON.stringify(saved)===JSON.stringify(current()),'Lagret prøve ble endret ved ny innlasting');
 assert.equal(W.live(),null);
 current().active=run.id;current().tab='ab';env.render();

@@ -135,9 +135,11 @@ const StyleRegions=(()=>{
   const ranked=Object.entries(tests).map(([key,[axis,limit,low,high,more,less]])=>({
    key,axis,ratio:Math.abs(delta(key))/limit,description:delta(key)<0?low:high,change:delta(key)<0?more:less
   })).sort((x,y)=>y.ratio-x.ratio);
-  const main=ranked[0],details={},flags={};
+  const main=ranked[0],details={},flags={},scores=limited||same?null:{};
   for(const axis of axes){
    const t=ranked.find(x=>x.axis===axis);
+   // Ett toleransetrinn fra målet gir 7 poeng. Bruk største avvik per akse.
+   if(scores)scores[axis]=Math.max(0,10-3*t.ratio);
    flags[axis]=!limited&&(same||t.ratio<=1);
    const close={line:'Lik strekstyrke og bredde',shade:'Lignende skyggekanter',surface:'Lignende mengde små strøk'};
    details[axis]=limited?'Usikkert grunnlag':flags[axis]?close[axis]:t.description[0].toUpperCase()+t.description.slice(1)
@@ -150,7 +152,8 @@ const StyleRegions=(()=>{
    'Strekbredde, skyggekanter og mengde små strøk ligger nær målbildet.';
   const advice=!limited&&!same&&main.ratio>=1.25?'Prøv '+main.change+' med samme motiv.':'';
   const key=same||!misses.length?'ink':main.key;
-  return {verdict,...flags,same,signature:a.signature,details,axis:key==='ink'?'line':main.axis,summary,advice,palette,
+  if(scores)scores.total=axes.reduce((sum,k)=>sum+scores[k],0)/axes.length;
+  return {scores,verdict,...flags,same,signature:a.signature,details,axis:key==='ink'?'line':main.axis,summary,advice,palette,
    resultBox:example(a,key),targetBox:example(b,key)}
  }
  return {version,read,paint,compare}

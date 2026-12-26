@@ -217,7 +217,12 @@ const Workshop=(()=>{
   if(s.mode==='refs'&&!s.locked.length)return 'Velg minst ett stilbilde, eller velg «Uten stilbilder».';
   return ''
  }
- function assemble(s,subject,ar,{edit=false,hd=false,thinking=false,channel='web',seed=''}={}){
+ function assemble(s,subject,ar,{edit=false,hd=false,thinking=false,channel='web',seed='',ruleIndex}={}){
+  if(s.rules&&ruleIndex!==undefined&&s.rules[ruleIndex]){
+   const r=s.rules[ruleIndex];
+   subject=[subject,r.text].filter(Boolean).join('. ');
+   s={...s,optional:[...s.optional,...r.optional]}
+  }
   if(s.mode==='blend')return strip(subject)+'. --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+
     ' --sw '+s.sw+(s.stylize!==100?' --stylize '+s.stylize:'')+(seed!==''?' --seed '+seed:'')+(thinking&&!edit?' --thinking':'');
   const b=validCode(s.board||''), refs=s.mode==='refs'&&s.locked.length>0;
@@ -258,6 +263,7 @@ const Workshop=(()=>{
    s.mode==='refs'?(web?'Velg de låste bildene i <b>Styles → Uploads</b> med lik vekt.':'Stilbildene følger med i Discord-linjen.'):'Bruk kun teksten. Fjern tidligere stilbilder og personlige profiler.';
   if(web&&!edit)desc+=' La Attachments stå tomt.';
   if(!canDiscord(s)&&!edit)desc='Velg '+(s.locked.length===1?'bildet':'bildene med lik vekt')+' i Midjourney under <b>Styles → Uploads</b>. La Attachments stå tomt. Bildene legges til separat.';
+  if(s.mix&&s.mode==='refs'&&web&&!edit)desc='Midjourney på nett · Fjern gamle bilder i Styles. Legg til bildene under med disse vektene i samme rekkefølge: '+s.locked.map((k,i)=>'bilde '+(i+1)+' = '+s.mix[k]).join(', ')+'. Samlet styrke --sw '+s.sw+' følger teksten. La Attachments stå tomt.';
   if(srefOf(s))desc+=' Stilkode <b>'+esc(srefOf(s))+'</b> følger prompten. Ikke legg til samme kode i Styles.';
   const thumbs=s.locked.map((k,i)=>{
    const url=urlFor(k),title=titleFor(k);
@@ -265,7 +271,7 @@ const Workshop=(()=>{
    return '<div class="trial-ref">'+button('<img src="'+esc(url)+'" alt="'+esc(title)+'">',()=>view(url,title),'bare')+
     (builder?button(icon('save')+' Lagre '+(i+1),()=>saveRef(url,title),'bare small'):'')+'</div>'
   }).join('');
-  return '<div class="stack tight"><p class="small">'+desc+'</p>'+(thumbs&&web?'<div class="trial-refs">'+thumbs+(builder&&s.locked.length>1?button('Last ned alle (ZIP)',()=>StyleFiles.zip(s.locked.map(k=>({url:urlFor(k),name:titleFor(k)})),'Stilreferanser'),'bare small'):'')+'</div>':'')+(builder?'':'<a class="small" href="#stil">Endre stil i stilbyggeren</a>')+'</div>'
+  return '<div class="stack tight"><p class="small">'+desc+'</p>'+(thumbs&&web?'<div class="trial-refs">'+thumbs+(builder&&s.locked.length>1?button('Last ned alle (ZIP)',()=>StyleFiles.zip(s.locked.map(k=>({url:urlFor(k),name:titleFor(k)})),'Stilreferanser'),'bare small'):'')+'</div>':'')+(builder?'':'<a class="small" href="#stilvelger">Åpne stilverkstedet</a>')+'</div>'
  }
  function activate(){
   if(!p.name.trim())p.name=p.goal.trim().slice(0,45)||p.art.required[0]?.slice(0,45)||'Min stil';

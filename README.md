@@ -1,4 +1,6 @@
 # dnd-kampanje-art
+
+**26.12.2026 · Privat Site v20 er publisert. Neste steg er [#10 – test hele arbeidsflyten i Chrome](https://github.com/lastens/dnd-kampanje-art/issues/10).** Les [overleveringen til Iron](docs/sites-overlevering.md). GitHub er kildearkiv. Videreutvikling på Pages og Supabase er avsluttet. Ingen ny stil er godkjent.
 Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Start her

@@ -4,6 +4,18 @@
 
 **Status 26.12.2026:** Funksjoner for å beskrive og prøve en stil finnes. Ingen ny stil er godkjent. Dette er en avgrenset plan for stilgeneratoren. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
+## Framdrift 26.12.2026
+
+| Arbeid | Status |
+| --- | --- |
+| #2–4 · versjoner, oppsett og resultatkobling | Fullført i verkstedet |
+| Rangering, regler, stilbilder, analyse og eksport | Implementert i referanseversjonen. Kontroller funksjonene i Sites |
+| Automatisk lagring og KI-kø på Pages | Historisk løsning. Skylagring påvist. Ingen vellykket betalt KI-analyse |
+| [#10 · Overlevering til Iron](https://github.com/lastens/dnd-kampanje-art/issues/10) | [Privat versjon 20 publisert](../docs/arbeidslogg-078-site.md). [Kjør én full prøve i Sites](../docs/sites-overlevering.md) |
+| [#5 · Blindprøve](https://github.com/lastens/dnd-kampanje-art/issues/5) | Gjenstår etter #10. Ingen godkjenning ennå |
+
+Tidligere forsøk og gjennomgangen nedenfor er historisk grunnlag. Start med Ashendir og Felix i lik vekt uten raseatlas. Første test i Sites krever ingen migrering av historiske runder.
+
 ## Hva skal brukeren kunne gjøre?
 
 Begynn med ett eller flere egne bilder. Skriv en hensikt på norsk. Se hva hvert bilde tilfører og juster med enkle valg. Lag fire engelske prompter, prøv i Midjourney og legg resultatene tilbake ved riktig prompt. Se hva som traff, endre én ting og sammenlign. En godkjent stil skal kunne åpnes igjen og brukes på et helt nytt motiv.

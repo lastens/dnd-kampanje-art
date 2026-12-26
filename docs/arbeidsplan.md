@@ -1,6 +1,8 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**Neste handling →** Sammenlign [M02c med og uten C4-3](../prompts/moodboard-mb1.md#m02c--kontroll-av-gnomebudet-som-stilreferanse) mot [feltprofilene](../atlas/proever/halflinger/README.md).
+**26.12.2026 · Privat Site v20 er publisert. Neste steg er [#10 – test hele arbeidsflyten i Chrome](https://github.com/lastens/dnd-kampanje-art/issues/10).** Les [overleveringen til Iron](sites-overlevering.md). GitHub er kildearkiv. Videreutvikling på Pages og Supabase er avsluttet. Ingen ny stil er godkjent.
+
+Prioriter én komplett prøverunde i Sites før blindprøven i [fase 1](../studio/fase-1.md). Tidligere M02c-sammenligning er satt på vent. Den tekniske planen nedenfor er bakgrunn for senere illustrasjonsarbeid.
 
 ## Sluttproduktet ligger fast
 

@@ -1,0 +1,221 @@
+<section id="cloud" class="wrap" style="padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<strong>Legacy · Stilverksted</strong>
+<form id="login" style="display:flex;gap:8px;flex-wrap:wrap">
+<input aria-label="E-post" type="email" placeholder="E-post" autocomplete="email" required>
+<input aria-label="Passord" type="password" placeholder="Passord" autocomplete="current-password" required minlength="8">
+<button class="primary">Logg inn</button><button value="new">Opprett konto</button>
+</form>
+<span id="notice" role="status" style="overflow-wrap:anywhere"></span>
+<label hidden id="importer">Hent lokal sikkerhetskopi<input type="file" accept=".legacy"></label>
+<button id="push" hidden>Lagre i skyen</button><button id="out" hidden>Logg ut</button>
+</section>
+<style>[hidden]{display:none!important}#cloud input{max-width:100%;min-width:0}#cloud form{min-width:0}body:not(.ready)>:is(main,footer,header){display:none!important}</style>
+<script>
+const Cloud=(()=>{
+ const base='https://vsjhbwqkdegphryzqyif.supabase.co',apikey='sb_publishable_O7wKjjY4Lmh-J2Z5aSNmuQ_K_xdWlJ2';
+ const el=id=>document.getElementById(id),msg=t=>el('notice').textContent=t;
+ let jwt,uid,rev=0,known=new Set(),dirty=false,changes=0,refresh,expires;
+ const dbname=()=> 'legacy-web-'+uid;
+
+ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+ const prefs={getItem:k=>localStorage.getItem(uid+':'+k),setItem(k,v){if(this.getItem(k)!==v){localStorage.setItem(uid+':'+k,v);mark()}}};
+ function session(x){jwt=x.access_token;uid=x.user.id;refresh=x.refresh_token;expires=Date.now()+x.expires_in*1000;
+  if(refresh)localStorage.setItem(remember,JSON.stringify({user:{id:uid},access_token:jwt,refresh_token:refresh,until:expires}))}
+ async function api(path,method='GET',body){
+  if(jwt&&Date.now()>expires-60000&&!path.startsWith('/auth/')){
+   if(!renewing)renewing=api('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:refresh}).then(r=>r.json()).then(session).finally(()=>{renewing=null});
+   await renewing
+  }
+  const blob=body instanceof Blob;
+  const r=await fetch(base+path,{method,headers:{apikey,...(jwt?{Authorization:'Bearer '+jwt}:{}),...(body?{'Content-Type':blob?'application/octet-stream':'application/json'}:{})},body:blob?body:JSON.stringify(body)});
+  if(!r.ok)throw Error(r.status===409?'Nyere versjon finnes. Ta sikkerhetskopi før du laster inn på nytt.':path.startsWith('/auth/')?'Kontroller e-post, passord og bekreftelse.':'Kunne ikke synkronisere ('+r.status+').');
+  return r
+ }
+ async function head(){
+  return (await (await api('/rest/v1/legacy_versions?select=rev,manifest&order=rev.desc&limit=1')).json())[0]
+ }
+ const object=(sha,write=false)=>'/storage/v1/object/'+(write?'':'authenticated/')+'legacy-art/'+uid+'/'+sha;
+ async function each(files,fn){
+  let i=0,done=0;await Promise.all(Array.from({length:4},async()=>{while(i<files.length){await fn(files[i++]);msg('Kontrollerer bilder · '+(++done)+' / '+files.length)}}))
+ }
+ async function install(data,hash){
+  const db=await new Promise((ok,no)=>{let q=indexedDB.open(dbname(),1);q.onupgradeneeded=()=>q.result.createObjectStore('art');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+  try{
+   await each(data.files,async f=>{
+    if(!/^[a-f0-9]{64}$/.test(f.sha))throw Error('Ugyldig fil');
+    let b=await new Promise((ok,no)=>{let q=db.transaction('art').objectStore('art').get(f.key);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+    if(!b||await hash(b)!==f.sha){
+     b=f.blob||await (await api(object(f.sha))).blob();
+     if(await hash(b)!==f.sha)throw Error('Feil i bildefil');
+     f.blob=f.name?new File([b],f.name,{type:f.type,lastModified:f.modified}):b.slice(0,b.size,f.type)
+    }
+   });
+   await new Promise((ok,no)=>{const tx=db.transaction('art','readwrite'),o=tx.objectStore('art');tx.oncomplete=ok;tx.onabort=()=>no(tx.error);
+    const ids=new Set(data.files.map(f=>f.key));let q=o.openKeyCursor();q.onsuccess=()=>{let c=q.result;if(c){if(!ids.has(c.key))o.delete(c.key);c.continue()}};
+    for(const f of data.files)if(f.blob)o.put(f.blob,f.key)
+   });
+   for(const [k,v] of Object.entries(data.prefs))if(k.startsWith('legacy-'))v===null?localStorage.removeItem(uid+':'+k):localStorage.setItem(uid+':'+k,v)
+  }finally{db.close()}
+ }
+ async function upload(data,hash){
+  if(await latest()!==rev)collision();
+  const unique=new Map(data.files.map(f=>[f.sha,f]));
+  await each([...unique.values()].filter(f=>!known.has(f.sha)),async f=>{
+   try{await api(object(f.sha,true),'POST',f.blob)}catch(err){if(!await api(object(f.sha)).catch(()=>null))throw err}
+   if(await hash(await (await api(object(f.sha))).blob())!==f.sha)throw Error('Feil ved overføring');
+   known.add(f.sha)
+  });
+  const manifest=JSON.stringify({version:1,prefs:data.prefs,files:data.files.map(({blob,...f})=>f)});
+  try{await api('/rest/v1/legacy_versions','POST',{rev:rev+1,manifest})}
+  catch(e){const existing=await head();if(existing?.rev!==rev+1||existing.manifest!==manifest){if(existing&&existing.rev>rev)collision();throw e}}
+  rev++;
+  if(await latest()!==rev)collision()
+ }
+ let memo=new Map(),renewing,timer,writing,archive,active=false,checking=false,hold,conflict=false;
+ function recover(){
+  if(el('recover'))return;
+  const b=document.createElement('button');b.id='recover';b.textContent='Åpne nyeste skyversjon';
+  b.onclick=async()=>{
+   if(!confirm('Laste ned en kopi av lokale endringer og åpne skyversjonen? Den lokale kopien må eventuelt sammenlignes manuelt.'))return;
+   const blob=await archive.pack();await archive.read(blob);
+   const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='Legacy-lokal-'+Date.now()+'.legacy';link.click();
+   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+   if(confirm('Er sikkerhetskopien lagret? Trykk OK for å erstatte lokale endringer med skyversjonen.')){localStorage.removeItem(pending());dirty=false;location.reload()}
+  };el('cloud').append(b)
+ }
+ const pending=()=>uid+':unsynced', remember='legacy-session-v2';
+ function schedule(delay=1600){clearTimeout(timer);if(active&&!conflict)timer=setTimeout(()=>flush().catch(()=>{}),delay)}
+ function mark(){
+  if(!active)return;
+  dirty=true;changes++;localStorage.setItem(pending(),String(rev));
+  msg(conflict?'Nyere versjon i skyen · ta en lokal kopi':'Endringer på enheten · lagrer automatisk …');schedule()
+ }
+ const latest=async()=> (await (await api('/rest/v1/legacy_versions?select=rev&order=rev.desc&limit=1')).json())[0]?.rev||0;
+ function collision(){
+  conflict=true;clearTimeout(timer);recover();
+  throw Error('Nyere versjon i skyen. Lokale endringer beholdes. Last ned en full sikkerhetskopi før du bytter versjon.')
+ }
+ async function flush(){
+  if(!active)throw Error('Vent til innlastingen er ferdig.');
+  if(writing){await writing;if(dirty)return flush();return}
+  if(conflict)collision();
+  if(!dirty){msg('Lagret · versjon '+rev);return}
+  clearTimeout(timer);el('push').disabled=true;
+  const stamp=changes;
+  writing=(async()=>{
+   msg('Lagrer i skyen …');
+   if(await latest()!==rev)collision();
+   const data=await archive.snapshot(memo);
+   if(stamp!==changes)return;
+   await upload(data,archive.hash);
+   dirty=stamp!==changes;
+   if(!dirty)memo=new Map(data.files.map(f=>[f.key,f.sha]));
+   if(dirty)localStorage.setItem(pending(),String(rev));else localStorage.removeItem(pending());
+   msg(dirty?'Lagrer nye endringer …':'Lagret · versjon '+rev)
+  })();
+  let failed=false;
+  try{await writing}catch(e){
+   failed=true;msg(conflict?e.message:'Ikke lagret i skyen · '+e.message+' Prøver igjen.');throw e
+  }finally{writing=null;el('push').disabled=false;if(dirty)schedule(failed?20000:1000)}
+ }
+ async function sync(){
+  if(!active||checking||document.hidden||conflict)return;
+  if(dirty){schedule(100);return}
+  checking=true;
+  try{
+   if(await latest()>rev&&!dirty&&!writing){
+    if(document.querySelector('dialog[open],input:focus,textarea:focus,select:focus')){msg('Ny versjon tilgjengelig · fullfør redigeringen');return}
+    location.reload()
+   }
+  }catch{msg('Ingen kontakt med skyen · sjekker igjen')}
+  finally{checking=false}
+ }
+ window.addEventListener('online',sync);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)flush().catch(()=>{});else sync()});
+ async function start(data,A){
+  const unsaved=localStorage.getItem(pending());
+  if(unsaved===null)await install(data,A.hash);
+  else {conflict=Number(unsaved)!==rev;dirty=true}
+  known=new Set(data.files.map(f=>f.sha));
+  el('importer').hidden=true;
+  if(unsaved===null)memo=new Map(data.files.map(f=>[f.key,f.sha]));
+  archive=await boot(prefs,dbname(),()=>{memo.clear();mark()});
+  document.body.classList.add('ready');active=true;
+  const push=el('push');push.hidden=false;push.textContent='Lagre nå';
+  push.onclick=()=>flush().catch(()=>{});
+  msg(conflict?'Nyere skyversjon · lokale endringer beholdt. Ta en sikkerhetskopi.':dirty?'Gjenopptar lagring …':'Automatisk lagring · versjon '+rev);
+  if(conflict)recover();else if(dirty)schedule();
+  setInterval(sync,45000)
+ }
+ async function connect(x){
+  session(x);el('login').hidden=true;el('out').hidden=false;
+  if(navigator.locks){
+   const acquired=await new Promise(ok=>navigator.locks.request('legacy-edit-'+uid,{ifAvailable:true},lock=>{
+    ok(!!lock);if(lock)return new Promise(resolve=>hold=resolve)
+   }));
+   if(!acquired){msg('Verkstedet er åpent i en annen fane. Lukk den og last inn på nytt.');el('out').hidden=true;return}
+  }
+  const A=reader(),row=await head();
+  if(row){rev=row.rev;await start(JSON.parse(row.manifest),A)}
+  else{
+   msg('Ingen lagrede versjoner. Velg .legacy-filen fra PC-en.');
+   el('importer').hidden=false;
+   el('importer').querySelector('input').onchange=async ev=>{
+    const input=ev.target;input.disabled=true;
+    try{const d=await A.read(input.files[0]);if(!d.prefs['legacy-verksted-stiler-1'])throw Error('Mangler stiler');await upload(d,A.hash);await start(d,A)}
+    catch(e){msg(e.message);input.disabled=false;input.value=''}
+   }
+  }
+ }
+ el('out').onclick=async()=>{
+  if(dirty&&!confirm('Lokale endringer beholdes på denne enheten. Logge ut?'))return;
+  active=false;clearTimeout(timer);dirty=false;localStorage.removeItem(remember);
+  await api('/auth/v1/logout?scope=local','POST').catch(()=>{});localStorage.removeItem(remember);location.reload()
+ };
+ el('login').onsubmit=async e=>{
+  e.preventDefault();const form=e.target,[email,password]=form.elements;
+  if(jwt)return;
+  try{
+   msg('Kobler til …');
+   const create=e.submitter?.value==='new';
+   const x=await (await api(create?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',{email:email.value.trim(),password:password.value})).json();
+   password.value='';
+   if(!x.access_token)return msg('Bekreft e-posten din og logg inn her.');
+   await connect(x)
+  }catch(e){msg(e.message)}
+ };
+ async function resume(){
+  const saved=localStorage.getItem(remember);if(!saved)return;
+  el('login').hidden=true;msg('Henter siste lagring …');
+  try{
+   const x=JSON.parse(saved);
+   if(x.until>Date.now()+60000)await connect({...x,expires_in:(x.until-Date.now())/1000});
+   else await connect(await (await api('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:x.refresh_token})).json())
+  }catch(e){if(!jwt){el('login').hidden=false;msg('Logg inn igjen.')}else msg(e.message)}
+ }
+ window.addEventListener('DOMContentLoaded',resume);
+ window.addEventListener('storage',e=>{if(e.key===remember&&!e.newValue&&active){active=false;clearTimeout(timer);dirty=false;location.reload()}});
+ const jobPath='/rest/v1/legacy_reviews';
+ async function lookup(id){
+  return (await (await api(jobPath+'?id=eq.'+id+'&select=status,result,rev')).json())[0]
+ }
+ window.legacyQueue=async(id,trial,count,send)=>{
+  if(send&&count>32)throw Error('Maks 32 bilder per automatisk vurdering.');
+  if(send){
+   do{await flush()}while(dirty);
+   if(await latest()!==rev)collision();
+   if(dirty)throw Error('Runden er endret. Prøv igjen.');
+   const job=await lookup(id);
+   if(!job)try{await api(jobPath,'POST',{id,trial,count_images:count,rev})}
+   catch(e){const found=await lookup(id);if(!found)throw e}
+  }
+  const row=await lookup(id);
+  if((row?.status==='queued'||row?.status==='failed')&&send){
+   const response=await (await api('/functions/v1/legacy-review','POST',{id})).json();
+   if(response.state==='missing_key')throw Error('Oppgaven er lagret. OpenAI-nøkkel mangler i Supabase. Trykk igjen når nøkkelen er lagt inn.');
+   return lookup(id)
+  }
+  return row
+ };
+})();
+</script>

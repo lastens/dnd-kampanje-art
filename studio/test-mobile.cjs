@@ -12,7 +12,7 @@ const {pathToFileURL}=require('node:url');
    const errors=[];
    p.on('pageerror',e=>errors.push(e.message));
    await p.route('https://**',r=>r.abort());
-   await p.goto(pathToFileURL(path.join(__dirname,'Legacy.html')).href+'#stilvelger');
+   await p.goto(pathToFileURL(path.join(__dirname,'Legacy.html')).href+'#laboratorium');
    const click=s=>p.getByText(s,{exact:true}).first().click();
    const fit=async()=>assert.ok(await p.evaluate(()=>innerWidth>=document.documentElement.scrollWidth),'Overløp ved '+width);
    const gen=(key,value)=>p.locator('[data-gen='+key+']').fill(value);

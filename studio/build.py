@@ -40,6 +40,7 @@ def render(extra=None):
     raw = json.dumps(values,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     source = (s / 'app.html').read_text(encoding='utf-8')
     scripts = ['style-engine.js', 'style-files.js', 'style-motifs.js', 'style-builder.js', 'guide-art.js', 'style-guide.js', 'style-palette.js', 'style-model.js', 'style-vision.js', 'style-analysis.js', 'style-grid.js', 'style-sheet.js', 'style-regions.js', 'style-verdict.js', 'style-desk.js', 'style-lab.js']
+    scripts.extend(['style-rules.js','style-flow.js','style-archive.js'])
     js = '\n'.join((s / fn).read_text(encoding='utf-8') for fn in scripts)
     css = '\n'.join((s / fn).read_text(encoding='utf-8') for fn in ('style-builder.css','style-guide.css','style-desk.css','style-analysis.css','style-sheet.css','style-lab.css'))
     return (source.replace('/*STYLE-BUILDER-CSS*/', css)
@@ -55,3 +56,4 @@ if __name__ == '__main__':
     else:
         out.write_text(content,encoding='utf-8',newline='\n')
     print(out.name, len(content), 'tegn')
+

@@ -4,6 +4,12 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-26 · [079 · Overlevering til Iron](arbeidslogg-079.md)
+
+**26.12.2026 · Privat Site v20 er publisert. Neste steg er [#10 – test hele arbeidsflyten i Chrome](https://github.com/lastens/dnd-kampanje-art/issues/10).** Les [overleveringen til Iron](sites-overlevering.md). GitHub er kildearkiv. Videreutvikling på Pages og Supabase er avsluttet. Ingen ny stil er godkjent.
+
+[078 · Sites v20](arbeidslogg-078-site.md) · [078 · API-test](arbeidslogg-078.md) · [077](arbeidslogg-077.md) · [076](arbeidslogg-076.md) · [075](arbeidslogg-075.md) · [074](arbeidslogg-074.md) · [073](arbeidslogg-073.md) · [072](arbeidslogg-072.md) · [071](arbeidslogg-071.md) · [070](arbeidslogg-070.md) · [069](arbeidslogg-069.md) · [068](arbeidslogg-068.md) · [067](arbeidslogg-067.md) · [066](arbeidslogg-066.md) · [065](arbeidslogg-065.md) · [064](arbeidslogg-064.md) · [063](arbeidslogg-063.md) · [062](arbeidslogg-062.md) · [061](arbeidslogg-061.md) · [060](arbeidslogg-060.md) · [059](arbeidslogg-059.md) · [058](arbeidslogg-058.md) · [057](arbeidslogg-057.md) · [056](arbeidslogg-056.md) · [055](arbeidslogg-055.md) · [054](arbeidslogg-054.md) · [053](arbeidslogg-053.md) · [052](arbeidslogg-052.md)
+
 ## 2026-12-25 · 032 · Felix i vertshuset som stilreferanse
 
 Lars valgte [den siste versjonen av Felix](../anchors/style-boards/style-anchor-06.png), der han er mindre i forhold til bordet og benken. Original PNG er lagt til i ankerbiblioteket. Neste stilprøve bruker [Ashendirs feltprofil](../atlas/proever/halflinger/ashendir.webp) til proporsjoner, ansikt og klær.

@@ -47,7 +47,7 @@ dialog{color:var(--ink);width:min(1080px,96vw);max-height:94vh;padding:18px;bord
 </head>
 <body>
 <header><div class="wrap top">
-<a class="brand" href="#stil"><svg viewBox="0 0 42 46" width="35" height="41" fill="none" stroke="#edbd79" stroke-width="1.6" aria-hidden="true"><path d="M21 2L39 12V30L21 44 3 30V12Z M3 12L21 21 39 12M3 30L15 16 21 2 27 16 39 30 21 21 3 30 M21 21V44"/><path fill="#efbe79" d="M21 9L24 15 21 17 18 15Z"/></svg>Legacy</a>
+<a class="brand" href="#stilvelger"><svg viewBox="0 0 42 46" width="35" height="41" fill="none" stroke="#edbd79" stroke-width="1.6" aria-hidden="true"><path d="M21 2L39 12V30L21 44 3 30V12Z M3 12L21 21 39 12M3 30L15 16 21 2 27 16 39 30 21 21 3 30 M21 21V44"/><path fill="#efbe79" d="M21 9L24 15 21 17 18 15Z"/></svg>Legacy</a>
 <nav class="nav" aria-label="Verktøy"></nav>
 <a class="btn headlink" href="https://www.midjourney.com/imagine" target="_blank" rel="noopener">Åpne Midjourney</a>
 </div></header>
@@ -340,7 +340,7 @@ function scenePrompts(){
 function methods(){
  const doc=(p,label)=>link('https://docs.midjourney.com/hc/en-us/articles/'+p,label);
  return intro('V9 i praksis','Velg hvilken oppgave hvert bilde skal løse.','Kontrollert 25.12.2026')+
- '<section class="panel stack guide"><h2>Fra idé til egen stil</h2><p>I <a href="#stil">stilbyggeren</a> lager du en oppskrift med faste og valgfrie stilord. Prøv den på fire forskjellige motiver. Bytt én ting om gangen, og velg hvilke resultater som skal bli referanser. Den <a href="#prove">faste A/B-prøven</a> bruker alltid de opprinnelige S1-innstillingene.</p><div class="row small">'+link(repo+'studio/stilbygger.md','Bruksanvisning')+link('https://youtu.be/cGjHUhZv7-E?t=138','Se skjemaet')+link('https://youtu.be/cGjHUhZv7-E?t=810','Se egne regler')+'</div></section>'+
+ '<section class="panel stack guide"><h2>Fra idé til egen stil</h2><p>I <a href="#stilvelger">stilverkstedet</a> lager du en oppskrift med faste og valgfrie stilord. Prøv den på fire forskjellige motiver. Bytt én ting om gangen, og velg hvilke resultater som skal bli referanser. Den <a href="#prove">faste A/B-prøven</a> bruker alltid de opprinnelige S1-innstillingene.</p><div class="row small">'+link(repo+'studio/stilbygger.md','Bruksanvisning')+link('https://youtu.be/BeOl7JwCL7g?t=149','Se stilmetoden')+link('https://youtu.be/cGjHUhZv7-E?t=810','Se egne regler')+'</div></section>'+
  '<section class="panel stack guide"><div class="between"><h2>Tre måter å bruke et bilde på</h2>'+link(repo+'studio/midjourney-v9.md','Les V9-guiden')+'</div>'+
  '<div class="refbar"><div><h3>Stil</h3><p><b>Styles → Uploads</b> gir strek, farger og lys. Bruk smeden og gjeteren i A. Legg til Felix i B. Stilvekten er samlet for bildene.</p></div>'+
  '<div><h3>Gjenkjennelse</h3><p><b>Attachments → Edit with prompt</b> bruker V8.2 Edit selv med V9 valgt. Velg opptil fire bilder. Start med én person eller gjenstand og endre én ting om gangen.</p></div>'+
@@ -370,10 +370,11 @@ function rerender(){
 }
 function render(){
  if(page!==location.hash.slice(1)){hd=false;thinking=false}
- ops=[];current={};page=location.hash==='#sjekk'||(!location.hash&&D.local.selection)?'stilvelger':location.hash==='#prove'?'prove':Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'stil';
- $('.nav').innerHTML=Object.entries(names).map(([k,n])=>'<a '+(page===k||(page==='prove'&&k==='stil')?'class="on" aria-current="page"':'')+' href="#'+(k==='stilvelger'&&page==='stil'&&D.local.selection&&!Workshop.current().lab?.preset?'sjekk':k)+'">'+n+'</a>').join('');
+ ops=[];current={};page=['#sjekk','#laboratorium','','#'].includes(location.hash)?'stilvelger':location.hash==='#prove'?'prove':Object.hasOwn(names,location.hash.slice(1))?location.hash.slice(1):'stil';
+ $('.nav').innerHTML=Object.entries(names).filter(([k])=>k!=='stil').map(([k,n])=>'<a '+(page===k||(['prove','stil'].includes(page)&&k==='stilvelger')?'class="on" aria-current="page"':'')+' href="#'+k+'">'+(k==='stilvelger'?'Stilverksted':n)+'</a>').join('');
  $('main').innerHTML=({stilvelger:StyleLab.pageHTML,stil:StyleDesk.pageHTML,prove:stylePage,atlas:atlasPage,figur:profilePage,utstyr:arsenalPage,scene:scenePage,tips:methods})[page]();update();
  if(page==='stilvelger')StyleLab.hydrate();
+ if(page==='stil'||location.hash==='#laboratorium'||location.hash==='#sjekk')$('main').insertAdjacentHTML?.('afterbegin','<a href="#stilvelger">← Til stilverkstedet</a>');
  const need=page==='figur'?[charId]:page==='scene'?scene.cast.map(x=>x.id):page==='utstyr'?[asset(itemId).owner]:[];
  for(const id of need)if(D.crops[id]&&!D.local.views?.[id]?.front&&!cropStore[ownKey(id,'three')]&&!loading.has(id)){
   loading.add(id);sliceSheet(character(id)).then(()=>{if(page==='figur'||page==='scene'||page==='utstyr')rerender()}).catch(()=>toast('Kunne ikke hente feltark. Sjekk tilkoblingen.'))
