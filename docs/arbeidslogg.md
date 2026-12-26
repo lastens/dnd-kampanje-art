@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 086 · Private stilreferanser og synkronisering · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Stilen er fortsatt under arbeid etter Lars’ vurdering. Ved ny versjonskonflikt ble en full lokal sikkerhetskopi kontrollert. En separat leseøkt bekreftet samtlige bilder og rangeringer i den nye skyversjonen. Ingen historikk ble erstattet. Midjourney hadde annen vekt på en referanse enn verkstedet. Rettet blandingen i Chrome og kontrollert at tre referanser med avtalte vekter og samlet styrke beholdes ved innliming og ny innlasting. Ingen generering. Kopiering overfører fortsatt bare tekst når en lokal referanse brukes. Privat Git-vert for Sites var utilgjengelig på port 443. Ingen utrulling. Gjenstår å håndtere samtidige endringer uten overskriving og gjøre skillet mellom lagret blanding og kopiert tekst tydelig i verkstedet.
+
 ## 2026-12-26 · 085 · Stil på nye motiver · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Alle 16 originaler fra fire nye motiver er vurdert mot begge stilankrene. Lagret resultat kontrollert som done. Stiltreff og totalscore 8,6/10, begge uendret etter avrunding. Vurderingen var ikke blind etter gjenopprettingen. Moderne lamper og feil høydeforhold håndteres i motiv og målestokk. Anbefaling for #10 er å gå videre til praktisk karakterillustrasjon med godkjent feltprofil. Stiloppskriften er fortsatt en kandidat. Ingen endring av aktiv stil.
