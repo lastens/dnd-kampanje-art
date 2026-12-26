@@ -60,7 +60,7 @@ assert.ok(env.page().includes('Stilgenerator'));
 assert.ok(env.page().includes('Last opp referansebilder'));
 assert.equal(L.params({code:'--sref 123',board:'--p m123'}),' --v 9 --sd --stylize 100 --sref 123 --p m123');
 assert.throws(()=>L.params({code:'123 --q 2',board:''}));
-const generator=current().generator;
+let generator=current().generator;
 env.get('#gen-status').isConnected=true;
 generator.purpose='En gammel dverg reparerer et vognhjul ved et vertshus i regnet';
 generator.code='123';generator.board='m123';
@@ -72,6 +72,10 @@ for(const [,line] of generator.output.lines){
  assert.ok(!line.includes('--sw')&&!line.includes('dverg'))
 }
 if(d)assert.equal(generator.pics.length,2);
+const firstTrial=clone(current().trials[0]);
+assert.equal(current().recipes[0].recipe.board,'m123');
+assert.equal(current().recipes[0].recipe.sref,'123');
+assert.deepEqual(firstTrial.draft.output.lines,clone(generator.output.lines));
 generator.purpose='Ashendir finner en ukjent runestein i fjæra';
 await L.generateFour();
 assert.equal(generator.output.english,'Ashendir finds an unfamiliar runestone on the rocky shore');
@@ -79,6 +83,14 @@ generator.kind='portrait';
 generator.purpose='En alv i samme oppsett som gnomen';
 await L.generateFour();
 assert.equal(generator.output.lines.length,4);
+assert.equal(current().trials.length,3);
+assert.equal(current().recipes.length,1);
+assert.deepEqual(clone(current().trials[0]),firstTrial);
+env.click('Åpne prøve',2);
+assert.deepEqual(clone(current().generator.output),firstTrial.draft.output);
+env.click('Tilbake til utkast');
+generator=current().generator;
+assert.equal(current().generator.kind,'sheet');
 for(const [,line] of generator.output.lines){
  assert.ok(line.startsWith('An elf')&&line.includes('strict right facing')&&line.includes('--ar 1:1'));
  assert.ok(!line.includes('gnome'))
@@ -125,6 +137,28 @@ if(d){
  await L.importFiles(files(),'target');
  assert.ok(current().target&&W.tpl().locked[0]===current().target);
  assert.ok(W.tpl().required.length);current().tab='goal';env.render()
+ current().tab='designer';env.render();
+ const draft=current().generator;
+ draft.pics=[{k:current().target,use:['line'],full:true}];
+ draft.purpose='En alv';draft.en='An elf';draft.board='m123';draft.code='123';
+ await L.generateFour();
+ const savedTrial=clone(current().trials.at(-1));
+ assert.equal(savedTrial.attachments[0].k,current().target);
+ env.click('Bruk v2 i A/B');
+ field('refs','current');field('motif',0);field('seed',42);field('sw',100);field('code','123');
+ env.click('Klargjør A og B');
+ assert.equal(active().recipeId,savedTrial.recipeId);
+ assert.ok(active().groups.every(g=>g.line.includes('--p m123')));
+ assert.deepEqual(clone(active().refs),[current().target]);
+ current().runs.pop();delete current().active;delete current().abRecipe;
+ current().tab='designer';env.render();
+ draft.code='';draft.board='';draft.pics[0].full=false;
+ await L.generateFour();
+ assert.equal(current().trials.at(-1).attachments.length,0);
+ assert.equal(current().recipes.at(-1).parent,savedTrial.recipeId);
+ assert.ok(draft.output.lines.every(([,line])=>!line.includes('--sref')&&!line.includes('--p ')));
+ assert.deepEqual(clone(current().trials.at(-2)),savedTrial);
+ current().tab='goal';env.render()
 }
 const original=current().target,first=clone(W.tpl().locked);
 await L.importFiles(files(),'compare');

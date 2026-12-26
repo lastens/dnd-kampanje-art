@@ -161,7 +161,7 @@ const StyleLab=(()=>{
  function buildRun(base,goal,m,code,seed,sw,control=false){
   if(!goal||!m?.subject||!W.validSref(code)&&!control)throw Error('Velg mål og motiv. B trenger én numerisk stilkode.');
   if(!/^\d{1,10}$/.test(seed)||+seed>4294967295||!/^\d{1,4}$/.test(String(sw))||+sw>1000)throw Error('Bruk et heltall som frø og stilvekt mellom 0 og 1000.');
-  const refs=base.locked.slice(),t={...copyOf(base),mode:refs.length?'refs':'text',sw:+sw,board:'',sref:''};
+  const refs=base.locked.slice(),t={...copyOf(base),mode:refs.length?'refs':'text',sw:+sw,sref:''};
   if(W.reason(t))throw Error('Bruk minst ett stilbilde eller noen stilord i oppskrift A.');
   const groups=(control?[base.sref||'']:['',code]).map((sref,i)=>{
    const style={...t,sref};
@@ -170,26 +170,32 @@ const StyleLab=(()=>{
   return {id:uid(),target:goal,refs,motif:copyOf(m),seed,sw:+sw,code,control,groups,date:new Date().toLocaleString('nb-NO',{dateStyle:'short',timeStyle:'short'})}
  }
  function plan(){
-  const p=P(),lab=L(),list=motifs(),base=W.tpl(),preset=isPreset();
+  const p=P(),lab=L(),list=motifs(),preset=isPreset();
+  const version=lab.recipes?.find(v=>v.id===lab.abRecipe), r=version?.recipe;
+  const base=r?{id:version.styleId,recipeId:version.id,name:'Stil v'+version.n,description:'',
+   required:['Fantasy illustration',...r.words],optional:[],locked:r.refs.filter(x=>x.full).map(x=>x.k),
+   board:r.board,sref:r.sref,sw:r.sw,stylize:r.stylize}:W.tpl();
   const opts={current:'Oppskriftens stilbilder ('+base.locked.length+')',goal:'Kun målbildet',none:'Ingen stilbilder'};
   if(preset)opts.originals='De tre opprinnelige inspirasjonsbildene';
   const save=()=>{
-   const source=val('lab-refs'),t=W.tpl(),motif=list[+val('lab-motif')];
+   const source=val('lab-refs'),t=copyOf(base),motif=list[+val('lab-motif')];
    if(source==='goal')t.locked=[target()];
    if(source==='originals')t.locked=[key(0),key(1),'anchor:dvergsmed'];
    if(source==='none')t.locked=[];
    try{
     if(!url(target())||t.locked.some(k=>!url(k)))throw Error('Ett eller flere bilder mangler i nettleseren.');
     const run=buildRun(t,target(),motif,W.parseSref(val('lab-code')),val('lab-seed'),val('lab-sw'));
+    if(version)run.recipeId=version.id;
     lab.runs.push(run);lab.active=run.id;refresh('ab',true)
    }catch(e){say('lab-warning',e.message)}
   };
-  return '<div class="stack"><p>Samme tekst, format, frø og stilbilder i begge runder. Bare B får stilkoden. Personalisering og ekstra vedlegg skal være av.</p>'+
-   (p.mode==='board'?note('Moodboardet settes til side for denne prøven.'):'')+
+  return '<div class="stack"><p>Samme tekst, format, frø og stilbilder i begge runder. Bare B får stilkoden. Behold samme moodboard og slå av øvrig personalisering.</p>'+
+   (version?'<div>Utgangspunkt · Stil v'+version.n+' '+small('Bruk verkstedets utkast',()=>{delete lab.abRecipe;refresh()})+'</div>':'')+
+   (base.board?note('Begge bruker --p '+esc(base.board)):'')+
    '<div class="lab-fields"><label>Motiv<select id="lab-motif">'+options(Object.fromEntries(list.map((m,i)=>[i,m.name+' · '+m.ar])),0)+'</select></label>'+
    '<label>Stilbilder i A og B<select id="lab-refs">'+options(opts,'current')+'</select></label>'+
-   '<label>Stilkode i B<input id="lab-code" inputmode="numeric" value="'+esc(p.sref||(preset?d.code:''))+'" placeholder="Tallkode"></label>'+
-   '<label>Samlet stilvekt<input id="lab-sw" inputmode="numeric" value="'+esc(p.sw)+'"></label>'+
+   '<label>Stilkode i B<input id="lab-code" inputmode="numeric" value="'+esc(base.sref||(preset?d.code:''))+'" placeholder="Tallkode"></label>'+
+   '<label>Samlet stilvekt<input id="lab-sw" inputmode="numeric" value="'+esc(base.sw)+'"></label>'+
    '<label>Fast frø<input id="lab-seed" inputmode="numeric" value="'+esc(p.seed||'37219')+'"></label></div>'+
    '<div id="lab-warning" role="alert"></div>'+button('Klargjør A og B',save,'primary')+'</div>'
  }
@@ -239,13 +245,15 @@ const StyleLab=(()=>{
    small('Ny A/B-prøve',()=>{const n=$('.lab-design');n.open=true;n.scrollIntoView({block:'start'})})+'</div>'+
    '<section class="lab-note stack tight"><div class="between"><h2>'+esc(run.motif.name)+'</h2>'+pill('V9 · '+run.motif.ar+' · Frø '+run.seed)+'</div>'+
    '<p>Mål · '+esc(name(run.target))+' · '+(run.refs.length?'Samlet stilvekt '+run.sw:'Ingen stilbilder')+'</p>'+
+   (group[0].style.board?note('Behold --p '+esc(group[0].style.board)+' i alle varianter.'):'')+
+   (run.refs.some(k=>!url(k))?note('Mangler stilbilder · '+esc(run.refs.filter(k=>!url(k)).map(name).join(', '))):'')+
    W.brief(group[0].style,false,true,'web')+(run.control?'':'<p>Stilkoden i B følger teksten. Fjern den før du kjører A. Bekreft oppsettet når du har lagt inn resultatene.</p>')+'</section>'+
    (family.length?'<div class="lab-switch">'+family.map(c=>button(esc(c.motif.name)+(c.groups[0].keys.length?' · '+c.groups[0].keys.length:''),()=>{l.active=c.id;refresh()},c===run?'selected':'')).join('')+'</div><p>Hold fergemannen utenfor stiltavlen. Bruk den siste scenen til å sjekke om uttrykket holder på et nytt motiv.</p>':'')+
    '<div class="'+(run.control?'':'pair')+'">'+group.map((g,i)=>groupCard(run,g,i)).join('')+'</div>'+
    (run.control?'<div class="lab-note" data-check></div>':'<div class="lab-note stack tight"><div data-decision role="status">Kontrollerer grunnlaget …</div>'+
    ['A','B'].map((s,j)=>'<div hidden data-winner="'+s+'"><div class="row">'+button('Prøv '+s+' på fire scener',()=>newTest(run,j),'primary')+small('Bruk '+s+' i verkstedet',()=>activate(group[j].style))+'</div></div>').join('')+'</div>')+
    (focus?detail(focus,run.target):'')+
-   '<details class="lab-fold lab-design"><summary>Lag en ny prøve</summary>'+plan()+'</details>'
+   '<details class="lab-fold lab-design"'+(l.abRecipe?' open':'')+'><summary>Lag en ny prøve</summary>'+plan()+'</details>'
  }
  function library(){
   const items=P().pics.filter(x=>x.role==='result'&&x.star);
@@ -308,12 +316,44 @@ const StyleLab=(()=>{
   invalidate(a)
  }
  const selected=a=>a.pics.filter(x=>x.use.length||x.full);
+ function recordTrial(a,rows,words,ar,suffix){
+  const lab=L(), versions=lab.recipes??=[], trials=lab.trials??=[];
+  const refs=rows.map(({k,use,full},i)=>({k,name:name(k),role:i?'support':'main',use:[...use],full}));
+  const recipe={refs,words:[...words],palette:refs.some(r=>r.use.includes('palette'))?'reference':'free',
+   sref:W.parseSref(a.code),board:suffix.split(' --p ')[1]||'',sw:100,stylize:100,model:9,resolution:'sd'};
+  let v=versions.find(x=>x.id===a.recipeId);
+  if(!v||JSON.stringify(v.recipe)!==JSON.stringify(recipe)){
+   v={id:uid(),styleId:P().id,n:versions.length+1,parent:v?.id||null,recipe};
+   versions.push(v)
+  }
+  a.recipeId=v.id;
+  const id=uid();
+  a.output.trialId=id;
+  trials.push({id,recipeId:v.id,created:new Date().toISOString(),ar,seed:null,suffix,
+   attachments:refs.filter(x=>x.full).map(({k,name})=>({k,name})),draft:copyOf(a)})
+ }
+ function trialHistory(){
+  const lab=L();
+  if(!lab.trials?.length)return '';
+  return fold('Lagrede prøver · '+lab.trials.length,[...lab.trials].reverse().map(t=>{
+   const v=lab.recipes.find(x=>x.id===t.recipeId);
+   const missing=v.recipe.refs.filter(r=>!url(r.k)).map(r=>r.name);
+   return '<div class="between"><span>'+esc('v'+v.n+' · '+t.draft.purpose+' · '+t.ar)+'</span>'+
+    small('Åpne prøve',()=>{
+     if(!lab.previewId)lab.beforePreview=copyOf(lab.generator);
+     lab.previewId=t.id;
+     showing=lab.generator=copyOf(t.draft);refresh('designer',true)
+    })+'</div>'+(missing.length?note('Mangler bilder · '+esc(missing.join(', '))):'')
+  }).join(''))+(lab.previewId?small('Tilbake til utkast',()=>{
+   lab.generator=lab.beforePreview;delete lab.beforePreview;delete lab.previewId;showing=null;refresh('designer',true)
+  }):'')
+ }
  let showing=null;
  function designer(){
   const a=L().generator;
   const available=[...new Set([...(isPreset()?[key(d.target),key(d.second),key(d.example),key(d.control)]:[]),...P().pics.filter(x=>!x.holdout).map(x=>x.key)])].filter(k=>url(k)&&!a.pics.some(x=>x.k===k));
   const input=(id,label,hint)=>'<label>'+label+'<input data-gen="'+id+'" value="'+esc(a[id])+'" placeholder="'+esc(hint)+'"></label>';
-  return '<div class="gen stack"><div class="stack" id="gen-edit"'+(showing===a&&a.output?' style="display:none"':'')+'><section class="panel stack"><div class="between"><h2>1 · Referansebilder</h2>'+picker('Last opp referansebilder','reference')+'</div>'+
+  return trialHistory()+'<div class="gen stack"><div class="stack" id="gen-edit"'+(showing===a&&a.output?' style="display:none"':'')+'><section class="panel stack"><div class="between"><h2>1 · Referansebilder</h2>'+picker('Last opp referansebilder','reference')+'</div>'+
    '<p>Velg hva du liker ved hvert bilde. Forslagene er valgt på forhånd. La Farger stå av for en fri palett.</p>'+
    '<div class="gen-cards">'+a.pics.map(({k,use,full},i)=>'<article class="gen-ref">'+sample(k)+'<div class="stack tight"><div class="between"><b>'+esc(name(k))+'</b>'+small('Fjern',()=>{a.pics.splice(i,1);invalidate(a);refresh()})+'</div><div class="gen-tags">'+axes.map(([id,t])=>'<label><input type="checkbox" data-ref="'+i+'" value="'+id+'" '+(use.includes(id)?'checked':'')+'>'+t+'</label>').join('')+'</div><small data-summary="'+i+'">Leser bilde …</small><label class="check"><input type="checkbox" data-ref="'+i+'" value="full" '+(full?'checked':'')+'>Bruk også hele bildet i Midjourney</label></div></article>').join('')+'</div>'+
    (available.length?fold('Velg fra biblioteket','<div class="lab-mini">'+available.map(k=>'<figure>'+sample(k,'',()=>{addRefs(a,[k]);refresh()})+'<figcaption>'+esc(name(k))+'</figcaption></figure>').join('')+'</div>'):'')+
@@ -330,8 +370,13 @@ const StyleLab=(()=>{
  function resultsHTML(a){
   if(!a.output||a.output.original)return '';
   const {lines,full,english,method}=a.output;
-  return '<div class="between"><h2>3 · Velg en prompt</h2>'+button('Tilbake til motiv og bilder',()=>{showing=null;refresh('designer',true)})+'</div>'+ (a.output.warning?'<p class="lab-note">'+esc(a.output.warning)+'</p>':'')+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
-   (full.length?'<div class="lab-note">Legg disse bildene i Styles → Uploads før du limer inn teksten. '+esc(full.map(name).join(', '))+' '+button('Hent bilder',()=>StyleFiles.zip(full.map(k=>({name:name(k),url:url(k)})),'Stilbilder'))+'</div>':'<p>Alt følger med teksten. Fjern tidligere stilvalg i Midjourney.</p>')+
+  const trial=L().trials?.find(t=>t.id===a.output.trialId);
+  const missing=trial?.attachments.filter(x=>!url(x.k))||[];
+  const version=L().recipes?.find(v=>v.id===trial?.recipeId);
+  const header=version?'<p>Stil v'+version.n+' · Fire utsnitt med samme stil</p>'+
+   small('Bruk v'+version.n+' i A/B',()=>{L().abRecipe=version.id;refresh('ab',true)}):'';
+  return header+'<div class="between"><h2>3 · Velg en prompt</h2>'+button('Tilbake til motiv og bilder',()=>{showing=null;refresh('designer',true)})+'</div>'+ (a.output.warning?'<p class="lab-note">'+esc(a.output.warning)+'</p>':'')+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
+   (missing.length?note('Mangler vedlegg · '+esc(missing.map(x=>x.name).join(', '))):full.length?'<div class="lab-note">Legg disse bildene i Styles → Uploads før du limer inn teksten. '+esc(full.map(name).join(', '))+' '+button('Hent bilder',()=>StyleFiles.zip(full.map(k=>({name:name(k),url:url(k)})),'Stilbilder'))+'</div>':'<p>Alt følger med teksten. Fjern tidligere stilvalg i Midjourney.</p>')+
    '<div class="pair">'+lines.map(([title,line])=>'<article class="panel stack"><div class="between"><h3>'+esc(title)+'</h3>'+button('Kopier',()=>copy(line),'primary')+'</div><pre>'+esc(line)+'</pre></article>').join('')+'</div>'
  }
  const sheetLayout='Full body character turnaround sheet, exactly two side by side views of the same individual at identical scale. Left: straight front view. Right: strict right facing side profile. Neutral standing pose, arms relaxed, identical face, clothing and proportions. Entire head and both boots visible with margins, aligned soles, plain warm grey background, no lettering';
@@ -415,7 +460,7 @@ const StyleLab=(()=>{
     a.purpose=field.value=field.placeholder
    }
    delete a.output;$('#gen-output').innerHTML='';W.persist()}
-  const valid=()=>status.isConnected&&a.version===version;
+  const valid=()=>status.isConnected&&a.version===version&&L().generator===a;
   extra.hidden=true;status.textContent='Forbereder oversettelse …';
   try{
    const suffix=params(a);
@@ -466,7 +511,8 @@ const StyleLab=(()=>{
    const lines=variants.map((v,i)=>[(i+1)+' · '+shotNames[kind][i],v+'. '+['Fantasy illustration',...words].join(', ')+' --ar '+ar+suffix]);
    if(hint)a.kind='sheet';
    showing=a;
-   a.output={warning:failed.length?'Kunne ikke lese '+failed.join(', ')+'. Disse bildene er utelatt. Gå tilbake og last dem opp på nytt.':'',original:!translation,english,method:method+' · '+source,lines,full};W.persist();refresh();
+   a.output={warning:failed.length?'Kunne ikke lese '+failed.join(', ')+'. Disse bildene er utelatt. Gå tilbake og last dem opp på nytt.':'',original:!translation,english,method:method+' · '+source,lines,full};
+   recordTrial(a,rows,words,ar,suffix);W.persist();refresh();
    $('#gen-output')?.focus?.({preventScroll:true});$('#gen-output')?.scrollIntoView({block:'start'})
   }catch(e){if(valid()){status.textContent=e.message;status.scrollIntoView?.({block:'center'})}}
  }
