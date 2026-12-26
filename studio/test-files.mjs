@@ -47,7 +47,9 @@ async function checkZip(expected){
   assert.equal(buf.readUInt32LE(start),0x04034b50);
   assert.equal(buf.toString('utf8',pos+46,pos+46+len),name);
   const offset=start+30+len,payload=buf.subarray(offset,offset+buf.readUInt32LE(pos+20));
-  assert.deepEqual(payload,name.endsWith('.jpg')?Buffer.from('ark'):original);
+  if(name==='analyse.json')assert.equal(JSON.parse(payload).images[0].number,1);
+  else if(name==='analyse.txt')assert.match(payload.toString(),/01 · Treff/);
+  else assert.deepEqual(payload,name.endsWith('.jpg')?Buffer.from('ark'):original);
   if(zlib.crc32)assert.equal(zlib.crc32(payload),buf.readUInt32LE(pos+16));
   pos+=46+len;
  }
@@ -63,6 +65,9 @@ assert(labels.includes('01')&&labels.includes('A')&&labels.includes('02')&&label
 assert(await api.review(Array(25).fill(a),'Stil'));
 assert(labels.includes('25'));
 await checkZip(['01-Stil.jpg','02-Stil.jpg','03-Stil.jpg']);
+assert(await api.review([a],'Stil',{counts:{Treff:1,'Delvis treff':0,Avvik:0},series:{},images:[{number:1,name:'A',verdict:'Treff'}]}));
+assert.equal(filename,'Stil.zip');
+await checkZip(['01-Stil.jpg','analyse.txt','analyse.json']);
 assert.equal(await api.remove('scene1'),false);
 for(const {key} of rows){assert.match(key,/^builder:/);assert(await api.remove(key));assert(!cache[key])}
 assert.equal(saved.size,0);

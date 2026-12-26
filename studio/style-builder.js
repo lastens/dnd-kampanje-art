@@ -466,7 +466,9 @@ const Workshop=(()=>{
   return pics.filter(x=>urlFor(x.key)).map(x=>({name:x.name,url:urlFor(x.key)}))
  }
  function reviewTools(pics,role){
-  const inspo=role==='inspo',e=batchEntries(pics);
+  const inspo=role==='inspo',available=pics.filter(x=>urlFor(x.key)),e=batchEntries(available);
+  const analysis=()=>inspo?null:StyleAnalysis.board(available).report();
+  const save=()=>StyleFiles.review(e,'Legacy-vurdering',analysis());
   const msg=()=>[
    'Jeg jobber i Legacy-stilbyggeren. Se på de '+e.length+' nummererte bildene i vedlagte bildeark. '+(inspo?'Utled en gjenbrukbar stil fra referansene.':'Velg selv hvilke bilder som matcher stilen og hvilke som bør ut av moodboardet. Oppgi bildenumre og konkrete grunner.'),
    'Mål: '+p.goal,'Stilord: '+tags(tpl()),'Sammenlign kontur og innerstrek, skyggeplan, materialer, lys og dybde. Skill stilen fra identitet og anatomi. Gi én konkret endring.',
@@ -474,7 +476,8 @@ const Workshop=(()=>{
    '{"description":"…","required":["…"],"optional":["…"]'+(inspo?'':',"favorites":[1]')+'}'
   ].join('\n');
   return '<details class="panel"><summary>Valgfritt · Vurder i chatten · '+e.length+'</summary><div class="stack tight"><p class="small">Last ned ett nummerert ark og legg det ved i chatten med oppdraget. Du kan lime svaret inn igjen her. Bildene sendes bare når du gjør det selv.</p>'+
-   '<div class="row">'+button(icon('save')+' Last ned bildeark',()=>StyleFiles.review(e,'Legacy-vurdering'))+button(icon('copy')+' Kopier oppdrag',()=>copy(msg()))+'</div>'+
+   (inspo?'':'<small>ZIP-filen inneholder bildeark og nettsidens vurderinger med samme bildenumre. Kjør sammenligningen først hvis det mangler målinger.</small>')+
+   '<div class="row">'+button(icon('save')+(inspo?' Last ned bildeark':' Last ned bildeark og analyse'),save)+button(icon('copy')+' Kopier oppdrag',()=>copy(msg()+(inspo?'':'\n\n'+JSON.stringify(analysis()))))+'</div>'+
    smallBtn('Lim inn stilforslag fra chatten',()=>importDialog(inspo?[]:pics.filter(x=>urlFor(x.key))))+'</div></details>'
  }
  function importDialog(pics=[]){
