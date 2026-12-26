@@ -497,6 +497,14 @@ dialog{color:var(--ink);width:min(1080px,96vw);max-height:94vh;padding:18px;bord
 .gen-analysis{display:grid;gap:8px;font-size:.9rem}
 .gen-analysis small{display:block;line-height:1.45}
 .gen-analysis b{color:var(--gold)}
+.mj-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mj-pair>div{display:grid;grid-template-rows:68px auto auto;align-items:end;min-width:0;gap:8px}
+.mj-pair .lab-img{width:100%;height:clamp(165px,36vw,440px)}
+.mj-pair .lab-img img{width:100%;height:100%;object-fit:contain}
+.mj-strip{display:flex;flex-wrap:wrap;gap:8px}
+#mj-review :is(select,input,textarea,label){max-width:100%;min-width:0}
+#mj-review{scroll-margin-top:12px;overflow-wrap:anywhere}
+#mj-review .check input{width:auto}
 .gen #gen-status:empty,.gen .gen-cards:empty{display:none}
 @media(max-width:650px){.gen-ref{grid-template-columns:1fr}.gen-ref .lab-img{width:155px}.lab-nav{grid-template-columns:repeat(3,1fr)}}
 
@@ -1847,6 +1855,7 @@ const Workshop=(()=>{
   if(!p.locked.length&&p.mode==='refs')p.mode='text';
   const retained=q=>q.lab?.generator?.pics.some(x=>x.k===k)||q.lab?.saved?.some(v=>v.locked.includes(k))||q.lab?.previous?.locked?.includes(k)||q.pics.some(x=>x.key===k)||q.rounds.some(r=>r.template?.locked?.includes(k)||r.data?.vision?.rows?.some(x=>x.key===k))||
    q.lab?.recipes?.some(v=>v.recipe.refs.some(x=>x.k===k))||
+   q.lab?.trials?.some(t=>t.draft.pics.some(x=>x.k===k)||t.batches?.some(b=>b.goal===k||b.items.some(x=>x.key===k)))||
    q.vision?.rows?.some(x=>x.key===k)||q.lab?.target===k||q.lab?.runs?.some(r=>r.target===k||r.refs?.includes(k)||r.groups?.some(g=>g.keys.includes(k)));
   if(k.startsWith('builder:')&&!state.styles.some(retained)&&!live()?.locked?.includes(k))StyleFiles.remove(k);
   show()
@@ -4234,7 +4243,7 @@ const StyleLab=(()=>{
   const p=P();
   p.lab??={tab:'goal',runs:[]};
   if(!p.lab.simpleReady){p.lab.simpleReady=true;p.lab.tab='simple';W.persist()}
-  if(!p.lab.target)p.lab.target=W.inspiration()[0]?.key||p.pics[0]?.key||'';
+  if(!p.lab.target)p.lab.target=W.inspiration()[0]?.key||p.pics.find(x=>!p.lab.trials?.some(t=>t.batches?.some(b=>b.items.some(y=>y.key===x.key))))?.key||'';
   if(!p.lab.generator){p.lab.generator=setup(p.lab.saved?.at(-1)?.locked||(isPreset()?[key(d.target),key(d.second)]:references()));p.lab.tab='designer';W.persist()}
   const g=p.lab.generator;
   if(!g.refsReady){
@@ -4525,7 +4534,7 @@ const StyleLab=(()=>{
  function recordTrial(a,rows,words,ar,suffix){
   const lab=L(), versions=lab.recipes??=[], trials=lab.trials??=[];
   const refs=rows.map(({k,use,full})=>({k,name:name(k),role:a.pics.find(x=>!x.layout)?.k===k?'main':'support',use:[...use],full}));
-  const recipe={refs,words:[...words],palette:refs.some(r=>r.use.includes('palette'))?'reference':'free',
+  const recipe={refs,words:[...words],palette:a.tweaks?.palette?'custom':refs.some(r=>r.use.includes('palette'))?'reference':'free',
    sref:W.parseSref(a.code),board:suffix.split(' --p ')[1]||'',sw:100,stylize:100,model:9,resolution:'sd'};
   let v=versions.find(x=>x.id===a.recipeId);
   if(!v||JSON.stringify(v.recipe)!==JSON.stringify(recipe)){
@@ -4538,13 +4547,142 @@ const StyleLab=(()=>{
   trials.push({id,recipeId:v.id,created:new Date().toISOString(),ar,seed:null,suffix,
    attachments:refs.filter(x=>x.full).map(({k,name})=>({k,name})),draft:copyOf(a)})
  }
+ const edits={
+  thin:['Finere kontur','thin precise ink contours with delicate inner lines','line'],
+  bold:['Kraftigere kontur','bold black silhouette contours with fine inner strokes','line'],
+  hard:['Skarpere skygger','crisp shadow planes with distinct hard edges','shade'],
+  soft:['Mykere skygger','soft gradual transitions between light and shade','shade'],
+  more:['Flere materialdetaljer','dense fine material texture and small surface marks','surface'],
+  less:['Roligere flater','broad quiet surfaces with minimal texture','surface'],
+  warm:['Varmere palett','warm ochre and amber local colors','palette'],
+  cool:['Kjøligere palett','cool blue and slate local colors','palette']
+ };
+ const trialBy=id=>L().trials?.find(t=>t.id===id);
+ const roundNo=t=>L().trials.indexOf(t)+1;
+ function openTrial(t){
+  const lab=L();
+  if(!lab.previewId)lab.beforePreview=copyOf(lab.generator);
+  lab.previewId=t.id;
+  showing=lab.generator=copyOf(t.draft);refresh('designer');
+  $('#gen-output')?.scrollIntoView?.({block:'start'})
+ }
+ function nextTrial(t,b,item,edit){
+  if(!b.confirmed)return toast('Bekreft først hva du brukte i Midjourney.');
+  const lab=L(),v=lab.recipes.find(x=>x.id===t.recipeId),a=copyOf(t.draft);
+  const old=copyOf(lab),recipe=copyOf(v.recipe);
+  if(!b.actual.trim()||!b.files.trim())return toast('Angi prompt og vedlegg. Skriv «Ingen» hvis du ikke brukte bilder.');
+  let change;
+  if(edit==='ref'){
+   if(!url(item.key)||recipe.refs.some(r=>r.k===item.key&&r.full))return toast('Velg et tilgjengelig, nytt bilde.');
+   change='Nytt stilbilde · '+name(item.key);
+   a.pics.push({k:item.key,use:[],full:true});
+   recipe.refs.push({k:item.key,name:name(item.key),use:[],full:true,role:recipe.refs.length?'support':'main'});
+   a.output.full.push(item.key)
+  }else{
+   if(!edits[edit])return toast('Velg ett stiltrekk.');
+   const [label,word,axis]=edits[edit];
+   if(recipe.words.includes(word))return toast('Dette valget er allerede i bruk.');
+   change=label;
+   const map=a.output.wordAxes??=recipe.words.map(()=>null);
+   const i=map.indexOf(axis);
+   if(i<0){map.push(axis);recipe.words.push(word)}else recipe.words[i]=word;
+   a.tweaks={...a.tweaks,[axis]:word};
+   if(axis==='palette')recipe.palette='custom';
+   const tag=words=>['Fantasy illustration',...words].join(', ')+' --ar '+t.ar;
+   if(a.output.lines.some(([,line])=>!line.includes(tag(v.recipe.words))))return toast('Denne eldre prøven mangler stilteksten. Lag en ny prøve fra utkastet.');
+   a.output.lines=a.output.lines.map(([title,line])=>{
+    const pos=line.lastIndexOf(tag(v.recipe.words));
+    return [title,line.slice(0,pos)+tag(recipe.words)+line.slice(pos+tag(v.recipe.words).length)]
+   })
+  }
+  const version={id:uid(),styleId:v.styleId,n:lab.recipes.length+1,parent:v.id,recipe};
+  a.recipeId=version.id;a.output.trialId=uid();
+  const next={id:a.output.trialId,recipeId:version.id,created:new Date().toISOString(),parent:t.id,
+   source:item.key,change,ar:t.ar,seed:t.seed,suffix:t.suffix,draft:a,
+   attachments:recipe.refs.filter(r=>r.full).map(({k,name})=>({k,name}))};
+  lab.recipes.push(version);lab.trials.push(next);
+  if(!W.persist()){P().lab=old;showing=old.generator;render();return}
+  openTrial(next)
+ }
+ function promptImport(t,i){
+  if(!t)return '';
+  const count=(t.batches||[]).filter(b=>b.index===i).reduce((n,b)=>n+b.items.length,0);
+  return '<div class="row">'+picker('Enkeltbilder','mj:'+i)+picker('Rutenett','grid:'+i,false)+
+   (count?small('Se resultater · '+count,()=>{t.focus=t.batches.find(b=>b.index===i).items[0].key;showReview()}):'')+'</div>'
+ }
+ function showReview(){
+  refresh();$('#mj-review')?.scrollIntoView?.({block:'start'})
+ }
+ function reviewHTML(t,v){
+  if(!t?.batches?.length)return '';
+  const all=t.batches.flatMap((b,index)=>b.items.map(item=>({b,item,index})));
+  const {b,item}=all.find(x=>x.item.key===t.focus)||all[0];
+  const goal=b.goal;
+  const field=(label,key,obj=b)=>'<label>'+label+'<input data-mj-field="'+key+'" value="'+esc(obj[key]||'')+'"></label>';
+  const choice=(label,key)=>'<label>'+label+'<select data-mj-field="'+key+'">'+options({unknown:'Ikke vurdert',ok:'Treff',miss:'Avvik'},item[key]||'unknown')+'</select></label>';
+  const select=Object.fromEntries(Object.entries(edits).map(([id,[title]])=>[id,title]));
+  const targets=Object.fromEntries([...new Set([goal,...v.recipe.refs.map(r=>r.k),...P().pics.filter(x=>!x.holdout&&!b.items.some(r=>r.key===x.key)).map(x=>x.key)])].filter(k=>k&&k!==item.key).map(k=>[k,name(k)]));
+  return '<section class="panel stack" id="mj-review" data-mj-key="'+esc(item.key)+'"><h2>4 · Vurder resultatet</h2>'+
+   '<div class="mj-strip">'+all.map(({b:x,item:y,index},n)=>button('P'+(x.index+1)+(t.batches.filter(z=>z.index===x.index).length>1?' / sett '+(index+1):'')+' · '+(y.tile?'rute '+y.tile:'bilde '+(n+1)),()=>{t.focus=y.key;showReview()},y===item?'selected':'')).join('')+'</div>'+
+   '<h3>'+esc(t.draft.output.lines[b.index][0])+' · '+esc(name(item.key))+'</h3>'+
+   '<div class="mj-pair"><div><label>Stilmål<select data-mj-field="goal">'+options({'':'Velg mål',...targets},goal||'')+'</select></label>'+(goal?sample(goal):'Velg mål eller last opp et bilde.')+picker('Eget mål','goal:'+item.key,false)+'</div>'+
+   '<div><b>Resultat</b>'+sample(item.key)+small(starred(item.key)?'Fjern fra favoritter':'♡ Favoritt',()=>addStar(item.key))+'</div></div>'+
+   '<div class="lab-note" id="mj-analysis">Sammenligner …</div>'+
+   '<div class="pair">'+choice('Motiv','subject')+choice('Anatomi','anatomy')+'</div>'+field('Egen vurdering av stilen','note',item)+
+   '<h3>Faktisk kjøring · '+b.items.length+' bilde(r)</h3>'+
+   '<small>Gjelder denne opplastingen. Registrer endringer fra teksten, frø og personlig tilpasning.</small>'+
+   '<label>Brukt prompt og parametere<textarea rows="3" data-mj-field="actual">'+esc(b.actual)+'</textarea></label>'+
+   field('Vedlegg i Styles og andre bilder','files')+field('Frø, personalisering og andre innstillinger','extra')+
+   '<label class="check"><input type="checkbox" data-mj-field="confirmed" '+(b.confirmed?'checked':'')+'>Jeg har kontrollert innstillingene og vedleggene</label>'+
+   '<h3>5 · Endre én ting</h3><small>Ny runde beholder de fire opprinnelige motivene, utsnittene og parameterne fra verkstedet. Manuelle avvik i Midjourney ligger i loggen.</small>'+
+   '<label>Endring<select id="mj-edit">'+options({'':'Velg ett trekk',...select},item.edit||'')+'</select></label>'+
+   '<div class="row">'+button('Lag ny prøverunde',()=>nextTrial(t,b,item,$('#mj-edit').value),'primary')+
+   button('Ny runde med resultatet i Styles',()=>nextTrial(t,b,item,'ref'))+'</div></section>'
+ }
+ function currentReview(){
+  const t=trialBy(L().generator.output?.trialId),key=$('#mj-review')?.dataset?.mjKey;
+  const b=t?.batches?.find(b=>b.items.some(x=>x.key===key));
+  return b?{t,b,item:b.items.find(x=>x.key===key)}:null
+ }
+ async function describeReview(){
+  const current=currentReview(),out=$('#mj-analysis');
+  if(!current||!out)return;
+  const {b,item}=current;
+  if(!b.goal){out.textContent='Velg et stilmål for å sammenligne.';return}
+  try{
+   const [result,goal]=await Promise.all([read(item.key),read(b.goal)]);
+   const r=R.compare(result,goal),x=result.features,y=goal.features;
+   const suggest={line:y.bold>x.bold?'bold':'thin',shade:y.hard>x.hard?'hard':'soft',surface:y.texture>x.texture?'more':'less'}[r.axis];
+   const advice=suggest&&!r.same&&r.verdict!=='Uklart'&&r.verdict!=='Treff'?suggest:'';
+   out.innerHTML='<b>'+esc(r.verdict)+'</b> · '+esc(r.summary)+
+    axes.filter(([id])=>id!=='light').map(([id,title])=>'<div>'+esc(title)+' · '+esc(id==='palette'?r.palette:r.details[id])+'</div>').join('')+
+    '<p>'+esc(advice?'Forslag · '+edits[advice][0]:'Ingen sikker endring. Vurder bildene manuelt.')+'</p>';
+   if(out.isConnected&&advice&&!$('#mj-edit').value)$('#mj-edit').value=advice
+  }catch{out.textContent='Sammenligning utilgjengelig. Kontroller bildefilene.'}
+ }
+ function updateReview(e){
+  const el=e.target,key=el.dataset?.mjField;
+  if(!key&&el.id!=='mj-edit')return;
+  const cur=currentReview();if(!cur)return;
+  const {b,item}=cur;
+  if(!key)item.edit=el.value;
+  else if(['subject','anatomy','note'].includes(key))item[key]=el.value;
+  else if(key==='goal'){b.goal=el.value;for(const x of b.items)delete x.edit;showReview();return}
+  else if(key==='confirmed')b.confirmed=el.checked;
+  else if(['actual','files','extra'].includes(key)){
+   b[key]=el.value;b.confirmed=false;
+   $('[data-mj-field="confirmed"]').checked=false
+  }
+  W.persist()
+ }
+ document.addEventListener('input',updateReview);
  function trialHistory(){
   const lab=L();
   if(!lab.trials?.length)return '';
   return fold('Lagrede prøver · '+lab.trials.length,[...lab.trials].reverse().map(t=>{
    const v=lab.recipes.find(x=>x.id===t.recipeId);
    const missing=v.recipe.refs.filter(r=>!url(r.k)).map(r=>r.name);
-   return '<div class="between"><span>'+esc('v'+v.n+' · '+t.draft.purpose+' · '+t.ar)+'</span>'+
+   return '<div class="between"><span>'+esc('Runde '+roundNo(t)+' · v'+v.n+' · '+(t.change?t.change+' · ':'')+t.draft.purpose+' · '+t.ar)+'</span>'+
     small('Åpne prøve',()=>{
      if(!lab.previewId)lab.beforePreview=copyOf(lab.generator);
      lab.previewId=t.id;
@@ -4563,6 +4701,7 @@ const StyleLab=(()=>{
    '<p>Velg rolle og trekk per bilde. Bruk «Kun oppsett» for figurarket. La Farger stå av for en fri palett.</p>'+
    '<div class="gen-cards">'+a.pics.map((r,i)=>refCard(a,r,i)).join('')+'</div>'+
    (available.length?fold('Velg fra biblioteket','<div class="lab-mini">'+available.map(k=>'<figure>'+sample(k,'',()=>{addRefs(a,[k]);refresh()})+'<figcaption>'+esc(name(k))+'</figcaption></figure>').join('')+'</div>'):'')+
+   (Object.keys(a.tweaks||{}).length?'<div class="lab-note">Fra forrige runde · '+esc(Object.values(a.tweaks).map(word=>Object.values(edits).find(e=>e[1]===word)?.[0]||word).join(', '))+' '+small('Nullstill justeringer',()=>{delete a.tweaks;invalidate(a);refresh()})+'</div>':'')+
    '<small>Valgte trekk beskrives i prompten. Hele bilder kan påvirke alle trekk og må legges i Styles separat.</small></section>'+
    '<section class="panel stack"><h2>2 · Hva skal bildet vise?</h2><textarea data-gen="purpose" aria-label="Hensikt på norsk" rows="3" placeholder="'+(a.kind==='sheet'?'En alv':a.kind==='portrait'?'En alv med grønn kappe':'En gammel dverg reparerer et vognhjul ved et vertshus i regnet')+'">'+esc(a.purpose)+'</textarea>'+button('Bruk eksempelet',()=>{const n=$('[data-gen="purpose"]');n.value=n.placeholder;n.dispatchEvent(new Event('input',{bubbles:true}));n.focus()})+
    '<div class="lab-switch">'+Object.entries({scene:'Illustrasjon',portrait:'Portrett',sheet:'Figurark som gnomen',action:'Handling',land:'Landskap'}).map(([id,t])=>button(t,()=>{a.kind=id;a.explicitKind=true;invalidate(a);refresh()},a.kind===id?'selected':'')).join('')+'</div>'+
@@ -4581,9 +4720,13 @@ const StyleLab=(()=>{
   const version=L().recipes?.find(v=>v.id===trial?.recipeId);
   const header=version?'<p>Stil v'+version.n+' · Fire utsnitt med samme stil</p>'+
    small('Bruk v'+version.n+' i A/B',()=>{L().abRecipe=version.id;refresh('ab',true)}):'';
-  return header+'<div class="between"><h2>3 · Velg en prompt</h2>'+button('Tilbake til motiv og bilder',()=>{showing=null;refresh('designer',true)})+'</div>'+ (a.output.warning?'<p class="lab-note">'+esc(a.output.warning)+'</p>':'')+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
+  const parent=trialBy(trial?.parent);
+  const navigation=trial?'<div class="between"><b>Runde '+roundNo(trial)+(trial.change?' · '+esc(trial.change):'')+'</b>'+
+   (parent?small('Tilbake til runde '+roundNo(parent),()=>openTrial(parent)):'')+
+   L().trials.filter(x=>x.parent===trial.id).map(x=>small('Åpne runde '+roundNo(x),()=>openTrial(x))).join('')+'</div>':'';
+  return navigation+header+'<div class="between"><h2>3 · Velg en prompt</h2>'+button('Tilbake til motiv og bilder',()=>{showing=null;refresh('designer',true)})+'</div>'+ (a.output.warning?'<p class="lab-note">'+esc(a.output.warning)+'</p>':'')+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
    (missing.length?note('Mangler vedlegg · '+esc(missing.map(x=>x.name).join(', '))):full.length?'<div class="lab-note">Krever bilde i Styles → Uploads. Legg ved før du limer inn teksten. '+esc(full.map(name).join(', '))+' '+button('Hent bilder',()=>StyleFiles.zip(full.map(k=>({name:name(k),url:url(k)})),'Stilbilder'))+'</div>':'<p>Alt følger med teksten. Fjern tidligere stilvalg i Midjourney.</p>')+
-   '<div class="pair">'+lines.map(([title,line])=>'<article class="panel stack"><div class="between"><h3>'+esc(title)+'</h3>'+button('Kopier tekst',()=>copy(line),'primary')+'</div><pre>'+esc(line)+'</pre></article>').join('')+'</div>'
+   '<div class="pair">'+lines.map(([title,line],i)=>'<article class="panel stack"><div class="between"><h3>'+esc(title)+'</h3>'+button('Kopier tekst',()=>copy(line),'primary')+'</div><pre>'+esc(line)+'</pre>'+promptImport(trial,i)+'</article>').join('')+'</div>'+reviewHTML(trial,version)
  }
  const sheetLayout='Full body character turnaround sheet, exactly two side by side views of the same individual at identical scale, equal head height and equal total body height, same crown line and baseline. Left: straight front view. Right: strict right facing side profile. Neutral standing pose, arms relaxed, identical face, clothing and proportions. Entire head and both boots visible with margins, aligned soles, plain warm grey background, no lettering';
  const sheetHint=/\b(?:i |med |på )?(?:det )?samme (?:oppsett(?:et)?|format|positur) som (?:på )?(?:bildet av )?gnomen\b|\bsom (?:på )?gnom(?:en|bildet|referansen)\b|\b(?:figurark|karakterark|forfra og (?:i |fra )?(?:profil|siden))\b/gi;
@@ -4693,11 +4836,14 @@ const StyleLab=(()=>{
     }catch{}
     failed.push(name(x.k));return null
    }))).filter(Boolean);
+   const wordAxes=[];
    const words=axes.flatMap(([id])=>{
+    if(a.tweaks?.[id]){wordAxes.push(id);return [a.tweaks[id]]}
     const sources=rows.filter(x=>x.use.includes(id));
+    if(sources.length)wordAxes.push(id);
     return sources.length?[StyleVision.compose(sources).parts.find(y=>y.id===id).en]:[]
    });
-   if(!rows.some(x=>x.use.includes('palette')))words.push('varied warm and cool local colors');
+   if(!wordAxes.includes('palette')){words.push('varied warm and cool local colors');wordAxes.push('palette')}
    const full=rows.filter(x=>x.full).map(x=>x.k);
    const ar={sheet:'1:1',scene:'3:2',portrait:'3:4',action:'16:9',land:'16:9'}[kind];
    let variants=shots[kind].map(x=>(kind==='sheet'&&/\belf\b/i.test(english)?english+', tall adult elf, seven and a half heads tall, long legs, slim waist, '+D.races.elf.head+', '+D.races.elf.body:english)+'. '+x),source='Lokal bildemodell og fire komposisjoner';
@@ -4718,7 +4864,7 @@ const StyleLab=(()=>{
    const lines=variants.map((v,i)=>[(i+1)+' · '+shotNames[kind][i],v+'. '+['Fantasy illustration',...words].join(', ')+' --ar '+ar+suffix]);
    a.kind=kind;
    showing=a;
-   a.output={warning:failed.length?'Kunne ikke lese '+failed.join(', ')+'. Disse bildene er utelatt. Gå tilbake og last dem opp på nytt.':'',original:!translation,english,method:method+' · '+source,lines,full};
+   a.output={wordAxes,warning:failed.length?'Kunne ikke lese '+failed.join(', ')+'. Disse bildene er utelatt. Gå tilbake og last dem opp på nytt.':'',original:!translation,english,method:method+' · '+source,lines,full};
    recordTrial(a,rows,words,ar,suffix);
    if(!W.persist()){
     a.output.warning='Prøven ble ikke lagret i nettleseren. Kopier promptene før du lukker siden. '+a.output.warning
@@ -4880,7 +5026,7 @@ const StyleLab=(()=>{
  }
  function hydrate(){
   const id=++seq,valid=()=>seq===id&&page==='stilvelger';
-  if(L().tab==='designer'){describeRefs(L().generator);return}
+  if(L().tab==='designer'){describeRefs(L().generator);describeReview();return}
   readPreset(P(),valid);
   const l=L(),out=$('[data-insight]');
   if(l.tab==='simple'&&out&&l.pending){
@@ -4907,13 +5053,16 @@ const StyleLab=(()=>{
  }
  async function importFiles(files,role){
   if(!files.length||uploading)return;
+  const mj=/^(mj|grid):([0-3])$/.exec(role),ownGoal=role.startsWith('goal:')?currentReview():null;
+  const trial=trialBy(L().generator.output?.trialId);
+  if(mj&&!trial||role.startsWith('goal:')&&!ownGoal)return;
   uploading=true;
   const p=P(),l=L(),run=currentRun(),id=seq,isTarget=role==='target',g=/^g[01]$/.test(role)?run?.groups[+role[1]]:null;
   if(/^g[01]$/.test(role)&&!g){uploading=false;return}
   const active=()=>page==='stilvelger'&&seq===id&&p===P()&&(!g||currentRun()===run);
   let added=[];
   try{
-   const selection=await StyleSheet.prepare(files,isTarget?'goal':g?'batch':'compare',null,role==='grid');
+   const selection=mj?.[1]==='mj'||ownGoal?{files,tiles:[]}:await StyleSheet.prepare(files,isTarget?'goal':g||mj?'batch':'compare',null,role==='grid'||!!mj);
    if(!selection||!active())return;
    if(isTarget&&selection.files.length!==1)return toast('Velg én rute som stilmål.');
    if(g&&selection.files.length+g.keys.length>4)return toast('Velg bare de fire resultatene i denne gruppen.');
@@ -4923,7 +5072,14 @@ const StyleLab=(()=>{
     ...(g&&run.control&&run.motif.name==='Fergemannen'?{holdout:true}:{}),
     ...(selection.tiles[i]?{tile:selection.tiles[i]}:{})}));
    const k=pics[0].key;
-   if(isTarget){
+   if(mj){
+    const index=+mj[2],v=l.recipes.find(x=>x.id===trial.recipeId);
+    (trial.batches??=[]).push({id:uid(),index,goal:v.recipe.refs[0]?.k||target()||'',confirmed:false,
+     actual:trial.draft.output.lines[index][1],files:trial.attachments.map(x=>x.name).join(', ')||'Ingen',
+     extra:'',items:pics.map(x=>({key:x.key,tile:x.tile||null}))});
+    trial.focus=k
+   }else if(ownGoal){ownGoal.b.goal=k;for(const x of ownGoal.b.items)delete x.edit;pics[0].role='inspiration'}
+   else if(isTarget){
     if(!target()&&W.reason(W.tpl())&&!p.art.required.length&&!p.locked.length){
      const rows=[{key:k,name:pics[0].name,features:(await read(k)).features}];
      if(!active())return;
@@ -4938,7 +5094,7 @@ const StyleLab=(()=>{
    if(g){g.keys.push(...pics.map(a=>a.key));g.actual='unknown';g.materials='unknown'}
    p.pics.push(...pics);
    if(!W.persist()){for(const key of Object.keys(p))delete p[key];Object.assign(p,old);render();return}
-   added=[];render();if(role==='develop')document.querySelector('[data-insight]')?.scrollIntoView?.({block:'center'})
+   added=[];render();if(mj||ownGoal)$('#mj-review')?.scrollIntoView?.({block:'start'});if(role==='develop')document.querySelector('[data-insight]')?.scrollIntoView?.({block:'center'})
   }catch{toast('Kunne ikke legge til bildene. Prøv PNG, JPG eller WebP.')}
   finally{uploading=false;await Promise.all(added.map(a=>StyleFiles.remove(a.key)))}
  }

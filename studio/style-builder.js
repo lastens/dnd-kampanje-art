@@ -305,6 +305,7 @@ const Workshop=(()=>{
   if(!p.locked.length&&p.mode==='refs')p.mode='text';
   const retained=q=>q.lab?.generator?.pics.some(x=>x.k===k)||q.lab?.saved?.some(v=>v.locked.includes(k))||q.lab?.previous?.locked?.includes(k)||q.pics.some(x=>x.key===k)||q.rounds.some(r=>r.template?.locked?.includes(k)||r.data?.vision?.rows?.some(x=>x.key===k))||
    q.lab?.recipes?.some(v=>v.recipe.refs.some(x=>x.k===k))||
+   q.lab?.trials?.some(t=>t.draft.pics.some(x=>x.k===k)||t.batches?.some(b=>b.goal===k||b.items.some(x=>x.key===k)))||
    q.vision?.rows?.some(x=>x.key===k)||q.lab?.target===k||q.lab?.runs?.some(r=>r.target===k||r.refs?.includes(k)||r.groups?.some(g=>g.keys.includes(k)));
   if(k.startsWith('builder:')&&!state.styles.some(retained)&&!live()?.locked?.includes(k))StyleFiles.remove(k);
   show()
