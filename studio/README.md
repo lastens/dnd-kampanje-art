@@ -1,5 +1,9 @@
 # Legacy-verkstedet · Midjourney V9
 
+**Alv på gnomens figurark.** Last opp stilbildet og gnomens ark. Velg «Kun oppsett · front og profil» på gnomen. Dette velger et fast oppsett med to helfigurer. Ingen piksler, farger eller stiltrekk fra oppsettsbildet brukes i oppskriften. Skriv «En alv i samme oppsett som gnomen» og velg «Lag fire prompter». Bruk bare bildene oppført under «Krever bilde i Styles». «Kopier tekst» overfører ingen bilder. Velg «Illustrasjon» for å bruke samme stil i en scene.
+
+På hvert stilbilde kan du velge trekk selv eller bruke forslagene fra analysen. Verdier er relative bildemål, ikke sannsynligheter for stiltreff. Bruker du hele bildet, kan også motiv og proporsjoner påvirke resultatet. Slå av dette valget for å bruke bare de valgte stilordene.
+
 **Start her:** [Fase 1 – status, oppgaver og godkjenningsprøve](fase-1.md) · [Hovedsak #1](https://github.com/lastens/dnd-kampanje-art/issues/1)
 
 **Stilversjoner og prøver.** Velg «Lag fire prompter». Under «Lagrede prøver» kan du åpne en tidligere runde med alle fire tekstene og vedleggslisten. «Tilbake til utkast» henter fram det du jobbet med. Velg «Bruk v… i A/B» for å prøve samme oppskrift med og uten stilkode. Moodboardet følger begge. Prøvene lagres i denne nettleseren. Hvis en bildefil mangler, vises navnet. Ingen prøve erstatter den aktive stilen automatisk.

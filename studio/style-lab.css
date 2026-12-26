@@ -56,5 +56,10 @@
 .gen-tags label{display:flex;align-items:center;gap:5px;border:var(--line);border-radius:6px;padding:7px;cursor:pointer;font-size:.88rem}
 .gen-tags label:has(:checked){background:#342b20;color:var(--gold);border-color:#ac8556}
 .gen textarea{min-height:95px}.gen .pick{background:var(--gold);color:var(--deep)}
+.gen-ref>*{min-width:0;overflow-wrap:anywhere}
+.gen-ref select{width:100%;max-width:100%}
+.gen-analysis{display:grid;gap:8px;font-size:.9rem}
+.gen-analysis small{display:block;line-height:1.45}
+.gen-analysis b{color:var(--gold)}
 .gen #gen-status:empty,.gen .gen-cards:empty{display:none}
 @media(max-width:650px){.gen-ref{grid-template-columns:1fr}.gen-ref .lab-img{width:155px}.lab-nav{grid-template-columns:repeat(3,1fr)}}
