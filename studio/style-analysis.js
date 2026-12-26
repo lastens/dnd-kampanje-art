@@ -205,7 +205,7 @@ const StyleAnalysis=(()=>{
  }
  // Sammenlign par direkte, uavhengig av referansene. Lys og fargevalg får
  // variere mellom motiver. Behold også det største avviket i en lang serie.
- function series(rows){
+ function series(rows,summary){
   const axes=[['line','konturene'],['shade','skyggekantene'],['surface','overflatestrukturen']];
   const pairs=rows.length*(rows.length-1)/2;
   const spread=axes.map(([id,label])=>{
@@ -225,6 +225,7 @@ const StyleAnalysis=(()=>{
   const detail=close?'Konturer, skyggekanter og overflatestruktur ligner på tvers av bildene.':
    'Størst forskjell i '+widest.label+' mellom bilde '+widest.first+' og '+widest.second+'.';
   const several=new Set(rows.map(r=>r.round)).size>1;
+  Object.assign(summary,{text,detail,spread});
   return '<b>'+text+'</b><p>'+detail+'</p><small>'+rows.length+' bilder'+(several?' fra flere runder':'')+'</small>'
  }
  function board(shown){
@@ -262,7 +263,8 @@ const StyleAnalysis=(()=>{
     (pending?'':(counts.Treff?'':'<p><b>Ingen sikre treff.</b> Ingen bilder anbefales.</p>')+'<p>Nærmest i utvalget er bilde '+best.index+(best.x.tile?' · Rute '+Number(best.x.tile):'')+'.</p>')+
     (eligible>withRef?'<small>Uten referanse · '+(eligible-withRef)+'</small>':'')
   }
-  const group=eligible<2?'<p>Velg minst to resultatbilder.</p>':rows.length<2?'<p>Sammenlign konturer, skyggekanter og overflatestruktur.</p>':series(rows);
+  const summary={};
+  const group=eligible<2?'<p>Velg minst to resultatbilder.</p>':rows.length<2?'<p>Sammenlign konturer, skyggekanter og overflatestruktur.</p>':series(rows,summary);
   const verdict=best&&!mixed&&!pending&&!counts.Treff?'<div class="v-best"><b>Største målte forskjell i bilde '+best.index+'</b><p>'+esc(best.rating.difference)+'. Målet er '+esc(best.rating.aim.toLowerCase())+'.</p></div>':'';
   const intro='<div class="v-compare panel stack tight"><h3>Stilsammenligning</h3><p>To separate anslag. Bildene kan ligne på hverandre selv om de avviker fra inspirasjonen.</p>'+
    action+status()+'<div class="v-checks"><section><h4>Treff mot inspirasjonsbildene</h4>'+target()+'</section><section><h4>Likhet i serien</h4>'+group+'</section></div>'+
@@ -277,7 +279,19 @@ const StyleAnalysis=(()=>{
    return '<div class="v-rating"><b>Bilde '+(i+1)+(x.tile?' · Rute '+Number(x.tile):'')+(r?' · '+(typeof r==='string'?r:r.verdict):'')+'</b>'+
     (typeof r==='object'?'<small>'+esc(r.origin)+'</small><span>'+esc(r.hit)+'</span>'+(r.verdict==='Treff'?'':'<span>'+esc(r.difference)+'. Målet er '+esc(r.aim.toLowerCase())+'.</span>'):'')+'</div>'
   };
-  return {intro,score}
+  function report(){
+   const images=shown.map((x,i)=>{
+    const r=ratings.get(x),ref=baseline(p,x),round=p.rounds.find(y=>y.id===x.round);
+    return {number:i+1,name:x.name,round:round?.n??null,tile:x.tile??null,
+     verdict:typeof r==='string'?r:r?.verdict||'Ikke analysert',
+     source:ref?.origin,widePalette:!!ref?.a.target.wide,
+     ...(typeof r==='object'?{hit:r.hit,difference:r.difference,aim:r.aim,
+      distances:Object.fromEntries(V.dimensions.map(([id])=>[id,V.gap(x.measured.features,ref.a.target,id)]))}:{})}
+   });
+   return {version,counts,mixed,pending,failed,closest:!mixed&&!pending&&best?best.index:null,
+    series:summary,images,method:'Lavere avstand betyr større likhet. Tallene er ikke prosenter. Motiv og anatomi må vurderes separat.'}
+  }
+  return {intro,score,report}
  }
  // La en manuell justering erstatte hele tilsvarende delen av forslaget.
  function override(p,axis,was){

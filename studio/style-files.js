@@ -175,10 +175,10 @@ const StyleFiles=(()=>{
   }
   return {draw,finish};
  }
- async function exportFiles(entries,filename,review){
+ async function exportFiles(entries,filename,review,analysis){
   const total=entries.length;
   if(!total){toast('Velg minst ett bilde.');return false}
-  const pages=review?Math.ceil(total/12):1,packed=!review||pages>1;
+  const pages=review?Math.ceil(total/12):1,packed=!!analysis||!review||pages>1;
   const output=archive(),missing=[],base=safeName(filename);
   let image;
   try{
@@ -202,6 +202,22 @@ const StyleFiles=(()=>{
     }
    }
    if(missing.length===total){toast('Ingen bilder kunne leses. Sjekk nett, bildetilgang og lokale filer.');return false}
+   if(analysis){
+    const {counts,closest,series,images}=analysis;
+    const lines=['Legacy · Stilanalyse',analysis.method,
+     counts.Treff+' treff · '+counts['Delvis treff']+' delvise treff · '+counts.Avvik+' avvik',
+     analysis.mixed?'Flere referansegrunnlag.':closest?'Nærmest i utvalget er bilde '+closest+'.':'Ingen samlet rangering.',
+     analysis.pending?'Noen bilder mangler målinger.':'',series.text||'',series.detail||''];
+    for(const x of images){
+     lines.push('',number(x.number,total)+' · '+x.verdict+' · '+x.name);
+     if(x.source)lines.push(x.source);
+     if(x.hit)lines.push(x.hit);
+     if(x.difference&&x.verdict!=='Treff')lines.push(x.difference+'. Målet er '+x.aim+'.');
+    }
+    if(missing.length)lines.push('Manglende bildefiler · '+missing.join(', '));
+    await output.append('analyse.txt',new Blob([lines.join('\n')]));
+    await output.append('analyse.json',new Blob([JSON.stringify({...analysis,missing},null,2)]));
+   }
    const url=URL.createObjectURL(packed?output.finish():image);
    try{download(url,base+(missing.length?'-ufullstendig':'')+(packed?'.zip':'.jpg'))}
    finally{setTimeout(()=>URL.revokeObjectURL(url),60000)}
@@ -210,6 +226,6 @@ const StyleFiles=(()=>{
   }catch{toast('Nedlastingen mislyktes. Prøv med færre bilder.');return false}
  }
  const zip=(entries,filename)=>exportFiles(entries,filename,false);
- const review=(entries,filename)=>exportFiles(entries,filename,true);
+ const review=(entries,filename,analysis)=>exportFiles(entries,filename,true,analysis);
  return {add,remove,zip,review,format,decode};
 })();
