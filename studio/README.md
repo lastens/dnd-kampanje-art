@@ -1,5 +1,16 @@
 # Legacy-verkstedet · Midjourney V9
 
+**Fra Midjourney til neste prøverunde**
+
+1. Kopier én prompt. Legg ved eventuelle bilder som er oppført under Styles.
+2. Under akkurat denne prompten velger du «Enkeltbilder» eller «Rutenett». Velg rutene som skal beholdes. Last opp ulike kjøringer hver for seg.
+3. Sammenlign med stilmålet. Velg riktig rute for å vurdere motiv og anatomi og skrive egne merknader. Favoritter blir ikke automatisk stilreferanser.
+4. Kontroller faktisk prompt, vedlegg, frø og personalisering for opplastingen. Bekreft valgene. Endres disse feltene må du bekrefte på nytt.
+5. Velg én justering og trykk «Lag ny prøverunde». De fire motivene og parameterne fra verkstedet beholdes. Manuelle endringer i Midjourney registreres separat. «Ny runde med resultatet i Styles» bruker i stedet bildet som nytt vedlegg.
+6. Bruk «Tilbake til runde …» og «Åpne runde …» for å bytte mellom versjonene. Historikken finnes under «Lagrede prøver» i samme nettleserprofil. Behold nettstedets lokale data og bildefiler.
+
+Kjør `node studio/test-results.cjs` med Playwright og Chrome for å kontrollere resultatflyten. Legg til `--show` for synlig kjøring. Testen bruker prosjektbilder i en isolert profil.
+
 **Alv på gnomens figurark.** Last opp stilbildet og gnomens ark. Velg «Kun oppsett · front og profil» på gnomen. Dette velger et fast oppsett med to helfigurer. Ingen piksler, farger eller stiltrekk fra oppsettsbildet brukes i oppskriften. Skriv «En alv i samme oppsett som gnomen» og velg «Lag fire prompter». Bruk bare bildene oppført under «Krever bilde i Styles». «Kopier tekst» overfører ingen bilder. Velg «Illustrasjon» for å bruke samme stil i en scene.
 
 På hvert stilbilde kan du velge trekk selv eller bruke forslagene fra analysen. Verdier er relative bildemål, ikke sannsynligheter for stiltreff. Bruker du hele bildet, kan også motiv og proporsjoner påvirke resultatet. Slå av dette valget for å bruke bare de valgte stilordene.
