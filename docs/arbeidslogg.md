@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 092 · Skyggeprøve · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Runde 10 er lagret med fire urangerte originaler fra én Midjourney-jobb. Bare skyggefrasen ble byttet etter godkjenning. Samme motiv, stilreferanser, vekter 1:1:3 og --sw 100. Ingen fast seed i noen av de to promptene. Ti runder synlige. Ingen endring i aktiv stil. Retur av vurdering kan først testes etter rangering og kølegging.
+
 ## 2026-12-27 · 091 · Synkronisering · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Chrome viste «Failed to fetch» selv om vurderingen var ferdig. Ny innlasting etter full sikkerhetskopi hentet resultatet. Kontroll av begge kopier bekreftet alle tidligere felt i ni runder og samme kontrollsummer for 102 filer. Privat Git-vert var utilgjengelig på port 443. Ingen utrulling i Sites. Etter godkjenning er en lokal Chrome-utvidelse installert som gjentar avbrutte GET-kall. 18 simulerte tester bestått. Bekreftet resultatvisning etter oppstart. Automatisk retur for en ny køoppgave ved nettbrudd gjenstår å teste i drift.
