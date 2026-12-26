@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 093 · Kontroll av skygger og synkronisering · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Runde 10 ferdig vurdert. Fire originaler, samme motiv som i runde 9. Noe mer nyanserte skygger i enkelte varianter, men ingen fast seed eller sikker årsakssammenheng. Ingen stilgodkjenning. Bekreftet automatisk overgang fra kø til samlet vurdering og skylagring uten manuell oppdatering i Chrome. Nettbrudd ble ikke fremprovosert. Sammenligningen valgte runde 7 som standard og ble satt til runde 9 manuelt.
+
 ## 2026-12-27 · 092 · Skyggeprøve · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Runde 10 er lagret med fire urangerte originaler fra én Midjourney-jobb. Bare skyggefrasen ble byttet etter godkjenning. Samme motiv, stilreferanser, vekter 1:1:3 og --sw 100. Ingen fast seed i noen av de to promptene. Ti runder synlige. Ingen endring i aktiv stil. Retur av vurdering kan først testes etter rangering og kølegging.
