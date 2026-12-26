@@ -5901,7 +5901,14 @@ const StyleFlow=(()=>{
  }
  function mixCopy(s,line){
   const full=discordLine(s,line);
-  return full?button('Kopier med --sref (Discord)',()=>copy(full))+fold('Vis prompt med bildelenker','<pre style="overflow-wrap:anywhere">'+esc(full)+'</pre>'):''
+  return full?fold('Midjourney på nett · uten bildelenker','<p>Velg stilbildene i Styles med vektene ovenfor.</p><pre>'+esc(line)+'</pre>'+button('Kopier kun tekst',()=>copy(line))):''
+ }
+ function promptButton(s,line,label){
+  const full=discordLine(s,line);
+  return btn(full?'Kopier med stilreferanser':label,()=>copy(full||line))
+ }
+ function promptPreview(s,line){
+  return '<pre style="overflow-wrap:anywhere">'+esc(discordLine(s,line)||line)+'</pre>'
  }
  function modelsFor(t,s){
   if(t.ruleModels)return clone(t.ruleModels);
@@ -5924,7 +5931,7 @@ const StyleFlow=(()=>{
   box.innerHTML='<div class="active-preview"></div>'+fold('Se og endre regler for denne prompten','<div class="rule-columns"><div class="stack">'+ruleFields(m)+'</div></div>');
   const update=()=>{
    const line=PromptRules.renderLine(s,i,m);
-   box.querySelector('.active-preview').innerHTML='<pre>'+esc(line)+'</pre>'+btn('Kopier ny prompt',()=>copy(line))+mixCopy(s,line)
+   box.querySelector('.active-preview').innerHTML=promptPreview(s,line)+promptButton(s,line,'Kopier ny prompt')+mixCopy(s,line)
   };
   box.onchange=e=>{
    if(e.target.dataset.ruleRow==null)return;
@@ -5938,7 +5945,8 @@ const StyleFlow=(()=>{
   let current=i;
   function update(){
    const line=PromptRules.renderLine(s,current,models[current]);
-   $('#rule-line').textContent=JSON.stringify(models[current])===JSON.stringify(baseline[current])?t.draft.output.lines[current][1]:line;
+   const shown=JSON.stringify(models[current])===JSON.stringify(baseline[current])?t.draft.output.lines[current][1]:line;
+   $('#rule-line').textContent=discordLine(s,shown)||shown;
    $('#rule-total').textContent=models[current].rows.filter(x=>x.on).length+' aktive regler';
    const invalid=models.some(m=>!m.rows.some(r=>r.kind==='tag'&&r.on))&&s.mode==='text';
    const changed=models.flatMap((m,j)=>JSON.stringify(m)!==JSON.stringify(baseline[j])?['P'+(j+1)]:[]);
@@ -6005,8 +6013,8 @@ const StyleFlow=(()=>{
   return (t.mixTrial?panel('Valgte stilbilder',esc(s.locked.map(k=>refInfo(k).title+' × '+s.mix[k]).join(' · ')||'Kun tekst')):'')+(changed?panel('Utkastet er endret','<p>De lagrede promptene under tilhører fortsatt forrige prøve.</p>'+form):'')+
    '<section id="flow-lines" class="stack"><div class="between"><h2>Runde '+L.roundNo(t)+' · '+esc(s.name)+'</h2>'+next(3)+'</div>'+
    (t.plan?'<p>Samme stiloppskrift og referanser som runde '+L.roundNo(L.trialBy(t.parent))+'. Nye motiver og scenedetaljer gjelder bare denne prøven.</p>':'')+
-   W.brief(s,false,true,'web')+'<div class="pair">'+t.draft.output.lines.map(([title,line],i)=>
-   '<article class="panel stack"><div class="between"><h3>P'+(i+1)+' · '+esc(title)+'</h3>'+btn(discordLine(s,line)?'Kopier tekst (nett)':'Kopier tekst',()=>copy(line))+'</div><p>'+esc(t.flow.motifs[i].no)+'</p>'+button('Se og endre regler · '+savedRules[i].rows.filter(r=>r.on).length+' aktive',()=>rulesEditor(t,s,i))+'<pre>'+esc(line)+'</pre>'+mixCopy(s,line)+L.promptImport(t,i)+'</article>').join('')+'</div></section>'+
+   (discordLine(s,'')?'<p>Hovedknappen inkluderer --sref for Discord. På nett bruker du «Midjourney på nett» under hver prompt og legger bildene i Styles.</p>':'')+W.brief(s,false,true,'web')+'<div class="pair">'+t.draft.output.lines.map(([title,line],i)=>
+   '<article class="panel stack"><div class="between"><h3>P'+(i+1)+' · '+esc(title)+'</h3>'+promptButton(s,line,'Kopier tekst')+'</div><p>'+esc(t.flow.motifs[i].no)+'</p>'+button('Se og endre regler · '+savedRules[i].rows.filter(r=>r.on).length+' aktive',()=>rulesEditor(t,s,i))+promptPreview(s,line)+mixCopy(s,line)+L.promptImport(t,i)+'</article>').join('')+'</div></section>'+
    mixPanel(t)+(changed?'':fold('Lag en ny prøve fra utkastet',form))
  }
  function revise(t){
@@ -6172,7 +6180,7 @@ const StyleFlow=(()=>{
      if(!box.isConnected||before!==JSON.stringify(r))return;
      if(active.approvedTrial)return activePreview(box,active,+r.kind,subject,r.no);
      const line=W.assemble(active,subject,'3:2');
-     box.innerHTML='<pre>'+esc(line)+'</pre>'+btn('Kopier ny prompt',()=>copy(line))+mixCopy(active,line)
+     box.innerHTML=promptPreview(active,line)+promptButton(active,line,'Kopier ny prompt')+mixCopy(active,line)
     }catch(e){if(box.isConnected)fail(e)}
    })+'<div id="flow-new" class="stack"></div>')
  }
