@@ -4,6 +4,12 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 089 · Import og metodekontroll · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+**Status** Runde 9 er klar for brukerens rangering. Fire originale PNG-filer fra én jobb er lagt inn på ett motiv i det private verkstedet. Kontrollert at prompten samsvarer med jobben, at referansene er låst til 1:1:3 med `--sw 100`, og at alle fire er urangert etter import. Skylagring bekreftet. Ingen ny generering eller KI-vurdering.
+
+Sammenligning med [Glibatrees metode](https://youtu.be/BeOl7JwCL7g) viser at faste og valgfrie stilord er på plass. P2 krevde manuell tilpasning av utsnitt og fjerning av verktøy fra motivet. Verkstedet teller fortsatt fire motiver ved én prøve. Anbefaler en egen dialogregel og import av én faktisk kjørt prompt med tilhørende innstillinger. Stilordene er uendret. Fase 1 står åpen til blindprøve og uttrykkelig godkjenning. Neste steg er brukerens medaljer før uavhengig vurdering.
+
 ## 2026-12-27 · 088 · Kontrollert motivprøve · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Gjennomført én Midjourney-jobb med fire varianter av et nytt motiv med to personer i halvfigur. Faste stilord fra forrige runde beholdt. Kontrollert de tre referansene visuelt og lest av vektene 1:1:3 og --sw 100 etter innliming. Den ferdige jobben viser samme referanser, vekt 3 på tilleggsbildet, V9, 3:2 og sw 100. Ansiktene er lesbare, men enkelte trekk fra tilleggsbildet følger med. Nytt motiv gir ingen isolert måling av vekteffekt. Ingen stilgodkjenning.
