@@ -2,7 +2,7 @@
 
 **Start her:** [Fase 1 – status, oppgaver og godkjenningsprøve](fase-1.md) · [Hovedsak #1](https://github.com/lastens/dnd-kampanje-art/issues/1)
 
-> Den nedlastbare HTML-filen ligger etter kildekoden og mangler blant annet figurark. Bruk et nytt bygg for funksjonene beskrevet her.
+**Stilversjoner og prøver.** Velg «Lag fire prompter». Under «Lagrede prøver» kan du åpne en tidligere runde med alle fire tekstene og vedleggslisten. «Tilbake til utkast» henter fram det du jobbet med. Velg «Bruk v… i A/B» for å prøve samme oppskrift med og uten stilkode. Moodboardet følger begge. Prøvene lagres i denne nettleseren. Hvis en bildefil mangler, vises navnet. Ingen prøve erstatter den aktive stilen automatisk.
 
 [Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-048.md)
 

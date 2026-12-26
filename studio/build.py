@@ -53,5 +53,5 @@ if __name__ == '__main__':
         if out.read_text(encoding='utf-8') != content:
             sys.exit('Kjør python3 studio/build.py')
     else:
-        out.write_text(content,encoding='utf-8')
+        out.write_text(content,encoding='utf-8',newline='\n')
     print(out.name, len(content), 'tegn')

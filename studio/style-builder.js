@@ -220,14 +220,14 @@ const Workshop=(()=>{
  function assemble(s,subject,ar,{edit=false,hd=false,thinking=false,channel='web',seed=''}={}){
   if(s.mode==='blend')return strip(subject)+'. --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+
     ' --sw '+s.sw+(s.stylize!==100?' --stylize '+s.stylize:'')+(seed!==''?' --seed '+seed:'')+(thinking&&!edit?' --thinking':'');
-  const b=s.mode==='board'&&validCode(s.board), refs=s.mode==='refs'&&s.locked.length>0;
+  const b=validCode(s.board||''), refs=s.mode==='refs'&&s.locked.length>0;
   const code=srefOf(s);
   if(code!==''&&!validSref(code))return '';
   const sources=refs&&channel==='discord'&&!edit&&canDiscord(s)?s.locked.map(k=>raw+pathFor(k)):[];
   if(code)sources.push(code);
   const links=sources.length?' --sref '+sources.join(' '):'';
   return strip(subject)+'.'+(tags(s)?' '+tags(s):'')+' --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+' --stylize '+s.stylize+
-   ((refs||code)&&!b?' --sw '+s.sw:'')+links+(seed!==''?' --seed '+seed:'')+(b?' --p '+s.board:'')+(thinking&&!edit?' --thinking':'')
+   ((refs||code)&&(!b||refs)?' --sw '+s.sw:'')+links+(seed!==''?' --seed '+seed:'')+(b?' --p '+s.board:'')+(thinking&&!edit?' --thinking':'')
  }
  function paletteControl(wide,proposal=false){
   return '<div class="wide-colors"><label class="check"><input type="checkbox" data-wf="'+(proposal?'proposalWide':'wide')+'" '+(wide?'checked':'')+'>Bredere fargepalett</label>'+
@@ -304,6 +304,7 @@ const Workshop=(()=>{
   if(!p.pics.some(x=>x.key===k))p.locked=p.locked.filter(x=>x!==k);
   if(!p.locked.length&&p.mode==='refs')p.mode='text';
   const retained=q=>q.lab?.generator?.pics.some(x=>x.k===k)||q.lab?.saved?.some(v=>v.locked.includes(k))||q.lab?.previous?.locked?.includes(k)||q.pics.some(x=>x.key===k)||q.rounds.some(r=>r.template?.locked?.includes(k)||r.data?.vision?.rows?.some(x=>x.key===k))||
+   q.lab?.recipes?.some(v=>v.recipe.refs.some(x=>x.k===k))||
    q.vision?.rows?.some(x=>x.key===k)||q.lab?.target===k||q.lab?.runs?.some(r=>r.target===k||r.refs?.includes(k)||r.groups?.some(g=>g.keys.includes(k)));
   if(k.startsWith('builder:')&&!state.styles.some(retained)&&!live()?.locked?.includes(k))StyleFiles.remove(k);
   show()

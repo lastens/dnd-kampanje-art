@@ -1757,14 +1757,14 @@ const Workshop=(()=>{
  function assemble(s,subject,ar,{edit=false,hd=false,thinking=false,channel='web',seed=''}={}){
   if(s.mode==='blend')return strip(subject)+'. --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+
     ' --sw '+s.sw+(s.stylize!==100?' --stylize '+s.stylize:'')+(seed!==''?' --seed '+seed:'')+(thinking&&!edit?' --thinking':'');
-  const b=s.mode==='board'&&validCode(s.board), refs=s.mode==='refs'&&s.locked.length>0;
+  const b=validCode(s.board||''), refs=s.mode==='refs'&&s.locked.length>0;
   const code=srefOf(s);
   if(code!==''&&!validSref(code))return '';
   const sources=refs&&channel==='discord'&&!edit&&canDiscord(s)?s.locked.map(k=>raw+pathFor(k)):[];
   if(code)sources.push(code);
   const links=sources.length?' --sref '+sources.join(' '):'';
   return strip(subject)+'.'+(tags(s)?' '+tags(s):'')+' --ar '+ar+' --v 9 --'+(hd&&!edit?'hd':'sd')+' --stylize '+s.stylize+
-   ((refs||code)&&!b?' --sw '+s.sw:'')+links+(seed!==''?' --seed '+seed:'')+(b?' --p '+s.board:'')+(thinking&&!edit?' --thinking':'')
+   ((refs||code)&&(!b||refs)?' --sw '+s.sw:'')+links+(seed!==''?' --seed '+seed:'')+(b?' --p '+s.board:'')+(thinking&&!edit?' --thinking':'')
  }
  function paletteControl(wide,proposal=false){
   return '<div class="wide-colors"><label class="check"><input type="checkbox" data-wf="'+(proposal?'proposalWide':'wide')+'" '+(wide?'checked':'')+'>Bredere fargepalett</label>'+
@@ -1841,6 +1841,7 @@ const Workshop=(()=>{
   if(!p.pics.some(x=>x.key===k))p.locked=p.locked.filter(x=>x!==k);
   if(!p.locked.length&&p.mode==='refs')p.mode='text';
   const retained=q=>q.lab?.generator?.pics.some(x=>x.k===k)||q.lab?.saved?.some(v=>v.locked.includes(k))||q.lab?.previous?.locked?.includes(k)||q.pics.some(x=>x.key===k)||q.rounds.some(r=>r.template?.locked?.includes(k)||r.data?.vision?.rows?.some(x=>x.key===k))||
+   q.lab?.recipes?.some(v=>v.recipe.refs.some(x=>x.k===k))||
    q.vision?.rows?.some(x=>x.key===k)||q.lab?.target===k||q.lab?.runs?.some(r=>r.target===k||r.refs?.includes(k)||r.groups?.some(g=>g.keys.includes(k)));
   if(k.startsWith('builder:')&&!state.styles.some(retained)&&!live()?.locked?.includes(k))StyleFiles.remove(k);
   show()
@@ -4347,7 +4348,7 @@ const StyleLab=(()=>{
  function buildRun(base,goal,m,code,seed,sw,control=false){
   if(!goal||!m?.subject||!W.validSref(code)&&!control)throw Error('Velg mål og motiv. B trenger én numerisk stilkode.');
   if(!/^\d{1,10}$/.test(seed)||+seed>4294967295||!/^\d{1,4}$/.test(String(sw))||+sw>1000)throw Error('Bruk et heltall som frø og stilvekt mellom 0 og 1000.');
-  const refs=base.locked.slice(),t={...copyOf(base),mode:refs.length?'refs':'text',sw:+sw,board:'',sref:''};
+  const refs=base.locked.slice(),t={...copyOf(base),mode:refs.length?'refs':'text',sw:+sw,sref:''};
   if(W.reason(t))throw Error('Bruk minst ett stilbilde eller noen stilord i oppskrift A.');
   const groups=(control?[base.sref||'']:['',code]).map((sref,i)=>{
    const style={...t,sref};
@@ -4356,26 +4357,32 @@ const StyleLab=(()=>{
   return {id:uid(),target:goal,refs,motif:copyOf(m),seed,sw:+sw,code,control,groups,date:new Date().toLocaleString('nb-NO',{dateStyle:'short',timeStyle:'short'})}
  }
  function plan(){
-  const p=P(),lab=L(),list=motifs(),base=W.tpl(),preset=isPreset();
+  const p=P(),lab=L(),list=motifs(),preset=isPreset();
+  const version=lab.recipes?.find(v=>v.id===lab.abRecipe), r=version?.recipe;
+  const base=r?{id:version.styleId,recipeId:version.id,name:'Stil v'+version.n,description:'',
+   required:['Fantasy illustration',...r.words],optional:[],locked:r.refs.filter(x=>x.full).map(x=>x.k),
+   board:r.board,sref:r.sref,sw:r.sw,stylize:r.stylize}:W.tpl();
   const opts={current:'Oppskriftens stilbilder ('+base.locked.length+')',goal:'Kun målbildet',none:'Ingen stilbilder'};
   if(preset)opts.originals='De tre opprinnelige inspirasjonsbildene';
   const save=()=>{
-   const source=val('lab-refs'),t=W.tpl(),motif=list[+val('lab-motif')];
+   const source=val('lab-refs'),t=copyOf(base),motif=list[+val('lab-motif')];
    if(source==='goal')t.locked=[target()];
    if(source==='originals')t.locked=[key(0),key(1),'anchor:dvergsmed'];
    if(source==='none')t.locked=[];
    try{
     if(!url(target())||t.locked.some(k=>!url(k)))throw Error('Ett eller flere bilder mangler i nettleseren.');
     const run=buildRun(t,target(),motif,W.parseSref(val('lab-code')),val('lab-seed'),val('lab-sw'));
+    if(version)run.recipeId=version.id;
     lab.runs.push(run);lab.active=run.id;refresh('ab',true)
    }catch(e){say('lab-warning',e.message)}
   };
-  return '<div class="stack"><p>Samme tekst, format, frø og stilbilder i begge runder. Bare B får stilkoden. Personalisering og ekstra vedlegg skal være av.</p>'+
-   (p.mode==='board'?note('Moodboardet settes til side for denne prøven.'):'')+
+  return '<div class="stack"><p>Samme tekst, format, frø og stilbilder i begge runder. Bare B får stilkoden. Behold samme moodboard og slå av øvrig personalisering.</p>'+
+   (version?'<div>Utgangspunkt · Stil v'+version.n+' '+small('Bruk verkstedets utkast',()=>{delete lab.abRecipe;refresh()})+'</div>':'')+
+   (base.board?note('Begge bruker --p '+esc(base.board)):'')+
    '<div class="lab-fields"><label>Motiv<select id="lab-motif">'+options(Object.fromEntries(list.map((m,i)=>[i,m.name+' · '+m.ar])),0)+'</select></label>'+
    '<label>Stilbilder i A og B<select id="lab-refs">'+options(opts,'current')+'</select></label>'+
-   '<label>Stilkode i B<input id="lab-code" inputmode="numeric" value="'+esc(p.sref||(preset?d.code:''))+'" placeholder="Tallkode"></label>'+
-   '<label>Samlet stilvekt<input id="lab-sw" inputmode="numeric" value="'+esc(p.sw)+'"></label>'+
+   '<label>Stilkode i B<input id="lab-code" inputmode="numeric" value="'+esc(base.sref||(preset?d.code:''))+'" placeholder="Tallkode"></label>'+
+   '<label>Samlet stilvekt<input id="lab-sw" inputmode="numeric" value="'+esc(base.sw)+'"></label>'+
    '<label>Fast frø<input id="lab-seed" inputmode="numeric" value="'+esc(p.seed||'37219')+'"></label></div>'+
    '<div id="lab-warning" role="alert"></div>'+button('Klargjør A og B',save,'primary')+'</div>'
  }
@@ -4425,13 +4432,15 @@ const StyleLab=(()=>{
    small('Ny A/B-prøve',()=>{const n=$('.lab-design');n.open=true;n.scrollIntoView({block:'start'})})+'</div>'+
    '<section class="lab-note stack tight"><div class="between"><h2>'+esc(run.motif.name)+'</h2>'+pill('V9 · '+run.motif.ar+' · Frø '+run.seed)+'</div>'+
    '<p>Mål · '+esc(name(run.target))+' · '+(run.refs.length?'Samlet stilvekt '+run.sw:'Ingen stilbilder')+'</p>'+
-   W.brief(group[0].style,false,true,'web')+(run.control?'':'<p>Stilkoden i B følger teksten. Fjern den før du kjører A. Bekreft oppsettet når du har lagt inn resultatene.</p>')+'</section>'+
+   (group[0].style.board?note('Behold --p '+esc(group[0].style.board)+' i alle varianter.'):'')+
+   (run.refs.some(k=>!url(k))?note('Mangler stilbilder · '+esc(run.refs.filter(k=>!url(k)).map(name).join(', '))):'')+
+   W.brief(group[0].style,false,true,'web')+(run.control?'':'<p>A er uten stilkode. B legger til --sref '+esc(run.code)+(!run.refs.length&&!group[0].style.board?' med stilvekt --sw '+run.sw:'')+'. Bekreft oppsettet når du har lagt inn resultatene.</p>')+'</section>'+
    (family.length?'<div class="lab-switch">'+family.map(c=>button(esc(c.motif.name)+(c.groups[0].keys.length?' · '+c.groups[0].keys.length:''),()=>{l.active=c.id;refresh()},c===run?'selected':'')).join('')+'</div><p>Hold fergemannen utenfor stiltavlen. Bruk den siste scenen til å sjekke om uttrykket holder på et nytt motiv.</p>':'')+
    '<div class="'+(run.control?'':'pair')+'">'+group.map((g,i)=>groupCard(run,g,i)).join('')+'</div>'+
    (run.control?'<div class="lab-note" data-check></div>':'<div class="lab-note stack tight"><div data-decision role="status">Kontrollerer grunnlaget …</div>'+
    ['A','B'].map((s,j)=>'<div hidden data-winner="'+s+'"><div class="row">'+button('Prøv '+s+' på fire scener',()=>newTest(run,j),'primary')+small('Bruk '+s+' i verkstedet',()=>activate(group[j].style))+'</div></div>').join('')+'</div>')+
    (focus?detail(focus,run.target):'')+
-   '<details class="lab-fold lab-design"><summary>Lag en ny prøve</summary>'+plan()+'</details>'
+   '<details class="lab-fold lab-design"'+(l.abRecipe?' open':'')+'><summary>Lag en ny prøve</summary>'+plan()+'</details>'
  }
  function library(){
   const items=P().pics.filter(x=>x.role==='result'&&x.star);
@@ -4494,31 +4503,74 @@ const StyleLab=(()=>{
   invalidate(a)
  }
  const selected=a=>a.pics.filter(x=>x.use.length||x.full);
+ function recordTrial(a,rows,words,ar,suffix){
+  const lab=L(), versions=lab.recipes??=[], trials=lab.trials??=[];
+  const refs=rows.map(({k,use,full},i)=>({k,name:name(k),role:i?'support':'main',use:[...use],full}));
+  const recipe={refs,words:[...words],palette:refs.some(r=>r.use.includes('palette'))?'reference':'free',
+   sref:W.parseSref(a.code),board:suffix.split(' --p ')[1]||'',sw:100,stylize:100,model:9,resolution:'sd'};
+  let v=versions.find(x=>x.id===a.recipeId);
+  if(!v||JSON.stringify(v.recipe)!==JSON.stringify(recipe)){
+   v={id:uid(),styleId:P().id,n:versions.length+1,parent:v?.id||null,recipe};
+   versions.push(v)
+  }
+  a.recipeId=v.id;
+  const id=uid();
+  a.output.trialId=id;
+  trials.push({id,recipeId:v.id,created:new Date().toISOString(),ar,seed:null,suffix,
+   attachments:refs.filter(x=>x.full).map(({k,name})=>({k,name})),draft:copyOf(a)})
+ }
+ function trialHistory(){
+  const lab=L();
+  if(!lab.trials?.length)return '';
+  return fold('Lagrede prøver · '+lab.trials.length,[...lab.trials].reverse().map(t=>{
+   const v=lab.recipes.find(x=>x.id===t.recipeId);
+   const missing=v.recipe.refs.filter(r=>!url(r.k)).map(r=>r.name);
+   return '<div class="between"><span>'+esc('v'+v.n+' · '+t.draft.purpose+' · '+t.ar)+'</span>'+
+    small('Åpne prøve',()=>{
+     if(!lab.previewId)lab.beforePreview=copyOf(lab.generator);
+     lab.previewId=t.id;
+     showing=lab.generator=copyOf(t.draft);refresh('designer',true)
+    })+'</div>'+(missing.length?note('Mangler bilder · '+esc(missing.join(', '))):'')
+  }).join(''))+(lab.previewId?small('Tilbake til utkast',()=>{
+   lab.generator=lab.beforePreview;delete lab.beforePreview;delete lab.previewId;showing=null;refresh('designer',true)
+  }):'')
+ }
+ let showing=null;
  function designer(){
   const a=L().generator;
   const available=[...new Set([...(isPreset()?[key(d.target),key(d.second),key(d.example),key(d.control)]:[]),...P().pics.filter(x=>!x.holdout).map(x=>x.key)])].filter(k=>url(k)&&!a.pics.some(x=>x.k===k));
   const input=(id,label,hint)=>'<label>'+label+'<input data-gen="'+id+'" value="'+esc(a[id])+'" placeholder="'+esc(hint)+'"></label>';
-  return '<div class="gen stack"><section class="panel stack"><div class="between"><h2>1 · Referansebilder</h2>'+picker('Last opp referansebilder','reference')+'</div>'+
+  return trialHistory()+'<div class="gen stack"><div class="stack" id="gen-edit"'+(showing===a&&a.output?' style="display:none"':'')+'><section class="panel stack"><div class="between"><h2>1 · Referansebilder</h2>'+picker('Last opp referansebilder','reference')+'</div>'+
    '<p>Velg hva du liker ved hvert bilde. Forslagene er valgt på forhånd. La Farger stå av for en fri palett.</p>'+
    '<div class="gen-cards">'+a.pics.map(({k,use,full},i)=>'<article class="gen-ref">'+sample(k)+'<div class="stack tight"><div class="between"><b>'+esc(name(k))+'</b>'+small('Fjern',()=>{a.pics.splice(i,1);invalidate(a);refresh()})+'</div><div class="gen-tags">'+axes.map(([id,t])=>'<label><input type="checkbox" data-ref="'+i+'" value="'+id+'" '+(use.includes(id)?'checked':'')+'>'+t+'</label>').join('')+'</div><small data-summary="'+i+'">Leser bilde …</small><label class="check"><input type="checkbox" data-ref="'+i+'" value="full" '+(full?'checked':'')+'>Bruk også hele bildet i Midjourney</label></div></article>').join('')+'</div>'+
    (available.length?fold('Velg fra biblioteket','<div class="lab-mini">'+available.map(k=>'<figure>'+sample(k,'',()=>{addRefs(a,[k]);refresh()})+'<figcaption>'+esc(name(k))+'</figcaption></figure>').join('')+'</div>'):'')+
    '<small>Valgte trekk beskrives i prompten. Hele bilder kan påvirke alle trekk og må legges i Styles separat.</small></section>'+
-   '<section class="panel stack"><h2>2 · Hva skal bildet vise?</h2><textarea data-gen="purpose" aria-label="Hensikt på norsk" rows="3" placeholder="En gammel dverg reparerer et vognhjul ved et vertshus i regnet">'+esc(a.purpose)+'</textarea>'+button('Bruk eksempelet',()=>{const n=$('[data-gen="purpose"]');n.value=n.placeholder;n.dispatchEvent(new Event('input',{bubbles:true}));n.focus()})+
-   '<div class="lab-switch">'+Object.entries({scene:'Illustrasjon',portrait:'Portrett',action:'Handling',land:'Landskap'}).map(([id,t])=>button(t,()=>{a.kind=id;invalidate(a);refresh()},a.kind===id?'selected':'')).join('')+'</div>'+
+   '<section class="panel stack"><h2>2 · Hva skal bildet vise?</h2><textarea data-gen="purpose" aria-label="Hensikt på norsk" rows="3" placeholder="'+(a.kind==='sheet'?'En alv':a.kind==='portrait'?'En alv med grønn kappe':'En gammel dverg reparerer et vognhjul ved et vertshus i regnet')+'">'+esc(a.purpose)+'</textarea>'+button('Bruk eksempelet',()=>{const n=$('[data-gen="purpose"]');n.value=n.placeholder;n.dispatchEvent(new Event('input',{bubbles:true}));n.focus()})+
+   '<div class="lab-switch">'+Object.entries({scene:'Illustrasjon',portrait:'Portrett',sheet:'Figurark som gnomen',action:'Handling',land:'Landskap'}).map(([id,t])=>button(t,()=>{a.kind=id;invalidate(a);refresh()},a.kind===id?'selected':'')).join('')+'</div>'+
+   (a.kind==='sheet'?'<div class="lab-note">Samme figur i helfigur forfra og i høyrevendt profil på ett ark. Fire varianter med likt oppsett.</div>':'')+
+   '<label><input type="checkbox" id="auto-net" '+(a.net?'checked':'')+'> Tillat automatisk nettoversettelse ved behov</label><small>Først prøver vi lokalt. Med dette valget sendes bare motivteksten til MyMemory hvis lokal oversettelse mangler. Valget huskes for denne stilen.</small>'+
    '<div class="pair">'+input('code','Stilreferanse · valgfritt','Tallkode eller --sref …')+input('board','Moodboard · valgfritt','Kode eller --p …')+'</div>'+
    fold('Engelsk tekst eller egen oversettelse',input('en','Bruk denne teksten direkte','English subject'))+
-   '<div class="between"><small>Norsk → engelsk · fire utsnitt av samme idé</small>'+button('Lag fire prompter',generateFour,'primary')+'</div><p role="status" id="gen-status"></p><div id="gen-online" hidden>'+button('Oversett teksten via MyMemory',()=>generateFour(true))+'<small> Kun hensikten sendes til en ekstern tjeneste. Unngå private opplysninger.</small></div></section>'+
-   '<section id="gen-output" class="stack">'+resultsHTML(a)+'</section></div>'
+   '<div class="between"><small>Tomt motivfelt bruker eksempelet · fire engelske prompter</small>'+button('Lag fire prompter',generateFour,'primary')+'</div><p role="status" id="gen-status"></p><div id="gen-online" hidden>'+button('Oversett teksten via MyMemory',()=>generateFour(true))+'<small> Kun hensikten sendes til en ekstern tjeneste. Unngå private opplysninger.</small></div></section>'+
+   '</div><section tabindex="-1" id="gen-output" class="stack">'+resultsHTML(a)+'</section></div>'
  }
  function resultsHTML(a){
-  if(!a.output)return '';
+  if(!a.output||a.output.original)return '';
   const {lines,full,english,method}=a.output;
-  return '<h2>3 · Velg en prompt</h2>'+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
-   (full.length?'<div class="lab-note">Legg disse bildene i Styles → Uploads før du limer inn teksten. '+esc(full.map(name).join(', '))+' '+button('Hent bilder',()=>StyleFiles.zip(full.map(k=>({name:name(k),url:url(k)})),'Stilbilder'))+'</div>':'<p>Alt følger med teksten. Fjern tidligere stilvalg i Midjourney.</p>')+
+  const trial=L().trials?.find(t=>t.id===a.output.trialId);
+  const missing=trial?.attachments.filter(x=>!url(x.k))||[];
+  const version=L().recipes?.find(v=>v.id===trial?.recipeId);
+  const header=version?'<p>Stil v'+version.n+' · Fire utsnitt med samme stil</p>'+
+   small('Bruk v'+version.n+' i A/B',()=>{L().abRecipe=version.id;refresh('ab',true)}):'';
+  return header+'<div class="between"><h2>3 · Velg en prompt</h2>'+button('Tilbake til motiv og bilder',()=>{showing=null;refresh('designer',true)})+'</div>'+ (a.output.warning?'<p class="lab-note">'+esc(a.output.warning)+'</p>':'')+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
+   (missing.length?note('Mangler vedlegg · '+esc(missing.map(x=>x.name).join(', '))):full.length?'<div class="lab-note">Legg disse bildene i Styles → Uploads før du limer inn teksten. '+esc(full.map(name).join(', '))+' '+button('Hent bilder',()=>StyleFiles.zip(full.map(k=>({name:name(k),url:url(k)})),'Stilbilder'))+'</div>':'<p>Alt følger med teksten. Fjern tidligere stilvalg i Midjourney.</p>')+
    '<div class="pair">'+lines.map(([title,line])=>'<article class="panel stack"><div class="between"><h3>'+esc(title)+'</h3>'+button('Kopier',()=>copy(line),'primary')+'</div><pre>'+esc(line)+'</pre></article>').join('')+'</div>'
  }
- const shotNames={scene:['Øyehøyde','Skrått fra siden','Ovenfra','Oversikt'],portrait:['Brystbilde','Profil','Forfra','Halvfigur'],land:['Panorama','Bakkenivå','Fugleperspektiv','Dybde'],action:['Fra siden','Lav vinkel','Ovenfra','Totalbilde']};
+ const sheetLayout='Full body character turnaround sheet, exactly two side by side views of the same individual at identical scale. Left: straight front view. Right: strict right facing side profile. Neutral standing pose, arms relaxed, identical face, clothing and proportions. Entire head and both boots visible with margins, aligned soles, plain warm grey background, no lettering';
+ const sheetHint=/\b(?:i |med |på )?(?:det )?samme (?:oppsett(?:et)?|format|positur) som (?:på )?(?:bildet av )?gnomen\b|\bsom (?:på )?gnom(?:en|bildet|referansen)\b|\b(?:figurark|karakterark|forfra og (?:i |fra )?(?:profil|siden))\b/gi;
+ const shotNames={sheet:['Ren kontur','Tydelige skygger','Tekstil og sømmer','Varmt og kjølig lys'],scene:['Øyehøyde','Skrått fra siden','Ovenfra','Oversikt'],portrait:['Brystbilde','Profil','Forfra','Halvfigur'],land:['Panorama','Bakkenivå','Fugleperspektiv','Dybde'],action:['Fra siden','Lav vinkel','Ovenfra','Totalbilde']};
  const shots={
+  sheet:['Crisp silhouette with delicate interior ink lines','Broad clean cel shadows with restrained highlights','Subtle stitching and fine fabric folds','Warm highlights and cool reflected light'].map(x=>sheetLayout+'. '+x),
   scene:['Eye level composition, clear focal point','Three quarter view, layered foreground and background','High angle looking down, distinct spatial relationships','Wide establishing shot, atmospheric depth'],
   portrait:['Chest up, three quarter view at eye level','Close profile, clear silhouette','Front view, direct gaze, shoulders visible','Half length portrait, slight low angle'],
   land:['Wide panorama from an elevated viewpoint','Ground level view framed by natural foreground shapes','Bird’s eye view, clear paths and landmarks','Long lens composition with overlapping distant planes'],
@@ -4538,21 +4590,30 @@ const StyleLab=(()=>{
  // Kun kjente fraser oversettes her. Fri tekst går videre til en oversetter.
  function localEnglish(text){
   const words={
-   'på en brygge':'on a pier','i et vertshus':'inside an inn','i skogen':'in the forest','i regnet':'in the rain','ved solnedgang':'at sunset','i sollys':'in sunlight','om natten':'at night','i måneskinn':'in moonlight','ved et bål':'beside a campfire','ved et bord':'at a table','ved peisen':'by the fireplace','i kamp':'in battle','ser på':'looks at','holder vakt':'stands guard','kaster en forbannelse':'casts a curse','en gammel':'an elderly','en eldre':'an elderly','en ung':'a young','en kvinnelig':'a female','en mannlig':'a male',
+   'høyalv':'high elf','skogalv':'wood elf','mørkalv':'dark elf','alvekvinne':'female elf','alvemann':'male elf','alven':'the elf','langt':'long','kort':'short','hår':'hair','sølvhvitt':'silver white','hvitt':'white','svart':'black','mørkt':'dark','lyst':'fair','brunt':'brown','rødt':'red','blondt':'blond','øyne':'eyes','grønne':'green','grå':'grey','blått':'blue','spisse ører':'pointed ears','i en':'in a','enkel':'simple','skjorte':'shirt','bukser':'trousers','støvler':'boots','skinnrustning':'leather armor','en ukjent runestein':'an unfamiliar runestone','i fjæra':'on the rocky shore','en runestein':'a runestone','på en brygge':'on a pier','i et vertshus':'inside an inn','i skogen':'in the forest','i regnet':'in the rain','ved solnedgang':'at sunset','i sollys':'in sunlight','om natten':'at night','i måneskinn':'in moonlight','ved et bål':'beside a campfire','ved et bord':'at a table','ved peisen':'by the fireplace','i kamp':'in battle','ser på':'looks at','holder vakt':'stands guard','kaster en forbannelse':'casts a curse','en gammel':'an elderly','en eldre':'an elderly','en ung':'a young','en kvinnelig':'a female','en mannlig':'a male',
    'en':'a','et':'a','ei':'a','to':'two','tre':'three','gammel':'elderly','ung':'young','eldre':'elderly','kvinnelig':'female','mannlig':'male','dverg':'dwarf','dverger':'dwarves','alv':'elf','alver':'elves','halving':'halfling','småfolk':'halflings','ork':'orc','orker':'orcs','gnom':'gnome','gnomer':'gnomes','menneske':'human','drage':'dragon','dragefødt':'dragonborn','dragonborn':'dragonborn','kriger':'warrior','magiker':'mage','trollmann':'wizard','munk':'monk','jeg er':'I am','jeger':'hunter','druide':'druid','smed':'blacksmith','ridder':'knight','vertshus':'inn','skogen':'the forest','skog':'forest','slott':'castle','fjell':'mountains','elv':'river','elva':'the river','båt':'boat','landsby':'village','brønn':'well','brønnen':'the well','bro':'bridge','kart':'map','sverd':'sword','øks':'axe','kappe':'cloak','grønn':'green','rød':'red','blå':'blue','mørk':'dark','lys':'light','rustning':'armor','skjold':'shield','vognhjul':'wagon wheel','med':'with','og':'and','som':'who','på':'on','i':'in','ved':'by','fra':'from','til':'to','mot':'against','bak':'behind','under':'under','gjennom':'through','foran':'in front of','over':'over','reparerer':'repairs','sitter':'sits','står':'stands','går':'walks','løper':'runs','holder':'holds','studerer':'studies','leser':'reads','kjemper':'fights','slåss':'fighting','snakker':'talking','diskuterer':'arguing','angriper':'attacks','tegner':'draws','seiler':'sails','finner':'finds'
   };
   let left=text.toLowerCase().replace(/^(?:jeg (?:vil ha|ønsker)|tegn|lag|vis)\s+/,'').replace(/^(?:en illustrasjon|et bilde|et portrett|en tegning) av /,'').replace(/[.!]$/,'').trim();
   const parts=[],keys=Object.keys(words).sort((a,b)=>b.length-a.length);
   while(left){
    const k=keys.find(x=>left===x||left.startsWith(x+' '));
-   if(!k)return '';
+   if(!k){
+    const token=text.match(/^[A-ZÆØÅ][a-zæøå]+(?= )/)?.[0];
+    if(!parts.length&&token&&left.startsWith(token.toLowerCase()+' ')&&/^(finner|står|går|sitter|holder|studerer|reparerer) /.test(left.slice(token.length+1))){parts.push(token);left=left.slice(token.length).trim();continue}
+    return ''
+   }
    parts.push(words[k]);left=left.slice(k.length).trim()
   }
   return parts.join(' ').replace(/\ba ([aeiou])/gi,'an $1').replace(/^./,c=>c.toUpperCase())
  }
+ function checkedTranslation(input,result){
+  const out=cleanEnglish(result);
+  if(out.toLowerCase()===input.toLowerCase()||/\b(?:og|med|alv|gnom|dverg|som|fra|på|myMemory|quota)\b/i.test(out))throw Error('Oversettelsen ble ufullstendig. Prøv igjen eller bruk engelskfeltet.');
+  return out
+ }
  async function translate(a,online){
   if(a.en.trim())return [cleanEnglish(a.en),'Egen engelsk tekst'];
-  const text=a.purpose.trim();
+  const text=cleanEnglish(a.purpose);
   if(!text)throw Error('Skriv hva bildet skal vise.');
   const local=localEnglish(text);
   if(local)return [local,'Lokal ordliste'];
@@ -4561,14 +4622,14 @@ const StyleLab=(()=>{
    const response=await fetch('https://api.mymemory.translated.net/get?langpair=nb%7Cen&q='+encodeURIComponent(text),{referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(18000)});
    const data=await response.json();
    if(!response.ok||Number(data.responseStatus)!==200||!data.responseData?.translatedText)throw Error('Oversettelsen mislyktes. Prøv igjen eller bruk engelskfeltet.');
-   return [cleanEnglish(data.responseData.translatedText),'MyMemory']
+   return [checkedTranslation(text,data.responseData.translatedText),'MyMemory']
   }
   if(globalThis.Translator)for(const sourceLanguage of ['nb','no']){
    try{
     const options={sourceLanguage,targetLanguage:'en'};
     if(await Translator.availability(options)==='unavailable')continue;
     const tr=await Translator.create(options);
-    try{return [cleanEnglish(await tr.translate(text)),'Nettleserens oversettelse']}finally{tr.destroy?.()}
+    try{return [checkedTranslation(text,await tr.translate(text)),'Nettleserens oversettelse']}finally{tr.destroy?.()}
    }catch{}
   }
   return null
@@ -4579,42 +4640,72 @@ const StyleLab=(()=>{
  }
  async function generateFour(online=false){
   const a=L().generator,version=a.version=(Number(a.version)||0)+1,status=(online&&$('#retry-status'))||$('#gen-status'),extra=$('#gen-online');
-  if(!online){delete a.output;$('#gen-output').innerHTML='';W.persist()}
-  const valid=()=>status.isConnected&&a.version===version;
+  if(!online){
+   for(const n of document.querySelectorAll('[data-gen]'))a[n.dataset.gen]=n.value;
+   if(!a.purpose.trim()&&!a.en.trim()){
+    const field=$('[data-gen="purpose"]');
+    a.purpose=field.value=field.placeholder
+   }
+   delete a.output;$('#gen-output').innerHTML='';W.persist()}
+  const valid=()=>status.isConnected&&a.version===version&&L().generator===a;
   extra.hidden=true;status.textContent='Forbereder oversettelse …';
   try{
    const suffix=params(a);
-   const translation=online?await translate(a,true):await bounded(translate(a,false),3000,null);
+   const hint=!!a.purpose.match(sheetHint);
+   const kind=hint?'sheet':a.kind;
+   const subject={...a,purpose:hint?a.purpose.replace(sheetHint,' ').replace(/^(?:lag |tegn )?(?:et )?(?:portrett(?:er)? |av )*(?:av )?/i,'').replace(/^[ ,.:]+|[ ,.:!]+$/g,'').trim():a.purpose};
+   if(!subject.purpose&&!a.en.trim())throw Error('Skriv hvem figurarket skal vise, for eksempel «En alv».');
+   let translation=await bounded(translate(subject,false),3600,null);
    if(!valid())return;
-   const [english,method]=translation||[cleanEnglish(a.purpose),'Utkast uten oversettelse'];
+   if(!translation&&(a.net||online)){
+    status.textContent='Oversetter motivet til engelsk …';
+    try{translation=await translate(subject,true)}catch{throw Error('Nettoversettelsen lyktes ikke. Prøv igjen eller legg inn engelsk tekst.')}
+   }
+   if(!translation){extra.hidden=false;throw Error('Lokal oversettelse mangler. Tillat automatisk nettoversettelse eller oversett én gang nedenfor.')}
+   if(!valid())return;
+   const [english,method]=translation;
    status.textContent='Analyserer valgte trekk …';
-   const rows=await Promise.all(selected(a).map(async x=>({...x,features:(await read(x.k)).features})));
+   const failed=[];
+   const rows=(await Promise.all(selected(a).map(async x=>{
+    try{
+     const p=await bounded(read(x.k),6000,null);
+     if(p?.features)return {...x,features:p.features}
+    }catch{}
+    failed.push(name(x.k));return null
+   }))).filter(Boolean);
    const words=axes.flatMap(([id])=>{
     const sources=rows.filter(x=>x.use.includes(id));
     return sources.length?[StyleVision.compose(sources).parts.find(y=>y.id===id).en]:[]
    });
    if(!rows.some(x=>x.use.includes('palette')))words.push('varied warm and cool local colors');
    const full=rows.filter(x=>x.full).map(x=>x.k);
-   const ar={scene:'3:2',portrait:'3:4',action:'16:9',land:'16:9'}[a.kind];
-   let variants=shots[a.kind].map(x=>english+'. '+x),source='Lokal bildemodell og fire komposisjoner';
-   if(translation&&globalThis.LanguageModel){
+   const ar={sheet:'1:1',scene:'3:2',portrait:'3:4',action:'16:9',land:'16:9'}[kind];
+   let variants=shots[kind].map(x=>(kind==='sheet'&&/\belf\b/i.test(english)?english+', adult elven proportions, high cheekbones, slender jaw, elongated ears tapering up and back':english)+'. '+x),source='Lokal bildemodell og fire komposisjoner';
+   if(kind!=='sheet'&&globalThis.LanguageModel){
     await bounded((async()=>{
     let model;
     try{
      if(await LanguageModel.availability()==='available'){
       model=await LanguageModel.create();
-      const raw=await model.prompt('Write exactly four different English fantasy illustration prompts for the same subject. Preserve names and action. Vary framing according to these directions: '+shots[a.kind].join(' / ')+'. No parameters or style terms. Return only a JSON array of four strings. Subject: '+JSON.stringify(english),{signal:AbortSignal.timeout(25000)});
-      const items=JSON.parse(raw).map(cleanEnglish);
+      const raw=await model.prompt('Write exactly four different English fantasy illustration prompts for the same subject. Preserve names and action. Vary framing according to these directions: '+shots[kind].join(' / ')+'. No parameters or style terms. Return only a JSON array of four strings. Subject: '+JSON.stringify(english),{signal:AbortSignal.timeout(25000)});
+      const items=JSON.parse(raw).map(x=>checkedTranslation('',x));
       if(items.length===4&&new Set(items).size===4){if(valid()){variants=items;source='Lokal språkmodell'}}
      }
     }catch{}finally{model?.destroy?.()}
     })(),5000,null)
    }
    if(!valid())return;
-   const lines=variants.map((v,i)=>[(i+1)+' · '+shotNames[a.kind][i],v+'. '+['Fantasy illustration',...words].join(', ')+' --ar '+ar+suffix]);
-   a.output={original:!translation,english,method:method+' · '+source,lines,full};W.persist();refresh();
-   $('#gen-output')?.scrollIntoView({block:'start'})
-  }catch(e){if(valid()){status.textContent=online?'Kunne ikke oversette. Utkastene er beholdt. '+e.message:e.message;status.scrollIntoView?.({block:'center'})}}
+   const lines=variants.map((v,i)=>[(i+1)+' · '+shotNames[kind][i],v+'. '+['Fantasy illustration',...words].join(', ')+' --ar '+ar+suffix]);
+   if(hint)a.kind='sheet';
+   showing=a;
+   a.output={warning:failed.length?'Kunne ikke lese '+failed.join(', ')+'. Disse bildene er utelatt. Gå tilbake og last dem opp på nytt.':'',original:!translation,english,method:method+' · '+source,lines,full};
+   recordTrial(a,rows,words,ar,suffix);
+   if(!W.persist()){
+    a.output.warning='Prøven ble ikke lagret i nettleseren. Kopier promptene før du lukker siden. '+a.output.warning
+   }
+   refresh();
+   $('#gen-output')?.focus?.({preventScroll:true});$('#gen-output')?.scrollIntoView({block:'start'})
+  }catch(e){if(valid()){status.textContent=e.message;status.scrollIntoView?.({block:'center'})}}
  }
  document.addEventListener('input',e=>{
   const k=e.target.dataset?.gen;
@@ -4626,6 +4717,7 @@ const StyleLab=(()=>{
  });
  document.addEventListener('change',e=>{
   const el=e.target;
+  if(el.id==='auto-net'){L().generator.net=el.checked;W.persist();return}
   if(page!=='stilvelger'||el.dataset?.ref===undefined)return;
   const a=L().generator,r=a.pics[+el.dataset.ref];
   if(el.value==='full')r.full=el.checked;
@@ -4647,7 +4739,7 @@ const StyleLab=(()=>{
   const tab=Object.hasOwn(tabs,l.tab)?l.tab:'designer';
   return '<div class="desk lab"><div class="between desk-head"><h1>Stilgenerator</h1><div class="row">'+
     (d&&!isPreset()?'<a href="#stilvelger">Åpne stilforslaget</a>':'')+small('Rediger stil',()=>editor(p.art.required.length?1:0))+button('Ny stil',()=>{W.startBlank();StyleDesk.resetMode();if(location.hash==='#sjekk')render();else location.hash='sjekk'})+'</div></div>'+
-    '<div class="desk-nav lab-nav">'+Object.entries(tabs).map(([k,t])=>button(esc(t),()=>refresh(k,true),k===tab?'here':'')).join('')+'</div>'+
+    '<div class="desk-nav lab-nav">'+Object.entries(tabs).map(([k,t])=>button(esc(t),()=>{showing=null;refresh(k,true)},k===tab?'here':'')).join('')+'</div>'+
     '<div class="stack lab-content">'+({designer,simple,goal,study,ab,library})[tab]()+'</div></div>'
  }
  function read(k){
