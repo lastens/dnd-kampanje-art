@@ -310,15 +310,29 @@ const StyleLab=(()=>{
  function addRefs(a,keys){
   for(const k of keys){
    if(a.pics.some(x=>x.k===k))continue;
-   const i=a.pics.length;
+   const i=a.pics.filter(x=>!x.layout).length;
    a.pics.push({k,use:i===0?['line','shade']:i===1?['light','surface']:['light'],full:i===0})
   }
   invalidate(a)
  }
- const selected=a=>a.pics.filter(x=>x.use.length||x.full);
+ const selected=a=>a.pics.filter(x=>!x.layout&&(x.use.length||x.full));
+ function refCard(a,r,i){
+  const {k,use,full,layout}=r;
+  const main=a.pics.find(x=>!x.layout)===r;
+  const role=layout?'layout':main?'main':'support';
+  const roles={main:'Hovedreferanse',support:'Supplerende stil',layout:'Kun oppsett · front og profil'};
+  if(!a.pics.some(x=>x!==r&&!x.layout))delete roles.support;
+  return '<article class="gen-ref">'+sample(k)+'<div class="stack tight"><div class="between"><b>'+esc(name(k))+'</b>'+
+   small('Fjern',()=>{a.pics.splice(i,1);if(layout&&a.kind==='sheet')a.kind='scene';invalidate(a);refresh()})+'</div>'+
+   '<label>Bruk bildet som<select data-role-ref="'+i+'">'+options(roles,role)+'</select></label>'+
+   (layout?'<p>Kun plassering. To like store helfigurer, forfra og i høyreprofil. Bildet sendes aldri til Styles. Velg Illustrasjon for å slå av figurarket.</p>':
+    '<div class="gen-tags">'+axes.map(([id,t])=>'<label><input type="checkbox" data-ref="'+i+'" value="'+id+'" '+(use.includes(id)?'checked':'')+'>'+t+'</label>').join('')+'</div>'+
+    '<div class="gen-analysis" data-summary="'+i+'">Leser bilde …</div>'+
+    '<label class="check"><input type="checkbox" data-ref="'+i+'" value="full" '+(full?'checked':'')+'>Bruk også hele bildet i Midjourney</label>')+'</div></article>'
+ }
  function recordTrial(a,rows,words,ar,suffix){
   const lab=L(), versions=lab.recipes??=[], trials=lab.trials??=[];
-  const refs=rows.map(({k,use,full},i)=>({k,name:name(k),role:i?'support':'main',use:[...use],full}));
+  const refs=rows.map(({k,use,full})=>({k,name:name(k),role:a.pics.find(x=>!x.layout)?.k===k?'main':'support',use:[...use],full}));
   const recipe={refs,words:[...words],palette:refs.some(r=>r.use.includes('palette'))?'reference':'free',
    sref:W.parseSref(a.code),board:suffix.split(' --p ')[1]||'',sw:100,stylize:100,model:9,resolution:'sd'};
   let v=versions.find(x=>x.id===a.recipeId);
@@ -354,12 +368,12 @@ const StyleLab=(()=>{
   const available=[...new Set([...(isPreset()?[key(d.target),key(d.second),key(d.example),key(d.control)]:[]),...P().pics.filter(x=>!x.holdout).map(x=>x.key)])].filter(k=>url(k)&&!a.pics.some(x=>x.k===k));
   const input=(id,label,hint)=>'<label>'+label+'<input data-gen="'+id+'" value="'+esc(a[id])+'" placeholder="'+esc(hint)+'"></label>';
   return trialHistory()+'<div class="gen stack"><div class="stack" id="gen-edit"'+(showing===a&&a.output?' style="display:none"':'')+'><section class="panel stack"><div class="between"><h2>1 · Referansebilder</h2>'+picker('Last opp referansebilder','reference')+'</div>'+
-   '<p>Velg hva du liker ved hvert bilde. Forslagene er valgt på forhånd. La Farger stå av for en fri palett.</p>'+
-   '<div class="gen-cards">'+a.pics.map(({k,use,full},i)=>'<article class="gen-ref">'+sample(k)+'<div class="stack tight"><div class="between"><b>'+esc(name(k))+'</b>'+small('Fjern',()=>{a.pics.splice(i,1);invalidate(a);refresh()})+'</div><div class="gen-tags">'+axes.map(([id,t])=>'<label><input type="checkbox" data-ref="'+i+'" value="'+id+'" '+(use.includes(id)?'checked':'')+'>'+t+'</label>').join('')+'</div><small data-summary="'+i+'">Leser bilde …</small><label class="check"><input type="checkbox" data-ref="'+i+'" value="full" '+(full?'checked':'')+'>Bruk også hele bildet i Midjourney</label></div></article>').join('')+'</div>'+
+   '<p>Velg rolle og trekk per bilde. Bruk «Kun oppsett» for figurarket. La Farger stå av for en fri palett.</p>'+
+   '<div class="gen-cards">'+a.pics.map((r,i)=>refCard(a,r,i)).join('')+'</div>'+
    (available.length?fold('Velg fra biblioteket','<div class="lab-mini">'+available.map(k=>'<figure>'+sample(k,'',()=>{addRefs(a,[k]);refresh()})+'<figcaption>'+esc(name(k))+'</figcaption></figure>').join('')+'</div>'):'')+
    '<small>Valgte trekk beskrives i prompten. Hele bilder kan påvirke alle trekk og må legges i Styles separat.</small></section>'+
    '<section class="panel stack"><h2>2 · Hva skal bildet vise?</h2><textarea data-gen="purpose" aria-label="Hensikt på norsk" rows="3" placeholder="'+(a.kind==='sheet'?'En alv':a.kind==='portrait'?'En alv med grønn kappe':'En gammel dverg reparerer et vognhjul ved et vertshus i regnet')+'">'+esc(a.purpose)+'</textarea>'+button('Bruk eksempelet',()=>{const n=$('[data-gen="purpose"]');n.value=n.placeholder;n.dispatchEvent(new Event('input',{bubbles:true}));n.focus()})+
-   '<div class="lab-switch">'+Object.entries({scene:'Illustrasjon',portrait:'Portrett',sheet:'Figurark som gnomen',action:'Handling',land:'Landskap'}).map(([id,t])=>button(t,()=>{a.kind=id;invalidate(a);refresh()},a.kind===id?'selected':'')).join('')+'</div>'+
+   '<div class="lab-switch">'+Object.entries({scene:'Illustrasjon',portrait:'Portrett',sheet:'Figurark som gnomen',action:'Handling',land:'Landskap'}).map(([id,t])=>button(t,()=>{a.kind=id;a.explicitKind=true;invalidate(a);refresh()},a.kind===id?'selected':'')).join('')+'</div>'+
    (a.kind==='sheet'?'<div class="lab-note">Samme figur i helfigur forfra og i høyrevendt profil på ett ark. Fire varianter med likt oppsett.</div>':'')+
    '<label><input type="checkbox" id="auto-net" '+(a.net?'checked':'')+'> Tillat automatisk nettoversettelse ved behov</label><small>Først prøver vi lokalt. Med dette valget sendes bare motivteksten til MyMemory hvis lokal oversettelse mangler. Valget huskes for denne stilen.</small>'+
    '<div class="pair">'+input('code','Stilreferanse · valgfritt','Tallkode eller --sref …')+input('board','Moodboard · valgfritt','Kode eller --p …')+'</div>'+
@@ -376,10 +390,10 @@ const StyleLab=(()=>{
   const header=version?'<p>Stil v'+version.n+' · Fire utsnitt med samme stil</p>'+
    small('Bruk v'+version.n+' i A/B',()=>{L().abRecipe=version.id;refresh('ab',true)}):'';
   return header+'<div class="between"><h2>3 · Velg en prompt</h2>'+button('Tilbake til motiv og bilder',()=>{showing=null;refresh('designer',true)})+'</div>'+ (a.output.warning?'<p class="lab-note">'+esc(a.output.warning)+'</p>':'')+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
-   (missing.length?note('Mangler vedlegg · '+esc(missing.map(x=>x.name).join(', '))):full.length?'<div class="lab-note">Legg disse bildene i Styles → Uploads før du limer inn teksten. '+esc(full.map(name).join(', '))+' '+button('Hent bilder',()=>StyleFiles.zip(full.map(k=>({name:name(k),url:url(k)})),'Stilbilder'))+'</div>':'<p>Alt følger med teksten. Fjern tidligere stilvalg i Midjourney.</p>')+
-   '<div class="pair">'+lines.map(([title,line])=>'<article class="panel stack"><div class="between"><h3>'+esc(title)+'</h3>'+button('Kopier',()=>copy(line),'primary')+'</div><pre>'+esc(line)+'</pre></article>').join('')+'</div>'
+   (missing.length?note('Mangler vedlegg · '+esc(missing.map(x=>x.name).join(', '))):full.length?'<div class="lab-note">Krever bilde i Styles → Uploads. Legg ved før du limer inn teksten. '+esc(full.map(name).join(', '))+' '+button('Hent bilder',()=>StyleFiles.zip(full.map(k=>({name:name(k),url:url(k)})),'Stilbilder'))+'</div>':'<p>Alt følger med teksten. Fjern tidligere stilvalg i Midjourney.</p>')+
+   '<div class="pair">'+lines.map(([title,line])=>'<article class="panel stack"><div class="between"><h3>'+esc(title)+'</h3>'+button('Kopier tekst',()=>copy(line),'primary')+'</div><pre>'+esc(line)+'</pre></article>').join('')+'</div>'
  }
- const sheetLayout='Full body character turnaround sheet, exactly two side by side views of the same individual at identical scale. Left: straight front view. Right: strict right facing side profile. Neutral standing pose, arms relaxed, identical face, clothing and proportions. Entire head and both boots visible with margins, aligned soles, plain warm grey background, no lettering';
+ const sheetLayout='Full body character turnaround sheet, exactly two side by side views of the same individual at identical scale, equal head height and equal total body height, same crown line and baseline. Left: straight front view. Right: strict right facing side profile. Neutral standing pose, arms relaxed, identical face, clothing and proportions. Entire head and both boots visible with margins, aligned soles, plain warm grey background, no lettering';
  const sheetHint=/\b(?:i |med |på )?(?:det )?samme (?:oppsett(?:et)?|format|positur) som (?:på )?(?:bildet av )?gnomen\b|\bsom (?:på )?gnom(?:en|bildet|referansen)\b|\b(?:figurark|karakterark|forfra og (?:i |fra )?(?:profil|siden))\b/gi;
  const shotNames={sheet:['Ren kontur','Tydelige skygger','Tekstil og sømmer','Varmt og kjølig lys'],scene:['Øyehøyde','Skrått fra siden','Ovenfra','Oversikt'],portrait:['Brystbilde','Profil','Forfra','Halvfigur'],land:['Panorama','Bakkenivå','Fugleperspektiv','Dybde'],action:['Fra siden','Lav vinkel','Ovenfra','Totalbilde']};
  const shots={
@@ -465,8 +479,9 @@ const StyleLab=(()=>{
   try{
    const suffix=params(a);
    const hint=!!a.purpose.match(sheetHint);
-   const kind=hint?'sheet':a.kind;
-   const subject={...a,purpose:hint?a.purpose.replace(sheetHint,' ').replace(/^(?:lag |tegn )?(?:et )?(?:portrett(?:er)? |av )*(?:av )?/i,'').replace(/^[ ,.:]+|[ ,.:!]+$/g,'').trim():a.purpose};
+   const kind=hint&&!a.explicitKind?'sheet':a.kind;
+   const subject={...a,purpose:hint?a.purpose.replace(sheetHint,' ').replace(/[, ]*uten (?:at )?(?:gnomens (?:anatomiske )?trekk(?: følger med)?|gnomtrekk)\s*[.!]?$/i,'').replace(/^(?:lag |tegn )?(?:et )?(?:portrett(?:er)? |av )*(?:av )?/i,'').replace(/^[ ,.:]+|[ ,.:!]+$/g,'').trim():a.purpose};
+   if(hint&&/\b(?:gnome|gnomes|gnom|gnomen)\b/i.test(subject.en)&&/\balv\b/i.test(subject.purpose))throw Error('Fjern oppsettsinstruksen fra engelskfeltet. Beskriv bare alven.');
    if(!subject.purpose&&!a.en.trim())throw Error('Skriv hvem figurarket skal vise, for eksempel «En alv».');
    let translation=await bounded(translate(subject,false),3600,null);
    if(!valid())return;
@@ -493,7 +508,7 @@ const StyleLab=(()=>{
    if(!rows.some(x=>x.use.includes('palette')))words.push('varied warm and cool local colors');
    const full=rows.filter(x=>x.full).map(x=>x.k);
    const ar={sheet:'1:1',scene:'3:2',portrait:'3:4',action:'16:9',land:'16:9'}[kind];
-   let variants=shots[kind].map(x=>(kind==='sheet'&&/\belf\b/i.test(english)?english+', adult elven proportions, high cheekbones, slender jaw, elongated ears tapering up and back':english)+'. '+x),source='Lokal bildemodell og fire komposisjoner';
+   let variants=shots[kind].map(x=>(kind==='sheet'&&/\belf\b/i.test(english)?english+', tall adult elf, seven and a half heads tall, long legs, slim waist, '+D.races.elf.head+', '+D.races.elf.body:english)+'. '+x),source='Lokal bildemodell og fire komposisjoner';
    if(kind!=='sheet'&&globalThis.LanguageModel){
     await bounded((async()=>{
     let model;
@@ -509,7 +524,7 @@ const StyleLab=(()=>{
    }
    if(!valid())return;
    const lines=variants.map((v,i)=>[(i+1)+' · '+shotNames[kind][i],v+'. '+['Fantasy illustration',...words].join(', ')+' --ar '+ar+suffix]);
-   if(hint)a.kind='sheet';
+   a.kind=kind;
    showing=a;
    a.output={warning:failed.length?'Kunne ikke lese '+failed.join(', ')+'. Disse bildene er utelatt. Gå tilbake og last dem opp på nytt.':'',original:!translation,english,method:method+' · '+source,lines,full};
    recordTrial(a,rows,words,ar,suffix);
@@ -525,11 +540,24 @@ const StyleLab=(()=>{
   if(page!=='stilvelger'||!k)return;
   const a=L().generator;
   a[k]=e.target.value;
+  if(k==='purpose'&&!a.pics.some(x=>x.layout))a.explicitKind=false;
   if(k==='purpose'&&a.en){a.en='';$('[data-gen="en"]').value=''}
   invalidate(a);$('#gen-output').innerHTML='';$('#gen-status').textContent='';$('#gen-online').hidden=true
  });
  document.addEventListener('change',e=>{
   const el=e.target;
+  if(page==='stilvelger'&&el.dataset?.roleRef!==undefined){
+   const a=L().generator,i=+el.dataset.roleRef,r=a.pics[i];
+   if(el.value==='layout'){
+    if(a.pics.some(x=>x!==r&&x.layout)){toast('Velg bare ett oppsettsbilde.');refresh();return}
+    r.layout=true;r.full=false;r.use=[];a.kind='sheet';a.explicitKind=true
+   }else{
+    if(r.layout){delete r.layout;r.full=false;r.use=['line','shade'];if(a.kind==='sheet')a.kind='scene'}
+    a.pics.splice(i,1);
+    if(el.value==='main')a.pics.unshift(r);else a.pics.push(r)
+   }
+   invalidate(a);refresh();return
+  }
   if(el.id==='auto-net'){L().generator.net=el.checked;W.persist();return}
   if(page!=='stilvelger'||el.dataset?.ref===undefined)return;
   const a=L().generator,r=a.pics[+el.dataset.ref];
@@ -537,13 +565,36 @@ const StyleLab=(()=>{
   else r.use=el.checked?[...new Set([...r.use,el.value])]:r.use.filter(v=>v!==el.value);
   invalidate(a);$('#gen-output').innerHTML='';describeRefs(a)
  });
- function describeRefs(a){
-  for(const n of document.querySelectorAll('[data-summary]')){
+ async function describeRefs(a){
+  const nodes=[...document.querySelectorAll('[data-summary]')];
+  const info=await Promise.all(nodes.map(async n=>{
    const r=a.pics[+n.dataset.summary];
-   read(r.k).then(p=>{
-    const desc=StyleVision.describe(p.features);
-    n.textContent=r.use.map(id=>desc[id][0]).join(' · ')||(r.full?'Hele bildet':'Utelatt')
-   }).catch(()=>n.textContent='Bildet kunne ikke leses. Fjern det og last opp på nytt.')
+   try{
+    const p=await read(r.k),f=p.features;
+    return {n,r,f,limited:p.limited,desc:StyleVision.describe(f)}
+   }catch{n.textContent='Bildet kunne ikke leses. Fjern det og last opp på nytt.'}
+  }));
+  for(const row of info.filter(Boolean)){
+   const {n,r,f,limited,desc}=row;
+   const values={line:f.ink,shade:f.hard,surface:.82*f.texture+.18*f.fine,light:f.contrast,palette:f.sat};
+   const signal={line:'kontur',shade:'kantstyrke',surface:'tekstur',light:'kontrast',palette:'metning'};
+   const recommended=[];
+   n.innerHTML=axes.map(([id,label])=>{
+    const v=values[id],conflicts=info.filter(o=>o&&o!==row&&o.r.use.includes(id)&&StyleVision.gap(f,o.f,id)>.24);
+    const thresholds={line:[.26],shade:[.42,.73],surface:[.4,.63],light:[.37,.65],palette:[.055]};
+    const uncertain=limited||!Number.isFinite(v)||thresholds[id].some(x=>Math.abs(x-v)<.05)||(id==='shade'&&v>=.42&&v<=.73);
+    const proposed=!uncertain&&!conflicts.length&&(v>.59||id==='shade'&&v<.32);
+    if(proposed)recommended.push(id);
+    return '<div><b>'+esc(label)+'</b> · '+esc(desc[id][0])+
+     '<small>'+signal[id]+' '+(Number.isFinite(v)?v.toFixed(2):'ukjent')+(uncertain?' · usikkert':'')+
+     (conflicts.length?' · spriker fra '+esc(conflicts.map(o=>name(o.r.k)).join(', ')):proposed?' · foreslått':'')+'</small></div>'
+   }).join('')+'<small>Målinger fra 0 til 1. Sjekk mot bildet. Hele bilder kan også påvirke anatomien.</small>';
+   if(recommended.length){
+    const apply=document.createElement('button');
+    apply.type='button';apply.textContent='Bruk foreslåtte trekk';
+    apply.onclick=()=>{r.use=recommended;r.full=false;invalidate(a);refresh()};
+    n.append(apply)
+   }
   }
  }
  function pageHTML(){
