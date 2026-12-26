@@ -308,11 +308,12 @@ const StyleLab=(()=>{
   invalidate(a)
  }
  const selected=a=>a.pics.filter(x=>x.use.length||x.full);
+ let showing=null;
  function designer(){
   const a=L().generator;
   const available=[...new Set([...(isPreset()?[key(d.target),key(d.second),key(d.example),key(d.control)]:[]),...P().pics.filter(x=>!x.holdout).map(x=>x.key)])].filter(k=>url(k)&&!a.pics.some(x=>x.k===k));
   const input=(id,label,hint)=>'<label>'+label+'<input data-gen="'+id+'" value="'+esc(a[id])+'" placeholder="'+esc(hint)+'"></label>';
-  return '<div class="gen stack"><section class="panel stack"><div class="between"><h2>1 · Referansebilder</h2>'+picker('Last opp referansebilder','reference')+'</div>'+
+  return '<div class="gen stack"><div class="stack" id="gen-edit"'+(showing===a&&a.output?' style="display:none"':'')+'><section class="panel stack"><div class="between"><h2>1 · Referansebilder</h2>'+picker('Last opp referansebilder','reference')+'</div>'+
    '<p>Velg hva du liker ved hvert bilde. Forslagene er valgt på forhånd. La Farger stå av for en fri palett.</p>'+
    '<div class="gen-cards">'+a.pics.map(({k,use,full},i)=>'<article class="gen-ref">'+sample(k)+'<div class="stack tight"><div class="between"><b>'+esc(name(k))+'</b>'+small('Fjern',()=>{a.pics.splice(i,1);invalidate(a);refresh()})+'</div><div class="gen-tags">'+axes.map(([id,t])=>'<label><input type="checkbox" data-ref="'+i+'" value="'+id+'" '+(use.includes(id)?'checked':'')+'>'+t+'</label>').join('')+'</div><small data-summary="'+i+'">Leser bilde …</small><label class="check"><input type="checkbox" data-ref="'+i+'" value="full" '+(full?'checked':'')+'>Bruk også hele bildet i Midjourney</label></div></article>').join('')+'</div>'+
    (available.length?fold('Velg fra biblioteket','<div class="lab-mini">'+available.map(k=>'<figure>'+sample(k,'',()=>{addRefs(a,[k]);refresh()})+'<figcaption>'+esc(name(k))+'</figcaption></figure>').join('')+'</div>'):'')+
@@ -321,13 +322,13 @@ const StyleLab=(()=>{
    '<div class="lab-switch">'+Object.entries({scene:'Illustrasjon',portrait:'Portrett',action:'Handling',land:'Landskap'}).map(([id,t])=>button(t,()=>{a.kind=id;invalidate(a);refresh()},a.kind===id?'selected':'')).join('')+'</div>'+
    '<div class="pair">'+input('code','Stilreferanse · valgfritt','Tallkode eller --sref …')+input('board','Moodboard · valgfritt','Kode eller --p …')+'</div>'+
    fold('Engelsk tekst eller egen oversettelse',input('en','Bruk denne teksten direkte','English subject'))+
-   '<div class="between"><small>Norsk → engelsk · fire utsnitt av samme idé</small>'+button('Lag fire prompter',generateFour,'primary')+'</div><p role="status" id="gen-status"></p><div id="gen-online" hidden>'+button('Oversett teksten via MyMemory',()=>generateFour(true))+'<small> Kun hensikten sendes til en ekstern tjeneste. Unngå private opplysninger.</small></div></section>'+
-   '<section id="gen-output" class="stack">'+resultsHTML(a)+'</section></div>'
+   '<div class="between"><small>Tomt motivfelt bruker eksempelet · fire utsnitt</small>'+button('Lag fire prompter',generateFour,'primary')+'</div><p role="status" id="gen-status"></p><div id="gen-online" hidden>'+button('Oversett teksten via MyMemory',()=>generateFour(true))+'<small> Kun hensikten sendes til en ekstern tjeneste. Unngå private opplysninger.</small></div></section>'+
+   '</div><section tabindex="-1" id="gen-output" class="stack">'+resultsHTML(a)+'</section></div>'
  }
  function resultsHTML(a){
   if(!a.output)return '';
   const {lines,full,english,method}=a.output;
-  return '<h2>3 · Velg en prompt</h2>'+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
+  return '<div class="between"><h2>3 · Velg en prompt</h2>'+button('Tilbake til motiv og bilder',()=>{showing=null;refresh('designer',true)})+'</div>'+ (a.output.warning?'<p class="lab-note">'+esc(a.output.warning)+'</p>':'')+(a.output.original?'<div class="lab-note">Motivet står på originalspråket. '+button('Oversett og oppdater alle fire',()=>generateFour(true))+'<p>Kun motivteksten sendes til MyMemory. Utelat private opplysninger.</p><p role="status" id="retry-status"></p></div>':'')+'<p>'+esc(method)+' · '+esc(english)+'</p>'+
    (full.length?'<div class="lab-note">Legg disse bildene i Styles → Uploads før du limer inn teksten. '+esc(full.map(name).join(', '))+' '+button('Hent bilder',()=>StyleFiles.zip(full.map(k=>({name:name(k),url:url(k)})),'Stilbilder'))+'</div>':'<p>Alt følger med teksten. Fjern tidligere stilvalg i Midjourney.</p>')+
    '<div class="pair">'+lines.map(([title,line])=>'<article class="panel stack"><div class="between"><h3>'+esc(title)+'</h3>'+button('Kopier',()=>copy(line),'primary')+'</div><pre>'+esc(line)+'</pre></article>').join('')+'</div>'
  }
@@ -393,7 +394,13 @@ const StyleLab=(()=>{
  }
  async function generateFour(online=false){
   const a=L().generator,version=a.version=(Number(a.version)||0)+1,status=(online&&$('#retry-status'))||$('#gen-status'),extra=$('#gen-online');
-  if(!online){delete a.output;$('#gen-output').innerHTML='';W.persist()}
+  if(!online){
+   for(const n of document.querySelectorAll('[data-gen]'))a[n.dataset.gen]=n.value;
+   if(!a.purpose.trim()&&!a.en.trim()){
+    const field=$('[data-gen="purpose"]');
+    a.purpose=field.value=field.placeholder
+   }
+   delete a.output;$('#gen-output').innerHTML='';W.persist()}
   const valid=()=>status.isConnected&&a.version===version;
   extra.hidden=true;status.textContent='Forbereder oversettelse …';
   try{
@@ -402,7 +409,14 @@ const StyleLab=(()=>{
    if(!valid())return;
    const [english,method]=translation||[cleanEnglish(a.purpose),'Utkast uten oversettelse'];
    status.textContent='Analyserer valgte trekk …';
-   const rows=await Promise.all(selected(a).map(async x=>({...x,features:(await read(x.k)).features})));
+   const failed=[];
+   const rows=(await Promise.all(selected(a).map(async x=>{
+    try{
+     const p=await bounded(read(x.k),6000,null);
+     if(p?.features)return {...x,features:p.features}
+    }catch{}
+    failed.push(name(x.k));return null
+   }))).filter(Boolean);
    const words=axes.flatMap(([id])=>{
     const sources=rows.filter(x=>x.use.includes(id));
     return sources.length?[StyleVision.compose(sources).parts.find(y=>y.id===id).en]:[]
@@ -426,8 +440,9 @@ const StyleLab=(()=>{
    }
    if(!valid())return;
    const lines=variants.map((v,i)=>[(i+1)+' · '+shotNames[a.kind][i],v+'. '+['Fantasy illustration',...words].join(', ')+' --ar '+ar+suffix]);
-   a.output={original:!translation,english,method:method+' · '+source,lines,full};W.persist();refresh();
-   $('#gen-output')?.scrollIntoView({block:'start'})
+   showing=a;
+   a.output={warning:failed.length?'Kunne ikke lese '+failed.join(', ')+'. Disse bildene er utelatt. Gå tilbake og last dem opp på nytt.':'',original:!translation,english,method:method+' · '+source,lines,full};W.persist();refresh();
+   $('#gen-output')?.focus?.({preventScroll:true});$('#gen-output')?.scrollIntoView({block:'start'})
   }catch(e){if(valid()){status.textContent=online?'Kunne ikke oversette. Utkastene er beholdt. '+e.message:e.message;status.scrollIntoView?.({block:'center'})}}
  }
  document.addEventListener('input',e=>{
@@ -461,7 +476,7 @@ const StyleLab=(()=>{
   const tab=Object.hasOwn(tabs,l.tab)?l.tab:'designer';
   return '<div class="desk lab"><div class="between desk-head"><h1>Stilgenerator</h1><div class="row">'+
     (d&&!isPreset()?'<a href="#stilvelger">Åpne stilforslaget</a>':'')+small('Rediger stil',()=>editor(p.art.required.length?1:0))+button('Ny stil',()=>{W.startBlank();StyleDesk.resetMode();if(location.hash==='#sjekk')render();else location.hash='sjekk'})+'</div></div>'+
-    '<div class="desk-nav lab-nav">'+Object.entries(tabs).map(([k,t])=>button(esc(t),()=>refresh(k,true),k===tab?'here':'')).join('')+'</div>'+
+    '<div class="desk-nav lab-nav">'+Object.entries(tabs).map(([k,t])=>button(esc(t),()=>{showing=null;refresh(k,true)},k===tab?'here':'')).join('')+'</div>'+
     '<div class="stack lab-content">'+({designer,simple,goal,study,ab,library})[tab]()+'</div></div>'
  }
  function read(k){
