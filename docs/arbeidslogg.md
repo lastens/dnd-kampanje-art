@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 090 · Stilkontroll · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Runde 9 er ferdig vurdert. Fire originaler kontrollert mot begge hovedankre før medaljene ble åpnet. Tredje referanse overskred visningsgrensen. Lagring bekreftet på samme køoppgave. Gjentakende tap av mellomtoner i hud og lær begrunner ett forslag til skyggeordlyd. Ingen aktiv stilendring. Avventer godkjenning.
+
 ## 2026-12-27 · 089 · Import og metodekontroll · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 **Status** Runde 9 er klar for brukerens rangering. Fire originale PNG-filer fra én jobb er lagt inn på ett motiv i det private verkstedet. Kontrollert at prompten samsvarer med jobben, at referansene er låst til 1:1:3 med `--sw 100`, og at alle fire er urangert etter import. Skylagring bekreftet. Ingen ny generering eller KI-vurdering.
