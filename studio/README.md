@@ -1,12 +1,16 @@
 # Legacy-verkstedet · Midjourney V9
 
+**Start her:** [Fase 1 – status, oppgaver og godkjenningsprøve](fase-1.md) · [Hovedsak #1](https://github.com/lastens/dnd-kampanje-art/issues/1)
+
+> Den nedlastbare HTML-filen ligger etter kildekoden og mangler blant annet figurark. Bruk et nytt bygg for funksjonene beskrevet her.
+
 [Last ned Legacy.html](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) · [Stilbygger](stilbygger.md) · [V9 i praksis](midjourney-v9.md) · [Prøv Ashendir direkte](stilproeve.md) · [Alle 48 raseprompter](atlas-eksempler.md) · [Testlogg](../docs/arbeidslogg-048.md)
 
 Åpne HTML-filen i nettleseren. Tekst og oppslag er innebygd. Bilder fra GitHub og eksterne gallerier krever nett. Du kan gjøre alt i verkstedet uten installasjon. Midjourney og Nano Banana Pro kjøres separat.
 
 ## Lag fire prompter
 
-Åpne **Stilgenerator → Lag prompter**. Last opp referansebilder, velg trekk på hvert kort og skriv hva du vil se. Velg illustrasjon, portrett, handling eller landskap. Feltene for stilkode og moodboard er valgfrie. Trykk **Lag fire prompter**.
+Åpne **Stilgenerator → Lag prompter**. Last opp referansebilder, velg trekk på hvert kort og skriv hva du vil se. Velg illustrasjon, portrett, figurark, handling eller landskap. Feltene for stilkode og moodboard er valgfrie. Trykk **Lag fire prompter**.
 
 **Bruk også hele bildet i Midjourney** betyr at bildet må legges i Styles → Uploads i tillegg til teksten. Slå av dette for å bruke bare de beskrivende ordene. Opplastede bilder behandles i nettleseren. Ved valgfri nettoversettelse går bare motivteksten til MyMemory.
 
