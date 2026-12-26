@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-26 · 085 · Stil på nye motiver · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Alle 16 originaler fra fire nye motiver er vurdert mot begge stilankrene. Lagret resultat kontrollert som done. Stiltreff og totalscore 8,6/10, begge uendret etter avrunding. Vurderingen var ikke blind etter gjenopprettingen. Moderne lamper og feil høydeforhold håndteres i motiv og målestokk. Anbefaling for #10 er å gå videre til praktisk karakterillustrasjon med godkjent feltprofil. Stiloppskriften er fortsatt en kandidat. Ingen endring av aktiv stil.
+
 ## 2026-12-26 · 084 · Gjenoppretting av motivprøve · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Versjonskonflikt etter parallelt arbeid i to nettlesere. Ny innlasting alene løste ikke konflikten. Kontrollerte sikkerhetskopien og gjenopprettet motivprøven fra originalene. Bekreftet alle 16 bilder og rangeringer mot sikkerhetskopien i en separat nettleser. Ingen stilendring eller ny KI-vurdering. Unngå parallelle endringer i samme verksted.
