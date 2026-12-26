@@ -1,11 +1,11 @@
 # dnd-kampanje-art
 
-**26.12.2026 · Privat Site v21 er publisert. [Referansepanelet er gjenopprettet](docs/arbeidslogg-080.md). Neste steg er [#10 – test hele arbeidsflyten i Chrome](https://github.com/lastens/dnd-kampanje-art/issues/10).** Les [overleveringen til Iron](docs/sites-overlevering.md). GitHub er kildearkiv. Videreutvikling på Pages og Supabase er avsluttet. Ingen ny stil er godkjent.
+**26.12.2026 · Privat Site v22 er publisert. [Samlet vurdering og KI-forslag](docs/arbeidslogg-081.md). Neste steg er [#10 – test hele arbeidsflyten i Chrome](https://github.com/lastens/dnd-kampanje-art/issues/10).** Les [overleveringen til Iron](docs/sites-overlevering.md). GitHub er kildearkiv. Videreutvikling på Pages og Supabase er avsluttet. Ingen ny stil er godkjent.
 Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Start her
 
-**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [Fri stilbygger](studio/stilbygger.md) · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg-080.md)
+**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [Fri stilbygger](studio/stilbygger.md) · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg-081.md)
 
 Åpne **Stilbygger → Ny stil**. Beskriv stilen med egne ord, legg til inspirasjon hvis du vil, eller skriv stilordene direkte. Prøv samme oppskrift på fire tilfeldige figurer eller egne motiver. Samle favoritter til et moodboard når uttrykket fungerer. Mine stiler viser tidligere utkast. Du finner bildeblanding og den faste A/B-prøven under **Flere valg**.
 
