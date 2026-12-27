@@ -4,6 +4,16 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 110 · Prøvemotiver i stilens rundehistorikk · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v38 (0c47576) er publisert på samme adresse med uendret eiertilgang.
+
+- Overleverte prøveutkast vises i trinn 3, Prøvetegninger. Velg runde i «Prøverunde». Egen Smia-knapp er fjernet. Import, kopiering, opplasting, finjustering og sammenligning følger valgt stil.
+- Verkstedet kobler hver overlevering til den lagrede stil-ID-en og kildeprøven. Et nytt motiv får neste plass i historikken. Samme pakke og revisjon gir samme runde. Kilden kan være en tidligere runde enn den sist lagrede. Sammenligning følger P1–P4 i kilden også ved bytte av motivtype.
+- Serveren setter sammen historikken ved lesing. Vanlig lagring tar den med i arbeidsområdet. Originalpakken og eldre historikk beholdes. Oppslag via list_trials og get_trial viser stil, rundenummer, kilderunde og status fra verkstedet.
+- Verifisert i produksjon med begge oppslagene og sammenligning av alle fire promptene mot overleveringen. Ingen nye bilder, vurderinger eller stilgodkjenninger i produksjon.
+- Isolert test med Worker, D1 og R2 bekreftet gjentatt lesing, stilskille, lagring, fire bildeplasser, medaljer, kø, simulert svar og neste motiv uten duplikat. I nettleser med testdata ble rundevalg, kopiering av alle fire tekster uten ekstra bildelenker og overgang til Finjustering kontrollert. Den automatiserte Chromium-testen kunne ikke starte i byggemiljøet. Fysisk telefon og en full runde med nye originaler i produksjon gjenstår.
+
 ## 2026-12-27 · 109 · Smia og overlevering v1 · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v37 (86783e1) er aktiv på samme adresse. Ingen stilgodkjenning, bildegenerering eller publisering av bildedata. Kode og prøvedata holdes adskilt.
