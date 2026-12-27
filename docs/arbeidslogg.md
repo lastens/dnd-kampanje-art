@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 106 · Flere KI-vurderinger av samme runde · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v34 (da2487e) og v35 (1340a51) på samme adresse. Ingen nye bilder eller betalte kjøringer.
+
+- «Be om ny KI-vurdering» lager en separat køoppgave fra originalens låste data. Tidligere svar ligger i den private databasen. Velg vurdering i Finjustering eller Sammenligning. Kunsttråden får riktig oppgave-ID via «Kopier bestilling til kunsttråden». Den nye vurderingen vises automatisk når svaret foreligger og panelet er åpent.
+- Før publisering besto isolerte tester av kopiering, gjentatte forespørsler, eierisolasjon og uendret original. Chromium-test med syntetisk svar bekreftet kopiert ID, automatisk retur, bytte av vurdering, omlasting og rundehistorikk.
+- Etter v34 manglet den bestilte vurderingen i produksjonskøen selv om datamigreringen besto lokalt. Et API-oppslag uten brukeridentitet ble avvist med 401. V35 gjentar den avgrensede migreringen ved autentisert oppstart med samme unike nøkkel. Oppstart og nettleserflyt ble testet på nytt før publisering. Kontroll etter publisering bekreftet ny oppgave i kø, identiske inndata og filliste samt uendret opprinnelig svar.
+- Neste kontroll er at kunsttråden leverer en ny selvstendig vurdering med læringsforslag, og at Lars kan velge begge svar i verkstedet. Ingen kunstnerisk vurdering eller stilgodkjenning er gjort i utviklingstråden.
+
 ## 2026-12-27 · 105 · Fra sammenligning til godkjente regler og tags · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v33, kildeversjon 8822552. Samme adresse. Ingen automatisk endring av stilkanon, godkjent stil eller historiske vurderinger.
