@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 103 · Anbefalinger per bilde og offentlige bildelenker · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v31, kildeversjon 752594a. Samme nettadresse. Vurderingskøen er lest uten å skrive til den. Ingen automatisk publisering av bilder eller endring av aktiv stil.
+
+- Sammenligning bruker lagret stiltreff per bilde før avrunding. Over 9,5 gir anbefaling til moodboard. Fra og med 9,9 vises i tillegg valget om å vurdere privat stilreferanse eller bruke en offentlig lenke. Forkastede bilder utelates. Gullvalg følger tidligere praksis, andre anbefalte bilder krever aktivt valg.
+- GitHub-filsider og rålenker til PNG, JPG, JPEG og WebP kan legges til i utkastet. Nye prompter får ett --sref med rålenker. Moodboardkode må fjernes først. Lenken valideres lokalt, tilgjengelighet og innhold må kontrolleres ved å åpne den. KI-analyse bruker opplastede bilder.
+- Testet før publisering med bygg, grensetester og isolert Chromium med syntetiske vurderinger. Verifisert avvisning av feil vert, konvertering, fire prompter, moodboard uten gull, omlasting, privat valg, fjerning, ZIP, historikk og variantflyt. Første test leste køen for tidlig. Den venter nå på synlig købekreftelse og besto. Ingen betalt generering. Faktisk Midjourney-import, telefon og kunsttrådens neste vurdering gjenstår.
+
 ## 2026-12-27 · 102 · Fra vurdering til fire forsøk og moodboard-utkast · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v30, kildeversjon 6bce6bb. Samme nettadresse og tilgang. Listen med 14 vurderingsoppgaver var uendret etter publisering. Ingen ny vurdering, stilgodkjenning eller betalt bildekjøring.
