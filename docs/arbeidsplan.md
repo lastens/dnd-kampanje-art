@@ -13,7 +13,15 @@
 | Godkjenn eller juster | Følg [blindprøven i fase 1](../studio/fase-1.md). Behold forslaget som kandidat til brukeren godkjenner det. |
 | Gjenbruk stilen | Planlagt inndeling i karakterer, innemiljøer, utemiljøer og øvrige motiver. Samme grunnstil gjelder overalt. Bruk raseatlas og godkjent karakterprofil separat når personer inngår. |
 
-**Neste praktiske kontroll** er en stiloppgave med ekte referanser og medaljer. Kopier KI-bestillingen til kunsttråden, sjekk retur og prøv relevante tags i utkastet. Fortsett med enkeltmotivrunden på telefon og kontroller historikk, nettbrudd og sammenligning. Prioriter deretter moodboard-kandidater før videre arbeid med raseatlaset.
+### Framdriftsplan for stilverkstedet · #10
+
+Arbeid fra første åpne punkt. Før hver endring kontrolleres publisert versjon og siste logg. Ved hver leveranse oppdateres denne listen og loggen med testbevis, avvik og neste kontroll. Raseatlaset venter til Lars har godkjent et moodboard. Ingen automatisk stilgodkjenning.
+
+- [x] **1. Kartlegg bruddet.** Eldre vurderinger har bildebegrunnelser selv når listen med stilordbytter er tom. Bevar disse rundene.
+- [ ] **2. Fra vurdering til forsøk.** Vis flere valgbare forslag med kilder, forventning og risiko. Skill KI-forslag fra lokale forsøk. Vis fire prompter før lagring, med uendret kontroll, to enkeltforsøk og en kombinasjon. Test lagring, historikk og gjenåpning i nettleser før publisering.
+- [ ] **3. Kontroller i bruk.** Åpne en tidligere vurdert runde i Chrome, kontroller kontrollprompt og referanser. Etter Lars sitt valg av neste kjøring sammenlignes resultatene med kontrollen og medaljene i kunsttråden. Kontroller også mobil og faktisk retur av nye KI-forslag. Ingen betalt kjøring uten bestilling.
+- [ ] **4. Bygg moodboard.** Samle favoritter på tvers av motiver i et eget utkast. Vis kilder, manglende motivtyper og hva som bør testes videre. Kontroller at valgene består etter omlasting og at ingen kandidat endrer aktiv stil.
+- [ ] **5. Avslutt fase 1.** Gjennomfør blindprøven, dokumenter avvik og innhent Lars sin eksplisitte godkjenning før stilen brukes videre. Hold #10 åpen til akseptansen er dokumentert.
 
 [Overlevering](sites-overlevering.md) · [Videre chat](chat-instruks-legacy.md) · [Arbeidslogg](arbeidslogg.md). Tidligere M02c-sammenligning står på vent. Den tekniske planen nedenfor er bakgrunn for senere illustrasjonsarbeid.
 
