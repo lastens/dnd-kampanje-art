@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**27.12.2026 · Fase 1 pågår.** [Privat Site v36 med kontroll av bildelager før lagring](arbeidslogg.md) er publisert. I «Ny stil» får KI bare opplastede bilder som Lars gir medalje. KI foreslår felles og motivspesifikke tags med kildebilder. Neste kontroll er gjenåpning av siste stil med bilder og vurderinger i Chrome, faktisk retur av strukturerte forsøk og utprøving på telefon. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
+**27.12.2026 · Fase 1 pågår.** [Privat Site v37 med Smia og versjonerte overleveringer](arbeidslogg.md) er publisert. I «Ny stil» får KI bare opplastede bilder som Lars gir medalje. KI foreslår felles og motivspesifikke tags med kildebilder. Neste kontroll er oppslag av lagret smieutkast fra kunsttråden med runde-ID og revisjon, deretter utprøving på telefon og retur av strukturerte forsøk. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
 
 ### Fra stilbilder til en ferdig scene
 
