@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 108 · Smia, lokal prøve av utkast og historikk · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+V36 er fortsatt publisert. Lokal utviklingsversjon 09d6df9 har separat, eieravgrenset historikk for smieutkast. Ingen produksjonsdata er endret.
+
+- Testet syntetisk import via privat integrasjon i isolert miljø, gjentakelse uten duplikat, feil format, versjonskonflikt, samtidige skribenter og tilgangsskille. To nye Chromium-økter åpnet tidligere revisjon og kopierte eksakt tekst. Tidligere vurderinger og arbeidsdata var uendret i testen. Kontroll av eksisterende oppskrift med testprompter og regresjonstester for synkronisering besto.
+- Original overlevering og byggeinstruks mangler i utviklingsmiljøet. Før publisering må format og krav avstemmes mot begge filene, alle fire originalprompter kontrolleres og faktisk utkast testes. Ingen bilder er generert eller godkjent.
+
 ## 2026-12-27 · 107 · Tryggere innlasting av bildelageret · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v36 (bf98988) på samme adresse. Ingen opprydding i historikk, endring i stilkanon eller nye KI-kjøringer.
