@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**27.12.2026 · Fase 1 pågår.** [Privat Site v39 med forenklet referanseside og direkte bildelenker](arbeidslogg.md) er publisert. I «Ny stil» får KI bare opplastede bilder som Lars gir medalje. KI foreslår felles og motivspesifikke tags med kildebilder. Overleverte motiver ligger under «Prøvetegninger» i stilen de bygger på. Stil, runde og kilderunde er kontrollert i produksjon. Neste kontroll er opplasting fra telefon og retur av en reell vurdering i samme runde. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
+**27.12.2026 · Fase 1 pågår.** [Privat Site v40 med stilreferanser i selve prompten](arbeidslogg.md) er publisert. I «Ny stil» får KI bare opplastede bilder som Lars gir medalje. KI foreslår felles og motivspesifikke tags med kildebilder. Overleverte motiver ligger under «Prøvetegninger» i stilen de bygger på. Stil, runde og kilderunde er kontrollert i produksjon. Neste kontroll er opplasting fra telefon og retur av en reell vurdering i samme runde. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
 
 ### Fra stilbilder til en ferdig scene
 
@@ -8,7 +8,7 @@
 | --- | --- |
 | Velg bilder og beskriv uttrykket | Trinn 1 har opplasting, bibliotek, URL, valgte trekk, separat MJ-valg og bruksbeskrivelse. Avanserte vekter er lukket som standard. Kontroller fysisk telefon og MJ/OpenArt-lenker. |
 | Skill felles stil fra motiv | Site v30 velger nøytral motivregel og format fra norsk tekst. Automatiske rase- og karakterregler krever avkrysset raseatlas. |
-| Lag prompt og hent prøver | Velg én prompt eller fire redigerbare varianter med ulik kameravinkel, utsnitt og lys for samme scene. Kopiering oppretter ingen runde; eksplisitt lagring og opplasting fungerer i isolert test. Velg private stilbilder og vekter i Styles. Ved manglende lokal oversettelse brukes engelskfelt eller frivillig nettoversettelse. |
+| Lag prompt og hent prøver | Velg én prompt eller fire redigerbare varianter med ulik kameravinkel, utsnitt og lys for samme scene. Kopiering oppretter ingen runde; eksplisitt lagring og opplasting fungerer i isolert test. Avhukede offentlige bilder og direkte URL følger selve prompten som --sref; private bilder uten URL velges manuelt i Styles. Eldre runder kan kopieres med oppdaterte referanser fra side 1. Ved manglende lokal oversettelse brukes engelskfelt eller frivillig nettoversettelse. |
 | Ranger og sammenlign | Tidligere faktisk retur i Chrome; v24 har native gjentakelse av avbrutt oppslag og sammenligner mot eksakt forelder. Simulert nettfeil og syntetisk resultat er kontrollert. Telefon og reelt nettbrudd gjenstår. |
 | Godkjenn eller juster | Følg [blindprøven i fase 1](../studio/fase-1.md). Behold forslaget som kandidat til brukeren godkjenner det. |
 | Gjenbruk stilen | Planlagt inndeling i karakterer, innemiljøer, utemiljøer og øvrige motiver. Samme grunnstil gjelder overalt. Bruk raseatlas og godkjent karakterprofil separat når personer inngår. |
