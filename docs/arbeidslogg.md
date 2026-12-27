@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 098 · Ny stil starter tom · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v26 er publisert på samme adresse med samme eiertilgang og KI-integrasjon. Privat kildeversjon 258ec36. Ingen migrering eller endring av aktiv stil eller kanon.
+
+- «Ny stil» starter uten navn, referanser, stilord, stilbeskrivelse, motivtekst, motivregler eller koder. Manglende navn fylles automatisk ved utprøving av KI-forslaget. Eksisterende utkast beholder sin tidligere flyt.
+- KI får bare de 1–3 opplastede bildene som har medalje. Listen «Til KI» viser utvalget. Oppgaven lagrer en avgrenset filliste. Midjourney Styles styres separat. Kopier fortsatt bestillingen til kunsttråden.
+- Før publisering besto bygg, referanse-, synkroniserings- og servertester. Isolert Chromium testet tomt utkast etter omlasting, sperret innsending uten medaljer, tre opplastinger med to medaljer, to originaler i køen, avvist oppslag på uvedkommende anker, syntetisk KI-retur, prompt, gjenoppretting og bytte til eldre stil med opprinnelige bilder og ord. V25-flyten ble også kjørt separat.
+- Ekte kunstvurdering og fysisk telefon gjenstår. Moodboard er fortsatt neste utviklingsmål.
+
 ## 2026-12-27 · 097 · KI-assistert stildefinisjon, tags og regler · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 **Privat Site v25** viderefører v24 med samme adresse, eiertilgang og lagring. Kildeversjon 9931499 i privat Site-repositorium. Ingen datamigrering, endring i aktiv stil eller karakterkanon.
