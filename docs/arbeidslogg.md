@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 111 · Enkel referanseside med URL · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v39 (714e612) publisert på samme adresse og med uendret eiertilgang.
+
+- Trinn 1 har opplasting, synlig bildebibliotek (GitHub-filter først), Fra URL, valg av strek, skygger, detaljer, lys og farger per bilde, separat valg av MJ-stilreferanse og beskrivelse av bruksområde. Avansert vekt og detaljvalg, analyseforslag og moodboard er lukket som standard. Medaljer er adskilt fra MJ-valgene. Elementvekter 1–10 påvirker lokal trekkanalyse og følger nye eksplisitte KI-bestillinger; gamle analyser endres ikke. Bildevekt og samlet --sw beholdes.
+- Direkte offentlige HTTPS-bildelenker kan hentes til en lokal referansekopi (PNG/JPG/WebP, maks 10 MB) når opphavet tillater nettlesernedlasting, eller brukes kun som MJ-lenke uten KI-analyse. Avviser lokale adresser, tilgangsnøkler og utløpssignaturer. Ingen automatisk GitHub-publisering; kopier av private bilder krever fortsatt brukerens valg.
+- Kontrollert gjennom eksisterende regel-/referansetest, vekt- og URL-tester, worker og simulert polling. Lokalt isolert Chrome med tidligere testhistorikk: bibliotekets GitHub-filter, valgt referanse, element- og MJ-valg uavhengig, elementvekt og beskrivelse bevart etter omlasting, avansert lukket, tidligere prompt urørt. Mobilbredde 390 px i iframe uten horisontal overflow, bibliotek tilgjengelig. Offentlig bildefil importert og MJ-lenke lagt til; ny prompt inneholdt lenken, tidligere runde uendret. Direkte Chromium-automatisering kunne ikke starte i dette byggemiljøet. Fysisk telefon og reell import fra MJ/OpenArt ikke verifisert.
+- Etter publisering kontrollert at alle 18 tidligere KI-oppgaver er identiske og smierundens utkast fortsatt har fire prompter og kilde 267. Ingen ny stil eller bildegenerering. Observert tidligere lagringskvotefeil ved innlasting av 185 bilder er en separat sak, ikke rettet i denne avgrensede leveransen.
+
 ## 2026-12-27 · 110 · Prøvemotiver i stilens rundehistorikk · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v38 (0c47576) er publisert på samme adresse med uendret eiertilgang.
