@@ -1,13 +1,13 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**27.12.2026 · Fase 1 pågår.** [Privat Site v29 med fire varianter av samme motiv](arbeidslogg.md) er publisert. I «Ny stil» får KI bare opplastede bilder som Lars gir medalje. KI foreslår felles og motivspesifikke tags med kildebilder. Ekte retur fra kunsttråden og telefonkontroll gjenstår. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
+**27.12.2026 · Fase 1 pågår.** [Privat Site v30 med målrettede forsøk og moodboard-utkast](arbeidslogg.md) er publisert. I «Ny stil» får KI bare opplastede bilder som Lars gir medalje. KI foreslår felles og motivspesifikke tags med kildebilder. Neste kontroll er faktisk retur av strukturerte forsøk og utprøving på telefon. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
 
 ### Fra stilbilder til en ferdig scene
 
 | Trinn | Status og neste kontroll |
 | --- | --- |
 | Velg bilder og beskriv uttrykket | Referanser, vekter og tekniske målinger finnes. Vis hva som er usikkert og la brukeren styre hvilke trekk som brukes. |
-| Skill felles stil fra motiv | Site v29 velger nøytral motivregel og format fra norsk tekst. Automatiske rase- og karakterregler krever avkrysset raseatlas. |
+| Skill felles stil fra motiv | Site v30 velger nøytral motivregel og format fra norsk tekst. Automatiske rase- og karakterregler krever avkrysset raseatlas. |
 | Lag prompt og hent prøver | Velg én prompt eller fire redigerbare varianter med ulik kameravinkel, utsnitt og lys for samme scene. Kopiering oppretter ingen runde; eksplisitt lagring og opplasting fungerer i isolert test. Velg private stilbilder og vekter i Styles. Ved manglende lokal oversettelse brukes engelskfelt eller frivillig nettoversettelse. |
 | Ranger og sammenlign | Tidligere faktisk retur i Chrome; v24 har native gjentakelse av avbrutt oppslag og sammenligner mot eksakt forelder. Simulert nettfeil og syntetisk resultat er kontrollert. Telefon og reelt nettbrudd gjenstår. |
 | Godkjenn eller juster | Følg [blindprøven i fase 1](../studio/fase-1.md). Behold forslaget som kandidat til brukeren godkjenner det. |
@@ -18,9 +18,10 @@
 Arbeid fra første åpne punkt. Før hver endring kontrolleres publisert versjon og siste logg. Ved hver leveranse oppdateres denne listen og loggen med testbevis, avvik og neste kontroll. Raseatlaset venter til Lars har godkjent et moodboard. Ingen automatisk stilgodkjenning.
 
 - [x] **1. Kartlegg bruddet.** Eldre vurderinger har bildebegrunnelser selv når listen med stilordbytter er tom. Bevar disse rundene.
-- [ ] **2. Fra vurdering til forsøk.** Vis flere valgbare forslag med kilder, forventning og risiko. Skill KI-forslag fra lokale forsøk. Vis fire prompter før lagring, med uendret kontroll, to enkeltforsøk og en kombinasjon. Test lagring, historikk og gjenåpning i nettleser før publisering.
+- [x] **2. Fra vurdering til forsøk.** Levert og kontrollert isolert i v30. Vis flere valgbare forslag med kilder, forventning og risiko. Skill KI-forslag fra lokale forsøk. Vis fire prompter før lagring, med uendret kontroll, to enkeltforsøk og en kombinasjon. Test lagring, historikk og gjenåpning i nettleser før publisering.
 - [ ] **3. Kontroller i bruk.** Åpne en tidligere vurdert runde i Chrome, kontroller kontrollprompt og referanser. Etter Lars sitt valg av neste kjøring sammenlignes resultatene med kontrollen og medaljene i kunsttråden. Kontroller også mobil og faktisk retur av nye KI-forslag. Ingen betalt kjøring uten bestilling.
-- [ ] **4. Bygg moodboard.** Samle favoritter på tvers av motiver i et eget utkast. Vis kilder, manglende motivtyper og hva som bør testes videre. Kontroller at valgene består etter omlasting og at ingen kandidat endrer aktiv stil.
+- [x] **4a. Teknisk moodboard-utkast.** Gullvalg, motivdekning, utelatelser og ZIP testet i v30.
+- [ ] **4b. Sett sammen moodboard med ekte resultater.** Samle favoritter på tvers av motiver i et eget utkast. Vis kilder, manglende motivtyper og hva som bør testes videre. Kontroller at valgene består etter omlasting og at ingen kandidat endrer aktiv stil.
 - [ ] **5. Avslutt fase 1.** Gjennomfør blindprøven, dokumenter avvik og innhent Lars sin eksplisitte godkjenning før stilen brukes videre. Hold #10 åpen til akseptansen er dokumentert.
 
 [Overlevering](sites-overlevering.md) · [Videre chat](chat-instruks-legacy.md) · [Arbeidslogg](arbeidslogg.md). Tidligere M02c-sammenligning står på vent. Den tekniske planen nedenfor er bakgrunn for senere illustrasjonsarbeid.
