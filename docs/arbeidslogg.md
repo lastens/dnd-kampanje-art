@@ -4,6 +4,16 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 104 · Bildebibliotek og valgte stilbilder i Midjourney · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v32, kildeversjon d207335. Samme adresse. Ingen brukerbilder er publisert og ingen lagrede vurderinger er endret av utviklingsarbeidet.
+
+- Årsak funnet i v26. «Ny stil» skjulte GitHub-bildene og viste bare bilder i samme stil. Nå kan man åpne et søkbart bibliotek på tvers av stilene og velge flere tidligere opplastinger, prøveresultater, inspirasjonsbilder og GitHub-bilder. Ingen forhåndsvalg i ny stil. Medaljevalg og KI-utvalg er adskilt fra MJ.
+- «Bruk i Styles» tar med tilknyttede offentlige kopier i én vektet --sref i forhåndsvisning og kopiert prompt. Koblingene fryses for nye runder. Tidligere runder beholdes. Gamle manuelle lenker finnes under avanserte valg.
+- For private bilder klargjøres valgte PNG-kopier på maks 2048 piksler langs lengste side uten originalfilnavn. Last ned hver kopi, åpne GitHub fra verkstedet, last opp med uendrede navn og godkjenn på main. Dette gjør filene offentlige i Git-historikken. Site har ingen GitHub-skrivetilgang. Kontrollen leser råfilene og krever samsvar før lagring. Lag nye prompter etter tilkobling.
+- Før publisering ble alle åtte stilfilene funnet i GitHub-mappen og én råfil lest. Første nettlesertest fant feil gruppering av eldre opplastinger. Biblioteket sjekker nå faktisk resultatserie. Isolert Chromium-test med simulert offentlig filserver besto med to opplastinger fra tidligere stil, GitHub-bilde, manglende og bekreftede kopier, kopiering, historikk, omlasting og bortvalg. Bygg, referansetester og oppslag etter nettbrudd besto.
+- Det gjenstår å kontrollere faktisk publisering på GitHub og import i Midjourney, telefon og visuell vurdering. Ingen nye betalte kjøringer.
+
 ## 2026-12-27 · 103 · Anbefalinger per bilde og offentlige bildelenker · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v31, kildeversjon 752594a. Samme nettadresse. Vurderingskøen er lest uten å skrive til den. Ingen automatisk publisering av bilder eller endring av aktiv stil.
