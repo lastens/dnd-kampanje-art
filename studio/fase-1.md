@@ -9,8 +9,8 @@
 | Arbeid | Status |
 | --- | --- |
 | #2–4 · versjoner, oppsett og resultatkobling | Fullført i verkstedet |
-| [#10 · Privat Site v23](https://github.com/lastens/dnd-kampanje-art/issues/10) | Opplasting, medaljer, KI-kø, automatisk sammenligning og skylagring kontrollert i Chrome. Pålitelighet ved nettbrudd, telefon og samtidige endringer er fortsatt åpne. |
-| [Forenkling av trinn 2 og 3](../docs/arbeidslogg.md) | Lokal Chrome-utvidelse 1.2.2 lager én prompt for én scene. Firemotivrunder er fortsatt tilgjengelige. Egen lagring og opplasting for enkeltmotivet i privat Site gjenstår. |
+| [#10 · Privat Site v24](https://github.com/lastens/dnd-kampanje-art/issues/10) | V24 publisert. Native enkeltmotiv, opplasting, medalje, KI-kø og automatisk sammenligning kontrollert med syntetisk resultat i isolert Chrome; avbrutt oppslag simulert. Reelt nettbrudd, fysisk telefon og samtidige endringer fortsatt åpne. |
+| [Forenkling av trinn 2 og 3](../docs/arbeidslogg.md) | Én norsk scene gir én engelsk prompt direkte i v24. Eksplisitt lagring, opplasting og riktig motivtype er kontrollert. Firemotivrunder og historikk bevart. |
 | [#5 · Blindprøve](https://github.com/lastens/dnd-kampanje-art/issues/5) | Skjul navn på varianter, bruk nye frø og dokumenter spredning. Kontroller eksport, gjenåpning og tilbakeføring før godkjenning. |
 
 Bruk den aktuelle rundens låste oppsett. Tidlige forsøk med to likevektede referanser er historikk. Sammenlign på samme vilkår og skill stilavvik fra motivfeil.
