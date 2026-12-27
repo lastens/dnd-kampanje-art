@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 099 · Raseatlas følger avkryssingen · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v27, kildeversjon 75f4516. I v26 ble atlaset slått på ubetinget i enkeltmotiver. Egne tillegg aktiverte antrekk og relativ høyde. Feilen ble gjenskapt i Chromium med Felix og Ashendir.
+
+- Nye enkeltmotiver, gjenbruk av godkjent stil og importerte motivplaner leser nå utkastets atlasvalg. Bare eksplisitt avkryssing aktiverer automatiske rase- og karaktertillegg. Forhåndsvisningen viser «Raseatlas av» eller «Raseatlas på». Egen motivtekst, manuelle regelvalg og lagrede prompter bevares. Lag en ny prompt for å få rettelsen.
+- Bygg, referanser, server og avbrutt KI-oppslag besto. Før publisering testet vi enkeltmotiver i isolert Chromium med 390 og 1360 piksler. Av/på/av for Felix og Ashendir, dvergsmed med og uten anatomi og høyde, lagret historikk og omlasting besto. En test antok at tankestreken ble bevart i prompten. Den ble rettet til å kontrollere den faktiske beskrivelsen og høyden.
+- Gjenbruk av aktiv stil og filimport er gjennomgått i kode, uten egen nettlesertest. Fysisk telefon er ikke testet. Ingen endring av kanon, lagringsformat eller KI-integrasjon.
+
 ## 2026-12-27 · 098 · Ny stil starter tom · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v26 er publisert på samme adresse med samme eiertilgang og KI-integrasjon. Privat kildeversjon 258ec36. Ingen migrering eller endring av aktiv stil eller kanon.
