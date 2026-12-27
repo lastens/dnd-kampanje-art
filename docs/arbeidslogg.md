@@ -4,6 +4,16 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 109 · Smia og overlevering v1 · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v37 (86783e1) er aktiv på samme adresse. Ingen stilgodkjenning, bildegenerering eller publisering av bildedata. Kode og prøvedata holdes adskilt.
+
+- «Smia · Utkast» i Stilverkstedet viser historikk, ansvarlig, neste handling, kopierbare prompter og kvittering. Import fra JSON og privat integrasjon bruker samme kontroll av låst kilde, referanser, stil og lagringsrevisjon. Eksporten er originalutkastet. Slå opp runde-ID og revisjon for oppdatert status.
+- Nye handlinger i serveren er `list_trials`, `get_trial` og `create_trial_draft`. Bruk gjeldende `workspace_revision` fra listen sammen med `handoff_json`. Lik pakke-ID, revisjon og innhold gir samme kvittering. Ved konflikt kan man velge ny revisjon eller egen pakke. Kjøringer, medaljer og vurderinger knyttes til den eksplisitte revisjonen. Filgrensen i Smia er 10 MiB per original for direkte KI-lesing.
+- Isolert kontroll av syntetiske data besto for feil format, manglende referanser, annen eier, gammel lagring, samtidige endringer, fem kjøringer, 20 unike filer fordelt 4/8/4/4, en duplikat, to svar og en eldre oppgave sist i køen. Variantene teller likt. Grensene er over 9,5 og fra 9,9, uten automatisk godkjenning. Test av v36-synkronisering, avbrudd og gjenåpning besto.
+- Isolert Chromium-kontroll med overleveringen og testfiler ved 1100 og 390 piksler bekreftet forhåndsvisning, gjentatt import, gjenåpning, kvittering og alle fire kopierte tekster. Produksjon har én lagret utkastpost. Gjentatt oppslag med runde-ID gjennom eksisterende `get_review` ga samme felt og prompter som overlevert. Kildeoppgaven og arbeidsområdets revisjon er uendret.
+- Gjenstår å bekrefte oppslag fra en annen samtale, de nye verktøynavnene i den samtalen og fysisk telefon. Separate nye verktøykall er testet lokalt. Den åpne utviklingsøkten viser fortsatt forrige verktøyliste.
+
 ## 2026-12-27 · 108 · Smia, lokal prøve av utkast og historikk · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 V36 er fortsatt publisert. Lokal utviklingsversjon 09d6df9 har separat, eieravgrenset historikk for smieutkast. Ingen produksjonsdata er endret.
