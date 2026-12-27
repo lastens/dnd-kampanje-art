@@ -1,13 +1,13 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**27.12.2026 · Fase 1 pågår.** [Privat Site v26 med tom start for nye stiler](arbeidslogg.md) er publisert. I «Ny stil» får KI bare opplastede bilder som Lars gir medalje. KI foreslår felles og motivspesifikke tags med kildebilder. Ekte retur fra kunsttråden og telefonkontroll gjenstår. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
+**27.12.2026 · Fase 1 pågår.** [Privat Site v27 med rettet atlasvalg](arbeidslogg.md) er publisert. I «Ny stil» får KI bare opplastede bilder som Lars gir medalje. KI foreslår felles og motivspesifikke tags med kildebilder. Ekte retur fra kunsttråden og telefonkontroll gjenstår. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
 
 ### Fra stilbilder til en ferdig scene
 
 | Trinn | Status og neste kontroll |
 | --- | --- |
 | Velg bilder og beskriv uttrykket | Referanser, vekter og tekniske målinger finnes. Vis hva som er usikkert og la brukeren styre hvilke trekk som brukes. |
-| Skill felles stil fra motiv | Site v26 velger nøytral motivregel og format fra norsk tekst, med relevante rase- og personregler; tidligere motivobjekter holdes utenfor. |
+| Skill felles stil fra motiv | Site v27 velger nøytral motivregel og format fra norsk tekst. Automatiske rase- og karakterregler krever avkrysset raseatlas. |
 | Lag prompt og hent prøver | Én scene gir én engelsk prompt i Siten. Kopiering oppretter ingen runde; eksplisitt lagring og opplasting fungerer i isolert test. Velg private stilbilder og vekter i Styles. Ved manglende lokal oversettelse brukes engelskfelt eller frivillig nettoversettelse. |
 | Ranger og sammenlign | Tidligere faktisk retur i Chrome; v24 har native gjentakelse av avbrutt oppslag og sammenligner mot eksakt forelder. Simulert nettfeil og syntetisk resultat er kontrollert. Telefon og reelt nettbrudd gjenstår. |
 | Godkjenn eller juster | Følg [blindprøven i fase 1](../studio/fase-1.md). Behold forslaget som kandidat til brukeren godkjenner det. |
