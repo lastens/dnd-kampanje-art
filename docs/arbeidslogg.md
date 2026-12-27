@@ -4,6 +4,17 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 096 · Enkeltmotiv og synkronisering publisert i privat Site · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+**Status** v24 publisert kl. 10.00 norsk tid. Kildehenting og publisering fungerte fra skymiljøet. Samme private Site, tilgang og nettadresse; ingen endring i databasen, filene eller aktiv stil. Ingen separat Chrome-utvidelse er nødvendig for funksjonene nedenfor.
+
+- Trinn 3 har ett norsk motiv øverst, forhåndsviser én engelsk prompt, velger motivtype og format, og henter relevante rase- og personregler. Nøytrale motivregler hindrer at objekter fra tidligere prøver følger med. Avanserte motivvalg kan overstyres. Faste stilord, stilbilder, individuelle vekter og samlet stilvekt følger åpnet utkast. Begrenset lokal ordliste og tilgjengelig nettleseroversetter; engelsk tekst kan angis ved behov. Ekstern MyMemory-oversettelse bare etter eksplisitt valg.
+- Kopiering oppretter ingen runde. Eksplisitt lagring oppretter en egen stabil scene-ID med låst oppskrift, motivtype og én prompt, egen bildeopplasting og rangering. Eldre firemotivrunder, referansepanelet og endringsforslag beholdes. Stilgodkjenning krever egne prøver på flere motivtyper.
+- KI-køen prøver henteoperasjoner på nytt ved midlertidig feil og ved synlig fane/gjenopprettet nett. Lagret vurderings-ID følger bildet og den faktiske prompten, uavhengig av senere endring av medaljer. Sammenligningsvalg gjelder den konkrete runden; standard er eksakt forelder hvis den finnes, ellers velger man eksplisitt.
+- Testet isolert i Chrome uten utvidelse: teltmotivet ga korrekt engelsk og begge karakterhøyder; kopiering opprettet ingen runde; lagring og opplasting opprettet én ny scene; egen medalje og innsending ble verifisert; syntetisk vurdering kom automatisk tilbake i sammenligning. Deretter ble kampscene lagret med riktig motivtype og format i første bildeplass, og gjenåpnet etter omlasting. Tidligere syntetiske prøver ble beholdt. Dette er ikke en ny visuell bildevurdering eller en test i Lars' private historikk.
+- Bygg, serverens eierisolasjon og fil-/revisjonstester, regel-/referansetester og simulert avbrutt KI-oppslag med gjenopptak bestått. Produksjonspublisering bekreftet, fortsatt eiertilgang og KI-integrasjon. Alle åtte tidligere innsendte KI-oppgaver bekreftet uendret før/etter. Ingen testdata eller testinnlogging publisert.
+- Gjenstår: faktisk runde fra Lars' telefon, kontroll etter reelt nettbrudd, full blindprøve, stilgodkjenning. Kopier teksten, velg stilbildene i Midjourney, og last tilbake resultatene. På PC kan den gamle lokale utvidelsen være aktiv; slå den av for å se den native visningen etter at lagring er fullført.
+
 ## 2026-12-27 · 095 · Én norsk scene gir én engelsk prompt · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 **Status** Testet i den eksisterende lokale Chrome-utvidelsen 1.2.2. Den private Siten er fortsatt v23. Tilkoblingen til den private Git-serveren på port 443 mislyktes også i denne økten.
