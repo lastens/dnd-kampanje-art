@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 114 · Prøvetegninger med resultat først og direkte tekstretting · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v42 (3835cc7) publisert med samme adresse og eiertilgang.
+
+- Trinn 3 starter med sist laget/valgt runde, norsk motiv, antall prompter og bilder, status, dato, samt konkret sammenligning med foregående runde i samme stil. Vis differanser for motiv, engelsk tekst, stilord, referanser, vekter, parametere og prompttekst. Resultatgrupper viser eventuelle bildekopier, separate kopiknapper og opplasting. Prompttekst kan åpnes. Nytt motiv og avanserte valg ligger etter resultatet.
+- «Rett motivtekst» lar eieren redigere norsk og engelsk direkte i samme utkast eller i alle fire varianter uten ny KI-oversettelse eller ny promptbygging. Eksakt motivprefiks byttes, alle øvrige ord og parametere beholdes. Sjegg/sack-feilen gir forslag om skjegg/beard. Hvis runden har bilder, vurdering eller importert overlevering, blir rettelsen en egen kopi uten å omskrive originalens historikk. Uten bilder/vurdering beholdes samme runde med registrert tekstretting.
+- Isolert Chrome: korrigerte et utkast i samme runde; kontrollert nøyaktig sjegg/sack-rettelse i fire forhåndsviste prompter; lagrede linjer identiske. Lastet ett syntetisk testbilde i P1, rettet igjen, og verifiserte ny kopi uten bilder og uendret originalprompt og originalbilde. Referanse-, worker-, pollingtester og produksjonsbygg bestått. Produksjonens KI-oppgaver uendret. Fysisk telefon ikke testet.
+- Versjon 343, alveportretter: 16 bilder ferdig vurdert (stil 9,34/10, samlet 9,28/10, nr. 15 anbefalt kandidat). Ett konkret tagbytte og to valgfrie forsøk er lagret i vurderingen. Ikke endre felles stil automatisk. Sammenligningen med smia gjaldt andre motiver og en ekstra referanse, ikke kontrollert årsakstest. Neste test er fortsatt et utendørsmotiv. Forenkling inspirert av tidligere gjennomgang av ImageRAG; ny visuell inspeksjon på lokal PC var ikke mulig på grunn av tidsavbrudd.
+
 ## 2026-12-27 · 113 · Forenklet stiloppskrift · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v41 (4f7a827) publisert på samme adresse med uendret eiertilgang.
