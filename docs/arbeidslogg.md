@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 112 · Valgte stilreferanser i selve prompten · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v40 (20c94d5) publisert med uendret adresse og eiertilgang.
+
+- Avhuking «Ta med i prompt (--sref)» gir synlig forhåndsvisning av samlet stilvekt og faktiske bildelenker på trinn 1. Offentlig GitHub-bilde og direkte URL blir del av selve nye prompten, også ved lagring, ikke bare et tillegg ved kopiering. Doble lenker unngås.
+- På trinn 3 kan «Oppdater promptene med valgte stilreferanser» lage en ny prøverunde fra valgt runde, med samme motiv, regler og øvrige parametere, men gjeldende referansevalg. Også manuelt overleverte prompter kan kopieres på denne måten. Kilderunden og tidligere vurderinger beholdes. Private bilder uten offentlig URL varsles fortsatt, ingen automatisk publisering.
+- Verifisert med faktisk promptgenerator og tester for lokale/offentlige lenker, avhuking, vekter og kopiering av gammel runde. Isolert Chrome: fjernet Felix fra utkast, opprinnelig runde beholdt begge lenker, ny kopi hadde kun Ashendir, fire nye varianter hadde samme valgte lenke nøyaktig én gang; vist og lagret tekst identisk. Nettleserens utklippstavle kunne ikke bekreftes i testmiljøet. Ingen MJ-generering utført. Worker, polling og build bestått. Produksjon: eksisterende KI-kø uendret og smieutkast runde 10, revisjon 1, kilde runde 8 bevart.
+
 ## 2026-12-27 · 111 · Enkel referanseside med URL · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v39 (714e612) publisert på samme adresse og med uendret eiertilgang.
