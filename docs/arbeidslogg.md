@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 100 · Rediger regler før første lagring · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v28, kildeversjon d2bc96f. I v27 var første forhåndsvisning skrivebeskyttet. Under «Lag én prompt» åpner «Se og endre regler» nå en redigerbar liste før runden opprettes.
+
+- Slå regler av og på, endre motivregel og stilord, legg til stilord eller tilbakestill. Teksten oppdateres med en gang. Atlas- og karaktertrekk kan slås av og på. Kanontekst og stiloppskrift forblir uendret.
+- Valgene gjelder denne forhåndsvisningen. Kopier eller lagre før du endrer motiv, lager ny prompt eller laster siden på nytt. Kopiering oppretter ingen runde. Lagring beholder redigert tekst og regelvalg i runden.
+- Bygg, server, referanser og avbrutt KI-oppslag besto før publisering. Isolert Chromium på mobil- og PC-bredde testet avkryssing, redigering, nytt stilord, sperre ved tomt felt, kopiert tekst mot forhåndsvisning, tilbakestilling, lagring, gjenåpning, atlas av/på/av og ny stil med syntetisk KI-svar. Ingen fysisk telefontest eller ny kunstvurdering.
+
 ## 2026-12-27 · 099 · Raseatlas følger avkryssingen · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v27, kildeversjon 75f4516. I v26 ble atlaset slått på ubetinget i enkeltmotiver. Egne tillegg aktiverte antrekk og relativ høyde. Feilen ble gjenskapt i Chromium med Felix og Ashendir.
