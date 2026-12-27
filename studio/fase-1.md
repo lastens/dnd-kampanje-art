@@ -10,14 +10,14 @@
 | --- | --- |
 | #2–4 · versjoner, oppsett og resultatkobling | Fullført i verkstedet |
 | [#10 · Privat Site v23](https://github.com/lastens/dnd-kampanje-art/issues/10) | Opplasting, medaljer, KI-kø, automatisk sammenligning og skylagring kontrollert i Chrome. Pålitelighet ved nettbrudd, telefon og samtidige endringer er fortsatt åpne. |
-| [Forenkling av trinn 2 og 3](../docs/arbeidslogg.md) | Testet i lokal Chrome-utvidelse. Én synlig motivtype om gangen. Fire tekstforslag lages fortsatt. Publisering i privat Site gjenstår. |
+| [Forenkling av trinn 2 og 3](../docs/arbeidslogg.md) | Lokal Chrome-utvidelse 1.2.2 lager én prompt for én scene. Firemotivrunder er fortsatt tilgjengelige. Egen lagring og opplasting for enkeltmotivet i privat Site gjenstår. |
 | [#5 · Blindprøve](https://github.com/lastens/dnd-kampanje-art/issues/5) | Skjul navn på varianter, bruk nye frø og dokumenter spredning. Kontroller eksport, gjenåpning og tilbakeføring før godkjenning. |
 
 Bruk den aktuelle rundens låste oppsett. Tidlige forsøk med to likevektede referanser er historikk. Sammenlign på samme vilkår og skill stilavvik fra motivfeil.
 
 ## Hva skal brukeren kunne gjøre?
 
-Begynn med ett eller flere egne bilder. Skriv en hensikt på norsk. Se hva hvert bilde tilfører og juster med enkle valg. Lag fire engelske prompter, prøv i Midjourney og legg resultatene tilbake ved riktig prompt. Se hva som traff, endre én ting og sammenlign. En godkjent stil skal kunne åpnes igjen og brukes på et helt nytt motiv.
+Begynn med ett eller flere egne bilder. Skriv en hensikt på norsk. Se hva hvert bilde tilfører og juster med enkle valg. Lag én engelsk prompt per scene, prøv i Midjourney og legg resultatene tilbake ved riktig prompt. Bruk firemotivrunder når flere motiver skal sammenlignes. Se hva som traff, endre én ting og sammenlign. En godkjent stil skal kunne åpnes igjen og brukes på et helt nytt motiv.
 
 **Første leveranse er én komplett prøverunde.** Det skal gå an å lukke nettleseren, åpne runden igjen og forklare nøyaktig hvordan hvert resultat ble laget. Vent med utvidelse av raseatlas, karakterbibliotek, arsenal og scenemontering.
 

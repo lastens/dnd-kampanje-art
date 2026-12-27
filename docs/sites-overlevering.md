@@ -6,6 +6,10 @@
 
 Iron har verifisert tom kø og henting av Ashendir og Felix i den publiserte integrasjonen. Lagring, revisjonskontroll og en syntetisk vurdering er prøvd isolert. Neste kontroll gjelder ekte Midjourney-resultater, rangering og retur av vurderingen. Bruk «Send til KI-vurdering» i Sites og deretter «Vurder siste runde» i chatten. Knappen oppretter en privat oppgave.
 
+## 27. desember 2026 · Én scene i Chrome
+
+[Arbeidslogg 095](arbeidslogg.md) beskriver den lokale løsningen. Les det åpne stilutkastet ved opprettelse og hold tidligere runder låst. Ett norsk motiv skal gi én engelsk prompt. Behold fire motivplasser for eldre runder. Ved overføring til den private Siten må også enkeltmotivet kunne gjenåpnes, kopieres, lastes opp og vurderes med samme oppskrift og bildekoblinger. Portrett og handling skal kunne lagres hver for seg uten at første plass i en liste alltid får portrettregler. Verifiser det med testdata før lagring i ordinær historikk.
+
 ## Beslutning og avgrensning
 
 Lars vil finne en gjenkjennelig tegnestil på tvers av motiver og bruke verkstedet i vanlig Chrome på PC og telefon. Han skal kunne be om vurdering her i chatten. Første leveranse er én komplett prøverunde i Sites. Historiske runder trenger ikke flyttes. Behold dem privat der de ligger.

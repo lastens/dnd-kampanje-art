@@ -7,13 +7,13 @@
 | Trinn | Status og neste kontroll |
 | --- | --- |
 | Velg bilder og beskriv uttrykket | Referanser, vekter og tekniske målinger finnes. Vis hva som er usikkert og la brukeren styre hvilke trekk som brukes. |
-| Skill felles stil fra motiv | Lokal visning i Chrome viser utsnitt og tillegg per motivtype. Prøv én ny scene uten å få med personer og gjenstander fra forrige scene. |
-| Lag prompt og hent prøver | Foreslått neste forbedring er å la én scene gi én prompt og én opplasting. I dag opprettes fire tekstforslag selv når bare ett brukes. Bilder og vekter kontrolleres i Midjourney. |
+| Skill felles stil fra motiv | Den lokale scenevisningen velger regler ut fra ny norsk tekst. Bytte fra samtale til landskap er kontrollert uten at personer eller utstyr fulgte med. |
+| Lag prompt og hent prøver | Én scene gir én engelsk prompt i lokal Chrome-visning 1.2.2. Velg private bilder og vekter i Styles. Opplasting og lagring av enkeltmotivet som egen runde gjenstår i Siten. |
 | Ranger og sammenlign | Gjennomført i Chrome. Retur er verifisert under normal drift. Sammenlign med riktig tidligere runde. Telefon og nettbrudd i drift gjenstår. |
 | Godkjenn eller juster | Følg [blindprøven i fase 1](../studio/fase-1.md). Behold forslaget som kandidat til brukeren godkjenner det. |
 | Gjenbruk stilen | Planlagt inndeling i karakterer, innemiljøer, utemiljøer og øvrige motiver. Samme grunnstil gjelder overalt. Bruk raseatlas og godkjent karakterprofil separat når personer inngår. |
 
-**Neste praktiske kontroll** er et nytt landskap uten personer. Kontroller særlig om en tidligere regel legger til figurer eller feil sted. Hold stilord, vekter og referanser uendret under prøven. Det er ikke bestilt ny generering.
+**Neste praktiske kontroll** er en egen prøverunde med én prompt, én opplasting og riktig kobling til vurderingen etter gjenåpning. Test den mot eldre runder med fire motiver. Kontrollen av landskap er utført på tekstnivå. Det er ikke bestilt ny bildegenerering.
 
 [Overlevering](sites-overlevering.md) · [Videre chat](chat-instruks-legacy.md) · [Arbeidslogg](arbeidslogg.md). Tidligere M02c-sammenligning står på vent. Den tekniske planen nedenfor er bakgrunn for senere illustrasjonsarbeid.
 

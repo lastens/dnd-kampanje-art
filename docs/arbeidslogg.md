@@ -4,6 +4,17 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 095 · Én norsk scene gir én engelsk prompt · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+**Status** Testet i den eksisterende lokale Chrome-utvidelsen 1.2.2. Den private Siten er fortsatt v23. Tilkoblingen til den private Git-serveren på port 443 mislyktes også i denne økten.
+
+- Brukeren valgte én scene som standard. I trinn 2 er de fire manuelle regelsettene sammenfoldet. I trinn 3 brukes ett norsk felt. Knappen «Lag én prompt» eller Ctrl + Enter lager én engelsk tekst med verkstedets egen promptbygger. «Runder og fire motiver» åpner den opprinnelige flyten.
+- Oversettelse skjer lokalt i Chrome med en begrenset reserveordliste. Motivord styrer utsnitt, format og hvilke regler som passer. Karakterregister og raseatlas brukes ved treff i ny tekst. Stilbildene styrer aldri hvem som er med. Faste stilord, referanser og vekter leses fra det åpne utkastet. Bildene og innbyrdes vekter må velges i Styles i Midjourney.
+- Norsk tekst kan hentes fra en tidligere runde uten å overføre gamle oversettelser. Fanen husker eget sceneutkast per stil ved omlasting. Ny tekst fjerner den forrige oversettelsen. Brukeren kan korrigere tekst, motivtype og utsnitt. Det opprettes ingen runde ved forhåndsvisning eller kopiering.
+- Prøvd i Chrome med portrett, samtale, kamp, helfigur, arbeid og landskap. Rettet feiltolkning av kamp og spenning av armbrøst. Kontrollerte at elven ikke utløser alveregler, at aktører forsvinner ved bytte til landskap, og at to utkast viser egne vekter. Innlimt tekst samsvarte tegn for tegn med vist prompt. Antall tidligere runder var uendret. Trinnvalg lagres fremdeles av Siten.
+- 149 lokale kontroller av scenefunksjonen og 18 simulerte synkroniseringskontroller bestått. Første synkroniseringstest ble startet fra feil mappe og ble kjørt på nytt fra riktig mappe. Ingen bildegenerering, bildeendring, betalt oversettelse, opplasting eller endring av godkjent stil.
+- Neste oppgave er lagring av én scene som egen prøve i den private Siten. Motivet må ha en stabil identitet uavhengig av rekkefølgen i en runde. Kontroller opplasting, medaljer, vurdering, gjenåpning og tidligere firemotivrunder før utrulling. Blindprøven gjelder fortsatt.
+
 ## 2026-12-27 · 094 · Enklere stiloppskrift og prøvetegninger · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 **Status** Lokal Chrome-visning 1.1.1 er aktivert etter godkjenning. Publisert privat Site er fortsatt v23. Kildeserveren var utilgjengelig på port 443 ved to tilkoblingsforsøk. Ingen endring av den publiserte løsningen eller aktiv stil.
