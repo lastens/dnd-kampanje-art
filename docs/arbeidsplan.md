@@ -1,19 +1,19 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**27.12.2026 · Fase 1 pågår.** Privat Site v23. En hel runde er prøvd i Chrome med rangering, lagret KI-vurdering og automatisk retur. [Forenklet visning i Chrome](arbeidslogg.md) er lokal. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
+**27.12.2026 · Fase 1 pågår.** Privat Site v24 er publisert. [Én scene er standard direkte i Siten](arbeidslogg.md). En isolert ende-til-ende-test viser lagring, opplasting, rangering, innsending og automatisk retur med syntetisk vurdering; faktisk telefonkontroll gjenstår. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
 
 ### Fra stilbilder til en ferdig scene
 
 | Trinn | Status og neste kontroll |
 | --- | --- |
 | Velg bilder og beskriv uttrykket | Referanser, vekter og tekniske målinger finnes. Vis hva som er usikkert og la brukeren styre hvilke trekk som brukes. |
-| Skill felles stil fra motiv | Den lokale scenevisningen velger regler ut fra ny norsk tekst. Bytte fra samtale til landskap er kontrollert uten at personer eller utstyr fulgte med. |
-| Lag prompt og hent prøver | Én scene gir én engelsk prompt i lokal Chrome-visning 1.2.2. Velg private bilder og vekter i Styles. Opplasting og lagring av enkeltmotivet som egen runde gjenstår i Siten. |
-| Ranger og sammenlign | Gjennomført i Chrome. Retur er verifisert under normal drift. Sammenlign med riktig tidligere runde. Telefon og nettbrudd i drift gjenstår. |
+| Skill felles stil fra motiv | Site v24 velger nøytral motivregel og format fra norsk tekst, med relevante rase- og personregler; tidligere motivobjekter holdes utenfor. |
+| Lag prompt og hent prøver | Én scene gir én engelsk prompt i Siten. Kopiering oppretter ingen runde; eksplisitt lagring og opplasting fungerer i isolert test. Velg private stilbilder og vekter i Styles. Ved manglende lokal oversettelse brukes engelskfelt eller frivillig nettoversettelse. |
+| Ranger og sammenlign | Tidligere faktisk retur i Chrome; v24 har native gjentakelse av avbrutt oppslag og sammenligner mot eksakt forelder. Simulert nettfeil og syntetisk resultat er kontrollert. Telefon og reelt nettbrudd gjenstår. |
 | Godkjenn eller juster | Følg [blindprøven i fase 1](../studio/fase-1.md). Behold forslaget som kandidat til brukeren godkjenner det. |
 | Gjenbruk stilen | Planlagt inndeling i karakterer, innemiljøer, utemiljøer og øvrige motiver. Samme grunnstil gjelder overalt. Bruk raseatlas og godkjent karakterprofil separat når personer inngår. |
 
-**Neste praktiske kontroll** er en egen prøverunde med én prompt, én opplasting og riktig kobling til vurderingen etter gjenåpning. Test den mot eldre runder med fire motiver. Kontrollen av landskap er utført på tekstnivå. Det er ikke bestilt ny bildegenerering.
+**Neste praktiske kontroll** er en faktisk enkeltmotivrunde fra telefonen: én prompt, opplasting, medaljer, KI-vurdering, gjenåpning og riktig sammenligning. Behold tidligere firemotivrunder. Ingen ny bildegenerering i v24-utviklingen.
 
 [Overlevering](sites-overlevering.md) · [Videre chat](chat-instruks-legacy.md) · [Arbeidslogg](arbeidslogg.md). Tidligere M02c-sammenligning står på vent. Den tekniske planen nedenfor er bakgrunn for senere illustrasjonsarbeid.
 
