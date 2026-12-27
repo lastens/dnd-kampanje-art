@@ -1,8 +1,21 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**26.12.2026 · Privat Site v23 er publisert. [Rangering først og nye motiver](arbeidslogg-082.md). [Videre chat](chat-instruks-legacy.md). Neste steg er [#10 – test hele arbeidsflyten i Chrome](https://github.com/lastens/dnd-kampanje-art/issues/10).** Les [overleveringen til Iron](sites-overlevering.md). GitHub er kildearkiv. Videreutvikling på Pages og Supabase er avsluttet. Ingen ny stil er godkjent.
+**27.12.2026 · Fase 1 pågår.** Privat Site v23. En hel runde er prøvd i Chrome med rangering, lagret KI-vurdering og automatisk retur. [Forenklet visning i Chrome](arbeidslogg.md) er lokal. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
 
-Prioriter én komplett prøverunde i Sites før blindprøven i [fase 1](../studio/fase-1.md). Tidligere M02c-sammenligning er satt på vent. Den tekniske planen nedenfor er bakgrunn for senere illustrasjonsarbeid.
+### Fra stilbilder til en ferdig scene
+
+| Trinn | Status og neste kontroll |
+| --- | --- |
+| Velg bilder og beskriv uttrykket | Referanser, vekter og tekniske målinger finnes. Vis hva som er usikkert og la brukeren styre hvilke trekk som brukes. |
+| Skill felles stil fra motiv | Lokal visning i Chrome viser utsnitt og tillegg per motivtype. Prøv én ny scene uten å få med personer og gjenstander fra forrige scene. |
+| Lag prompt og hent prøver | Foreslått neste forbedring er å la én scene gi én prompt og én opplasting. I dag opprettes fire tekstforslag selv når bare ett brukes. Bilder og vekter kontrolleres i Midjourney. |
+| Ranger og sammenlign | Gjennomført i Chrome. Retur er verifisert under normal drift. Sammenlign med riktig tidligere runde. Telefon og nettbrudd i drift gjenstår. |
+| Godkjenn eller juster | Følg [blindprøven i fase 1](../studio/fase-1.md). Behold forslaget som kandidat til brukeren godkjenner det. |
+| Gjenbruk stilen | Planlagt inndeling i karakterer, innemiljøer, utemiljøer og øvrige motiver. Samme grunnstil gjelder overalt. Bruk raseatlas og godkjent karakterprofil separat når personer inngår. |
+
+**Neste praktiske kontroll** er et nytt landskap uten personer. Kontroller særlig om en tidligere regel legger til figurer eller feil sted. Hold stilord, vekter og referanser uendret under prøven. Det er ikke bestilt ny generering.
+
+[Overlevering](sites-overlevering.md) · [Videre chat](chat-instruks-legacy.md) · [Arbeidslogg](arbeidslogg.md). Tidligere M02c-sammenligning står på vent. Den tekniske planen nedenfor er bakgrunn for senere illustrasjonsarbeid.
 
 ## Sluttproduktet ligger fast
 

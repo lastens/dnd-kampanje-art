@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 094 · Enklere stiloppskrift og prøvetegninger · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+**Status** Lokal Chrome-visning 1.1.1 er aktivert etter godkjenning. Publisert privat Site er fortsatt v23. Kildeserveren var utilgjengelig på port 443 ved to tilkoblingsforsøk. Ingen endring av den publiserte løsningen eller aktiv stil.
+
+- Sammenholdt [Glibatrees metode](https://youtu.be/BeOl7JwCL7g), ImageRAG og arbeidsplanen. Felles stil og regler for bestemte motiver vises separat. Ingen ord eller bilder ble hentet inn i stilmalen fra ImageRAG.
+- Trinn 2 viser kjent stiltekst på norsk, ett valgt motiv, utsnitt og tilleggsord. Trinn 3 viser ett motiv om gangen. Hvis bare ett har resultater, åpnes det først. Originale tekstfelt, kopiering, opplasting og full visning er beholdt. Fire tekstforslag behandles fortsatt i bakgrunnen.
+- Testet i Chrome med både tomt utkast og lagret runde. Kontrollert bytte av motiv, visning av originaltekst, valg av nytt motiv, vekter, full visning og retur. Samme lagrede prompt. 18 simulerte tester av eksisterende synkronisering bestått. Fullstendige sikkerhetskopier før og etter har samme filer og identiske tidligere runder. Trinnvalg og oppstart av utkast lagres av verkstedet.
+- Ingen ny generering, opplasting eller ny vurdering. Gjenstår å prøve endret motivregel gjennom en hel ny runde, støtte reelt enkeltmotiv, overføre til privat Site og kontrollere telefon. Blindprøve og brukerens stilgodkjenning gjenstår.
+
 ## 2026-12-27 · 093 · Kontroll av skygger og synkronisering · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Runde 10 ferdig vurdert. Fire originaler, samme motiv som i runde 9. Noe mer nyanserte skygger i enkelte varianter, men ingen fast seed eller sikker årsakssammenheng. Ingen stilgodkjenning. Bekreftet automatisk overgang fra kø til samlet vurdering og skylagring uten manuell oppdatering i Chrome. Nettbrudd ble ikke fremprovosert. Sammenligningen valgte runde 7 som standard og ble satt til runde 9 manuelt.

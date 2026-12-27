@@ -2,19 +2,18 @@
 
 [Hovedsak og oppgaver](https://github.com/lastens/dnd-kampanje-art/issues/1) · [Verkstedet](README.md) · [Gjennomgang](../docs/arbeidslogg-052.md)
 
-**Status 26.12.2026:** Funksjoner for å beskrive og prøve en stil finnes. Ingen ny stil er godkjent. Dette er en avgrenset plan for stilgeneratoren. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
+**Status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
-## Framdrift 26.12.2026
+## Framdrift 27.12.2026
 
 | Arbeid | Status |
 | --- | --- |
 | #2–4 · versjoner, oppsett og resultatkobling | Fullført i verkstedet |
-| Rangering, regler, stilbilder, analyse og eksport | Implementert i referanseversjonen. Kontroller funksjonene i Sites |
-| Automatisk lagring og KI-kø på Pages | Historisk løsning. Skylagring påvist. Ingen vellykket betalt KI-analyse |
-| [#10 · Overlevering til Iron](https://github.com/lastens/dnd-kampanje-art/issues/10) | [Privat versjon 20 publisert](../docs/arbeidslogg-078-site.md). [Kjør én full prøve i Sites](../docs/sites-overlevering.md) |
-| [#5 · Blindprøve](https://github.com/lastens/dnd-kampanje-art/issues/5) | Gjenstår etter #10. Ingen godkjenning ennå |
+| [#10 · Privat Site v23](https://github.com/lastens/dnd-kampanje-art/issues/10) | Opplasting, medaljer, KI-kø, automatisk sammenligning og skylagring kontrollert i Chrome. Pålitelighet ved nettbrudd, telefon og samtidige endringer er fortsatt åpne. |
+| [Forenkling av trinn 2 og 3](../docs/arbeidslogg.md) | Testet i lokal Chrome-utvidelse. Én synlig motivtype om gangen. Fire tekstforslag lages fortsatt. Publisering i privat Site gjenstår. |
+| [#5 · Blindprøve](https://github.com/lastens/dnd-kampanje-art/issues/5) | Skjul navn på varianter, bruk nye frø og dokumenter spredning. Kontroller eksport, gjenåpning og tilbakeføring før godkjenning. |
 
-Tidligere forsøk og gjennomgangen nedenfor er historisk grunnlag. Start med Ashendir og Felix i lik vekt uten raseatlas. Første test i Sites krever ingen migrering av historiske runder.
+Bruk den aktuelle rundens låste oppsett. Tidlige forsøk med to likevektede referanser er historikk. Sammenlign på samme vilkår og skill stilavvik fra motivfeil.
 
 ## Hva skal brukeren kunne gjøre?
 
