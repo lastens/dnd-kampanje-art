@@ -4,6 +4,16 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 102 · Fra vurdering til fire forsøk og moodboard-utkast · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v30, kildeversjon 6bce6bb. Samme nettadresse og tilgang. Listen med 14 vurderingsoppgaver var uendret etter publisering. Ingen ny vurdering, stilgodkjenning eller betalt bildekjøring.
+
+- Vurderte enkeltmotiver med lagrede regler får et forsøkspanel. P1 gjentar prompten med høyest gjennomsnittlig stiltreff blant ikke-forkastede bilder. P2 og P3 får én tilleggsregel hver, P4 begge. Valg, forhåndsvisning og eksplisitt lagring i en ny runde. Sammenligning mot kontroll og opprinnelig prompt.
+- Kunsttråden kan levere 2–5 strukturerte forslag med bildekilder, mål, begrunnelse, risiko og engelsk regel i forsok. Eldre svar får merkede lokale testforslag ved treff i begrunnelsene. Det er tekstregler, ingen ny bildeanalyse. For lite grunnlag kan gi færre enn to forslag. Kontroller mulige konflikter med eksisterende regler i forhåndsvisningen.
+- Moodboard-utkast per stil med gullvalg, kilder, motivdekning, utelatelser og ZIP. Ingen automatisk overføring til Midjourney. Én scene teller som én type.
+- Før publisering besto bygg, test av beregning og promptbygging med tidligere vurderingsdata, isolert Chromium-test med syntetisk KI-svar, rangering, valg, forhåndsvisning, lagring, gjenåpning, kontroll av original, utelatelse etter omlasting og ZIP-nedlasting. Første test ventet på et eldre rangeringsfelt. Rettet til synlig medaljeknapp og kjørt på nytt. Tester for tilgang, ugyldige forslag, kø, ny tilkobling, referanser, atlas, varianter og regelredigering besto.
+- Neste kontroll er faktisk bruk i Chrome og på telefon, retur fra kunsttråden med oppdatert verktøy og sammenligning etter en brukerbestilt kjøring. Visuell kvalitet, blindprøve og godkjenning gjenstår.
+
 ## 2026-12-27 · 101 · Fire varianter av samme motiv · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v29, kildeversjon f5a7396. «Lag fire varianter» bruker én oversettelse, samme stilord, referansevekter, format og atlasvalg. Lokale kameraregler gir fire forslag med ulik vinkel, utsnitt og lys. Hver variant kan justeres separat. Hvis motivteksten selv angir en bestemt vinkel eller belysning, kan brukeren justere eller slå av tilsvarende regel.
