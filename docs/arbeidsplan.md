@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**27.12.2026 · Fase 1 pågår.** [Privat Site v30 med målrettede forsøk og moodboard-utkast](arbeidslogg.md) er publisert. I «Ny stil» får KI bare opplastede bilder som Lars gir medalje. KI foreslår felles og motivspesifikke tags med kildebilder. Neste kontroll er faktisk retur av strukturerte forsøk og utprøving på telefon. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
+**27.12.2026 · Fase 1 pågår.** [Privat Site v31 med anbefalinger og GitHub-bildelenker](arbeidslogg.md) er publisert. I «Ny stil» får KI bare opplastede bilder som Lars gir medalje. KI foreslår felles og motivspesifikke tags med kildebilder. Neste kontroll er faktisk retur av strukturerte forsøk og utprøving på telefon. Ingen stil er godkjent. [#10](https://github.com/lastens/dnd-kampanje-art/issues/10) er fortsatt åpen. Pages og Supabase er avsluttet.
 
 ### Fra stilbilder til en ferdig scene
 
@@ -21,6 +21,7 @@ Arbeid fra første åpne punkt. Før hver endring kontrolleres publisert versjon
 - [x] **2. Fra vurdering til forsøk.** Levert og kontrollert isolert i v30. Vis flere valgbare forslag med kilder, forventning og risiko. Skill KI-forslag fra lokale forsøk. Vis fire prompter før lagring, med uendret kontroll, to enkeltforsøk og en kombinasjon. Test lagring, historikk og gjenåpning i nettleser før publisering.
 - [ ] **3. Kontroller i bruk.** Åpne en tidligere vurdert runde i Chrome, kontroller kontrollprompt og referanser. Etter Lars sitt valg av neste kjøring sammenlignes resultatene med kontrollen og medaljene i kunsttråden. Kontroller også mobil og faktisk retur av nye KI-forslag. Ingen betalt kjøring uten bestilling.
 - [x] **4a. Teknisk moodboard-utkast.** Gullvalg, motivdekning, utelatelser og ZIP testet i v30.
+- [x] **4a.1. Anbefalinger og lenker.** Over 9,5 i stiltreff per bilde foreslås moodboard. Fra 9,9 vurderes også stilreferanse. Kun Lars velger bruk. Kontroller offentlige GitHub-lenker i Midjourney ved neste prøve.
 - [ ] **4b. Sett sammen moodboard med ekte resultater.** Samle favoritter på tvers av motiver i et eget utkast. Vis kilder, manglende motivtyper og hva som bør testes videre. Kontroller at valgene består etter omlasting og at ingen kandidat endrer aktiv stil.
 - [ ] **5. Avslutt fase 1.** Gjennomfør blindprøven, dokumenter avvik og innhent Lars sin eksplisitte godkjenning før stilen brukes videre. Hold #10 åpen til akseptansen er dokumentert.
 
