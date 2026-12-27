@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 113 · Forenklet stiloppskrift · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v41 (4f7a827) publisert på samme adresse med uendret eiertilgang.
+
+- Trinn 2 viser felles redigerbare stilord, stilnavn, antall ord og kompakt oversikt over valgte MJ-referanser først. Én fremoversnarvei til prøvetegninger. Forklaringer og nøyaktige parametere kan åpnes ved behov. KI-forslag ligger separat; ved bruk av et forslag vises oppskriften før man selv går videre.
+- Avansert er lukket som standard; alle eksisterende motivregler, tilleggsord, moodboard, stilkode, tidligere oppskrifter, godkjente endringer/angre og detaljerte referanser/vekter er beholdt. Endringer i layout endrer ikke eksisterende stil, prompter, vurderinger eller data.
+- Isolert nettleser: åpnet trinn 2, endret en syntetisk oppskrift fra åtte til fem ord, kontrollerte avanserte referanser, genererte fire nye varianter med de fem ordene og korrekt --sref, eldre prompt identisk. Ved omlasting i 390 px iframe ble fem ord beholdt, avansert var lukket, ingen horisontal overflow. Fysisk telefon ikke testet; mobilnavigasjon forbedret etter inspeksjon. Referanse-, worker- og pollingtester samt produksjonsbygg bestått. Produksjonslisten med KI-oppgaver uendret.
+- Smierunde rev 302 ferdig vurdert før denne leveransen: stil 9,23/10, samlet 9,01/10 ut fra visuelle vurderinger; 15/16 har stilpoeng minst 9. Nr. 16 er beste stilkandidat, ikke godkjent master. Neste kunstneriske kontroll er et nytt utendørsmotiv i dagslys med samme faste stilord og stilreferanse, ikke videre ombygging av smiemotivet.
+
 ## 2026-12-27 · 112 · Valgte stilreferanser i selve prompten · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v40 (20c94d5) publisert med uendret adresse og eiertilgang.
