@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 101 · Fire varianter av samme motiv · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v29, kildeversjon f5a7396. «Lag fire varianter» bruker én oversettelse, samme stilord, referansevekter, format og atlasvalg. Lokale kameraregler gir fire forslag med ulik vinkel, utsnitt og lys. Hver variant kan justeres separat. Hvis motivteksten selv angir en bestemt vinkel eller belysning, kan brukeren justere eller slå av tilsvarende regel.
+
+- Kopier én eller alle. Lagring gir én runde med fire separate bildeplasser og regelsett. Sammenligning mellom variantserier følger P1–P4. Én scene teller fortsatt som én motivtype ved stilgodkjenning. Enkeltprompt og fire ulike motiver beholdes.
+- Før publisering besto bygg, referanser, regler for alle fire motivtyper, server og avbrutt KI-oppslag. Isolert Chromium (390 og 1360 piksler) bekreftet separate prompter, uavhengig redigering av P2, kopiering uten lagring, felles lagring, opplasting til P4 og gjenåpning etter omlasting, samt av/på for atlas. Enkeltprompt med redigering og gjenåpning besto også.
+- Ingen ekstern generering, kunstvurdering, fysisk telefontest eller KI-sammenligning av to ferdige variantserier. Ingen ny stilgodkjenning eller migrering.
+
 ## 2026-12-27 · 100 · Rediger regler før første lagring · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v28, kildeversjon d2bc96f. I v27 var første forhåndsvisning skrivebeskyttet. Under «Lag én prompt» åpner «Se og endre regler» nå en redigerbar liste før runden opprettes.
