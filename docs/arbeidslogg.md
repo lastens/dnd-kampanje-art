@@ -4,6 +4,16 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 115 · Firetrinns arbeidsflyt etter brukerens skisse · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v43 (145e10a) publisert på samme adresse med én eier. Ingen database- eller lagringsendring; de 23 vurderingsoppgavene var identiske før og etter publisering.
+
+- Arbeidsflyten har fire synlige trinn: Stilreferanser, Stiloppskrift, Prøvetegninger, Sammenligning. Referansevalg, moodboard og hensikt ligger i trinn 1, KI-analyse synlig nederst. Vekting/andre detaljvalg er fortsatt lukket som standard.
+- Trinn 2: felles tags, eget motivbibliotek med Handlinger, Portretter, Landskap, Interiør/hverdagsliv og Annet, samt neste motiv og eksplisitt valg fra raseatlas. Motivregler og tags kan aktiveres for nye enkeltmotiver uten å endre tidligere runder. Annet er eget regelsett for enkeltmotiver; de fire historiske prøvegruppene beholdes.
+- Trinn 3 beholder rundehistorikken, differanser, kopierbare prompter, opplasting og motivrettelse. Trinn 4 inneholder egen rangering før KI, automatisk teknisk måling i lukket detaljfelt, resultat med totalscore og forslag, referansebilder, aktuelle resultater per variant, tidligere bilder, kandidatvalg og tilbakekobling til trinn 1. Tidligere godkjennings- og detaljfunksjoner er tilgjengelige under valg.
+- Kontrollert i isolert nettleser: fire trinn, eksisterende historikk og poeng, egne medaljer og referansevisning; fire nye prompter med særskilt motivregel, tag og eksplisitt rasevalg samt uendrede referanser. Den nye test-runden ble lagret i lokal test, ikke i produksjon. En eldre syntetisk lokal prøve hadde manglende bilde, men en annen historisk prøve viste åtte faktiske testbilder. Kildetest, produksjonsbygg, worker/isolasjonskontroll og avbrutt KI-oppfølging besto. Ingen ny betalt generering. Fysisk mobil og ny reell produksjonsrunde gjenstår; siste gallerijustering kontrollert gjennom build/kildetest.
+- Neste kunstneriske kontroll: samme stil i en helfigur utendørs før godkjenning. #10 holdes åpen.
+
 ## 2026-12-27 · 114 · Prøvetegninger med resultat først og direkte tekstretting · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v42 (3835cc7) publisert med samme adresse og eiertilgang.
