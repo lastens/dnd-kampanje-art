@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 105 · Fra sammenligning til godkjente regler og tags · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v33, kildeversjon 8822552. Samme adresse. Ingen automatisk endring av stilkanon, godkjent stil eller historiske vurderinger.
+
+- «Hva tar vi med videre?» viser stilpoeng per gruppe og skiller medaljer, forkastelser og manglende poeng. P2 og P3 sammenlignes hver for seg mot P1 og med den andre regelen til stede i P4. Tidligere kontroll med samme prompt og oppsett gir et anslag på variasjon. Dette er en praktisk tommelfingerregel, ingen statistisk sikker effekt. Lokalt råd blir å teste igjen ved færre enn to gyldige stilpoeng per gruppe, sprik, avvik i registrert tekst eller utslag innenfor observert kontrollvariasjon.
+- Kunsttråden kan returnere validerte forslag i laering om å beholde, teste, justere eller fjerne konkrete uttrykk. Brukeren velger tekst, tag eller regel, alle motiver eller én motivtype. Bare eksplisitt godkjente endringer brukes i nye prompter fra stilutkastet. Angre siste valg under Stiloppskrift. Nye varianter med godkjente valg kan åpnes fra sammenligningen. Videreførte kontrollforsøk bruker sine frosne regler.
+- Før publisering ble lokal beregning kontrollert med en eksisterende vurdering uten ny bildegenerering. Isolert Chromium med syntetisk KI-svar testet avvisning av ukjent regel, godkjenning, omlasting, nye prompter, angre og uendret original. Tester av motivomfang, erstatning, fjerning, motstridende og ufullstendige data, lagring og kø besto. En test lastet samme modul to ganger i samme testmiljø. Rettet til separat kontekst og kjørt på nytt.
+- Gjenstår reell retur av laering fra kunsttråden, fysisk telefon og visuell kontroll i Midjourney. Ingen betalte kjøringer.
+
 ## 2026-12-27 · 104 · Bildebibliotek og valgte stilbilder i Midjourney · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v32, kildeversjon d207335. Samme adresse. Ingen brukerbilder er publisert og ingen lagrede vurderinger er endret av utviklingsarbeidet.
