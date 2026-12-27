@@ -1,14 +1,14 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**26. desember 2026 · Neste oppgave [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**27. desember 2026 · Neste oppgave [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i den private Siten «Legacy-verkstedet», versjon 23.** [Rangering først og nye motiver](arbeidslogg-082.md). [Instruks til videre chat](chat-instruks-legacy.md). [Vurdering og ny runde fra KI-forslag](arbeidslogg-081.md). [Publiseringslogg v20](arbeidslogg-078-site.md) og [rettelse v21](arbeidslogg-080.md) dokumenterer videreføringen og gjenopprettingen av referanser i trinn 2–4. Koden for denne versjonen ligger i privat kilderepositorium. Filene i `studio/` er historisk referanse. Fortsett i eksisterende Site med samme tilgang.
+**Start i den private Siten «Legacy-verkstedet», versjon 24. [Arbeidslogg 096](arbeidslogg.md) dokumenterer publiseringen.** [Rangering først og nye motiver](arbeidslogg-082.md). [Instruks til videre chat](chat-instruks-legacy.md). [Vurdering og ny runde fra KI-forslag](arbeidslogg-081.md). [Publiseringslogg v20](arbeidslogg-078-site.md) og [rettelse v21](arbeidslogg-080.md) dokumenterer videreføringen og gjenopprettingen av referanser i trinn 2–4. Koden for denne versjonen ligger i privat kilderepositorium. Filene i `studio/` er historisk referanse. Fortsett i eksisterende Site med samme tilgang.
 
-Iron har verifisert tom kø og henting av Ashendir og Felix i den publiserte integrasjonen. Lagring, revisjonskontroll og en syntetisk vurdering er prøvd isolert. Neste kontroll gjelder ekte Midjourney-resultater, rangering og retur av vurderingen. Bruk «Send til KI-vurdering» i Sites og deretter «Vurder siste runde» i chatten. Knappen oppretter en privat oppgave.
+Åtte tidligere innsendte KI-vurderinger er kontrollert før/etter publisering. En lokal fullflyt med én scene, opplasting, medalje og syntetisk KI-retur er verifisert uten Chrome-utvidelse; neste kontroll gjelder ekte Midjourney-resultater fra telefon og reelt nettbrudd. Bruk «Send til KI-vurdering» i Sites og deretter «Vurder siste runde» i chatten. Knappen oppretter en privat oppgave.
 
-## 27. desember 2026 · Én scene i Chrome
+## 27. desember 2026 · Én scene direkte i Siten
 
-[Arbeidslogg 095](arbeidslogg.md) beskriver den lokale løsningen. Les det åpne stilutkastet ved opprettelse og hold tidligere runder låst. Ett norsk motiv skal gi én engelsk prompt. Behold fire motivplasser for eldre runder. Ved overføring til den private Siten må også enkeltmotivet kunne gjenåpnes, kopieres, lastes opp og vurderes med samme oppskrift og bildekoblinger. Portrett og handling skal kunne lagres hver for seg uten at første plass i en liste alltid får portrettregler. Verifiser det med testdata før lagring i ordinær historikk.
+V24 erstatter behovet for lokal Chrome-utvidelse. Trinn 3 → beskriv ett norsk motiv → «Lag én prompt» → «Kopier prompt» → «Lagre som prøverunde og last opp bilder». Referansebilder og vekter i Styles må velges manuelt. Scene-ID, motivtype, prompt, oppskrift, referanser og vurdering lagres sammen. Firemotivrunder beholdes. Sammenligning bruker eksakt forelder eller et eksplisitt valg i den aktuelle runden; KI-oppslag prøves på nytt ved nettfeil. Bruk den åpne oppskriften og egne formater uten å gjenbruke konkrete objekter fra eldre motiver. Test fysisk iPhone og etter reelt nettbrudd før vi kaller synkronisering fullstendig verifisert. Ingen stil er aktivert.
 
 ## Beslutning og avgrensning
 
