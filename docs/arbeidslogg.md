@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 107 · Tryggere innlasting av bildelageret · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v36 (bf98988) på samme adresse. Ingen opprydding i historikk, endring i stilkanon eller nye KI-kjøringer.
+
+- Bildene kontrolleres to om gangen og lagres fortløpende lokalt. «Prøv igjen» kontrollerer det som allerede er hentet og laster ned det som mangler. Oppstarten viser fase, feilmelding og en knapp for nytt forsøk ved feil eller 90 sekunder uten fremdrift.
+- Automatisk lagring venter på ferdig lest bildelager. Før opplasting kontrolleres at forventede bilder er med. Ved lokale endringer på samme skyversjon fylles manglende bilder inn fra skyen. Bevisste fjerninger registreres fra v36. Ulagrede fjerninger fra eldre versjoner kan derfor dukke opp igjen. Ved versjonskonflikt beholdes sperren mot automatisk overskriving.
+- Isolerte tester før publisering omfattet avbrutt bildehenting, nytt forsøk, blokkert database, lesefeil, tidsavbrudd, tomt lokalt lager med ventende lagring og bevisst fjerning. Chromium åpnet 185 syntetiske filer på totalt 407 MB og hentet ingen filer på nytt ved omlasting. Testen simulerte filoverføring lokalt.
+- Bibliotek, KI-vurderinger, bytte av vurdering, rundehistorikk, tags og regler er kontrollert med testdata. Gjenstår å bekrefte åpning på Lars’ enhet med den faktiske samlingen.
+
 ## 2026-12-27 · 106 · Flere KI-vurderinger av samme runde · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v34 (da2487e) og v35 (1340a51) på samme adresse. Ingen nye bilder eller betalte kjøringer.
