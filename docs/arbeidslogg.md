@@ -4,6 +4,18 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-27 · 097 · KI-assistert stildefinisjon, tags og regler · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+**Privat Site v25** viderefører v24 med samme adresse, eiertilgang og lagring. Kildeversjon 9931499 i privat Site-repositorium. Ingen datamigrering, endring i aktiv stil eller karakterkanon.
+
+- Under Stilreferanser rangerer Lars bildene med medaljer uavhengig av Styles-vektene. «Send referanser til KI» låser en oppgave for utvalget og rangeringen. 1–32 bilder, maks 10 MB per bilde. Kopier KI-bestillingen til kunsttråden i ChatGPT. Det kreves fortsatt en chatmelding for å starte den visuelle vurderingen.
+- KI henter originalene og returnerer norsk stilbeskrivelse, engelske tags, begrunnelser og bildenummer med save_style_definition. Felles, Portrett, Hverdagsliv, Landskap og Handling vises separat. Serveren validerer felter og kilder. Svaret hentes automatisk på trinn 1 og 2. Endret rangering eller bildeutvalg skjuler tidligere forslag.
+- «Prøv i utkast» bruker felles stilord og relevante motivtillegg. Tidligere utkast kan gjenopprettes. Godkjenning er fortsatt separat.
+- Før publisering besto bygg, referanse- og prompttester, avbrutt oppslag, eierisolasjon og lagring. Isolert Chromium med Miniflare, 390 og 1360 piksler, testet medaljer, to innebygde referanser og opplastet WebP, uthenting av originaler, avvisning av ugyldige kilder og dobbel lagring, omlasting, automatisk syntetisk svar, motivtillegg, endret rangering og gjenoppretting.
+- Avvik: Delt forhåndsvisning fikk tidsavbrudd. Første klikk i isolert test overskred 6,5 sekunder. Ny kjøring med lengre tidsgrense besto. Sites-hjelpeskript manglet. Kilden ble hentet og sendt med Git. Første arkiv ble avvist før lagring fordi dist-prefikset manglet. Korrigert arkiv brukte samme bygg.
+- Publisering bekreftet. Listen med ti tidligere KI-oppgaver var identisk før og etter. Denne chatten viste fortsatt gammel verktøyliste. Reserveveien via save_review med strukturert forslag ble derfor også testet isolert med syntetisk svar og besto.
+- Gjenstår: ekte stilvurdering i kunsttråden, fysisk telefon og reelt nettbrudd. Deretter moodboard-kandidater før videre raseatlas. Ingen ny bildegenerering.
+
 ## 2026-12-27 · 096 · Enkeltmotiv og synkronisering publisert i privat Site · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 **Status** v24 publisert kl. 10.00 norsk tid. Kildehenting og publisering fungerte fra skymiljøet. Samme private Site, tilgang og nettadresse; ingen endring i databasen, filene eller aktiv stil. Ingen separat Chrome-utvidelse er nødvendig for funksjonene nedenfor.
