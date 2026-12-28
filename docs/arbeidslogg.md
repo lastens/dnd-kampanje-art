@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 121 · Forslag til tags og regler først · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v49 (14d5d40) publisert på samme adresse med én eier og MCP. Alle 31 vurderingsoppgaver er uendret.
+
+- Sammenligningen åpner med en samlet, alltid synlig forslagsliste, delt i Nye, Endres, Fjernes og Test videre. Viser antall, type/omfang, eksakt engelsk tekst, KI-begrunnelse, kilder og eventuell kontrolleffekt. Samme forslag fra flere kilder vises én gang; eksplisitt KI-råd om videre test overstyrer lokal anbefaling om fast endring.
+- Godkjennbare forslag har direkte valg med eksisterende godkjenningsdialog. Endring/fjerning vises med rød og grønn tekst. Testforslag godkjennes ikke automatisk. Eksisterende detaljgrunnlag, historikk, bildevisning, promptforsøk og referanser er beholdt.
+- Isolert nettlesertest: 16 syntetiske bilder, tre synlige testforslag, 0 permanente endringer, riktig omfang og knapp til neste prøverunde; ingen horisontal overflyt ved 1363 px. Kildetester dekker ny/endret/fjernet regel/tag, dublettkontroll og tomt resultat. Produksjonsbygg, worker og polling besto. Telefon og reell brukeraksept gjenstår.
+
 ## 2026-12-28 · 120 · Forenklet sammenligningsside · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v48 (1d7d92b) publisert på samme adresse med én eier og MCP. Samtlige 31 vurderingsoppgaver var identiske før og etter publisering.
