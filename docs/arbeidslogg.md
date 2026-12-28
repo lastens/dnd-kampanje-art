@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 139 · Tilgangstest i Legacy
+
+Privat v67 publisert. Egen serverrute for fast hilsen til GPT-4.1 mini. Eksisterende MCP har ingen modellfunksjon. Lokal kontroll av simulert svar og tom tekst samt 401, 403 og 503 i bygget Worker besto. En annen fane holdt økten. Servernøkkel og live-test gjenstår. GitHub Actions-kjøring 2 i post 138 besto.
+
 ## 2026-12-28 · 138 · Test av modellsvar
 
 Utvidet manuell API-test med en kort hilsen til GPT-4.1 mini via Responses API. Krever fullført svar med tekst. Maks 32 utdata-tokens. Første kjøring gjenstår.
