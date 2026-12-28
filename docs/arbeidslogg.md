@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 117 · Navngitte motivkjøringer og markerte promptdifferanser · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v45 (66999b3) publisert på samme adresse med én eier og aktiv MCP. Alle 27 eksisterende vurderingsoppgaver var identiske før og etter publisering.
+
+- Trinn 3 og 4: motivhistorikk med nummer stil.motiv.kjøring, motivnavn felles for relaterte kjøringer, valgfritt eget kjøringsnavn og teller for faktisk endret promptoppsett. Identiske gjentakelser markeres. Fire forskjellige motiver i samme runde får egne identiteter; kontrollert videreføring av ett motiv arver motivnummer. Eksisterende historikk utledes uten omskriving; aliaser er egne metadata.
+- Sammenligning velger normalt forrige vurderte kjøring av samme motiv, med eksplisitt alternativt valg. Kontrollforsøk sammenlignes med lagret kildeslot. Rødt markerer fjernet tekst, grønt tilføyd tekst i historiske prompter, forslag til tagbytte og individuelle/komplette promptforsøk. Ingen forslag anvendes automatisk.
+- Konkrete tag- og regelforslag viser hva som kan godkjennes i stilutkastet; tomt resultat forklares med mulighet for manuell redigering. Promptforsøk lar eieren velge ett av fire forskjellige motiver, med uendret kontroll og to konkrete forslag; ingen blanding av motiv.
+- Isolert nettlesertest: navngav samme motiv i to kjøringer, kontrollerte at bare erstattet ord ble markert i alle fire prompter, åpnet tom forslagmeny, så individuelle forsøk og fire oppdaterte prompter, opprettet tredje kjøring og åpnet første kjørings uendrede prompter og vurdering. Kildetester for motivnummer, identiske gjentakelser, multi-motiv og kontrollprompt samt produksjonsbygg, worker og polling besto. Fysisk mobiltest og reell neste kjøring gjenstår. Ingen endring i produksjonsdata, stilgodkjenning eller bildegenerering.
+
 ## 2026-12-28 · 116 · Kompakt tagg- og promptarbeidsflate · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v44 (205dba6) publisert på samme adresse med én eier. Alle 27 vurderingsoppgaver var identiske før og etter publisering.
