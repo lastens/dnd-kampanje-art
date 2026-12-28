@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 131 · Visuell stiloppskrift og separat motivsammensetning · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v59 (50558a8) publisert på samme adresse med én eier og MCP.
+
+- Stiloppskriften grupperer miljø (omgivelsene), objekter (karakterer og ting) og komposisjon i separate fargekodede blokker. Felles og valgte tags redigeres separat; arvede uttrykk og unntak åpnes ved behov. Mobil har faner som viser én gruppe om gangen.
+- «Til prompt» viser de relevante regelgruppene og aktive uttrykk fra gjeldende prøvemotiv, med samlet promptutkast. Et tydelig merket portretteksempel brukes når det ikke er angitt motiv. Miljø, objekt og motivsammensetning velges uavhengig i trinn 3; det dupliserte motivskjemaet fra trinn 2 er fjernet. Ingen eksisterende uttrykk, data, omfang eller historiske prompter flyttes/slettes.
+- Isolert nettlesertest: Helkropp valgt og tag slått av/på, promptoversikten oppdaterte seg, helfigur med gjenstand og interiør ga de relevante felles, objekt- og miljøuttrykkene. Kildetester verifiserer scope og lesebeskyttet forhåndsvisning; worker, raseatlas, gruppekommentarer, polling og produksjonsbygg besto. Fysisk telefonvisning ikke testet.
+
 ## 2026-12-28 · 130 · Stil-uavhengige anatomitags i raseatlaset · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v58 (3281e29) publisert på eksisterende adresse, med én eier og MCP. Alle 35 vurderingsoppgaver er bevart.
