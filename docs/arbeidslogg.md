@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 133 · Klikkbare foreldreregler og utvidbare underregler · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v61 (9497555) publisert på eksisterende adresse med én eier og MCP.
+
+- Kolonnerekkefølge: felles tags, valgte tags, miljø, objekter, motiv. Karakterer og Gjenstander er klikkbare fellesregler med egne underregler (portrett/helkropp/profil, våpen/klær/redskaper). Ingen ekstra tom objektoverregel; eldre lagrede objekttags beholdes og vises hvis de finnes.
+- Tomme redigerbare startgrupper: Landskap → Vinter/Skog, Interiør → Innendørs → Vertshus, Handling → Prat/Fight. Velg en regel og «+ Ny regel» for å opprette en underregel. Alle overordnede regler arves, inklusive flernivå; søsken og studio holdes adskilt. Nye gruppe-ID-er er med i oppskriftssnapshotet. Ingen gamle tags eller historiske prompter flyttet/slettet; ingen nye stiluttrykk forhåndsgodkjent.
+- Isolert nettlesertest: valgte Karakterer og Helkropp, kontrollerte arvet felles uttrykk; opprettet en underregel under Vertshus og la til testtag. Valgte denne og Prat i prøvetegning; generert prompt viste interiør- og underregeluttrykk. Kildetester dekker flere nivåer, søsken/studio, syklussperre og hierarkisk tagrekkefølge; worker, polling, raseatlas, gruppekommentarer og bygg besto.
+
 ## 2026-12-28 · 132 · Stiloppskrift som rent tag- og regelbibliotek · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v60 (9397414) publisert på eksisterende adresse med én eier og MCP.
