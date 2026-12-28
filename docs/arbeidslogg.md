@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 116 · Kompakt tagg- og promptarbeidsflate · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v44 (205dba6) publisert på samme adresse med én eier. Alle 27 vurderingsoppgaver var identiske før og etter publisering.
+
+- Trinn 2: felles tags til venstre, tags og regel for valgt motivtype i midten, fem motivtyper til høyre. Klikk taggen for av/på, blyanten for redigering; legg til nye tags direkte. Råtekst og eldre valg bak lukkede menyer. Aktive felles tags bevarer den opprinnelige required-strengen, deaktiverte tags og eksplisitte motivvalg lagres i utkastet, ikke i historiske runder. Nye KI-forslag i en eksplisitt redigert kategori blir tilgjengelige som uvalgte forslag.
+- Trinn 3: inntil fire prompter side om side på stor skjerm, egne kopierings- og regelknapper og kompakt rullefelt, historie og rundeselektor under. Mulighet for én eller fire prompter beholdt. Lagring og kopiering ligger øverst i ny forhåndsvisning.
+- Isolert nettlesertest: av/på, ny tag og redigert tag kontrollert i alle fire faktiske prompter; lagrede prompter stemte nøyaktig med forhåndsvisning. Forrige runde beholdt sine tags. Ved 1363 px fire kolonner uten sideveis overflyt; ved simulert 390 px en kolonne uten overflyt, historikk under og lagringsknapp over forhåndsvisning. Kildetester, produksjonsbygg, worker og oppfølging av avbrutt KI-oppslag besto. Ingen ny bildegenerering eller endringer i produktdata. Fysisk mobil og neste produksjonsrunde gjenstår.
+- Vurdering rev 391: 16 bilder, stil 9,48; kombinasjonen best. Ingen godkjent stilendring. Neste kunstneriske prøve bør ha et annet motiv og et reelt utendørsmiljø.
+
 ## 2026-12-28 · 115 · Firetrinns arbeidsflyt etter brukerens skisse · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v43 (145e10a) publisert på samme adresse med én eier. Ingen database- eller lagringsendring; de 23 vurderingsoppgavene var identiske før og etter publisering.
