@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 125 · Forenklet promptbygger og faktisk helfigurutsnitt · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v53 (0c885ac) publisert på samme adresse med én eier og MCP. Alle 32 vurderingsoppgaver er bevart.
+
+- Motiv på norsk/engelsk i samme felt; gjenkjennelige engelske uttrykk trenger ingen oversettelse. Rase, utsnitt, miljø og format ligger samlet; øvrige motiv-/oversettelsesoverstyringer er i lukket Avansert. Med valgt rase kan motivteksten utelates for en enkel figurstudie.
+- Utsnitt og miljø styrer faktisk prompttekst, ikke bare kategoriutvalg. Helkropp har hode til føtter i alle varianter; profil og gjenstand har separat utsnitt. Studiobakgrunn gir eksplisitt nøytral bakgrunn uten landskapsregler. Valgt rase gir relevante trekk, også kropp i helfigur, uten å gjette kjønn eller utstyr. Eksisterende prompter beholdes.
+- Isolert nettlesertest av brukerens konkrete skjermbilde: engelsk helfigurfrasen, generisk karaktervalg, mørkalv, studio og 3:4 ga fire komplette prompter med hode til føtter, hode-/kroppstrekk og studiobakgrunn, ingen miljøregler. Ingen horisontal overflyt ved 1363 px. Kildetester, bygg, worker og polling besto. Reell MJ-generering og brukeraksept gjenstår.
+
 ## 2026-12-28 · 124 · Samlet stiloppskrift og uavhengig motivsammensetning · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v52 (3c37c55) publisert på samme adresse med én eier og MCP. Alle 32 vurderingsoppgaver og tidligere oppskrifter er bevart.
