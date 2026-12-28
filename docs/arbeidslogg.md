@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 123 · Synlig godkjent læring og miljøomfang · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v51 (5535a18) publisert på samme adresse med én eier og MCP. Samtlige 32 vurderingsoppgaver er bevart uendret. V50 løste produksjonens 413: faktisk lagring over 2 MB og innsending av runde 469 ble bekreftet.
+
+- Godkjente tags og regler vises øverst i Stiloppskrift, gruppert etter omfang, med eksakt tekst, opprinnelig runde, av/på og rediger/flytt. Ingen ny godkjenning eller endring av eksisterende omfang ved publisering; historikk og angrefunksjon er bevart.
+- Eget omfang Miljø / bakgrunn: kan flytte aktive additive landskapsregler dit med eksplisitt valg. Promptbygger har Automatisk (landskap, interiør/hverdagsliv og handling), Bruk og Ikke bruk. Nøytral portrettbakgrunn omfattes ikke som standard; brukeren kan eksplisitt velge miljø for portrett. Tidligere lagrede prompter er uendret.
+- Isolert nettlesertest med tre syntetisk godkjente landskapsregler: alle synlige; flyttet i én handling, og alle tre med i ny hverdagslivsprompt. Med miljø av ble alle tre utelatt. Ingen horisontal overflyt ved 1363 px. Kildetester, produksjonsbygg, worker og polling besto. Faktisk brukeraccept og telefon gjenstår.
+- Runde 469 behandlet og lagret (9,50/10). Tre miljøregler som arbeidsgrunnlag; mindre effekter enn kontrollvariasjon, men gjennomgående lesbart miljø. Ingen nye felles tags foreslått, ingen stilgodkjenning. Neste motiv bør overføre stil og bakgrunn til hverdagsliv med personer.
+
 ## 2026-12-28 · 122 · Synkronisering over 1,8 MB · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v50 (cadae43) publisert på samme adresse med MCP. Produksjonslogg viste gjentatte 413 fra arbeidsområdelagringen når oversikten ble for stor; KI-oppgaven ble derfor ikke opprettet.
