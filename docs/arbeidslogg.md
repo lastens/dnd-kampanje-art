@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 126 · Egen kommentar per promptgruppe · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v54 (4f9f9bf) publisert på eksisterende adresse, én eier og MCP. Alle 32 vurderingsoppgaver er bevart.
+
+- P1–P4 har hvert sitt valgfri kommentarfelt i egen vurdering, også i storvisning. Teksten lagres per runde og gruppe, vises i sammenligningen og sendes med som nummererte gruppekommentarer til KI og ZIP. Innsendte grupper låses slik at en historisk vurdering ikke får endret grunnlag. Nye runder starter uten kommentarer.
+- MCP beskriver gruppekommentarer som brukerpreferanser, med selvstendig visuell poengsetting og konkret begrunnelse i anbefalingen. Uendrede gamle oppgaver beholder identitet.
+- Kildetest av fire felt, lagring, gjenåpnet tekst, synk mellom felt og storvisning, trygg tekstvisning, låsing og feilhåndtering besto. Worker/MCP-test av kommentaroverføring, ugyldig gruppe-ID og uendret historisk oppgave besto; bygg, polling og øvrige referanse-/prompt-tester besto. Nettleseren var utilgjengelig for isolert visuell QA; brukeraksept gjenstår.
+
 ## 2026-12-28 · 125 · Forenklet promptbygger og faktisk helfigurutsnitt · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v53 (0c885ac) publisert på samme adresse med én eier og MCP. Alle 32 vurderingsoppgaver er bevart.
