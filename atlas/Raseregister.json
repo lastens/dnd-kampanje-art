@@ -1504,13 +1504,13 @@
           }
         }
       },
-      "body_build": "Smal, lett alvisk anatomisk grunnform, mørk hud og oftest lyst hår. Øre- og ansiktsform klart alvisk. Ikke generisk høy og muskuløs menneskekropp.",
+      "body_build": "Smal, lett alvisk anatomisk grunnform, mørk hud og oftest lyst hår. Øre- og ansiktsform klart alvisk. Ikke generisk høy og muskuløs menneskekropp. Moderat øreform og korte bryn er redigerbare visuelle kampanjevalg.",
       "illustration_default_cm": 152,
       "illustration_default_mass_kg": 48.5,
       "parent": "elf",
       "anatomy": {
-        "front": "La det lyse håret ramme inn mørk hud, høye kinnbein og en smal alvekjeve.",
-        "profile": "Vis den spisse ørekanten mot det lyse håret og hold neseryggen og haken fine.",
+        "front": "Mørk hud, høye kinnbein og smal alvekjeve. Lyst hår er vanlig. Korte, naturlige bryn følger brynbeinet.",
+        "profile": "Moderate spisse alvelignende ører, uten overdrevne spisser. Behold fin neserygg og hake.",
         "silhouette": "Bygg en lett alvekropp med smalt bryst, slanke underarmer og tydelige ankler.",
         "distinction": "Hud og hår skiller drowen fra andre alver med samme grunnform."
       },
