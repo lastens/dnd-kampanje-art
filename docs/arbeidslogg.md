@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 119 · Større medaljevurdering · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v47 (68f34f6) publisert på samme adresse, én eier og MCP. 29 vurderingsoppgaver beholdt.
+
+- «Vurder stort» ved egen vurdering åpner et eget nær fullskjermsvindu (96 % av visningsbredden og inntil 96 % av høyden). Ingen endring i andre dialoger. Bilder beholder originalformat med contain, uten tvunget fast høyde; to kolonner på stor skjerm, én på mobil. Lukkeknappen forblir tilgjengelig ved rulling.
+- Isolert nettlesertest på 1348 × 936: dialog ca. 1308 × 899, fire 16:9-bilder ca. 614 × 342, alle synlige, medaljevalg oppdaterte egen vurdering etter lukking. Produksjonsbygg, kildetest, worker og polling besto. Ingen bildegenerering eller produksjonsdata endret.
+
 ## 2026-12-28 · 118 · Første prøverunde i ny stil · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v46 (544b95b) publisert på samme adresse, med én eier og MCP. Alle 28 vurderingsoppgaver identiske før og etter publisering.
