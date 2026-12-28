@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 138 · Test av modellsvar
+
+Utvidet manuell API-test med en kort hilsen til GPT-4.1 mini via Responses API. Krever fullført svar med tekst. Maks 32 utdata-tokens. Første kjøring gjenstår.
+
 ## 2026-12-28 · 137 · Manuell API-test i GitHub Actions
 
 **Status** Venter på første kjøring.
