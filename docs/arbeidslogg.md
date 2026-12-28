@@ -4,6 +4,16 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 120 · Forenklet sammenligningsside · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v48 (1d7d92b) publisert på samme adresse med én eier og MCP. Samtlige 31 vurderingsoppgaver var identiske før og etter publisering.
+
+- Resultat øverst med stiltreff som tydelig hovedscore (to desimaler), øvrige delmål og differanse fra valgt tidligere runde. Ikke vurderbar anatomi og manglende total vises tydelig. Ved ulike motiver vises forbehold.
+- «Ta med videre» følger rett etter resultatet: KI-anbefaling, rødt/grønt promptdiff, kontrollvariasjon og de to A/B-effektene, skille mellom godkjennbare endringer og videre forsøk. Når KI anbefaler videre test, tilbys ikke automatisk godkjenning fra den lokale beregningen. Brukeren kan fortsatt redigere stil manuelt. Moodboard-kandidater, referanser, navngitt historikk, godkjenning og tidligere vurderinger finnes i lukkede detaljseksjoner.
+- Klikk P1–P4 for bare den aktuelle gruppen (høyeste stilpoeng velges først); før og etter vises side om side med egne runde-/promptetiketter, globale bildenummer, poeng og begrunnelser. For kontrollerte forsøk vises P1 fra samme runde som standard for P2–P4; kan byttes til tidligere runde. Ingen endring i lagrede bilder eller prompter.
+- Isolert nettlesertest: 16 vurderte bilder og tidligere kontroll; riktig høyeste variant, to desimaler, rød/grønn promptdiff, tomt godkjenningsgrunnlag tydelig, bytte av P2/P4 og samme-rundes kontroll/forrige runde. Ved 1363 px ingen horisontal overflyt. Kildetester, produksjonsbygg, worker og polling besto. Telefon og reell brukeraksept gjenstår.
+- Vurderinger rev 459, 464 og 468 fullført: henholdsvis 9,44, 9,49 og 9,46 i stiltreff. Kontrollvariasjon i rev 468 større enn forsøksgevinstene. Ingen fast stilendring godkjent. Neste prøve bør bruke spesifikt nytt landskap, samme grunnstil.
+
 ## 2026-12-28 · 119 · Større medaljevurdering · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v47 (68f34f6) publisert på samme adresse, én eier og MCP. 29 vurderingsoppgaver beholdt.
