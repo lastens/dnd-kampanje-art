@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 142 · Mellomrom i KI-forslag
+
+Privat v71 (10e9142). Modellen returnerer ord som settes sammen med mellomrom. Lokal test fanget doble mellomrom, rettet og testet igjen. Første live-svar ga nye uttrykk. Andre viste Lagt til for aktivt uttrykk og to tilgjengelige nye forslag. Samme stilord og lagringsversjon før og etter. To tekstkall, pris ikke målt.
+
 ## 2026-12-28 · 141 · Velg KI-forslag enkeltvis
 
 Privat v70 (f7037dc). Strukturert svar med tre stilord og norske begrunnelser. Lokal test av tilføying i felles tags, duplikatvern, reaktivering og simulert serverrespons besto. Aktiv økt viste pågående lagring, derfor ingen omlasting eller endring i ekte stiloppskrift. Live-kontroll gjenstår. Ingen genereringskostnad i lokal test.
