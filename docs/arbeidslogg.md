@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 128 · Godkjenn konkrete motivtags; behold avvist bilde som kilde · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v56 (5d761d3) publisert på samme adresse, én eier og MCP. Alle 35 vurderingsoppgaver er bevart.
+
+- Sammenligningen viser nye, begrunnede tags per stilregel med kildebildenes nummer. Ett eller flere forslag godkjennes eksplisitt i valgt gruppe; tre helkroppsforslag fra allerede ferdig runde 544 kan leses fra vurderingens eksplisitte tagliste uten å endre historikken. Nytt valgfritt strukturert MCP-felt for kommende forslag, med validering av omfang, tekst og kilder. Ingen automatisk godkjenning.
+- Feilretting: KI-forsøk som siterte et avvist bilde som negativt bevis, ble feilaktig filtrert bort. Nå bevares kildene og KI-forsøkene, og lokale hypotetiske forslag erstatter ikke en eksplisitt KI-anbefaling. Neste kontrollert forsøk tar utgangspunkt i opprinnelig kontroll fremfor en uprøvd tidligere endring. Gruppekommentarer skal tolkes som ros, kritikk eller uklart, adskilt fra medaljer og selvstendig vurdering.
+- Isolert nettlesertest: tre forslag godkjent samlet, alle synlige som aktive tags kun i Helkropp, anvendt i helfigurprompt men utelatt fra rent landskap. Kildetester for negativt bevis, kontroll, eksisterende vurdering og nytt strukturert format, worker, polling, gruppekommentarer og bygg besto.
+
 ## 2026-12-28 · 127 · Stilregel som taggruppe · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v55 (ccba93c) publisert på samme adresse, én eier og MCP. Alle 33 vurderingsoppgaver, inkludert siste ferdige runde, er bevart.
