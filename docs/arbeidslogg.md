@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 132 · Stiloppskrift som rent tag- og regelbibliotek · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v60 (9397414) publisert på eksisterende adresse med én eier og MCP.
+
+- Word-skissen gjennomført som fem sideordnede kolonner på brede skjermer: felles tags, valgte tags, motivsammensetning, miljø og objekter. Oppskriften bruker skjermbredden og viser redigerbare uttrykk direkte; mobilfaner beholdes. Ingen promptvisning eller motivskjema på side 2.
+- Side 3 kombinerer motivvalgene og henter det relevante tag- og regelgrunnlaget fra stiloppskriften ved generering. Faktisk prompt viser valgte deler; en lukket oversikt gjør det mulig å inspisere hentede uttrykk. Ingen ny datamodell, ingen automatisk flytting eller godkjenning av tags; lagrede runder beholdes.
+- Isolert nettlesertest kontrollert: alle fem kolonner på samme rad ved 1363 px, ingen promptfelt på oppskriftsiden, valgt landskapstag kan redigeres, helfigur + gjenstand + interiør bruker aktuelle regler i virkelig generert prompttekst. Kildetester, worker, raseatlas, gruppekommentarer, polling og produksjonsbygg besto. Fysisk telefonvisning ikke testet.
+
 ## 2026-12-28 · 131 · Visuell stiloppskrift og separat motivsammensetning · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v59 (50558a8) publisert på samme adresse med én eier og MCP.
