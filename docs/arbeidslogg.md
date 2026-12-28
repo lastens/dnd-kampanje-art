@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 137 · Manuell API-test i GitHub Actions
+
+**Status** Venter på første kjøring.
+
+- La til en manuell test av GET /v1/models i .github/workflows/openai.yml etter bestilling. Bare HTTP-status vises ved svar. Ingen bildegenerering.
+- Neste trinn er å lagre OPENAI_API_KEY i GitHub Actions og starte testen.
+
 ## 2026-12-28 · 136 · Skylagring uten full lokal historikkopi · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v65 (4cf3a6d) publisert på samme adresse med én eier og MCP. Ingen endring i stil, bilder eller lagrede vurderinger.
