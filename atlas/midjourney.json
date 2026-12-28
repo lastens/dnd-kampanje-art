@@ -84,10 +84,10 @@
     "check": "Se etter tydelige muskler i legger og underarmer innenfor den smale alvesilhuetten. Ørene kan ligne høyalvens."
   },
   "drow": {
-    "head": "dark skin framed by pale hair, high cheekbones, delicate chin, pointed ears outlined against light locks",
-    "body": "light narrow chest, slender forearms and fine ankles",
+    "head": "dark skin, typically pale silver-white hair, high cheekbones, narrow tapered elven jaw and delicate chin, moderately sized pointed elven ears, short natural eyebrows following the brow ridge",
+    "body": "light slender elven frame, narrow chest, slender forearms, fine ankles",
     "example": "cavern botanist in a charcoal coat, examining a cluster of luminous mushrooms",
-    "check": "Hud og hår gir kontrast. Kontroller at kjeve, bryst og ledd beholder alvens slanke form."
+    "check": "Hud og hår gir kontrast. Kontroller slank kjeve, bryst og ledd. Moderate spisse ører og korte naturlige bryn er redigerbare visuelle kampanjevalg, ikke en endring av D&D-størrelsesgrunnlaget."
   },
   "lythari": {
     "head": "fine elven jaw, narrow cheeks, short space between nose and lip, ear tips angled back",
