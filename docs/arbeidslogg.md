@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 136 · Skylagring uten full lokal historikkopi · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v65 (4cf3a6d) publisert på samme adresse med én eier og MCP. Ingen endring i stil, bilder eller lagrede vurderinger.
+
+- Rettet oppstartsfeil «For lite lagringsplass på enheten» ved stor historikk: skyoversikten leses i minne, ikke inn i begrenset localStorage. Ulagrede endringer journalføres i IndexedDB med baserevisjon og beholdes ved konflikt; tidligere ulagret localStorage-tilstand kan fortsatt leses. Originalbilder hentes når de vises fra autentisert, eierisolert blob-rute; ved ren oppstart tømmes kun den gamle lokale bildebufferen, ikke skyoriginalene. Ingen masseoverføring av gamle bilder og ingen sletting i skyen. Ny lagring beholder eksisterende filreferanser, lagrer kun nye originaler og respekterer eksplisitte lokale fjernelser. Full sikkerhetskopi henter og verifiserer originalene ved behov.
+- Isolert nettlesertest med tvungen Web Storage-kvotefeil, over 6 MB metadata og 450 syntetiske bildeposter: oppstart, endring, skylagring og gjenåpning besto; alle 450 filreferanser og over 6 MB metadata bevart. Direkte originalbilde vises. Nye kildetester for revisjonsjournal, filreferanser, fjerning og full sikkerhetskopi; worker, eierisolasjon, eksisterende referanseflyt, polling, raseatlas og bygg besto. Produksjonslesing bekreftet rev. 653, 12 runder i valgt stil, siste vurdering og faktiske bilder fra skylager. Fysisk iPhone ikke testet.
+
 ## 2026-12-28 · 135 · Anatomitags direkte i Prøvetegninger · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v64 (b57aafe) publisert på eksisterende adresse med én eier og MCP.
