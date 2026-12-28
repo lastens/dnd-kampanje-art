@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 130 · Stil-uavhengige anatomitags i raseatlaset · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v58 (3281e29) publisert på eksisterende adresse, med én eier og MCP. Alle 35 vurderingsoppgaver er bevart.
+
+- Raseatlaset er et separat felles bibliotek, med redigerbare anatomitags for hode/ansikt og kropp, av/på, legg til, rediger og tilbakestill per rase. Lagres på arbeidsområdet, ikke i et stilutkast; gamle oppskrifter og historiske prompter endres ikke. Kjente figurers egne trekk og mål går foran standard.
+- Første drow-utgangspunkt: behold mørk hud, vanligvis lyst hår, høye kinnbein, smal kjeve og lett kroppsbygning; presiser moderate spisse ører og korte bryn som kampanjens redigerbare visuelle valg. Mål og øvrige rasers utgangspunkt er uendret.
+- Isolert nettlesertest: valgt drow, deaktivert og reaktivert bryntag, kontrollert endret anatomiprompt, sendt portrett til gjeldende stilutkast og kontrollert at drow-taggene kombineres med den valgte tegnestilen. Kildetest for uavhengig lagring og to stiler, øvrige kildetester, worker, polling, gruppekommentarer og bygg besto. Reell MJ-anatomiprøve og brukeraksept gjenstår.
+
 ## 2026-12-28 · 129 · Hierarkiske miljø- og objektregler · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v57 (e856957) publisert på samme adresse, én eier og MCP. Alle 35 vurderingsoppgaver er bevart, inkludert den sist gjennomførte vurderingen.
