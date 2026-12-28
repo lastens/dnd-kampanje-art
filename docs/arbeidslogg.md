@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 127 · Stilregel som taggruppe · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v55 (ccba93c) publisert på samme adresse, én eier og MCP. Alle 33 vurderingsoppgaver, inkludert siste ferdige runde, er bevart.
+
+- Felles tags til venstre, arvede og egne tags for valgt stilregel i midten, grupperte stilregler til høyre. En stilregel er en navngitt taggruppe. Enkeltstående engelske promptsetninger av typen rule vises som instrukser for å skille begrepene; tidligere data og typer beholdes.
+- Ny regel og navneendring for egne regler. Ny regel knyttes til eksisterende motiv-, karakter-, gjenstands- eller miljøtype, arver grunnkategorien og kan velges direkte i riktig felt i promptbyggeren. Felles tags kan overstyres i hver regel, uavhengig av de øvrige reglene; ved kombinasjon vinner et eksplisitt av-valg. Ingen automatisk endring av tidligere uttrykk, godkjenninger eller runder.
+- Isolert nettlesertest: ny regel opprettet, egen tag tilføyd, felles tag deaktivert bare for valgt regel. Generert prompt inneholdt egen tag og utelot den valgte felles taggen; ved bytte til standardvalget var det omvendt. Ingen horisontal overflyt ved 1363 px. Kildetester for regelgrupper, miljøkombinasjon og helfigur, worker, polling, gruppekommentarer og bygg besto.
+
 ## 2026-12-28 · 126 · Egen kommentar per promptgruppe · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v54 (4f9f9bf) publisert på eksisterende adresse, én eier og MCP. Alle 32 vurderingsoppgaver er bevart.
