@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 135 · Anatomitags direkte i Prøvetegninger · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v64 (b57aafe) publisert på eksisterende adresse med én eier og MCP.
+
+- Raseatlas-tagger vises rett i promptbyggeren for valgte raser; separat hode og kropp, individuelle av/på-valg, legg til, blyantredigering og tilbakestilling. Snarvei fra toppen av lagret prøverunde. Samme atlasbibliotek på tvers av stiler; valg er eksplisitt merkede som atlasendringer for nye prompter. Ingen datamigrering, nye stiluttrykk, endringer av bilder eller historiske runder.
+- Isolert nettlesertest med syntetisk utkast: valgt rase, deaktivert ett head-tag, generert og lagret prompt, redigert en annen tag via blyant, kontrollert at ny prompt inneholder endringen og utelater deaktivert tag; den lagrede prompten var nøyaktig uendret. Kildetest dekker flere valgte raser, unike felt-ID-er og ugyldiggjøring av forhåndsvisning. Referanseflyt, gruppekommentarer, polling, worker, bygg og git diff besto. Fysisk mobil og brukerens produksjonsvisning er ikke testet.
+
 ## 2026-12-28 · 134 · Direkte, sikker oppdatering av tagbibliotek · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v62 (910ff58) og v63 (e7a73bd) publisert på eksisterende adresse. Ingen endring i den ordinære layouten.
