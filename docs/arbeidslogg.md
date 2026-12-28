@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 129 · Hierarkiske miljø- og objektregler · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v57 (e856957) publisert på samme adresse, én eier og MCP. Alle 35 vurderingsoppgaver er bevart, inkludert den sist gjennomførte vurderingen.
+
+- Stiloppskrift viser overordnede regler og barneregler. Felles bakgrunn gjelder valgt bakgrunn, også studio. Eldre felles miljøomfang bevarer sin tidligere betydning (synlig scenemiljø, ikke studio), med landskap/interiør/annet under seg. Felles objekt gjelder både karakter og ting; karakter har egne portrett-, helkropp- og profilregler, ting har egne våpen-, kles- og redskapsregler. Ingen automatisk flytting av tidligere uttrykk.
+- Overordnede uttrykk vises i barnereglens panel slik at arven er synlig og kan redigeres på riktig nivå. Promptbygger kombinerer relevante grener, unngår duplikater og behandler overordnede uttrykk før barnas endringer i nye oppskrifter. Historiske prompter og vurderinger beholdes. Nye MCP-omfang er tilgjengelige i scoped tagforslag.
+- Isolert nettlesertest av helkropp + våpen + interiør ga alle relevante felles- og underregler én gang; helkropp i studio utelot miljø- og tingregler, beholdt felles bakgrunn og objekt/karakter. Test av rent landskap og ren gjenstand, parent-before-child erstatning, worker, polling, gruppekommentarer og øvrige kildetester samt bygg besto.
+
 ## 2026-12-28 · 128 · Godkjenn konkrete motivtags; behold avvist bilde som kilde · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v56 (5d761d3) publisert på samme adresse, én eier og MCP. Alle 35 vurderingsoppgaver er bevart.
