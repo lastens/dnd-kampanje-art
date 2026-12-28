@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 134 · Direkte, sikker oppdatering av tagbibliotek · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v62 (910ff58) og v63 (e7a73bd) publisert på eksisterende adresse. Ingen endring i den ordinære layouten.
+
+- Ny privat, autentisert tagbibliotekoperasjon leser og endrer kun valgt stilutkast ved eksakt lagringsrevisjon. Tags kan legges til med individuelt av/på-valg og begrunnelse. Godkjente instrukser kan deles til tilsvarende tags i riktig scope, mens den opprinnelige instruksen beholdes deaktivert med sporbarhet; duplikater og samtidige endringer håndteres. Ingen bilder, andre stiler, aktiv stil eller lagrede runder endres.
+- Lett importvisning benytter samme operasjon uten å laste ned bilder, slik at også store arbeidsområder kan oppdateres ved nettleserbegrensninger. Verifisert i ekte privat arbeidsområde: 45 tags lagt til, tre eksisterende instrukser delt og beholdt inaktive; seks eksisterende globale tags uendret. Nye motivspesifikke arbeidsuttrykk er ikke endelig stilgodkjenning. Private uttrykk og kilder er ikke gjengitt i offentlig logg.
+- Worker-test besto for autentisering, eierisolasjon, CAS-konflikt, duplikater, av-valg, sporbarhet, importskjema og uendrede bilder/oppskrifter/historikk. Produksjonslagring er kontrollert. Ingen nye genererte bilder.
+
 ## 2026-12-28 · 133 · Klikkbare foreldreregler og utvidbare underregler · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v61 (9497555) publisert på eksisterende adresse med én eier og MCP.
