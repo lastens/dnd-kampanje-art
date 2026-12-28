@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 122 · Synkronisering over 1,8 MB · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v50 (cadae43) publisert på samme adresse med MCP. Produksjonslogg viste gjentatte 413 fra arbeidsområdelagringen når oversikten ble for stor; KI-oppgaven ble derfor ikke opprettet.
+
+- Små, eksisterende oversikter beholdes i D1. Større oversikter lagres komprimert i eierisolert R2 med atomisk D1-revisjon; samme API og optimistisk konfliktkontroll. Ingen datamigrering, bildesletting eller ny database. Nye vurderinger fryser bare aktuelle filbeskrivelser og eksisterende oppgavedetaljer, ikke hele den voksende arbeidsoversikten.
+- Testet over 2 MB med eksakt tur-retur (UTF-8), samtidige forsøk på samme revisjon (ett lykkes, ett avvises), eierskille, opprinnelig bilde og referanse fra ny oppgave, eksisterende vurdering uendret, og forge-lesing. Bygg, worker, polling og kildetester besto. Separat eldre nettlesertest for historikk/forge kunne ikke kjøres fordi Playwright-pakken ikke var tilgjengelig. Reell lagring og innsending fra åpen brukerfane må bekreftes etter publisering.
+
 ## 2026-12-28 · 121 · Forslag til tags og regler først · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v49 (14d5d40) publisert på samme adresse med én eier og MCP. Alle 31 vurderingsoppgaver er uendret.
