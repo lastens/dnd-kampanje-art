@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 118 · Første prøverunde i ny stil · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v46 (544b95b) publisert på samme adresse, med én eier og MCP. Alle 28 vurderingsoppgaver identiske før og etter publisering.
+
+- Rettet regresjonen der forhåndsvisning av fire varianter i en helt ny stil forsøkte å telle en rundeliste som ikke eksisterte før første lagring. Teller nå 0 og viser neste runde 1 uten å opprette eller endre historikk.
+- Engelsk motivtekst alene kan brukes; blir også navn på motivet dersom norsk felt er tomt.
+- Isolert nettlesertest med tom rundehistorikk, to valgte referanser og engelsk landskapstekst: fire separate 16:9-prompter kom opp, begge referansene fulgte med, og lagret runde 1 hadde nøyaktig de fire forhåndsviste promptene. Kildetester, produksjonsbygg, worker og polling besto. Ingen produksjonsdata endret.
+
 ## 2026-12-28 · 117 · Navngitte motivkjøringer og markerte promptdifferanser · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v45 (66999b3) publisert på samme adresse med én eier og aktiv MCP. Alle 27 eksisterende vurderingsoppgaver var identiske før og etter publisering.
