@@ -4,6 +4,10 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 141 · Velg KI-forslag enkeltvis
+
+Privat v70 (f7037dc). Strukturert svar med tre stilord og norske begrunnelser. Lokal test av tilføying i felles tags, duplikatvern, reaktivering og simulert serverrespons besto. Aktiv økt viste pågående lagring, derfor ingen omlasting eller endring i ekte stiloppskrift. Live-kontroll gjenstår. Ingen genereringskostnad i lokal test.
+
 ## 2026-12-28 · 140 · Tekstforslag i stilverkstedet
 
 Privat v69, cb56cb5. Trinn 2 sender kun teksten i analysefeltet til GPT-4.1 mini via Responses API. Lokal kontroll 401/403/503 besto. Hent stilforslag ga norsk analyse og engelske stilord direkte på siden med en oppdiktet akvarellbeskrivelse. Ingen bilder eller stilregler endret. Ingen pris målt. Testknappen i v67 er også bekreftet med Hei!
