@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-28 · 124 · Samlet stiloppskrift og uavhengig motivsammensetning · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
+
+Privat Site v52 (3c37c55) publisert på samme adresse med én eier og MCP. Alle 32 vurderingsoppgaver og tidligere oppskrifter er bevart.
+
+- Kombinerer brukerens skisse med ImageRAG-inspirert arbeidsflate: felles uttrykk til venstre, valgte tags og regler i midten, grupperte kategorier til høyre. Godkjente uttrykk vises som brikker i riktig omfang (ikke egen boks), med av/på, redigering og flytting. Antall aktive tags/regler per kategori. Gamle komposisjonsvalg og råtekst ligger under Avansert. Ingen godkjente uttrykk flyttes automatisk.
+- Uavhengige kategorier: motiv/komposisjon (eldre), miljø (felles, landskap, interiør, studiobakgrunn, annet), karakter (felles, helkropp, eksisterende portrett, profil), gjenstand (felles, våpen, redskap, klær). Nye uttrykk kan legges til i hver kategori. Promptbyggeren kombinerer valgte karakter-, gjenstands- og miljøtyper med felles stil og komposisjon; forhåndsvisning viser valgene. Begrenser miljø- og karakteruttrykk til relevante valg.
+- Isolert nettlesertest: tre godkjente landskapsregler synlige som brikker, eksplisitt flyttet til felles miljø; ny vertshusprompt kombinerte felles-, karakter-, interiør- og miljøregler. Samme prompt uten miljø beholdt karakterstil og utelot de fire miljøuttrykkene. Ny objekttag lagt til og deaktivert. Ingen horisontal overflyt ved 1363 px. Kildetester dekker studioportrett, tomt landskap, profil/våpen og scope-sammensetning. Produksjonsbygg, worker og polling besto. Telefon og faktisk brukeraksept gjenstår.
+
 ## 2026-12-28 · 123 · Synlig godkjent læring og miljøomfang · [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)
 
 Privat Site v51 (5535a18) publisert på samme adresse med én eier og MCP. Samtlige 32 vurderingsoppgaver er bevart uendret. V50 løste produksjonens 413: faktisk lagring over 2 MB og innsending av runde 469 ble bekreftet.
