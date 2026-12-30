@@ -1,6 +1,6 @@
 # Legacy-verkstedet · Status v102 (30.12.2026)
 
-V102 er bygget, testet og lagret som ny versjon. Publisering avventer avklaring av tilgangsinnstilling. V101 er siste bekreftede liveversjon. V101 og alle tidligere arbeidsområder, oppskrifter og historikk beholdes.
+V102 er bygget, testet og publisert på samme private Site. Eiertilgang ble bekreftet før publisering. V101 og alle tidligere arbeidsområder, oppskrifter og historikk beholdes.
 
 ## Felles responsiv header
 
