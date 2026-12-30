@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-30 · 152 · Retter oppstart etter headerendring (v103)
+
+**Status:** v103 publisert på eksisterende privat Site. [Dokumentasjon og akseptanse](status-v103.md).
+
+- Feil i v102 bekreftet i faktisk publisert HTML: statisk leveranse manglet den nye headerkomponenten, selv om workerens HTML hadde den. Nettleser kunne stoppe før åpning av bildelager.
+- Headeren monteres også i statisk leveranse ved bygg. Oppstart kontrollerer komponenten og melder synkrone feil før stille venting; ingen sletting, migrering eller endring i gjenopprettingslogikken.
+- Regresjonstester, worker, bygg og pakket innhold kontrollert. Live-HTML har én header, sju menypunkter og ingen plassholder. Full nettleserinnlasting begrenset av eksisterende fanelås; fysisk iPhone gjenstår.
+
 ## 2026-12-30 · 151 · Felles responsiv header (v102)
 
 **Status:** v102 publisert på eksisterende privat Site. [Dokumentasjon og akseptanse](status-v102.md).
