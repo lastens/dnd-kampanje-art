@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**30.12.2026 · Privat Site v98 er publisert.** Se [gjeldende status v98](status-v98.md) for leverte områder og konkrete akseptansetester. Raseatlas og karakterarbeid går parallelt med stilprøvene etter eierens valg; dette er ikke en stilgodkjenning. Karakterarket har tre faner: produksjon, animasjon/stillbilder og godkjent karakter med utstyr. Prioriter en reell eksisterende MP4 med ett treff og ett fraværende mål, deretter én scene med to godkjente identiteter. Hold tidligere runder, oppskrifter og brukerdata uendret. Fase 1-blindprøve og fysisk mobiltest står åpne.
+**30.12.2026 · Privat Site v99 er publisert.** Se [gjeldende status v99](status-v99.md) for leverte områder og konkrete akseptansetester. Raseatlas og karakterarbeid går parallelt med stilprøvene etter eierens valg; dette er ikke en stilgodkjenning. Karakterarket har tre faner: produksjon, animasjon/stillbilder og godkjent karakter med utstyr. Prioriter en reell eksisterende MP4 med ett treff og ett fraværende mål, deretter én scene med to godkjente identiteter. Hold tidligere runder, oppskrifter og brukerdata uendret. Fase 1-blindprøve og fysisk mobiltest står åpne. Moodboard-arkitekt planlegger fem stilbyggesteiner, motivdekning og 2–3 neste motiver. Direkte slipp/innliming er innført; faktisk Chrome/MJ-overføring og originaloppløsning skal testes. Se [v99-kontrollene](status-v99.md#kontroll-og-neste-trinn).
 
 ### Historisk status 28.12.2026 · v65
 
