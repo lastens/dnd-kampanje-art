@@ -1,8 +1,18 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**27. desember 2026 · Neste oppgave [#10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**30. desember 2026 · Privat Site v98. [Gjeldende status og neste kontroller](status-v98.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i den private Siten «Legacy-verkstedet», versjon 24. [Arbeidslogg 096](arbeidslogg.md) dokumenterer publiseringen.** [Rangering først og nye motiver](arbeidslogg-082.md). [Instruks til videre chat](chat-instruks-legacy.md). [Vurdering og ny runde fra KI-forslag](arbeidslogg-081.md). [Publiseringslogg v20](arbeidslogg-078-site.md) og [rettelse v21](arbeidslogg-080.md) dokumenterer videreføringen og gjenopprettingen av referanser i trinn 2–4. Koden for denne versjonen ligger i privat kilderepositorium. Filene i `studio/` er historisk referanse. Fortsett i eksisterende Site med samme tilgang.
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 98.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+
+### Gjeldende arbeidsrekkefølge
+
+- Stilverksted: rediger og test felles stil, miljø, objekter og motiv separat. Raseatlas og karakterbibliotek kan arbeides med parallelt; ingen automatisk stilgodkjenning.
+- Karakter: **Produser karakter**, **Animasjoner og stillbilder**, **Godkjent karakter**. Norske beskrivelser oversettes til engelske prompter. Fag-KI og arbeidskort gir konkrete forslag; kun eieren godkjenner regler og bilder.
+- Animasjon: hvert klipp bestiller konkrete målbilder. Midlertidig video knyttes til prompten, KI velger ruter; mål som ikke finnes i samplede rammer meldes. Stillbilder lagres som kandidater. Test først én faktisk MP4 før flere funksjoner.
+- Eksisterende KI-integrasjon i Siten brukes etter eksplisitt bestilling. Det opprettes ikke en ny API-løsning eller backend. Bakgrunnskøen gjelder bare innsendte, markerte vurderinger. Ikke gjenta feilende betalte oppgaver automatisk.
+- Bygg og tester for v95–98 bestod med simulerte svar; reell video-/mobiltest og blindprøve gjenstår.
+
+### Historikk før v98
 
 Åtte tidligere innsendte KI-vurderinger er kontrollert før/etter publisering. En lokal fullflyt med én scene, opplasting, medalje og syntetisk KI-retur er verifisert uten Chrome-utvidelse; neste kontroll gjelder ekte Midjourney-resultater fra telefon og reelt nettbrudd. Bruk «Send til KI-vurdering» i Sites og deretter «Vurder siste runde» i chatten. Knappen oppretter en privat oppgave.
 
@@ -16,7 +26,7 @@ Lars vil finne en gjenkjennelig tegnestil på tvers av motiver og bruke verksted
 
 Vi avslutter videreutvikling på GitHub Pages og Supabase. Automatisk lagring fungerte ved ny opplasting. Det som stoppet arbeidet var at en eldre fane viste en annen versjon, at tilgang til filoversikten ikke gav en pålitelig vei til å se bildene i chatten, og at den automatiske modellvurderingen krevde separat API-betaling. Den første opplastingen fra telefonen skjedde før automatisk lagring. Årsaken til at den manglet i skyen ble aldri endelig fastslått.
 
-GitHub er kildearkiv og arbeidsplan. Behold eksisterende Pages, Supabase, nøkler og data uendret. Ingen privat eksport, signert lenke eller nøkkel skal inn i GitHub. Ingen separat API-betaling eller ny ekstern database som forutsetning for Sites.
+GitHub er kildearkiv og arbeidsplan. Behold eksisterende Pages, Supabase, nøkler og data uendret. Ingen privat eksport, signert lenke eller nøkkel skal inn i GitHub. Den nåværende integrasjonen er valgt av eieren; bruk eksisterende API etter uttrykkelig bestilling. Ingen ny ekstern database, separat API-integrasjon eller uoppfordret betalt kjøring.
 
 ## Første prøve i Sites
 
