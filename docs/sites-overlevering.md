@@ -1,10 +1,12 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**30. desember 2026 · Privat Site v100. [Gjeldende status og neste kontroller](status-v100.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**30. desember 2026 · Privat Site v101. [Gjeldende status og neste kontroller](status-v101.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i eksisterende private Site «Legacy-verkstedet», versjon 100.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 101.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
 
 ### Gjeldende arbeidsrekkefølge
+
+- Direkte Upscale-URL: registrer den offentlige, direkte bildeadressen på aktuell stilreferanse; nye prompter bruker URL-en i --sref uten GitHub-kopi. Ingen nedlasting/tilgang til MJ-konto.
 
 - Stilbilder: lagre eksakt originalprompt per bilde, inklusive parametere. Biblioteket for valgt stil har opplasting, liker, skjul og reversibel papirkurv; historikk og aktive referanser beholdes. KI kobler originalprompt til nummerert bilde, uten å gjette når kilden mangler.
 
