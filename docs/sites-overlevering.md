@@ -1,10 +1,12 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**30. desember 2026 · Privat Site v98. [Gjeldende status og neste kontroller](status-v98.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**30. desember 2026 · Privat Site v99. [Gjeldende status og neste kontroller](status-v99.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i eksisterende private Site «Legacy-verkstedet», versjon 98.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 99.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
 
 ### Gjeldende arbeidsrekkefølge
+
+- Moodboard-arkitekten gir universelle stil- og motivforslag uten å rangere bilder; kontrollmotiver holdes utenfor tavlen. Slipp/innliming direkte på riktig prøvekort, ingen MJ-kontoautomatisering. Første live kontroll gjelder faktisk MJ→Chrome og KI-svar.
 
 - Stilverksted: rediger og test felles stil, miljø, objekter og motiv separat. Raseatlas og karakterbibliotek kan arbeides med parallelt; ingen automatisk stilgodkjenning.
 - Karakter: **Produser karakter**, **Animasjoner og stillbilder**, **Godkjent karakter**. Norske beskrivelser oversettes til engelske prompter. Fag-KI og arbeidskort gir konkrete forslag; kun eieren godkjenner regler og bilder.
