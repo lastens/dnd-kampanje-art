@@ -1,10 +1,12 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**30. desember 2026 · Privat Site v103. [Gjeldende status og neste kontroller](status-v103.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**30. desember 2026 · Privat Site v104. [Gjeldende status og neste kontroller](status-v104.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i eksisterende private Site «Legacy-verkstedet», versjon 103.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 104.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
 
 ### Gjeldende arbeidsrekkefølge
+
+- Opprydding: velg riktig stil i Mine stiler, og bruk flervalg i dens bibliotek. Slett en stil med bekreftelse, aldri aktiv godkjent stil. Permanent bibliotekfjerning skiller fra refererte, frosne originaler. Ikke slett brukerdata i test.
 
 - Ved bygg/publisering: den statiske leveransefilen må inneholde den samme headeren som worker-HTML. Kontroller pakken og live-HTML, ikke bare worker-test. V103 retter oppstartsfeilen i v102.
 
