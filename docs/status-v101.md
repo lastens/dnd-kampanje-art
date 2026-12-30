@@ -1,6 +1,6 @@
 # Legacy-verkstedet · Status v101 (30.12.2026)
 
-V101 er bygget og testet; publisering av samme private Site pågår. V100 er siste bekreftede liveversjon. [v100: originalprompt og stilbibliotek](status-v100.md) beholdes.
+Den eksisterende private Siten er videreført. [v100: originalprompt og stilbibliotek](status-v100.md) beholdes.
 
 ## Direkte Upscale-URL per stilbilde
 
