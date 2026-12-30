@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-30 · 150 · Direkte Upscale-URL per stilbilde (v101)
+
+**Status:** v101 publisert på eksisterende privat Site. [Dokumentasjon og akseptanse](status-v101.md).
+
+- Lagre direkte Upscale-bildelenke under stilreferanse, moodboard-kandidat eller bildebibliotek. Valgte bilder benytter lenken i nye `--sref`-prompter med eksisterende vekter; ingen GitHub-opplasting. Originaler og historiske prompter beholdes.
+- Regresjonstester og bygg bestod; testet med syntetiske URL-er, avvisning av private/ugyldige lenker, historikk og referansebryter. Reell MJ-akseptanse gjenstår.
+
 ## 2026-12-30 · 149 · Originalprompt og bildebibliotek per stil (v100)
 
 **Status:** v100 publisert på eksisterende privat Site. [Gjeldende dokumentasjon og akseptanse](status-v100.md).
