@@ -4,6 +4,26 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-30 · 147 · Målrettet animasjonsplan og KI-uttrekk (v98)
+
+**Status:** v98 publisert på eksisterende privat Site. Målbilder angis konkret; KI fordeler på nødvendige klipp, identifiserer mål som trenger annet startbilde og velger høyst én beste analyserte rute per mål. Mål uten treff rapporteres og kan informere neste forsøk; ingen tilfeldig reserve. Lagrede prompter, faktiske rutenumre, tidspunkt og kandidater holdes adskilt fra godkjenning. Bygg og regresjonstester bestod med simulert API og bilderuter, inklusive manglende mål og avvisning av duplikater. Reell MP4 og faktisk API-uttrekk gjenstår. [Oppdatert status og akseptanse](status-v98.md).
+
+## 2026-12-30 · 146 · Tre karakterfaner og video til stillbilder (v95–97)
+
+Eget kort for godkjente bilder med visningssilhuetter, dra-og-slipp/filvelger, arkiv ved erstatning og KI-vurdering på riktig karakterkort. Karakterarket er delt i produksjon, animasjoner og godkjent karakter med situasjonsbilder/utstyr. Startbilde og prompt fryses sammen; video beholdes bare midlertidig. KI velger faktiske bilderuter fra kontaktark, og originalrammer lagres som kandidater. Flere videoer kan behandles i rekkefølge ved eksplisitt bestilling. Kontroll med mock-filer og API-svar bestod; ingen reell video eller betalt ny generering i utviklingstestene.
+
+## 2026-12-30 · 145 · Fag-KI og læring per kort (v91–94)
+
+Norsk registrering med faste felt for kjønn, rase/underrase og alder samt individuell fritekst, oversettelse til engelsk. Spesialisert fagchat i eksisterende Site, KI direkte i promptarbeidet og arbeidskort for fungerende prompter per rase og karakter. Negative tags samles etter relevans, individunntak og aktiv stil. Forslag er separate fra godkjente regler. Eksisterende KI-integrasjon og privat lagring videreføres; ingen ny backend eller automatisk betalt prøve. Automatiske tester bestod; reelle direkte KI-kall på de nye visningene må kontrolleres særskilt.
+
+## 2026-12-29–30 · 144 · Raseatlas og referanseproduksjon (fram til v90)
+
+Videreutviklet individ- og rasespesifikke proporsjoner, positive/negative tags og ansiktshårregler; personlig ansiktshår hører til karakteren når rasen tillater variasjon. Dobbel referanse med nærbilde av ansikt og helfigur i samme antrekk, oppdeling og bildebasert promptarbeid for portrett/helfigur. Iterasjoner må bruke konkrete fungerende prompter og faktiske bilder; ikke gjenta identiske forsøk som ikke virker. Gjeldende private karakter- og rasedata er autoritativt produksjonsgrunnlag. Ingen nye private karakterbilder eller prompts publisert.
+
+## 2026-12-29–30 · 143 · Videreføring etter v71
+
+Stilverkstedet er videreutviklet med separat motiv-, stil- og rasekontroll, klare skiller mellom prøver og godkjente regler, valgfritt moodboard/referanser, samt egne KI-oppgaver for rase, karakter, arsenal og scene. Dokumentasjon samles frem til v98 uten å påstå separat kontroll av samtlige mellomrevisjoner. Siten er aktivt arbeidsmiljø; GitHub forblir offentlig dokumentasjon og historisk arkiv. Ingen ny endelig stilgodkjenning. Neste steg: faktisk karakter-/videotest og stilblindprøve. 
+
 ## 2026-12-28 · 142 · Mellomrom i KI-forslag
 
 Privat v71 (10e9142). Modellen returnerer ord som settes sammen med mellomrom. Lokal test fanget doble mellomrom, rettet og testet igjen. Første live-svar ga nye uttrykk. Andre viste Lagt til for aktivt uttrykk og to tilgjengelige nye forslag. Samme stilord og lagringsversjon før og etter. To tekstkall, pris ikke målt.
