@@ -2,7 +2,7 @@
 
 [Hovedsak og oppgaver](https://github.com/lastens/dnd-kampanje-art/issues/1) · [Verkstedet](README.md) · [Gjennomgang](../docs/arbeidslogg-052.md)
 
-**Status 30.12.2026 · v102.** [Gjeldende status og akseptansekontroller](../docs/status-v102.md). Stilverksted, atlas og karakterarbeid er videreutviklet i den private Siten. Karakterens nye videoflyt er publisert og simulert testet, men reell MP4-test og formell stilblindprøve gjenstår. Originalprompt per stilbilde og eget stilbibliotek er innført; reell UI- og KI-test gjenstår. Ingen nye automatisk godkjente stiler.
+**Status 30.12.2026 · v103.** [Gjeldende status og akseptansekontroller](../docs/status-v103.md). Stilverksted, atlas og karakterarbeid er videreutviklet i den private Siten. Karakterens nye videoflyt er publisert og simulert testet, men reell MP4-test og formell stilblindprøve gjenstår. Originalprompt per stilbilde og eget stilbibliotek er innført; reell UI- og KI-test gjenstår. Ingen nye automatisk godkjente stiler.
 
 **Historisk status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
