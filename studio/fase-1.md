@@ -2,7 +2,9 @@
 
 [Hovedsak og oppgaver](https://github.com/lastens/dnd-kampanje-art/issues/1) · [Verkstedet](README.md) · [Gjennomgang](../docs/arbeidslogg-052.md)
 
-**Status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
+**Status 30.12.2026 · v98.** [Gjeldende status og akseptansekontroller](../docs/status-v98.md). Stilverksted, atlas og karakterarbeid er videreutviklet i den private Siten. Karakterens nye videoflyt er publisert og simulert testet, men reell MP4-test og formell stilblindprøve gjenstår. Ingen nye automatisk godkjente stiler.
+
+**Historisk status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
 ## Framdrift 27.12.2026
 
@@ -19,7 +21,7 @@ Bruk den aktuelle rundens låste oppsett. Tidlige forsøk med to likevektede ref
 
 Begynn med ett eller flere egne bilder. Skriv en hensikt på norsk. Se hva hvert bilde tilfører og juster med enkle valg. Lag én engelsk prompt per scene, prøv i Midjourney og legg resultatene tilbake ved riktig prompt. Bruk firemotivrunder når flere motiver skal sammenlignes. Se hva som traff, endre én ting og sammenlign. En godkjent stil skal kunne åpnes igjen og brukes på et helt nytt motiv.
 
-**Første leveranse er én komplett prøverunde.** Det skal gå an å lukke nettleseren, åpne runden igjen og forklare nøyaktig hvordan hvert resultat ble laget. Vent med utvidelse av raseatlas, karakterbibliotek, arsenal og scenemontering.
+**Første leveranse er én komplett prøverunde.** Det skal gå an å lukke nettleseren, åpne runden igjen og forklare nøyaktig hvordan hvert resultat ble laget. Dette var den opprinnelige rekkefølgen; fra v98 arbeides raseatlas og karakterbibliotek parallelt etter eierens valg. Den formelle stilakseptansen er fortsatt uavhengig.
 
 ## Hva viser gjennomgangen av versjon 19?
 
