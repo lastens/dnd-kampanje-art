@@ -1,6 +1,6 @@
 # Legacy-verkstedet · Midjourney V9
 
-**26.12.2026 · Privat Site v20 er publisert. Neste steg er [#10 – test hele arbeidsflyten i Chrome](https://github.com/lastens/dnd-kampanje-art/issues/10).** Les [overleveringen til Iron](../docs/sites-overlevering.md). GitHub er kildearkiv. Videreutvikling på Pages og Supabase er avsluttet. Ingen ny stil er godkjent.
+**30.12.2026 · Privat Site v98 er publisert. [Gjeldende status, karakter- og videoflyt](../docs/status-v98.md) · [Overlevering](../docs/sites-overlevering.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10).** Denne README-en og `Legacy.html` beskriver **historisk lokal utgave**, ikke funksjonene i den aktive private Siten. GitHub er dokumentasjons- og kildearkiv. Ingen ny stil er endelig godkjent.
 
 **Stilverkstedet i Legacy.html**
 
