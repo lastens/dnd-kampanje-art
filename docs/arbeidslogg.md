@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-30 · 151 · Felles responsiv header (v102)
+
+**Status:** v102 publisert på eksisterende privat Site. [Dokumentasjon og akseptanse](status-v102.md).
+
+- En felles headerkomponent med navigasjon og CSS for alle arbeidsområder; menuen ruller horisontalt på mobil uten overlapp. Lagringsvarslet tilpasses skjermbredden. Ingen endring i synkronisering eller gjenoppretting.
+- Isolert Chromium kontrollert ved 320, 390, 600 og 1200 CSS-piksler; dokumentbredde tilsvarte tilgjengelig bredde, ingen overlapp, én aktiv fane. Regresjonstester, worker-test og bygg bestod. Fysisk iPhone gjenstår.
+- Eiertilgang bekreftet før publisering. Tidligere oppskrifter og historikk beholdt.
+
 ## 2026-12-30 · 150 · Direkte Upscale-URL per stilbilde (v101)
 
 **Status:** v101 publisert på eksisterende privat Site. [Dokumentasjon og akseptanse](status-v101.md).
