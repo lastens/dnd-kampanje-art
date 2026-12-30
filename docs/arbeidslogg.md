@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-30 · 153 · Stilbibliotek og sikker flersletting (v104)
+
+**Status:** v104 publisert på eksisterende privat Site. [Dokumentasjon og akseptanse](status-v104.md).
+
+- Mine stiler viser bibliotek og prøver per stil. Gammel stil kan slettes med bibliotek og prøver etter bekreftelse; aktiv godkjent stil er beskyttet.
+- Hvert stilbibliotek har avhuking, velg alle treff, skjul, papirkurv, gjenoppretting og permanent fjerning fra bibliotek. Referansevelger åpner aktuell stil, med eksplisitt valg av andre stiler. Ubrukte originaler fjernes fra gjeldende bildelager; originaler brukt av aktive/godkjente stiler, historikk og andre moduler beholdes. Ingen fysisk massesletting av eldre serverkopier.
+- Syntetiske tester, worker-test, bygg og kontroll av pakket statisk HTML bestod. Ingen reelle bilder slettet under utvikling; ekte teststil og fysisk telefon gjenstår.
+
 ## 2026-12-30 · 152 · Retter oppstart etter headerendring (v103)
 
 **Status:** v103 publisert på eksisterende privat Site. [Dokumentasjon og akseptanse](status-v103.md).
