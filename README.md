@@ -1,17 +1,17 @@
 # dnd-kampanje-art
 
-**26.12.2026 · Privat Site v23 er publisert. [Rangering først og nye motiver](docs/arbeidslogg-082.md). [Instruks til videre chat](docs/chat-instruks-legacy.md). Neste steg er [#10 – test hele arbeidsflyten i Chrome](https://github.com/lastens/dnd-kampanje-art/issues/10).** Les [overleveringen til Iron](docs/sites-overlevering.md). GitHub er kildearkiv. Videreutvikling på Pages og Supabase er avsluttet. Ingen ny stil er godkjent.
+**30.12.2026 · Privat Site v98 er publisert.** [Gjeldende status, dokumentasjon og neste akseptanse](docs/status-v98.md) · [Arbeidsplan](docs/arbeidsplan.md) · [Arbeidslogg](docs/arbeidslogg.md) · [Åpen oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10). GitHub er dokumentasjon og historisk kildearkiv; produksjon er den eksisterende private Legacy-verkstedet i ChatGPT Sites. Pages og Supabase utvikles ikke videre. Ingen ny stil er endelig godkjent.
 Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Start her
 
-**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [Fri stilbygger](studio/stilbygger.md) · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg-082.md)
+**[Legacy-verkstedet · Midjourney V9](studio/README.md)** · [Fri stilbygger](studio/stilbygger.md) · [V9 i praksis](studio/midjourney-v9.md) · [Ashendir A/B](studio/stilproeve.md) · [48 komplette Midjourney-eksempler](studio/atlas-eksempler.md) · [Plan fra kort idé til kampanjebilde](docs/arbeidsplan.md) · [Siste logg](docs/arbeidslogg.md)
 
-Åpne **Stilbygger → Ny stil**. Beskriv stilen med egne ord, legg til inspirasjon hvis du vil, eller skriv stilordene direkte. Prøv samme oppskrift på fire tilfeldige figurer eller egne motiver. Samle favoritter til et moodboard når uttrykket fungerer. Mine stiler viser tidligere utkast. Du finner bildeblanding og den faste A/B-prøven under **Flere valg**.
+I den historiske lokale utgaven: åpne **Stilbygger → Ny stil**. Beskriv stilen med egne ord, legg til inspirasjon hvis du vil, eller skriv stilordene direkte. Prøv samme oppskrift på fire tilfeldige figurer eller egne motiver. Samle favoritter til et moodboard når uttrykket fungerer. Mine stiler viser tidligere utkast. Du finner bildeblanding og den faste A/B-prøven under **Flere valg**.
 
 Vi bruker Glibatrees metoder for å stabilisere tegnestilen, gjenbruke figurer og sette sammen scener. Første ferdige scene er planlagt med Felix og Ashendir ved peisen.
 
-[Last ned verkstedet](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) og åpne det i nettleseren. I stilprøven S1-V9 bruker A dvergsmeden og gjeteren. B legger til Felix. Den eksisterende produksjonsmalen er uendret.
+[Last ned historisk lokal utgave](https://github.com/lastens/dnd-kampanje-art/raw/refs/heads/main/studio/Legacy.html) og åpne det i nettleseren. I stilprøven S1-V9 bruker A dvergsmeden og gjeteren. B legger til Felix. Den eksisterende produksjonsmalen er uendret.
 
 På Midjourneys nettsted brukes **Styles** for tegnestil. **Attachments → Edit with prompt** bruker V8.2 Edit Model, selv med V9 valgt. I stilprøven holdes vedlegg tomme. Bruk feltarkene til å kontrollere identitet og proporsjoner separat. [Prøveinnstillingene](studio/style.json) er forslag fram til vi har vurdert resultatene.
 
