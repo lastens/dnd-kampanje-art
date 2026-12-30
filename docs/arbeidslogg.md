@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-30 · 148 · Moodboard-arkitekt og direkte bildeimport (v99)
+
+**Status:** v99 publisert på den eksisterende private Siten. [Gjeldende dokumentasjon og akseptanse](status-v99.md).
+
+- Universell KI-rolle i Stilverkstedet: fem stilbyggesteiner, motivdekning, omtrent 12 varierte kandidater som arbeidsmål og 2–3 neste motiver. Skiller holdout fra kandidater. KI gir ikke poeng eller godkjenninger. Bruker gjeldende oppskrift og scoped tags; stilforslag er manuelle valg. Eksakt faktisk moodboardkode kan registreres uten å endre opprinnelig prompt.
+- Dra-og-slipp og Ctrl+V direkte på riktig P-kort, også felt for uavhengige prøver. Bevarer faktisk mottatte bildebytes, ingen automatisk URL-henting fra MJ, kontoautomatisering eller ny backend. Ved URI-only vises kopier-bilde/innliming eller filvelger som reserve.
+- Bygg og regresjonstester bestod, inkludert strukturerte forslag uten karaktersetting, holdout, scoped negative tags, native file/paste og avvisning av ren URL. Faktisk MJ→Chrome-slipp, bildekvalitet og live KI-forespørsel gjenstår. Ingen ny stil eller referanse godkjent.
+
 ## 2026-12-30 · 147 · Målrettet animasjonsplan og KI-uttrekk (v98)
 
 **Status:** v98 publisert på eksisterende privat Site. Målbilder angis konkret; KI fordeler på nødvendige klipp, identifiserer mål som trenger annet startbilde og velger høyst én beste analyserte rute per mål. Mål uten treff rapporteres og kan informere neste forsøk; ingen tilfeldig reserve. Lagrede prompter, faktiske rutenumre, tidspunkt og kandidater holdes adskilt fra godkjenning. Bygg og regresjonstester bestod med simulert API og bilderuter, inklusive manglende mål og avvisning av duplikater. Reell MP4 og faktisk API-uttrekk gjenstår. [Oppdatert status og akseptanse](status-v98.md).
