@@ -1,10 +1,12 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**30. desember 2026 · Privat Site v101. [Gjeldende status og neste kontroller](status-v101.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**30. desember 2026 · Privat Site v102. [Gjeldende status og neste kontroller](status-v102.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i eksisterende private Site «Legacy-verkstedet», versjon 101.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 102.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
 
 ### Gjeldende arbeidsrekkefølge
+
+- Felles header ligger i egen komponentfil i den private kildekoden. Behold felles responsive regler og navigasjon, og la konflikthåndteringen være uavhengig av headeren.
 
 - Direkte Upscale-URL: registrer den offentlige, direkte bildeadressen på aktuell stilreferanse; nye prompter bruker URL-en i --sref uten GitHub-kopi. Ingen nedlasting/tilgang til MJ-konto.
 
