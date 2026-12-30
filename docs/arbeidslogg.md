@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-30 · 149 · Originalprompt og bildebibliotek per stil (v100)
+
+**Status:** v100 publisert på eksisterende privat Site. [Gjeldende dokumentasjon og akseptanse](status-v100.md).
+
+- Originalprompt per stilbilde, med negativtekst og parametere bevart. Knytter lagret oppskrift til eksakt nummerert referanse i stildefinisjon og moodboard-plan; ukjent oppskrift gjettes ikke. Tidligere vurderinger og kjøringer endres ikke.
+- Eget bildebibliotek for valgt stil med opplasting, søk, liker, skjul, papirkurv og gjenoppretting, samt bruk som stilreferanse. Historiske filer og aktive referanser bevares.
+- Regresjonstester, worker-test og bygg bestod. Lokal preview stoppet ved synkroniseringsfeil 500. Reell PC/mobil og KI-bestilling gjenstår.
+
 ## 2026-12-30 · 148 · Moodboard-arkitekt og direkte bildeimport (v99)
 
 **Status:** v99 publisert på den eksisterende private Siten. [Gjeldende dokumentasjon og akseptanse](status-v99.md).
