@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**31.12.2026 · Privat Site v118 er publisert.** [Gjeldende status og akseptanse](status-v118.md) · [Tidligere v109](status-v109.md). Moodboardet er ryddet og analysert (25 bilder, 22 originalprompter); ingen ny stil er godkjent. Første steg er å bekrefte faktisk MJ-prompt, jobb-ID og seed fra A/B-prøven. Deretter én kontrollert stilhypotese, blindprøve på tvers av motiver og én scene med to godkjente identiteter. Behold lokal sikkerhetskopi og valgbar synkronisert Disk-mappe. Eldre åpne akseptansetester beholdes.
+**31.12.2026 · Privat Site v130 er publisert.** [Gjeldende status og akseptanse](status-v130.md) · [Historisk V118](status-v118.md). Prioriter ferdige karakterer. Første gjenstående stilkontroll er runde 34 med to figurer i samme miljø, «Samme illustratør?» separat fra score. Behold moodboardet under kontrollen, bekreft faktiske MJ-jobbdata og versjonskode når tilgjengelig. Deretter Ashendir: grunnutseende, anatomi, feltantrekk, utstyr og godkjent karakterark. Fortsett én karakter av gangen. Stilforbedring gjennom reell produksjon, ikke åpne serier med små poengendringer.
 
 ### Historisk status 28.12.2026 · v65
 
