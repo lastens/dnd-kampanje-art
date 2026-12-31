@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-31 · 154 · Forenklet vurderingsflyt (v105–109)
+
+**Status:** v109 publisert på eksisterende privat Site. [Gjeldende status og akseptanse](status-v109.md).
+
+- V106–107: synlig progresjon, gjenoppta fra lagret gruppe, uavhengig første bildeanalyse, bekreftet faktisk prompt, tydelig lukke-/lagringsstatus. En reell avbrutt vurdering av 16 bilder er ferdigstilt og vist for eier.
+- V108–109: ett kommentarfelt per opplastet kjøring med tema og antall berørte bilder; KI vurderer fortsatt hvert bilde. Anatomiinnspill til atlas, teknisk stil til KI, endelige valg hos eier. Forenklet sammenligning og én «Neste steg»-knapp.
+- Native publisering av v105–109 kontrollert; nye analysetrinn simulert, 38 tester rapportert bestått. Kommentarfelt og lagrede kommentarer kontrollert i produksjon. Automatisk læring på tvers av runder er ikke dokumentert ferdig.
+- Neste: én fokusert akseptanse av kommentarflyt, deretter stilblindprøve og én scene med to godkjente identiteter. Tidligere åpne tester beholdes.
+
 ## 2026-12-30 · 153 · Stilbibliotek og sikker flersletting (v104)
 
 **Status:** v104 publisert på eksisterende privat Site. [Dokumentasjon og akseptanse](status-v104.md).
