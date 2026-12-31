@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**31.12.2026 · Privat Site v109 er publisert.** [Gjeldende status og akseptanse](status-v109.md) og [tidligere v104-kontroller](status-v104.md). Nå prioriteres ett avgrenset steg om gangen: (1) stabilitet og KI-status, (2) enkel kommentarrunde og korrekt ruting av anatomi til atlas og stil til stiloppskrift, (3) blindprøve på tvers av motiver, (4) én ferdig kampanjescene. Eieren kommenterer helhetlig per MJ-kjøring og godkjenner anatomi, identitet og kunst; KI vurderer teknisk stil og konsistens. Én «Neste steg»-knapp. Hold fanen åpen mens vurderingen og lagringen pågår. Læring på tvers av runder gjenstår. Tidligere åpne akseptansetester for mobil, opprydding, Upscale-URL, originalprompt, drag/drop, reell MP4 og lagring beholdes; ikke utvid før aktiv prøve er ferdig.
+**31.12.2026 · Privat Site v118 er publisert.** [Gjeldende status og akseptanse](status-v118.md) · [Tidligere v109](status-v109.md). Moodboardet er ryddet og analysert (25 bilder, 22 originalprompter); ingen ny stil er godkjent. Første steg er å bekrefte faktisk MJ-prompt, jobb-ID og seed fra A/B-prøven. Deretter én kontrollert stilhypotese, blindprøve på tvers av motiver og én scene med to godkjente identiteter. Behold lokal sikkerhetskopi og valgbar synkronisert Disk-mappe. Eldre åpne akseptansetester beholdes.
 
 ### Historisk status 28.12.2026 · v65
 
