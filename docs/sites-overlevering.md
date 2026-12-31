@@ -1,10 +1,14 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**30. desember 2026 · Privat Site v104. [Gjeldende status og neste kontroller](status-v104.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**31. desember 2026 · Privat Site v109. [Gjeldende status og neste kontroller](status-v109.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i eksisterende private Site «Legacy-verkstedet», versjon 104.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 109.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
 
 ### Gjeldende arbeidsrekkefølge
+
+- Én oppgave om gangen. Nye prøver: kommenter hver faktisk MJ-opplasting samlet, velg tema og antall berørte. KI analyserer bildene individuelt; eier godkjenner anatomi, identitet og kunst. Skill forslag til raseanatomi fra stil; vurder målrettede negative uttrykk ved gjentakende feil. Ikke lås læring automatisk. Sammenligning → Neste steg.
+- KI-status viser fremdrift, lagrede grupper og medgått tid. Hold fanen åpen under gruppene, oppsummeringen og lokal lagring; lukk når «Ferdig og lagret» vises, eller stopp er bekreftet lagret. Gjenoppta tidligere avbrutt vurdering bare etter brukerens bestilling.
+
 
 - Opprydding: velg riktig stil i Mine stiler, og bruk flervalg i dens bibliotek. Slett en stil med bekreftelse, aldri aktiv godkjent stil. Permanent bibliotekfjerning skiller fra refererte, frosne originaler. Ikke slett brukerdata i test.
 
@@ -46,7 +50,7 @@ GitHub er kildearkiv og arbeidsplan. Behold eksisterende Pages, Supabase, nøkle
 2. Bruk [Ashendir](../anchors/style-boards/style-anchor-01.png) og [Felix](../anchors/style-boards/felix.webp) som stilbilder med lik vekt, samlet `--sw 100`. Dvergsmeden er ute. Skill stil fra identitet, anatomi og oppsett. Raseatlaset er av under stilprøven. Senere skal det kunne slås på per motiv.
 3. La Lars beskrive motivet på norsk. Vis fire engelske prompter med synlige, valgbare regler og tags. Behold skillet mellom kopiering med `--sref` og Midjourney på nett med bilder i Styles. Kontroller faktisk kopiert tekst og begge vektene.
 4. Bruk gjerne de fire motivene fra runde 13 som kontroll. P1 er en eldre alvemagiker, P2 en kvinnelig menneskeeventyrer, P3 en handelslandsby ved elven og P4 en dverg mot en ork på et vertshus. Test fire bilder per motiv. Vis alle fire samlet med forstørrelse, gull, sølv, bronse, avvisning og mulighet til å angre.
-5. Hold brukerens rangering, tekniske målinger og visuell KI-vurdering adskilt. Vurder kunstnerisk kvalitet, anatomi der relevant, motivtreff og stiltreff på 0–10 med korte begrunnelser. Sammenlign kontur, skravering, skyggeformer, detaljnivå og farger mot begge referansene.
+5. Hold brukerens helhetlige kommentar per kjøring, eventuelle historiske rangeringer, tekniske målinger og visuell KI-vurdering adskilt. Vurder kunstnerisk kvalitet, anatomi der relevant, motivtreff og stiltreff på 0–10 med korte begrunnelser. Sammenlign kontur, skravering, skyggeformer, detaljnivå og farger mot begge referansene.
 6. Prøv «Vurder siste runde» fra en ny chat. Verifiser at alle 16 bilder faktisk kan ses med rett prompt og rangering. Hvis direkte tilgang mangler, behold én samlet analysepakke og import av vurdering med forhåndsvisning. Oppgi tydelig hvilke manuelle trinn som gjenstår. En knapp skal bare vise «sendt» ved bekreftet levering.
 7. Vis endringer før en ny runde opprettes. Behold forrige runde, test gjenåpning og tilbakeføring. Kontroller lagring etter omlasting og fra en annen enhet. Dokumenter begrensninger. En lokal nettlesertest beviser ikke synkronisering.
 
