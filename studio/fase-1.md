@@ -2,7 +2,7 @@
 
 [Hovedsak og oppgaver](https://github.com/lastens/dnd-kampanje-art/issues/1) · [Verkstedet](README.md) · [Gjennomgang](../docs/arbeidslogg-052.md)
 
-**Status 31.12.2026 · v118.** [Gjeldende status og akseptanse](../docs/status-v118.md). 25 moodboardbilder og 22 gjenopprettede originalprompter er analysert. Bekreft faktiske MJ-jobbdata før A/B-resultatet brukes til regelendring. Deretter blindprøve og komplett kampanjescene. KI vurderer teknisk stil, eier godkjenner anatomi, identitet og kunst. Reelle MP4- og mobiltester står åpne der de ikke er dokumentert.
+**Status 31.12.2026 · v130.** [Gjeldende status og akseptanse](../docs/status-v130.md). Hele moodboardet er standard vurderingsgrunnlag med motivvekting og læring på tvers av runder. Neste kontroll: runde 34 med to figurer og miljø, deretter én ferdig karakter om gangen med Ashendir først. Ingen ny oppskrift godkjent automatisk.
 
 **Historisk status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
