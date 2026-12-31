@@ -4,6 +4,16 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-31 · 156 · Læring og flerfigurtest (v119–130)
+
+**Status:** v130 publisert på eksisterende privat Site. [Gjeldende status og akseptanse](status-v130.md).
+
+- V119–122: enklere A/B-vurdering og hele moodboardet som standard, motivtype 60 % og felles stil 40 %. Runde 27 og 28 vurdert på nytt; behold dagens oppskrift foreløpig.
+- V123–124: læring på tvers av sammenlignbare runder og kontrollprøve direkte fra læringsforslag. Historikklæring, ingen omtrening eller automatisk endring.
+- V125–128: direkte stilreferanser av i nye prøver etter eierens valg; fjern feilimportert bilde, håndter duplikater, tydeliggjør promptdifferanse, poeng og anbefalt moodboardutvalg. Runde 32 hadde ulikt unikt antall; ikke regn forskjellen som sikker effekt.
+- V129–130: runde 34 med to figurer og miljø, visuell «Samme illustratør?» separat fra stilscore. Hele P-kortet tar imot slipp; raske slipp i kø. KI-feltet er simulert testet; runde 34 resultater gjenstår. Bruker fikk slipp til å fungere ved riktig zoom; eksakt årsak uavklart.
+- Neste: vurder runde 34 før eventuelt moodboardbytte og gå over til én ferdig karakter om gangen, Ashendir først. Verifiser faktisk MJ-jobbdata og referanseversjon. Native publisering av V130 bekreftet; ingen ny publisering eller dataendring i dokumentasjonsøkten.
+
 ## 2026-12-31 · 155 · Moodboard, sikkerhetskopi og kontrollert stiltest (v110–118)
 
 **Status:** v118 publisert på eksisterende privat Site. [Gjeldende status og akseptanse](status-v118.md).
