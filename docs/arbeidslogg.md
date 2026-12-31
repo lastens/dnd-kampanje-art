@@ -4,6 +4,16 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2026-12-31 · 155 · Moodboard, sikkerhetskopi og kontrollert stiltest (v110–118)
+
+**Status:** v118 publisert på eksisterende privat Site. [Gjeldende status og akseptanse](status-v118.md).
+
+- V110–113: dra/slipp, innliming og URL-ref; direkte lenke kan avvises med 403. Zoomvisning / faktiske bildefiler er prøvd av eier. Bare entydig URL brukes automatisk.
+- V114–115: prøver i rundehistorikk, eget synlig moodboardbibliotek, samlet analyse av bilder og originalprompter. 25 bilder bekreftet; oppskriften er ikke endret.
+- V116–117: automatisk originalpromptlagring, lokal full sikkerhetskopi eller valgfri synkronisert Google Disk-mappe; selektiv import av manglende prompter uten overskriving. Eier hentet 22/25 originalprompter og analysen ble lagret.
+- V118: kontrollert A/B-test med to stiltekster, samme øvrige oppsett; åtte bilder vurdert, men faktisk MJ-prompt er ubekreftet. Før ny prøve, bekreft eksisterende jobbdata; mindre indre strek er separat hypotese.
+- Native deploystatus og kilde kontrollert, seks målrettede testfiler kjørt uten feil. Reell mappeeksport og alle plattformvarianter er ikke ferdig akseptert. Ingen private data publisert.
+
 ## 2026-12-31 · 154 · Forenklet vurderingsflyt (v105–109)
 
 **Status:** v109 publisert på eksisterende privat Site. [Gjeldende status og akseptanse](status-v109.md).
