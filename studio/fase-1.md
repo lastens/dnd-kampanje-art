@@ -2,7 +2,7 @@
 
 [Hovedsak og oppgaver](https://github.com/lastens/dnd-kampanje-art/issues/1) · [Verkstedet](README.md) · [Gjennomgang](../docs/arbeidslogg-052.md)
 
-**Status 31.12.2026 · v109.** [Gjeldende status og akseptansekontroller](../docs/status-v109.md). Vurdering per opplastet MJ-kjøring med én kommentar, tema og antall berørte bilder; teknisk stilanalyse hos KI, anatomi og endelig godkjenning hos eier. Stabilitet og forenklet kommentarflyt prioriteres før formell stilblindprøve og komplett kampanjescene. Reell MP4-test, mobil og øvrige kontroller står åpne der de ikke er dokumentert. Ingen ny stil er automatisk godkjent.
+**Status 31.12.2026 · v118.** [Gjeldende status og akseptanse](../docs/status-v118.md). 25 moodboardbilder og 22 gjenopprettede originalprompter er analysert. Bekreft faktiske MJ-jobbdata før A/B-resultatet brukes til regelendring. Deretter blindprøve og komplett kampanjescene. KI vurderer teknisk stil, eier godkjenner anatomi, identitet og kunst. Reelle MP4- og mobiltester står åpne der de ikke er dokumentert.
 
 **Historisk status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
