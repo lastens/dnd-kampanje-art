@@ -1,6 +1,6 @@
 # Legacy-verkstedet · Midjourney V9
 
-**31.12.2026 · Privat Site v118 er publisert. [Gjeldende status og vurderingsflyt](../docs/status-v118.md) · [Overlevering](../docs/sites-overlevering.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10).** Denne README-en og `Legacy.html` beskriver **historisk lokal utgave**, ikke funksjonene i den aktive private Siten. GitHub er dokumentasjons- og kildearkiv. Ingen ny stil er endelig godkjent.
+**31.12.2026 · Privat Site v130 er publisert. [Gjeldende status og vurderingsflyt](../docs/status-v130.md) · [Overlevering](../docs/sites-overlevering.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10).** Denne README-en og `Legacy.html` beskriver **historisk lokal utgave**, ikke funksjonene i den aktive private Siten. GitHub er dokumentasjons- og kildearkiv. Ingen ny stil er endelig godkjent.
 
 **Stilverkstedet i Legacy.html**
 
