@@ -1,10 +1,12 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**31. desember 2026 · Privat Site v109. [Gjeldende status og neste kontroller](status-v109.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**31. desember 2026 · Privat Site v118. [Gjeldende status og neste kontroller](status-v118.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i eksisterende private Site «Legacy-verkstedet», versjon 109.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 118.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
 
 ### Gjeldende arbeidsrekkefølge
+
+- Samlet stilanalyse bygger på det synlige moodboardet. Nye prøver blir i rundehistorikken. Originalprompter lagres ved input; selektiv import kan fylle manglende verdier uten å endre øvrig innhold. Både lokal sikkerhetskopi og brukerens synkroniserte Disk-mappe støttes. Før ny A/B-kjøring: bekreft faktisk prompt, jobb-ID og seed fra de to eksisterende jobbene.
 
 - Én oppgave om gangen. Nye prøver: kommenter hver faktisk MJ-opplasting samlet, velg tema og antall berørte. KI analyserer bildene individuelt; eier godkjenner anatomi, identitet og kunst. Skill forslag til raseanatomi fra stil; vurder målrettede negative uttrykk ved gjentakende feil. Ikke lås læring automatisk. Sammenligning → Neste steg.
 - KI-status viser fremdrift, lagrede grupper og medgått tid. Hold fanen åpen under gruppene, oppsummeringen og lokal lagring; lukk når «Ferdig og lagret» vises, eller stopp er bekreftet lagret. Gjenoppta tidligere avbrutt vurdering bare etter brukerens bestilling.
