@@ -1,5 +1,36 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
+## Gjeldende arbeidsplan · 1. januar 2027
+
+**Første leveranse er én ferdig Felix Blackwood.** Ansiktet er godkjent. Portrett + helfigur 1 er fortsatt uprøvd. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
+
+Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte kjøringer starter. Verkstedet skal hente data, bygge prompt, kontrollere avvik og foreslå neste handling. Utvikler har ansvar for lagringstester, regresjonstester og dokumentasjon.
+
+### 1. Før neste kjøring i Midjourney · P0
+
+- [x] Sammenlign lagret prompt med karakterprofil, ansiktsanker og aktivt rasegrunnlag. Skill gammel portrettrunde fra aktiv helfigurrunde.
+- [x] Vis karakterkort, valgbare rasetags, negative valg og forhåndsvisning. Samle fungerende bilder og originalprompter ved rasevalget.
+- [ ] **Neste oppgave for utvikler** — test i privat verksted på mobil og PC. Lim inn et prøvebilde med prompt i en testpost, lagre, last siden på nytt og kontroller koblingen. Gjenta med filvalg og dra og slipp på PC. Bekreft at eldre eksempler fortsatt finnes.
+- [ ] Slå ett positivt og ett negativt valg av og på. Kontroller at kun valgt tekst endres og at kopiert prompt samsvarer med forhåndsvisningen. Sjekk avbrutt lagring og tydelig bekreftelse etter vellykket lagring.
+- [ ] Kontroller Felix etter ny innlasting mot sjekklisten i rapporten. Stopp ved feil portrett, feil høyde, manglende eller motstridende valg. Ingen ny bildeproduksjon før dette er avklart.
+
+### 2. Ferdigstill Felix · P1
+
+- [ ] Etter godkjenning av prompten kjører Lars tre serier à fire med samme grunnlag. Registrer faktisk prompt, referanse, innstillinger og 12 unike resultater i samme runde.
+- [ ] KI vurderer venstre ansikt mot ankeret, høyre helfigur mot kortet og likheten mellom dem. Vis beste kandidat, konkrete avvik og anbefalt handling. Skill synlige proporsjoner fra høyde som bare står i teksten.
+- [ ] Ved én lokal feil foreslår KI en avgrenset redigering med engelsk editprompt. Behold førbilde, originalprompt, editprompt og resultat sammen. Ved gjentatt feil i alle serier endres én årsak om gangen.
+- [ ] Lars godkjenner ansikt og helfigur sammen. Verifiser at begge kan hentes etter ny innlasting og at godkjent versjon kan spores tilbake til kjøringen. Arkiver bare godkjent materiale etter avtalt tilgang.
+
+### 3. Bekreft gjenbruk før flere karakterer · P2
+
+- [ ] Opprett en annen halfling og deretter Tilda som gnom. Kontroller at personlige unntak, kinnskjegg, høyde og klær fra Felix ikke følger med. Bytt tilbake og sjekk at Felix er uendret.
+- [ ] Verifiser at KI skiller godkjente regler fra forslag og eksempler. Endring i atlas skal gi synlig differanse før eksisterende karakterer oppdateres.
+- [ ] Gjenta kontrollene ved hver endring i promptbygger, lagring eller KI. Loggfør versjon, forventet og faktisk resultat, eventuelt avvik og ansvarlig. Først da åpnes resten av karakterkøen.
+
+**Avgrensning.** Behold gjeldende stil og historikk. Gjenåpne stiltesten bare hvis samme dokumenterte stilavvik går igjen på flere motiver.
+
+## Historisk plan til og med v157
+
 **01.01.2027 · Privat Site v157 er publisert.** [Gjeldende status og akseptanse](status-v157.md) · [Historisk V130](status-v130.md). Runde 34 er avsluttet: P2 er foretrukket karakteroppskrift, B6/B7 samspillsreferanser; felles stil uendret. Felix først: godkjenn ansikt før helfigur, feltantrekk og utstyr. V150 rettet ordrett atlasarv for Felix, universell akseptanse gjenstår. Runde 1–4 er vurdert, runde 5 flyttet til Karakterbyggeren. V157 rettet rapportert feilvalg av prompt; verifiser kopiert og faktisk innsendt tekst før ny kjøring. Kontrollhøyde 91 cm er ikke Felix' ordinære høyde (86 cm). Fysisk iPhone og skylagring for V151 må kontrolleres.
 
 ### Historisk status 28.12.2026 · v65

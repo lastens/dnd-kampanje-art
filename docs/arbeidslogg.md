@@ -4,6 +4,17 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 159 · Felix fra ansiktsanker til produksjon · v158–165
+
+**Status** — v165 publisert privat. [Kontrollrapport](status-felix.md). Første helfigur er fortsatt åpen.
+
+- Mål og kilder — kontroll av Felix mot lagret karakter, godkjent redigert portrett 11, runde 5 og 6, aktivt atlas og begge tilknyttede produksjonsprompter.
+- Avvik — eldre 91 cm-portrett ved siden av riktig 86 cm-runde, svak sporbarhet for ansiktstrekk, manglende negative valg og bortgjemte eksempler. Nettleserkontroll fikk tidsavbrudd.
+- Endret — karakterkort, valg av positive og negative rasetags, forhåndsvisning før bruk og samlet kort for bilde og fungerende prompt. Lagret produksjonsprompt er ikke overskrevet.
+- Kontroll — automatiske tester av kort, rasegrunnlag, ansiktsanker og promptvalg, kontroll mot lagret tekst, produksjonsbygg og publiseringsstatus. Fremdeles ingen godkjent ende-til-ende-test.
+- Beslutning — Lars har valgt redigert 11. Ingen ny stil, helfigur eller automatisk regelendring godkjent. Ingen ny betalt bildekjøring eller KI-vurdering. Tidsbruk ikke målt.
+- Neste oppgave — utvikler tester innliming, lagring, gjenåpning og kopiering på mobil og PC før videre produksjon.
+
 ## 2027-01-01 · 158 · Kontrollserie og overgang til karakterbygger (V153–157)
 
 **Status:** V157 publisert i eksisterende privat Site. [Gjeldende status og akseptanse](status-v157.md).
