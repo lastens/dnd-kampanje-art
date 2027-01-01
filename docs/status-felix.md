@@ -1,12 +1,12 @@
 # Felix · kontroll av første produksjonsløp
 
-1. januar 2027 · V182 publisert privat kl. 16:32 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
+1. januar 2027 · V184 publisert privat kl. 16:48 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
 
-## Gjeldende prioritet: V182 og kontrollert rasetest
+## Gjeldende prioritet: V184 og kontrollert rasetest
 
 Eier vil ha et verktøy for en hvilken som helst halfling eller gnom, ikke bare Felix. Minst tre av fire treff per komplett MJ-jobb er akseptansekravet. V180 rapporterer separat rase, stil, karakter og utsnitt; egne vurderingskriterier for portrett, helfigur og kombinert ark; eierpoeng over KI og per-jobb-treff. 51 automatiserte tester og 18 kombinasjoner rapportert bestått. Native publisering bekreftet; faktisk MJ-treff og visuell nettleserflyt fortsatt ubekreftet. ImageRAG ble gjennomgått via offentlig veiledning og eksisterende prosjektkode, ikke eierens private prosjekt, etter avtale.
 
-V181 rapporterer gjennomgang av **164 eksisterende bilder (64 arkiv + 100 fra 17 senere runder)**, fem dokumenterte tekster fra importen og tekster for de 17 rundene. Rasetags i begge verktøy er oppdatert; faktisk jobbmatch for alle arkivbilder er ikke bekreftet. [Evidensrevisjon og akseptanse](raseatlas-evidens.md). Oppdater faste regler i begge verktøy på grunnlag av verifiserte kilder, uten flere opplastingsoppgaver for eier. V182: eier bestilte kontrollert A/B med halflingranger og gnomedruide i skogen; kort originalprompt mot samme med 42 tags, alle andre felter holdt likt. Oppsett rapportert lagret, resultater ikke bekreftet. Se evidensplanen for separate rase- og felles treffkrav. Ingen automatisert ny produksjon.
+V181 rapporterer gjennomgang av **164 eksisterende bilder (64 arkiv + 100 fra 17 senere runder)**, fem dokumenterte tekster fra importen og tekster for de 17 rundene. Rasetags i begge verktøy er oppdatert; faktisk jobbmatch for alle arkivbilder er ikke bekreftet. [Evidensrevisjon og akseptanse](raseatlas-evidens.md). Oppdater faste regler i begge verktøy på grunnlag av verifiserte kilder, uten flere opplastingsoppgaver for eier. V182: eier bestilte kontrollert A/B med halflingranger og gnomedruide i skogen; kort originalprompt mot samme med 42 tags, alle andre felter holdt likt. Baseline 1272 ferdig; A led på synlige rasetrekk, ingen arm oppfylte 3/4. V184: bare Thinking lagt til begge prompter etter eiers bestilling, resten bevart; nye resultater ikke bekreftet. Se evidensplanen for separate rase- og felles treffkrav. Ingen automatisert ny produksjon.
 
 ## Historikk: arbeidsflyten i verkstedet
 
