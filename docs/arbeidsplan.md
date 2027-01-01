@@ -1,6 +1,28 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-## Gjeldende arbeidsplan · 1. januar 2027
+## Gjeldende arbeidsplan · 1. januar 2027, 23:02
+
+**Eierens nye prioritet: tegnestil og ferdige karakterer. Raseatlasets videre forsknings- og prøverunder er satt på pause.** Behold alle eksisterende raser, måledata, godkjente referanser, historikk og V184 Thinking A/B; ikke start testen automatisk. Detaljerte atlasregler er oppslagsverk, ikke et obligatorisk promptlag eller en produksjonsport. Gjeldende Site-versjon er fortsatt V184 inntil neste implementering er verifisert.
+
+### 1. Enkelt rasegrunnlag
+
+- [x] Ti hovedraser i [Player's Handbook 2024](https://www.dndbeyond.com/posts/1783-the-10-species-in-the-2024-players-handbook) samlet i [kort, separat tagregister](../atlas/race-basics-2024.json): få, relevante visuelle tags per hode/kropp, ikke en lang anatomiprompt. Dette er kampanjens visuelle valg, ikke offisielle anatomiske sitater fra PHB.
+- [ ] Gjør kortregisteret til standard ved ny karakterproduksjon, med detaljert atlas som valgfritt oppslag. Behold underarter og eksisterende karakterers individuelle mål og unntak. Ingen migrering som sletter eller overskriver kildedata.
+- [ ] KI skal prioritere personens identitet, utseende og den valgte tegnestilen. Norsk inn, kort engelsk prompt ut. Ingen unødvendige negative eller dobbeltførte tags.
+
+### 2. Portrett → portrett + helfigur → animasjon
+
+- [ ] **Portrett:** én kort prompt med rase, kjønn/alder, ansikt, hår, uttrykk og stil; velg og godkjenn identitet før neste steg.
+- [ ] **Portrett + helfigur:** bruk godkjent portrett som identitetsreferanse; portrett venstre, helfigur høyre, samme ansikt, høyde, kropp og antrekk, uten annet utstyr med mindre bestilt. Én kort, kopierbar prompt; samme aktive stil og moodboard. Ikke tving frem en ny portrettrunde.
+- [ ] **Animasjoner:** start fra godkjente referanser. Én målrettet prompt per kort sekvens for vinkler/profiler, uttrykk og actionposer. Hold kamera, identitet, antrekk og stil stabile der motivet tillater det. Hent ut de beste brukbare stillbildene fra midlertidig opplastet video, med kobling til prompt og tidskode. Eier godkjenner før de lagres som aktive referanser.
+- [ ] **Stil:** vurder om karakterene oppleves som tegnet av samme illustratør. Behold valgte stilreferanser og eksisterende stiloppskrift; korriger konkret avvik, ikke skift stil eller bygg mer anatomi uten grunn. Ingen ny betalt vurdering eller MJ-kjøring uten eksplisitt bestilling.
+
+### 3. Leveranse
+
+- [ ] Tilpass eksisterende private Legacy-verksted, med eksisterende data og nettadresse. Bruk de tre eksisterende karakterfanene; én primær handling per steg. Test kopierte prompter, valgt stil, lagring/gjenåpning og video/stillbilde-flyten med syntetiske data eller allerede godkjent materiale før publisering. Dokumenter faktisk resultat separat fra plan.
+- [ ] Velg deretter én navngitt karakter og ett nyttig resultat sammen med Lars. Ikke krev at atlasets 3/4-kriterium er oppfylt først.
+
+## Historisk arbeidsplan · 1. januar 2027 før prioriteringsendringen (på pause)
 
 **Gjeldende prioritet er en intuitiv og forutsigbar arbeidsflyt for enhver halfling og gnom.** V184 publisert; arkivrevisjon rapportert gjennomført, skog-baseline ferdig og Thinking-paret klargjort. Målet er minst tre av fire riktige per kjøring; hvert relevant anatomikriterium minst 8/10, eierens vurdering foran KI. Baseline favoriserer kort prompt på synlige rasetrekk, men ingen 3/4. V184-resultater ikke verifisert. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
 
