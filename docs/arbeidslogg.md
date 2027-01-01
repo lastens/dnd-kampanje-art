@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 164 · Arbeidsflyt før nye bilder (v177–178)
+
+**Status:** V178 publisert privat kl. 14:08 norsk tid. [Gjeldende arbeidsplan](arbeidsplan.md) og [kontrollrapport](status-felix.md).
+
+- V177 rapporterte V4-bildereferanser i vurdering; V178 åtte-bilders blindtest med fire merkede eksempler. Absolutt poengavvik redusert, men riktig parvis rangering kun 5 → 6 av 22.
+- Helfigurrunde 3 (1264) fullført, 12 bilder. Eier foretrekker kropp 3 og 6, men bred forbedring ikke påvist. Ingen ny kroppsreferanse godkjent.
+- **Eiers siste korrigering:** prioriter intuitiv nettside og fast raseatlas uavhengig av stil. Ikke flere bilde-/antrekksprøver som svar på dette.
+- Første arbeidsflytkontroll uten kostnad: samme rase/karakter, skift stil, slå av stil, lagre og kopier. Rase- og karakterdata skal bestå. Skill faktisk datafeil fra utydelig presentasjon. Ingen ny release eller betalt vurdering i dokumentasjonsøkten.
+
 ## 2027-01-01 · 163 · Godkjent halflingsilhuett V4 (v176)
 
 **Status:** V176 publisert privat kl. 13:30 norsk tid. [Gjeldende kontrollrapport](status-felix.md).
