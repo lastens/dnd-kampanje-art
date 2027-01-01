@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 169 · Repeat og portrettfavoritter (v186)
+
+**Status:** V186 publisert privat kl. 23:18 norsk tid. [Leveranse og kontroll](status-v186.md).
+
+- Én, to eller tre kjøringer med valgfri Thinking. Repeat eksplisitt Fast. Last opp ønskede kandidater og velg 1–4 favoritter; KI sammenligner disse med tilgjengelige stilreferanser. Eier velger identitetsanker etter vurdering.
+- Bygg og isolerte tester bestått, inkludert at kun valgte bilder sendes videre. Historikk bevart. Ingen reell MJ- eller betalt KI-kjøring startet.
+
 ## 2027-01-01 · 168 · Stil først og karakterproduksjon (v185)
 
 **Status:** V185 publisert privat kl. 23:11 norsk tid. [Leveranse og kontroll](status-v185.md).
