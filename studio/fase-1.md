@@ -2,7 +2,7 @@
 
 [Hovedsak og oppgaver](https://github.com/lastens/dnd-kampanje-art/issues/1) · [Verkstedet](README.md) · [Gjennomgang](../docs/arbeidslogg-052.md)
 
-**Status 01.01.2027 · v178.** [Gjeldende status og akseptanse](../docs/status-felix.md). Eiers siste prioritet er intuitiv arbeidsflyt, ikke flere Felix-bilder. V178: V4-silhuetter rapportert i vurderingsgrunnlaget, men KI-rangering fortsatt upålitelig. Godkjent V4-anatomi og redigert portrett 11 bevares; ingen ny kropp eller helark godkjent. Raseatlas skal levere faste positive/negative tags uavhengig av tegnestil. Test stil A → B → av med samme rase/karakter, lagre, åpne igjen og kopier; kun stilfeltene skal endres. Karakterbyggeren setter sammen kildeblokkene, vurdering separat. Ingen ny betalt kjøring før eier bestiller. Ingen automatisk universell stilgodkjenning.
+**Status 01.01.2027 · v180.** [Gjeldende status og akseptanse](../docs/status-felix.md). V180: eier vil ha generell arbeidsflyt for halfling og gnom, 3/4 riktige per komplett jobb, egne utsnitt. Gjennomgå de eksisterende 64 arkivbildene og senere prøver med faktiske originalprompter; se [evidensplan](../docs/raseatlas-evidens.md). Oppdater underbygde faste rasetags i atlas og karakterbygger uavhengig av stil; individuelle avvik beholdes. Programtester er ikke faktisk MJ-treff. Ingen ny bildegenerering i denne bestillingen. Ingen automatisk universell stilgodkjenning.
 
 **Historisk status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
