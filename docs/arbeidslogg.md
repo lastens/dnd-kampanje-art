@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 158 · Kontrollserie og overgang til karakterbygger (V153–157)
+
+**Status:** V157 publisert i eksisterende privat Site. [Gjeldende status og akseptanse](status-v157.md).
+
+- Runde 1–4 fullført etter eksplisitte KI-bestillinger. Den tidligere avbrutte 1164 er ferdig. Visuell vurdering og lagret KI-score avviker; ikke bland tallene.
+- Eier flyttet antrekksprøve 5 til Felix i Karakterbyggeren. Raseatlas skal levere utprøvde anatomitags, ikke eie karakterprøvene.
+- V157 korrigerte rapportert feilvalg av gammel prompt. Første feilkjøring holdes utenfor. Kontrollér kopiert og faktisk innsendt tekst mot runde 4; kun antrekk skal avvike. 91 cm er kontrollbaselinens høyde, 86 cm er Felix' ordinære høyde.
+- Kun dokumentasjon oppdatert her; ingen kode, private bilder eller godkjenninger endret.
+
 ## 2027-01-01 · 157 · Fra stilprøver til karakterproduksjon (V131–152)
 
 **Status:** V152 publisert i eksisterende privat Site. [Gjeldende status og akseptanse](status-v152.md).
