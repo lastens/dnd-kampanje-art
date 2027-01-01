@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**01.01.2027 · Privat Site v152 er publisert.** [Gjeldende status og akseptanse](status-v152.md) · [Historisk V130](status-v130.md). Runde 34 er avsluttet: P2 er foretrukket karakteroppskrift, B6/B7 samspillsreferanser; felles stil uendret. Felix først: godkjenn ansikt før helfigur, feltantrekk og utstyr. V150 rettet ordrett atlasarv for Felix, universell akseptanse gjenstår. Bardkontroll 1164 ble avbrutt uten lagret resultat. Fysisk iPhone og skylagring for V151 må kontrolleres.
+**01.01.2027 · Privat Site v157 er publisert.** [Gjeldende status og akseptanse](status-v157.md) · [Historisk V130](status-v130.md). Runde 34 er avsluttet: P2 er foretrukket karakteroppskrift, B6/B7 samspillsreferanser; felles stil uendret. Felix først: godkjenn ansikt før helfigur, feltantrekk og utstyr. V150 rettet ordrett atlasarv for Felix, universell akseptanse gjenstår. Runde 1–4 er vurdert, runde 5 flyttet til Karakterbyggeren. V157 rettet rapportert feilvalg av prompt; verifiser kopiert og faktisk innsendt tekst før ny kjøring. Kontrollhøyde 91 cm er ikke Felix' ordinære høyde (86 cm). Fysisk iPhone og skylagring for V151 må kontrolleres.
 
 ### Historisk status 28.12.2026 · v65
 
