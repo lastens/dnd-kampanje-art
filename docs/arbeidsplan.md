@@ -2,14 +2,15 @@
 
 ## Gjeldende arbeidsplan · 1. januar 2027
 
-**Gjeldende prioritet er en intuitiv og forutsigbar arbeidsflyt for enhver halfling og gnom.** V180 publisert. Målet er minst tre av fire riktige per kjøring; hvert relevant anatomikriterium minst 8/10, eierens vurdering foran KI. Ingen ny MJ-generering bestilt. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
+**Gjeldende prioritet er en intuitiv og forutsigbar arbeidsflyt for enhver halfling og gnom.** V182 publisert; arkivrevisjon rapportert gjennomført og skogstesten klargjort. Målet er minst tre av fire riktige per kjøring; hvert relevant anatomikriterium minst 8/10, eierens vurdering foran KI. A/B-oppsett er bestilt; ingen faktiske resultater verifisert. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
 
 Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte kjøringer starter. Verkstedet skal hente data, bygge prompt, kontrollere avvik og foreslå neste handling. Utvikler har ansvar for lagringstester, regresjonstester og dokumentasjon.
 
 ### 1. Evidensrevisjon av eksisterende materiale · P0
 
-- [ ] Gjennomgå 64 rapporterte arkivbilder (12 halfling, 52 gnom) og senere prøverunder, koble eksakte originale jobber/prompter, skille observasjoner fra dokumentert tag-effekt. [Evidensplan](raseatlas-evidens.md).
-- [ ] Oppdater Raseatlas og Karakterbyggeren med underbygde positive og negative rasetags; bevar individuelle avvik og stilseparasjon. Bruk portrett, helfigur og kombinert ark som forskjellige vurderingsformål. Ikke påstå 3/4 fra samlet 9/12 eller usikre jobbkoblinger.
+- [x] V181 rapporterte gjennomgang av 164 bilder, 64 arkiv og 100 fra 17 senere prøver. Fem dokumenterte importtekster og 17 senere rundetekster. Ikke alle originaljobber er bekreftet. [Evidensplan](raseatlas-evidens.md).
+- [x] V181 rapporterte oppdatering av Raseatlas og Karakterbyggeren med underbygde positive og negative rasetags; bevar individuelle avvik og stilseparasjon. Bruk portrett, helfigur og kombinert ark som forskjellige vurderingsformål. Ikke påstå 3/4 fra samlet 9/12 eller usikre jobbkoblinger.
+- [ ] **Neste kontroll:** V182 A/B-oppsett klart, kort norsk originalprompt mot 42 rasetags i samlet skogsmotiv. Registrer faktiske originaljobber, scorer per rase og felles treff per fire varianter. En relativ forbedring under 3/4 er ikke godkjenning.
 - [ ] Verifiser kopiert prompt ved stilbytte og nye NPC-er for begge raser og alle tre utsnitt. Dokumenter reell treffprosent separat fra programtest. Ikke krev ny opplasting fra eier der kildene allerede er tilgjengelige.
 
 ### 2. Rett arbeidsflyten · P0
