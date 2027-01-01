@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 166 · Arkivrevisjon og kontrollert skogstest (v181–182)
+
+**Status:** V182 publisert privat kl. 16:32 norsk tid. [Evidensrapport](raseatlas-evidens.md).
+
+- V181 rapporterte 164 bilder gjennomgått, fem dokumenterte tekster fra originalimporten og tekst for 17 senere runder. Raseatlas og Karakterbyggeren oppdatert; ikke full verifisering av alle opprinnelige jobber. 53 tekniske tester rapportert bestått; faktisk 3/4 uavklart.
+- V182: eierbestilt A/B med halflingranger og gnomedruide, kort originalprompt mot 42 aktive tags, øvrige innstillinger identiske. Lagret oppsett rapportert; ingen Resultatbilder bekreftet.
+- Vurder hver rase og begge i samme bilde separat per arm. Tidligere skjermbilde er ikke A/B-resultat. Ingen nye kjøringer eller godkjenninger gjort i dokumentasjonsøkten.
+
 ## 2027-01-01 · 165 · Generell rasestandard og evidensrevisjon (v179–180)
 
 **Status:** V180 publisert privat kl. 15:25 norsk tid. [Evidensplan](raseatlas-evidens.md).
