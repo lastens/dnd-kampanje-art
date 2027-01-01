@@ -1,12 +1,12 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**1. januar 2027 · Privat Site v170. [Gjeldende status og neste kontroller](status-felix.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**1. januar 2027 · Privat Site v175. [Gjeldende status og neste kontroller](status-felix.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i eksisterende private Site «Legacy-verkstedet», versjon 170.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 175.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
 
 ### Gjeldende arbeidsrekkefølge
 
-- Runde 34 er avsluttet; felles stil uendret. Felix først: redigert portrett 11 er godkjent, men helfigur 1 er ikke godkjent. V170 har klargjort Portrett + helfigur 2 med enkel bekledning (86 cm), slik at korrekte slanke småfolkproporsjoner kontrolleres før rustning og utstyr. Eier avviste kropp i bilde 12 fra helfigurrunde 1; ikke foreslå videre ansiktsedit på den kroppen. Universell atlasarv og praktisk lagring/kopiering må fortsatt kontrolleres.
+- Runde 34 er avsluttet; felles stil uendret. Felix først: redigert portrett 11 fra portrettrunde 6 er godkjent. V175: helfigurrunde 2 med enkel bekledning er vurdert, og eier foretrekker kropp 2 og 11 (9/10). Kropp 5 er moteksempel; KI-score er fortsatt feilkalibrert. Behold 86 cm, fem hodehøyder og korte bein. Velg brukbar kropp før rustning, uten å vente på KI-enighet. Automatisk MJ-referanseoverføring og universell atlasarv gjenstår.
 - Hele moodboardet er standard (60 % samme motivtype, 40 % felles stil). Bruk lagret historikk for sammenlignbare runder. Nye forsøk kan opprettes direkte fra læringsforslag; ingen automatisk regelgodkjenning. Ta med unike bilder og vis eventuelle duplikater.
 
 - Samlet stilanalyse bygger på det synlige moodboardet. Nye prøver blir i rundehistorikken. Originalprompter lagres ved input; selektiv import kan fylle manglende verdier uten å endre øvrig innhold. Både lokal sikkerhetskopi og brukerens synkroniserte Disk-mappe støttes. Før ny A/B-kjøring: bekreft faktisk prompt, jobb-ID og seed fra de to eksisterende jobbene.
