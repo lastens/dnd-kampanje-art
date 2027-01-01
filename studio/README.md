@@ -1,6 +1,6 @@
 # Legacy-verkstedet · Midjourney V9
 
-**01.01.2027 · Privat Site v185 er publisert. [Gjeldende status og vurderingsflyt](../docs/status-v185.md) · [Overlevering](../docs/sites-overlevering.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10).** Denne README-en og `Legacy.html` beskriver **historisk lokal utgave**, ikke funksjonene i den aktive private Siten. GitHub er dokumentasjons- og kildearkiv. Ingen ny stil er endelig godkjent.
+**01.01.2027 · Privat Site v186 er publisert. [Gjeldende status og vurderingsflyt](../docs/status-v186.md) · [Overlevering](../docs/sites-overlevering.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10).** Denne README-en og `Legacy.html` beskriver **historisk lokal utgave**, ikke funksjonene i den aktive private Siten. GitHub er dokumentasjons- og kildearkiv. Ingen ny stil er endelig godkjent.
 
 **Ny produksjonsretning i privat Site:** stil først og korte karakterprompter, portrett → helfigur → animasjon. Detaljert Raseatlas på pause.
 
