@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 165 · Generell rasestandard og evidensrevisjon (v179–180)
+
+**Status:** V180 publisert privat kl. 15:25 norsk tid. [Evidensplan](raseatlas-evidens.md).
+
+- Arbeidschatten rapporterte studie av offentlig Glibatree-veiledning og prosjektkode, ikke privat ImageRAG-prosjekt. Rasetags skilt fra stil, individuelle trekk og tre utsnittsvalg.
+- Mål: 3/4 per komplett jobb, minst 8/10 på relevante anatomikriterier; eierpoeng foran KI. 51 automatiserte tester, 18 kombinasjoner rapportert; faktisk treff i MJ fortsatt uverifisert.
+- Eier bestilte gjennomgang av alle 64 arkivbilder og senere prøver med faktiske originalprompter. Dokumentér jobb/variant og usikkerhet; ikke tilskriv generelle tags individuell karakter eller stil. Ingen nye bildegenereringer i bestillingen.
+- Revisjonen pågår i eksisterende teknisk økt; ikke godkjent resultat ennå.
+
 ## 2027-01-01 · 164 · Arbeidsflyt før nye bilder (v177–178)
 
 **Status:** V178 publisert privat kl. 14:08 norsk tid. [Gjeldende arbeidsplan](arbeidsplan.md) og [kontrollrapport](status-felix.md).
