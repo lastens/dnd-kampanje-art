@@ -2,7 +2,7 @@
 
 [Hovedsak og oppgaver](https://github.com/lastens/dnd-kampanje-art/issues/1) · [Verkstedet](README.md) · [Gjennomgang](../docs/arbeidslogg-052.md)
 
-**Status 31.12.2026 · v130.** [Gjeldende status og akseptanse](../docs/status-v130.md). Hele moodboardet er standard vurderingsgrunnlag med motivvekting og læring på tvers av runder. Neste kontroll: runde 34 med to figurer og miljø, deretter én ferdig karakter om gangen med Ashendir først. Ingen ny oppskrift godkjent automatisk.
+**Status 01.01.2027 · v152.** [Gjeldende status og akseptanse](../docs/status-v152.md). Runde 34 er avsluttet: P2 er foretrukket karakteroppskrift, B6/B7 samspillsreferanser; felles stil uendret. Felix først: godkjenn ansikt før helfigur, feltantrekk og utstyr. V150 rettet ordrett atlasarv for Felix, universell akseptanse gjenstår. Bardkontroll 1164 ble avbrutt uten lagret resultat. Fysisk iPhone og skylagring for V151 må kontrolleres. Ingen automatisk universell stilgodkjenning.
 
 **Historisk status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
