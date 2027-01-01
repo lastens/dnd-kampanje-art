@@ -2,7 +2,7 @@
 
 [Hovedsak og oppgaver](https://github.com/lastens/dnd-kampanje-art/issues/1) · [Verkstedet](README.md) · [Gjennomgang](../docs/arbeidslogg-052.md)
 
-**Status 01.01.2027 · v176.** [Gjeldende status og akseptanse](../docs/status-felix.md). Runde 34 er avsluttet; felles stil uendret. Felix først: redigert portrett 11 fra portrettrunde 6 godkjent. Kropp 2 og 11 i helfigurrunde 2 foretrukket av eier; 5 moteksempel. V176: eier har godkjent halflingstandarden V4 (ca. 5,1 hodehøyder uten hår, skritt til gulv ca. 40 %, ører ca. 31 % av hodehøyden). Felix fortsatt 86 cm. KI får V4-tekst, silhuetter vises bare i atlaset. Ved ny bestilt vurdering, verifiser faktiske separate referansebilder i payload; ingen automatisk godkjenning. Automatisk MJ-referanseoverføring og universell atlasarv gjenstår. Ingen automatisk universell stilgodkjenning.
+**Status 01.01.2027 · v178.** [Gjeldende status og akseptanse](../docs/status-felix.md). Eiers siste prioritet er intuitiv arbeidsflyt, ikke flere Felix-bilder. V178: V4-silhuetter rapportert i vurderingsgrunnlaget, men KI-rangering fortsatt upålitelig. Godkjent V4-anatomi og redigert portrett 11 bevares; ingen ny kropp eller helark godkjent. Raseatlas skal levere faste positive/negative tags uavhengig av tegnestil. Test stil A → B → av med samme rase/karakter, lagre, åpne igjen og kopier; kun stilfeltene skal endres. Karakterbyggeren setter sammen kildeblokkene, vurdering separat. Ingen ny betalt kjøring før eier bestiller. Ingen automatisk universell stilgodkjenning.
 
 **Historisk status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
