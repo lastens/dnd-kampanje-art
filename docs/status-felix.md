@@ -1,6 +1,6 @@
 # Felix · kontroll av første produksjonsløp
 
-1. januar 2027 · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
+1. januar 2027 · V170 publisert privat kl. 11:39 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
 
 ## Hva sviktet?
 
@@ -17,15 +17,25 @@ Raseatlaset hadde eksempler og karakteren hadde et godkjent ansikt. Det var like
 | Forvekslingsfare | En annen Felix-runde har en eldre portrettprompt på 91 cm. Behold den som historikk. |
 | Atlas | Fungerende prompter var vanskelige å finne og adskilt fra bildene. |
 
+## Gjeldende beslutning etter første helfigurprøve
+
+- Portrett + helfigur 1 (1210): 12 bilder vurdert etter eksplisitt gjenopptak av avbrutt jobb. Vurderingen tok 15:08 med avbrudd og venting. KI foretrakk bilde 10 samlet og 12 for uttrykk. Eier ga bilde 12 **2/10 på proporsjoner og avviste kroppen**; ikke bruk den som kroppsforslag eller anbefal videre ansiktsedit på dette arket. Godkjent ansiktsanker er fremdeles redigert 11 fra portrettrunde 6, ikke bilde 11 i helfigurrunden.
+- V167–170: normalstore ører med diskret spiss, negative rasetags, synlig stiltaggrunnlag i sidepanel og lokal edit-funksjon for enkeltbilder. Kinnskjeggvalg aktiverer tilhørende beskrivelse av myk hake og negative valg mot stubb og kraftig kjeve. Rapportert 19 beståtte programtester; visuell effekt og faktisk responstid ikke verifisert. Ikke bruk generelt skjeggforbud på rasen. [Midjourneys --no-dokumentasjon](https://docs.midjourney.com/hc/en-us/articles/32173351982093-No) beskriver at modereringen tolker negative ord separat; sammensatte negative termer er ikke garanti for lokal bildeeffekt.
+- **Portrett + helfigur 2:** rapportert lagret i V170. Godkjent ansiktsanker, 86 cm, fem hodehøyder, enkel linskjorte, smale bukser og støvler. Samme stil og moodboard. Tre kjøringer kan motta totalt 12 bilder, men faktisk MJ-innsending og resultat ikke verifisert. Første runde bevart. Ingen ny stiltest.
+
 ## Slik kontrolleres leveransen
 
 1. Åpne Raseatlaset og velg rase. Under «Bilder og prompter som virker» skal et bilde kunne kobles til originalprompt, kilde og notat. Et eksempel blir ikke automatisk en raseregel.
-2. Åpne Karakterbyggeren og velg Felix Blackwood, Portrett + helfigur 1. Kontroller karakterkortet og at redigert 11 er ansiktsanker. Ingen tallfestet alder skal gjettes.
-3. Åpne Rasetags og forhåndsvis anbefalingen. Kontroller voksen halfling, 86 cm, fem hodehøyder, smale skrånende skuldre, korte ben, mørkebrunt hår, blågrå øyne, skjevt smil, tydelig kinnskjegg og glatt hake.
-4. Kontroller brun naglerustning, to messingspenner, mørk olivengrønn kappe med hetten nede, lærbeskyttere, fingerløse hansker, lysebrune bukser, oppbrettede støvler og tomme hender.
+2. Åpne Karakterbyggeren og velg Felix Blackwood, Portrett + helfigur 2. Kontroller karakterkortet og at redigert 11 er ansiktsanker. Ingen tallfestet alder skal gjettes.
+3. Åpne Rasetags og forhåndsvis anbefalingen. Kontroller voksen halfling, 86 cm, fem hodehøyder, smale skrånende skuldre, korte ben, mørkebrunt hår, blågrå øyne, skjevt smil, tydelig kinnskjegg, glatt hake og normalstore ører med liten spiss.
+4. Kontroller enkel linskjorte, smale bukser, ankelstøvler og tomme hender. Godkjenn kroppsbygningen før rustning, kappe og øvrig feltantrekk tilbakeføres.
 5. Kontroller portrett til venstre og helfigur til høyre, 3:2, gjeldende profil og V9. Én samlet `--no` skal dekke valgte utelukkelser uten å fjerne kinnskjegget. Ingen ekstra stilreferanse.
 6. Bruk først godkjent forhåndsvisning i aktiv prompt. Lagre, last på nytt og sammenlign kopiert tekst ordrett, inkludert 86 cm. Bekreft at redigert 11 faktisk er vedlagt i Midjourney V9 som **Edit with prompt**, ikke som inspirasjon eller V7 Omni Reference. Kontroller eksplisitt 3:2 i bildeinnstillingene eller `--ar 3:2` før innsending: Edit Model bruker ellers formatet fra første vedlagte bilde. En intern kobling er ikke bevis på at bildet er vedlagt der, og MJ-forhåndsvisning kan være deaktivert ved vedlegg. [Midjourneys dokumentasjon om Edit Model](https://docs.midjourney.com/hc/en-us/articles/48495453462797-Edit-Model).
 
+## Visuell akseptanse
+
+Vurder høyre helfigur først: rundt fem hodehøyder, smale skrånende skuldre og brystkasse, slank torso, tynne armer/håndledd, korte slanke bein og proporsjonale hender/føtter. Kroppssilhuetten må aksepteres av Lars; mimikk, klær og kunstpoeng kan ikke kompensere for feil kropp. Hvis silhuetten bommer, stopp og sammenlign faktisk innsendt prompt med et fungerende arkivbilde og dets originale prompt. Ikke foreslå små ansiktsendringer på en avvist kropp. Bruk lokal edit bare for avgrensede feil på brukbar kandidat.
+
 ## Testgrense
 
-Automatiske kontroller omfatter blant annet karakterkort, ansiktsreferanser, halflinggrunnlag, rasetagvalg og promptbygging. Produksjonsbygget gikk gjennom. Den lagrede prompten ble brukt som kontrollgrunnlag. Endelig mobiltest, lagring og gjenåpning i brukerens økt, overføring til Midjourney og visuell godkjenning gjenstår. Ingen ny kjøring er bestilt. Privat kildekode, bilder og fullstendige produksjonsprompter holdes utenfor dette arkivet.
+Automatiske kontroller omfatter blant annet karakterkort, ansiktsreferanser, halflinggrunnlag, rasetagvalg og promptbygging. Produksjonsbygget gikk gjennom. Den lagrede prompten ble brukt som kontrollgrunnlag. Endelig mobiltest, lagring og gjenåpning i brukerens økt, overføring til Midjourney og visuell godkjenning gjenstår. Runde 2 er klargjort; ingen faktisk ny MJ-kjøring eller resultat verifisert i denne dokumentasjonsøkten. Privat kildekode, bilder og fullstendige produksjonsprompter holdes utenfor dette arkivet.
