@@ -1,0 +1,145 @@
+{
+  "schema": "legacy-race-basics-v1",
+  "edition": "Player's Handbook (2024)",
+  "source": "https://www.dndbeyond.com/posts/1783-the-10-species-in-the-2024-players-handbook",
+  "note": "Campaign visual shorthand, not verbatim handbook anatomy. Existing detailed atlas and race history remain preserved; character-specific features take precedence. Use only relevant head or body tags for the selected crop.",
+  "species": {
+    "aasimar": {
+      "head": [
+        "humanlike facial features",
+        "subtle celestial features"
+      ],
+      "body": [
+        "humanoid proportions"
+      ],
+      "negative": [],
+      "individual": [
+        "celestial glow, halo, wings only if requested"
+      ]
+    },
+    "dragonborn": {
+      "head": [
+        "draconic head",
+        "scaled skin",
+        "horns"
+      ],
+      "body": [
+        "upright draconic humanoid",
+        "scaled limbs"
+      ],
+      "negative": [],
+      "individual": [
+        "scale color, horn shape, frills, tail and wings according to the individual"
+      ]
+    },
+    "dwarf": {
+      "head": [
+        "broad facial structure"
+      ],
+      "body": [
+        "short sturdy frame",
+        "broad torso",
+        "sturdy limbs"
+      ],
+      "negative": [],
+      "individual": [
+        "facial hair, build, skin tone"
+      ]
+    },
+    "elf": {
+      "head": [
+        "tapered pointed ears",
+        "refined facial features"
+      ],
+      "body": [
+        "slender frame"
+      ],
+      "negative": [
+        "beard",
+        "stubble",
+        "sideburns"
+      ],
+      "individual": [
+        "lineage, skin, hair and eye colors; Lythari facial-hair exception and existing campaign overrides"
+      ]
+    },
+    "gnome": {
+      "head": [
+        "long outward-pointing ears",
+        "prominent rounded nose"
+      ],
+      "body": [
+        "small slender frame"
+      ],
+      "negative": [],
+      "individual": [
+        "facial hair, exact height, personal build"
+      ]
+    },
+    "goliath": {
+      "head": [
+        "large humanoid facial features"
+      ],
+      "body": [
+        "very tall frame",
+        "large sturdy build"
+      ],
+      "negative": [],
+      "individual": [
+        "skin tone, markings, hair and giant ancestry"
+      ]
+    },
+    "halfling": {
+      "head": [
+        "normal-sized ears with small pointed tips"
+      ],
+      "body": [
+        "short slender smallfolk frame",
+        "narrow sloping shoulders",
+        "short slender legs"
+      ],
+      "negative": [],
+      "individual": [
+        "exact height, build, hair and facial hair"
+      ]
+    },
+    "human": {
+      "head": [
+        "rounded ears"
+      ],
+      "body": [
+        "human proportions"
+      ],
+      "negative": [],
+      "individual": [
+        "all personal features"
+      ]
+    },
+    "orc": {
+      "head": [
+        "prominent lower tusks",
+        "pointed ears"
+      ],
+      "body": [
+        "large sturdy frame"
+      ],
+      "negative": [],
+      "individual": [
+        "skin tone, tusk size, personal build"
+      ]
+    },
+    "tiefling": {
+      "head": [
+        "horns",
+        "fiendish facial traits"
+      ],
+      "body": [
+        "humanoid proportions"
+      ],
+      "negative": [],
+      "individual": [
+        "horn shape, tail, skin, eyes and fiendish legacy"
+      ]
+    }
+  }
+}
