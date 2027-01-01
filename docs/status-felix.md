@@ -1,6 +1,20 @@
 # Felix · kontroll av første produksjonsløp
 
-1. januar 2027 · V176 publisert privat kl. 13:30 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
+1. januar 2027 · V178 publisert privat kl. 14:08 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
+
+## Gjeldende prioritet: arbeidsflyten i verkstedet
+
+Eier avviste videre bilde- og antrekksarbeid som neste steg. Oppgaven er å få en intuitiv, forutsigbar nettside med faste rasetags uavhengig av tegnestil. Produksjonsprøver, kroppsanker og nye betalte vurderinger settes på vent; bevar godkjent ansiktsanker, V4-standard og tidligere runder. Ikke tolk høye poeng som godkjenning.
+
+**Akseptanse uten ny bildekjøring:** samme halfling/Felix, skift stil A → B → av, lagre og åpne igjen; sammenlign faktisk kopiert prompt og kildedata. Positive og negative rasetags, kroppsmål og individuell referanse skal være identiske; kun stilfeltene skal endres. Raseatlas definerer rasen, karakterkortet individet, Stilverkstedet utseendet; Karakterbyggeren setter sammen disse. Vurdering holdes separat. Dersom dataflyten allerede består, lokaliser problemet i presentasjon og navigasjon; ikke påstå en datalagringsfeil uten reproduksjon. Prioriter én tydelig hovedhandling, tagger i eksisterende sidepanel og sporbar originalprompt.
+
+## V177–178: gjennomførte vurderinger og begrensninger
+
+- V177: rapportert blindvurdering av 12 bilder med begge V4-silhuettene som visuelle referanser. V178: fire utvalgte kroppseksempler fra helfigur 2 (2/11 positive, 5/6 negative), åtte øvrige bilder blindvurdert uten eierens poeng. Begge vurderinger ble eksplisitt bestilt; ingen stående godkjenning for nye kjøringer.
+- Avvik i absolutte poeng sank 1,875 → 1,50 (20 %). En etterkontroll av de publiserte poengene viser imidlertid kun 5 → 6 korrekt rangerte par av 22 med ulike eierpoeng, fire uendrede likestillinger og 13 → 12 omvendte par. Dette er ikke robust kandidatvalg eller uavhengig validering.
+- Runde 3 (1264) gjennomført med 12 bilder. Kopieringsfunksjon med portrettlenke rapportert testet; faktisk MJ-vedleggsmodus ikke verifisert. Eier ga kropp 3 og 6 9/10, KI gav kropp 4 8/10 mot eiers 2/10. Runde 2 og 3 har begge to niere og fire bilder minst 7/10, antall lave (≤4) økte fra 3 til 6. Ikke konkluder med generell forbedring.
+- Bilde 6 i runde 3 er ikke det samme som negativt eksempel 6 i runde 2. Ingen nytt kroppsanker, antrekk eller helark er godkjent. Redigert portrett 11 fra portrettrunde 6 er fortsatt godkjent.
+- Det tekniske arbeidsløpet er nå viktigere enn flere genereringer og graderinger. Ingen ny release eller betalt API-kjøring i dokumentasjonsøkten.
 
 ## Hva sviktet?
 
@@ -43,9 +57,9 @@ Eier har godkjent V4 som rasestandard for halflinger. Den bygger på sammenligni
 | Form | Lett og slank ramme, smale skrånende skuldre, synlig slank hals og midje, korte slanke ben |
 | Hode | Myk avsmalnende kjeve, liten avrundet hake, normalstore ører med kort skråstilt spiss og avrundet flipp |
 
-Felix er fortsatt 86 cm. Kinnskjegg og glatt hake er individuelle trekk, ikke et universelt raseforbud. Nye prompter og vurderingsgrunnlag får V4-tekst; eldre runder har forhåndsvisning uten overskriving. V176 inkluderer silhuetter i Raseatlas, men **tegningene sendes ennå ikke til KI-vurderingen**. Målene er omtrentlige designmål, ikke sikre målinger fra perspektivbilder. Ved skjult skritt, krone eller såler: ikke påstå presise forhold.
+Felix er fortsatt 86 cm. Kinnskjegg og glatt hake er individuelle trekk, ikke et universelt raseforbud. Nye prompter og vurderingsgrunnlag får V4-tekst; eldre runder har forhåndsvisning uten overskriving. V176 inkluderer silhuetter i Raseatlas, men **V176 sendte ennå ikke tegningene til KI-vurderingen (V177 rapporterte rettet bildegrunnlag)**. Målene er omtrentlige designmål, ikke sikre målinger fra perspektivbilder. Ved skjult skritt, krone eller såler: ikke påstå presise forhold.
 
-**Neste verifikasjon ved eksplisitt bestilling:** kontrollér faktisk evalueringspayload uten betalt API-kall. Kroppssilhuetten skal støtte kroppspoeng, skalle-/øresilhuetten rasetrekk og individuelt godkjent portrett karakterlikhet. Hold eierens poeng adskilt fra selvstendig vurdering; 6,7 % er bidraget fra ett vurdert eierkriterium i en bestemt samlet score, ikke påvirkningsgrad innen kroppskriteriet. Ark 2/11 versus 5 er allerede merkede eksempler og kan kun fungere som røykprøve, ikke blind test. Bruk et separat lite sammenligningssett uten eksempel- eller svarlekkasje hvis ny graderingskontroll bestilles.
+**Tidligere V176-akseptanse (historikk):** kontrollér faktisk evalueringspayload uten betalt API-kall. Kroppssilhuetten skal støtte kroppspoeng, skalle-/øresilhuetten rasetrekk og individuelt godkjent portrett karakterlikhet. Hold eierens poeng adskilt fra selvstendig vurdering; 6,7 % er bidraget fra ett vurdert eierkriterium i en bestemt samlet score, ikke påvirkningsgrad innen kroppskriteriet. Ark 2/11 versus 5 er allerede merkede eksempler og kan kun fungere som røykprøve, ikke blind test. Bruk et separat lite sammenligningssett uten eksempel- eller svarlekkasje hvis ny graderingskontroll bestilles.
 
 Målrettede V4-tester og simulert vurdering av 12 bilder rapportert bestått; fem eldre tester feiler som før. Visuell nettlesertest og reell MJ-bildeeffekt gjenstår. Ingen ny KI-kjøring eller ny release i dokumentasjonsøkten.
 
@@ -64,4 +78,4 @@ Vurder høyre helfigur først: rundt 5,1 hodehøyder uten hår og 40 % skritt ti
 
 ## Testgrense
 
-Automatiske kontroller omfatter blant annet karakterkort, ansiktsreferanser, halflinggrunnlag, rasetagvalg og promptbygging. Produksjonsbygget gikk gjennom. Den lagrede prompten ble brukt som kontrollgrunnlag. Endelig mobiltest, lagring og gjenåpning i brukerens økt, overføring til Midjourney og visuell godkjenning gjenstår. Begge vurderingsrapportene for runde 2 er ferdige; faktisk automatisk referanseoverføring er ikke bekreftet. Ingen ny kjøring bestilt i denne dokumentasjonsøkten. Privat kildekode, bilder og fullstendige produksjonsprompter holdes utenfor dette arkivet.
+Automatiske kontroller omfatter blant annet karakterkort, ansiktsreferanser, halflinggrunnlag, rasetagvalg og promptbygging. Produksjonsbygget gikk gjennom. Den lagrede prompten ble brukt som kontrollgrunnlag. Endelig mobiltest, lagring og gjenåpning i brukerens økt, overføring til Midjourney og visuell godkjenning gjenstår. V177–178-vurderingene og runde 3 er ferdige; faktisk automatisk referanseoverføring til MJ og den stil-uavhengige arbeidsflyten må kontrolleres. Ingen ny kjøring bestilt i denne dokumentasjonsøkten. Privat kildekode, bilder og fullstendige produksjonsprompter holdes utenfor dette arkivet.
