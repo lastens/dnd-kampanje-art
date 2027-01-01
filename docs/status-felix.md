@@ -1,6 +1,6 @@
 # Felix · kontroll av første produksjonsløp
 
-1. januar 2027 · V170 publisert privat kl. 11:39 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
+1. januar 2027 · V175 publisert privat kl. 12:31 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
 
 ## Hva sviktet?
 
@@ -17,11 +17,19 @@ Raseatlaset hadde eksempler og karakteren hadde et godkjent ansikt. Det var like
 | Forvekslingsfare | En annen Felix-runde har en eldre portrettprompt på 91 cm. Behold den som historikk. |
 | Atlas | Fungerende prompter var vanskelige å finne og adskilt fra bildene. |
 
-## Gjeldende beslutning etter første helfigurprøve
+## Historikk og beslutning etter første helfigurprøve
 
 - Portrett + helfigur 1 (1210): 12 bilder vurdert etter eksplisitt gjenopptak av avbrutt jobb. Vurderingen tok 15:08 med avbrudd og venting. KI foretrakk bilde 10 samlet og 12 for uttrykk. Eier ga bilde 12 **2/10 på proporsjoner og avviste kroppen**; ikke bruk den som kroppsforslag eller anbefal videre ansiktsedit på dette arket. Godkjent ansiktsanker er fremdeles redigert 11 fra portrettrunde 6, ikke bilde 11 i helfigurrunden.
 - V167–170: normalstore ører med diskret spiss, negative rasetags, synlig stiltaggrunnlag i sidepanel og lokal edit-funksjon for enkeltbilder. Kinnskjeggvalg aktiverer tilhørende beskrivelse av myk hake og negative valg mot stubb og kraftig kjeve. Rapportert 19 beståtte programtester; visuell effekt og faktisk responstid ikke verifisert. Ikke bruk generelt skjeggforbud på rasen. [Midjourneys --no-dokumentasjon](https://docs.midjourney.com/hc/en-us/articles/32173351982093-No) beskriver at modereringen tolker negative ord separat; sammensatte negative termer er ikke garanti for lokal bildeeffekt.
-- **Portrett + helfigur 2:** rapportert lagret i V170. Godkjent ansiktsanker, 86 cm, fem hodehøyder, enkel linskjorte, smale bukser og støvler. Samme stil og moodboard. Tre kjøringer kan motta totalt 12 bilder, men faktisk MJ-innsending og resultat ikke verifisert. Første runde bevart. Ingen ny stiltest.
+- **Portrett + helfigur 2:** rapportert lagret i V170. Godkjent ansiktsanker, 86 cm, fem hodehøyder, enkel linskjorte, smale bukser og støvler. Samme stil og moodboard. Tre kjøringer med 12 bilder er nå gjennomført (1228). Eier korrigerte manglende referanse i kopiert prompt manuelt for denne runden; automatisk referanseoverføring er fortsatt ikke verifisert. Første runde bevart. Ingen ny stiltest.
+
+## V171–175: kroppsgrunnlag og kalibrering
+
+- V173: runde 2 ferdig med alle 12 bilder etter eksplisitt godkjent fortsettelse fra gruppe 2; gruppe 1 bevart. Eierens rangering er separat fra KI-poengene.
+- V175: ny eksplisitt bestilt, blind kroppsvurdering av samme 12 bilder med særskilte kriterier for kropp, rasetrekk, karaktertrekk, antrekk, stil og bestilling. Begge rapportene er bevart. Separasjonen er en forbedring av målemetoden, men ikke av rangeringstreff: KI ga eierens 7–10-gruppe 4,0 i snitt, mot 5,75 for 0–5-gruppen. Ikke slå sammen de to måleskalaene.
+- Eier ga helfigurene i ark 2 og 11 begge 9/10, mot 3/10 for ark 5. Disse er positive og negative kroppseksempler, ikke godkjent helark eller nytt ansiktsanker. Godkjent ansikt er redigert 11 fra portrettrunde 6. Forslag om lengre bein holdt tilbake. Behold 86 cm, fem hodehøyder og korte bein.
+- Rasegrunnlag: [PHB 3.5-referanseoversikt](../atlas/phb-35.md). Bokas kropps- og hodestudier gir generell rasereferanse; 86 cm og fem hodehøyder er prosjektets karakter-/proporsjonsvalg, ikke en påstått PHB-regel. KI bruker tekstlig grunnlag; bokillustrasjonene er ikke lagt inn i vurderingskonteksten.
+- Bruk de eksisterende eierpoengene for å velge en brukbar kropp nå. Ikke krev at KI-scoren blir enig før eier kan godkjenne. Hvis eier senere bestiller kontroll av graderingen, hold et lite separat sammenligningssett utenfor læringseksemplene og skjul eierpoengene for gradereren. Ingen ny betalt vurdering bestilt i dette dokumentasjonsarbeidet.
 
 ## Slik kontrolleres leveransen
 
@@ -38,4 +46,4 @@ Vurder høyre helfigur først: rundt fem hodehøyder, smale skrånende skuldre o
 
 ## Testgrense
 
-Automatiske kontroller omfatter blant annet karakterkort, ansiktsreferanser, halflinggrunnlag, rasetagvalg og promptbygging. Produksjonsbygget gikk gjennom. Den lagrede prompten ble brukt som kontrollgrunnlag. Endelig mobiltest, lagring og gjenåpning i brukerens økt, overføring til Midjourney og visuell godkjenning gjenstår. Runde 2 er klargjort; ingen faktisk ny MJ-kjøring eller resultat verifisert i denne dokumentasjonsøkten. Privat kildekode, bilder og fullstendige produksjonsprompter holdes utenfor dette arkivet.
+Automatiske kontroller omfatter blant annet karakterkort, ansiktsreferanser, halflinggrunnlag, rasetagvalg og promptbygging. Produksjonsbygget gikk gjennom. Den lagrede prompten ble brukt som kontrollgrunnlag. Endelig mobiltest, lagring og gjenåpning i brukerens økt, overføring til Midjourney og visuell godkjenning gjenstår. Begge vurderingsrapportene for runde 2 er ferdige; faktisk automatisk referanseoverføring er ikke bekreftet. Ingen ny kjøring bestilt i denne dokumentasjonsøkten. Privat kildekode, bilder og fullstendige produksjonsprompter holdes utenfor dette arkivet.
