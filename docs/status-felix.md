@@ -24,7 +24,7 @@ Raseatlaset hadde eksempler og karakteren hadde et godkjent ansikt. Det var like
 3. Åpne Rasetags og forhåndsvis anbefalingen. Kontroller voksen halfling, 86 cm, fem hodehøyder, smale skrånende skuldre, korte ben, mørkebrunt hår, blågrå øyne, skjevt smil, tydelig kinnskjegg og glatt hake.
 4. Kontroller brun naglerustning, to messingspenner, mørk olivengrønn kappe med hetten nede, lærbeskyttere, fingerløse hansker, lysebrune bukser, oppbrettede støvler og tomme hender.
 5. Kontroller portrett til venstre og helfigur til høyre, 3:2, gjeldende profil og V9. Én samlet `--no` skal dekke valgte utelukkelser uten å fjerne kinnskjegget. Ingen ekstra stilreferanse.
-6. Bruk først godkjent forhåndsvisning i aktiv prompt. Lagre, last på nytt og sammenlign kopiert tekst. Bekreft at riktig portrett faktisk er vedlagt i Midjourney. En intern kobling er ikke bevis på at bildet er vedlagt der.
+6. Bruk først godkjent forhåndsvisning i aktiv prompt. Lagre, last på nytt og sammenlign kopiert tekst ordrett, inkludert 86 cm. Bekreft at redigert 11 faktisk er vedlagt i Midjourney V9 som **Edit with prompt**, ikke som inspirasjon eller V7 Omni Reference. Kontroller eksplisitt 3:2 i bildeinnstillingene eller `--ar 3:2` før innsending: Edit Model bruker ellers formatet fra første vedlagte bilde. En intern kobling er ikke bevis på at bildet er vedlagt der, og MJ-forhåndsvisning kan være deaktivert ved vedlegg. [Midjourneys dokumentasjon om Edit Model](https://docs.midjourney.com/hc/en-us/articles/48495453462797-Edit-Model).
 
 ## Testgrense
 
