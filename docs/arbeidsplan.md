@@ -2,7 +2,7 @@
 
 ## Gjeldende arbeidsplan · 1. januar 2027, 23:02
 
-**Eierens nye prioritet: tegnestil og ferdige karakterer. Raseatlasets videre forsknings- og prøverunder er satt på pause.** Behold alle eksisterende raser, måledata, godkjente referanser, historikk og V184 Thinking A/B; ikke start testen automatisk. Detaljerte atlasregler er oppslagsverk, ikke et obligatorisk promptlag eller en produksjonsport. V187 er publisert privat 23:22. [Leveranse og kontroller](status-v187.md).
+**Eierens nye prioritet: tegnestil og ferdige karakterer. Raseatlasets videre forsknings- og prøverunder er satt på pause.** Behold alle eksisterende raser, måledata, godkjente referanser, historikk og V184 Thinking A/B; ikke start testen automatisk. Detaljerte atlasregler er oppslagsverk, ikke et obligatorisk promptlag eller en produksjonsport. V188 er publisert privat 23:30. [Leveranse og kontroller](status-v188.md).
 
 ### 1. Enkelt rasegrunnlag
 
@@ -11,6 +11,8 @@
 - [ ] KI skal prioritere personens identitet, utseende og den valgte tegnestilen. Norsk inn, kort engelsk prompt ut. Ingen unødvendige negative eller dobbeltførte tags.
 
 ### 2. Portrett → portrett + helfigur → animasjon
+
+- [x] V188: registrer faktisk Edit-resultat med eksakt original, prompt og URL; godkjenn bare etter eierens valg. Nye stilvurderinger bruker GPT-6.3 Astra; modellen er faglig begrunnet, men ikke blindtestet på kampanjens stil. Ved eksplisitt bestilling sammenlign Astra med GPT-6.1 Terra på eksisterende eier-rangerte bilder uten ny MJ-kjøring.
 
 - [x] V187: kjøringsprompt forhåndsutfylt under hver kandidat; registrer faktisk prompt, bekreftelse og oppskalert bilde-URL. Kildeopplysninger følger portrettet etter godkjenning.
 
