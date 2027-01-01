@@ -1,6 +1,6 @@
 # Legacy · Fra én setning til ferdig kampanjebilde
 
-**31.12.2026 · Privat Site v130 er publisert.** [Gjeldende status og akseptanse](status-v130.md) · [Historisk V118](status-v118.md). Prioriter ferdige karakterer. Første gjenstående stilkontroll er runde 34 med to figurer i samme miljø, «Samme illustratør?» separat fra score. Behold moodboardet under kontrollen, bekreft faktiske MJ-jobbdata og versjonskode når tilgjengelig. Deretter Ashendir: grunnutseende, anatomi, feltantrekk, utstyr og godkjent karakterark. Fortsett én karakter av gangen. Stilforbedring gjennom reell produksjon, ikke åpne serier med små poengendringer.
+**01.01.2027 · Privat Site v152 er publisert.** [Gjeldende status og akseptanse](status-v152.md) · [Historisk V130](status-v130.md). Runde 34 er avsluttet: P2 er foretrukket karakteroppskrift, B6/B7 samspillsreferanser; felles stil uendret. Felix først: godkjenn ansikt før helfigur, feltantrekk og utstyr. V150 rettet ordrett atlasarv for Felix, universell akseptanse gjenstår. Bardkontroll 1164 ble avbrutt uten lagret resultat. Fysisk iPhone og skylagring for V151 må kontrolleres.
 
 ### Historisk status 28.12.2026 · v65
 
