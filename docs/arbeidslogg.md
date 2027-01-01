@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 160 · Innsending av karaktervurdering · v166
+
+- Feil meldt av Lars. Karakterkortets redigeringshistorikk brukte en udefinert variabel i PurposeStudio før køkallet. Tolv bilder var lagret, men ingen ny jobb var registrert.
+- Rettet oppslag av aktiv karakter. Vis fremdrift ved klargjøring, innsending og køsvar, samt feil over knappen.
+- Reprodusert med produksjonskort aktivert i site-purpose-review. Samme test består etter retting og to raske trykk gir én bestilling i simulert kø. Produksjonsbygg og privat publisering bekreftet.
+- Ingen betalt test eller ny godkjenning. Tidsbruk ikke målt. Neste kontroll er faktisk innsending fra oppdatert klient og bekreftet køstatus.
+
 ## 2027-01-01 · 159 · Felix fra ansiktsanker til produksjon · v158–165
 
 **Status** — v165 publisert privat. [Kontrollrapport](status-felix.md). Første helfigur er fortsatt åpen.
