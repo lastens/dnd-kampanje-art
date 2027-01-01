@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 171 · Eksakt Edit-kilde og stilmodell (v188)
+
+**Status:** V188 publisert privat kl. 23:30 norsk tid. [Leveranse og kontroll](status-v188.md).
+
+- Redigert resultat, faktisk Edit-prompt og URL lagres ved eksakt originalbilde; originalens bytes og kildeprompt bevares også hvis kandidatplassen erstattes.
+- Nye stilvurderinger bruker GPT-6.3 Astra; påbegynte eldre API-vurderinger beholder sin frosne modell. Offisiell anbefaling for design, men ikke validert mot kampanjens eierpoeng. Kun favorittene vurderes. Ingen ny betalt vurdering startet.
+- Bygg, eksakt bildelinje, modellruting, beregnet kostnad og regresjonstester bestått isolert. Reell API- og mobilakseptanse gjenstår.
+
 ## 2027-01-01 · 170 · Kildefelter per karakterkandidat (v187)
 
 **Status:** V187 publisert privat kl. 23:22 norsk tid. [Leveranse og kontroll](status-v187.md).
