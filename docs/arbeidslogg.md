@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 163 · Godkjent halflingsilhuett V4 (v176)
+
+**Status:** V176 publisert privat kl. 13:30 norsk tid. [Gjeldende kontrollrapport](status-felix.md).
+
+- Eier godkjente V4 som kampanjens rasestandard: ca. 5,1 hodehøyder uten hår, skritt til gulv 40 %, ørehøyde 31 % av hodehøyden. Slank ramme, korte bein, myk kjeve. Prosjektmål, ikke PHB-mål. Bakhodets dybde anslått.
+- Nye tags og tekstbasert vurderingsgrunnlag, silhuetter i Raseatlas, forhåndsvisning for tidligere runder uten overskriving. Felix beholder 86 cm og individuelt godkjent ansikt.
+- Målrettede tester og simulert vurdering rapportert bestått; fem eldre feil gjenstår. Visuell nettleserkontroll uferdig. V176 gir KI tekst, ikke faktiske silhuettbilder.
+- Før eventuell ny bestilt vurdering: verifiser separat kropps-/skallegrunnlag i faktisk payload uten API-kostnad. Merkede eksempler er ikke blind test. Ikke utled presise mål fra skjulte landemerker eller perspektivbilder.
+
 ## 2027-01-01 · 162 · Anatomikriterier og eierens valg (v171–175)
 
 **Status:** V175 publisert privat kl. 12:31 norsk tid. [Felix kontrollrapport](status-felix.md).
