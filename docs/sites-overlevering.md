@@ -1,12 +1,12 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**1. januar 2027 · Privat Site v186. [Gjeldende status og neste kontroller](status-v186.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**1. januar 2027 · Privat Site v187. [Gjeldende status og neste kontroller](status-v187.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i eksisterende private Site «Legacy-verkstedet», versjon 186.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 187.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
 
 ### Gjeldende arbeidsrekkefølge
 
-- V186: Eier har satt videre atlasprøver på pause. Nye karakterprompter bruker få [PHB-grunntags](../atlas/race-basics-2024.json), valgt tegnestil og individuelle karaktertrekk. Portrett (valgfri Thinking og 1–3 kjøringer; eier velger 1–4 favoritter som KI stilvurderer) → godkjent portrett + helfigur → animasjoner for vinkler, uttrykk og actionposer. Historikk og Thinking A/B bevart; ikke start nye atlasprøver automatisk. Se [V186-status](status-v186.md).
+- V187: Eier har satt videre atlasprøver på pause. Nye karakterprompter bruker få [PHB-grunntags](../atlas/race-basics-2024.json), valgt tegnestil og individuelle karaktertrekk. Lagre originalprompt og URL under hver opplastet karakterkandidat; direkte MJ-bildeadresse blir med som godkjent Edit-anker. Portrett (valgfri Thinking og 1–3 kjøringer; eier velger 1–4 favoritter som KI stilvurderer) → godkjent portrett + helfigur → animasjoner for vinkler, uttrykk og actionposer. Historikk og Thinking A/B bevart; ikke start nye atlasprøver automatisk. Se [V187-status](status-v187.md).
 - Historikk på pause, V184: V181 rapporterte 164 bilder gjennomgått, men ikke full originaljobbmatch. Skog-baseline 1272 ferdig: kort originalprompt led på synlige rasetrekk, ingen 3/4. Eier bestilte kun Thinking på begge prompter; nytt oppsett klart, resultater ikke bekreftet. Rapporter hver rase og felles treff per arm; sammenlign off/on og A/B separat. Se [evidensrapport](raseatlas-evidens.md). Ingen ny bildekjøring uten eksplisitt bestilling.
 - Hele moodboardet er standard (60 % samme motivtype, 40 % felles stil). Bruk lagret historikk for sammenlignbare runder. Nye forsøk kan opprettes direkte fra læringsforslag; ingen automatisk regelgodkjenning. Ta med unike bilder og vis eventuelle duplikater.
 
