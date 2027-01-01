@@ -2,11 +2,17 @@
 
 ## Gjeldende arbeidsplan · 1. januar 2027
 
-**Første leveranse er én ferdig Felix Blackwood.** Ansiktet er godkjent. Portrett + helfigur 1 er vurdert, men kroppen er ikke godkjent. V176: eier godkjente V4 som halflingstandard. Runde 2 med enkel bekledning er vurdert to ganger; eier foretrekker kropp 2 og 11 (9/10), KI er fortsatt dårlig kalibrert. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
+**Gjeldende prioritet er en intuitiv og forutsigbar arbeidsflyt i Legacy-verkstedet, ikke flere Felix-bilder.** V178 publisert. Eier opplever at Raseatlaset styres av tegnestil i stedet for faste rasetags. Frys bildestandard, godkjent ansiktsanker og historikk; ingen nye betalte vurderinger, rustning eller ankervalg før eier ønsker det. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
 
 Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte kjøringer starter. Verkstedet skal hente data, bygge prompt, kontrollere avvik og foreslå neste handling. Utvikler har ansvar for lagringstester, regresjonstester og dokumentasjon.
 
-### 1. Før neste kjøring i Midjourney · P0
+### 1. Rett arbeidsflyten · P0
+
+- [ ] **Første kontroll uten ny bildegenerering:** samme rase- og karakterfelt, stil A → B → av, lagre, åpne på nytt og kopier. Kontroller at samme faste positive/negative rasetags, anatomimål og individuelle referanse beholdes. Bare stilfeltene skal endres. Ikke endre brukerens faktiske data for å teste.
+- [ ] Reproduser om årsaken er dataarv eller visning; dersom kildedata er riktige, rydd presentasjonen og navigasjonen. Raseatlas definerer rasen, Stilverkstedet stilen, karakterkortet individet. Karakterbyggeren setter sammen, vurdering skjer separat. Én primær handling, tagger i sidepanel, tydelig kilde per promptblokk.
+- [ ] Test den sammenhengende flyten i eksisterende Site på PC/mobil og dokumenter resultatet før videre bildeproduksjon.
+
+### Tidligere tekniske akseptansepunkter (beholdes, ikke ny produksjonsordre)
 
 - [x] Sammenlign lagret prompt med karakterprofil, ansiktsanker og aktivt rasegrunnlag. Skill gammel portrettrunde fra aktiv helfigurrunde.
 - [x] Vis karakterkort, valgbare rasetags, negative valg og forhåndsvisning. Samle fungerende bilder og originalprompter ved rasevalget.
@@ -14,9 +20,9 @@ Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte
 - [ ] Slå ett positivt og ett negativt valg av og på. Kontroller at kun valgt tekst endres og at kopiert prompt samsvarer med forhåndsvisningen. Sjekk avbrutt lagring og tydelig bekreftelse etter vellykket lagring.
 - [ ] Kontroller Forhåndsvis V4 på Portrett + helfigur 2 etter ny innlasting mot sjekklisten i rapporten; tidligere originalprompt skal være uendret. Sammenlign aktiv kopiert produksjonsprompt (86 cm) med godkjent forhåndsvisning. Bekreft redigert 11 som Edit with prompt i faktisk MJ V9-felt og eksplisitt 3:2; kvadratisk anker kan ellers styre formatet. Stopp ved feil portrett, feil høyde, manglende eller motstridende valg. Ingen ny bildeproduksjon før dette er avklart.
 
-### 2. Ferdigstill Felix · P1
+### 2. Ferdigstill Felix · P1 (på vent etter eiers korrigering)
 
-- [x] Runde 2 gjennomført med 12 bilder og eierens anatomipoeng. Referansen måtte korrigeres manuelt. Begge KI-rapporter bevart; ingen ferdig helark godkjent.
+- [x] Runde 2 gjennomført med 12 bilder og eierens anatomipoeng. Referansen måtte korrigeres manuelt. KI-rapporter bevart; senere V177–178-kalibrering og runde 3 gjennomført, men fortsatt ingen godkjent helark.
 - [ ] Velg kropp fra de to eierforetrukne arkene 2 og 11. Sammenlign med godkjent ansiktsanker; ikke endre kroppen på grunnlag av feilkalibrert KI-score. Ikke bestill ny vurdering bare for å få KI til å samsvare med eier.
 - [ ] Høyre helfigur først (eierens valg foran KI): ca. 5,1 hodehøyder uten hår og skritt til gulv ca. 40 %, smale skuldre og brystkasse, slank torso og lemmer, voksne proporsjoner. Kropp er et akseptansekrav, ikke en score som kan oppveies av uttrykk. Deretter ansikt mot anker og samsvar mellom visningene. Skill synlige proporsjoner fra oppgitt høyde.
 - [ ] Dersom eier bestiller ny kalibrering: verifiser V4 kropp/skalle som faktiske separate bilder i evalueringspayload uten betalt kall. V176 sender kun tekst. Merkede kroppseksempler er røykprøve; separat sammenligningssett må holdes utenfor eksempelvalg og historiske poeng. Rapportér usikre mål som ikke målbare. Ingen ny betalt vurdering uten bestilling.
