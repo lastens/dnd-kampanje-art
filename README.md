@@ -1,6 +1,6 @@
 # dnd-kampanje-art
 
-**01.01.2027 · Privat Site v152 er publisert.** [Gjeldende status, arbeidsflyt og akseptanse](docs/status-v152.md) · [Arbeidsplan](docs/arbeidsplan.md) · [Arbeidslogg](docs/arbeidslogg.md) · [Åpen oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10). GitHub er dokumentasjon og historisk kildearkiv; produksjon er den eksisterende private Legacy-verkstedet i ChatGPT Sites. Pages og Supabase utvikles ikke videre. Ingen ny stil er endelig godkjent.
+**01.01.2027 · Privat Site v157 er publisert.** [Gjeldende status, arbeidsflyt og akseptanse](docs/status-v157.md) · [Arbeidsplan](docs/arbeidsplan.md) · [Arbeidslogg](docs/arbeidslogg.md) · [Åpen oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10). GitHub er dokumentasjon og historisk kildearkiv; produksjon er den eksisterende private Legacy-verkstedet i ChatGPT Sites. Pages og Supabase utvikles ikke videre. Ingen ny stil er endelig godkjent.
 Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 ## Start her
