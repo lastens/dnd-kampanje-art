@@ -1,12 +1,12 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**1. januar 2027 · Privat Site v176. [Gjeldende status og neste kontroller](status-felix.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**1. januar 2027 · Privat Site v178. [Gjeldende status og neste kontroller](status-felix.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i eksisterende private Site «Legacy-verkstedet», versjon 176.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 178.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
 
 ### Gjeldende arbeidsrekkefølge
 
-- Runde 34 er avsluttet; felles stil uendret. Felix først: redigert portrett 11 fra portrettrunde 6 godkjent. Kropp 2 og 11 i helfigurrunde 2 foretrukket av eier; 5 moteksempel. V176: eier har godkjent halflingstandarden V4 (ca. 5,1 hodehøyder uten hår, skritt til gulv ca. 40 %, ører ca. 31 % av hodehøyden). Felix fortsatt 86 cm. KI får V4-tekst, silhuetter vises bare i atlaset. Ved ny bestilt vurdering, verifiser faktiske separate referansebilder i payload; ingen automatisk godkjenning. Automatisk MJ-referanseoverføring og universell atlasarv gjenstår.
+- Eiers siste prioritet er intuitiv arbeidsflyt, ikke flere Felix-bilder. V178: V4-silhuetter rapportert i vurderingsgrunnlaget, men KI-rangering fortsatt upålitelig. Godkjent V4-anatomi og redigert portrett 11 bevares; ingen ny kropp eller helark godkjent. Raseatlas skal levere faste positive/negative tags uavhengig av tegnestil. Test stil A → B → av med samme rase/karakter, lagre, åpne igjen og kopier; kun stilfeltene skal endres. Karakterbyggeren setter sammen kildeblokkene, vurdering separat. Ingen ny betalt kjøring før eier bestiller.
 - Hele moodboardet er standard (60 % samme motivtype, 40 % felles stil). Bruk lagret historikk for sammenlignbare runder. Nye forsøk kan opprettes direkte fra læringsforslag; ingen automatisk regelgodkjenning. Ta med unike bilder og vis eventuelle duplikater.
 
 - Samlet stilanalyse bygger på det synlige moodboardet. Nye prøver blir i rundehistorikken. Originalprompter lagres ved input; selektiv import kan fylle manglende verdier uten å endre øvrig innhold. Både lokal sikkerhetskopi og brukerens synkroniserte Disk-mappe støttes. Før ny A/B-kjøring: bekreft faktisk prompt, jobb-ID og seed fra de to eksisterende jobbene.
