@@ -2,7 +2,7 @@
 
 [Hovedsak og oppgaver](https://github.com/lastens/dnd-kampanje-art/issues/1) · [Verkstedet](README.md) · [Gjennomgang](../docs/arbeidslogg-052.md)
 
-**Status 01.01.2027 · v157.** [Gjeldende status og akseptanse](../docs/status-v157.md). Runde 34 er avsluttet: P2 er foretrukket karakteroppskrift, B6/B7 samspillsreferanser; felles stil uendret. Felix først: godkjenn ansikt før helfigur, feltantrekk og utstyr. V150 rettet ordrett atlasarv for Felix, universell akseptanse gjenstår. Runde 1–4 er vurdert, runde 5 flyttet til Karakterbyggeren. V157 rettet rapportert feilvalg av prompt; verifiser kopiert og faktisk innsendt tekst før ny kjøring. Kontrollhøyde 91 cm er ikke Felix' ordinære høyde (86 cm). Fysisk iPhone og skylagring for V151 må kontrolleres. Ingen automatisk universell stilgodkjenning.
+**Status 01.01.2027 · v170.** [Gjeldende status og akseptanse](../docs/status-felix.md). Runde 34 er avsluttet; felles stil uendret. Felix først: redigert portrett 11 er godkjent, men helfigur 1 er ikke godkjent. V170 har klargjort Portrett + helfigur 2 med enkel bekledning (86 cm), slik at korrekte slanke småfolkproporsjoner kontrolleres før rustning og utstyr. Eier avviste kropp i bilde 12 fra helfigurrunde 1; ikke foreslå videre ansiktsedit på den kroppen. Universell atlasarv og praktisk lagring/kopiering må fortsatt kontrolleres. Ingen automatisk universell stilgodkjenning.
 
 **Historisk status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
