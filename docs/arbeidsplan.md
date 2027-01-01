@@ -2,7 +2,7 @@
 
 ## Gjeldende arbeidsplan · 1. januar 2027
 
-**Første leveranse er én ferdig Felix Blackwood.** Ansiktet er godkjent. Portrett + helfigur 1 er vurdert, men kroppen er ikke godkjent. V170 har klargjort runde 2 med enkel bekledning for kroppskontroll. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
+**Første leveranse er én ferdig Felix Blackwood.** Ansiktet er godkjent. Portrett + helfigur 1 er vurdert, men kroppen er ikke godkjent. V175: runde 2 med enkel bekledning er vurdert to ganger. Eier foretrekker kropp 2 og 11 (9/10); KI er fortsatt dårlig kalibrert. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
 
 Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte kjøringer starter. Verkstedet skal hente data, bygge prompt, kontrollere avvik og foreslå neste handling. Utvikler har ansvar for lagringstester, regresjonstester og dokumentasjon.
 
@@ -16,8 +16,9 @@ Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte
 
 ### 2. Ferdigstill Felix · P1
 
-- [ ] Etter godkjenning av prompten: runde 2 kan motta tre serier à fire. Kontroller første tilgjengelige serie før flere bestilles. Registrer faktisk prompt, referanse, innstillinger og unike bilder. Ved feil kropp i alle kandidater: stopp og sammenlign med godkjent arkivbilde og originalprompt.
-- [ ] Høyre helfigur først: rundt fem hodehøyder, smale skuldre og brystkasse, slank torso og lemmer, voksne proporsjoner. Kropp er et akseptansekrav, ikke en score som kan oppveies av uttrykk. Deretter ansikt mot anker og samsvar mellom visningene. Skill synlige proporsjoner fra oppgitt høyde.
+- [x] Runde 2 gjennomført med 12 bilder og eierens anatomipoeng. Referansen måtte korrigeres manuelt. Begge KI-rapporter bevart; ingen ferdig helark godkjent.
+- [ ] Velg kropp fra de to eierforetrukne arkene 2 og 11. Sammenlign med godkjent ansiktsanker; ikke endre kroppen på grunnlag av feilkalibrert KI-score. Ikke bestill ny vurdering bare for å få KI til å samsvare med eier.
+- [ ] Høyre helfigur først (eierens valg foran KI): rundt fem hodehøyder, smale skuldre og brystkasse, slank torso og lemmer, voksne proporsjoner. Kropp er et akseptansekrav, ikke en score som kan oppveies av uttrykk. Deretter ansikt mot anker og samsvar mellom visningene. Skill synlige proporsjoner fra oppgitt høyde.
 - [ ] Ved én lokal feil foreslår KI en avgrenset redigering med engelsk editprompt. Behold førbilde, originalprompt, editprompt og resultat sammen. Ved gjentatt feil i alle serier endres én årsak om gangen.
 - [ ] Lars godkjenner ansikt og helfigur sammen før rustningen legges tilbake. Verifiser at begge kan hentes etter ny innlasting og at godkjent versjon kan spores tilbake til kjøringen. Arkiver bare godkjent materiale etter avtalt tilgang.
 
