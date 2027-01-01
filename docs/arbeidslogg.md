@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 168 · Stil først og karakterproduksjon (v185)
+
+**Status:** V185 publisert privat kl. 23:11 norsk tid. [Leveranse og kontroll](status-v185.md).
+
+- Eier satte videre raseatlas-testing på pause. Ti korte PHB-grunntags, karakterkort og valgt stil er ny standard for produksjon. Detaljert atlas og V184 Thinking A/B er bevart.
+- Portrett → godkjent portrett + helfigur → målrettede animasjoner for profiler, uttrykk og actionposer. Ingen ny generering eller betalt KI-vurdering startet.
+- Bygg, nye prompttester og regresjonstester for atlas, karakterer, videouttrekk og godkjente bilder bestått. Lokal forhåndsvisning stoppet ved skylagringsoppslaget; faktisk MJ-resultat og publisert mobilflyt gjenstår.
+
 ## 2027-01-01 · 167 · Skogstest og Thinking (v183–184)
 
 **Status:** V184 publisert privat kl. 16:48 norsk tid. [Evidensrapport](raseatlas-evidens.md).
