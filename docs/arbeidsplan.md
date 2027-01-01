@@ -2,11 +2,17 @@
 
 ## Gjeldende arbeidsplan · 1. januar 2027
 
-**Gjeldende prioritet er en intuitiv og forutsigbar arbeidsflyt i Legacy-verkstedet, ikke flere Felix-bilder.** V178 publisert. Eier opplever at Raseatlaset styres av tegnestil i stedet for faste rasetags. Frys bildestandard, godkjent ansiktsanker og historikk; ingen nye betalte vurderinger, rustning eller ankervalg før eier ønsker det. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
+**Gjeldende prioritet er en intuitiv og forutsigbar arbeidsflyt for enhver halfling og gnom.** V180 publisert. Målet er minst tre av fire riktige per kjøring; hvert relevant anatomikriterium minst 8/10, eierens vurdering foran KI. Ingen ny MJ-generering bestilt. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
 
 Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte kjøringer starter. Verkstedet skal hente data, bygge prompt, kontrollere avvik og foreslå neste handling. Utvikler har ansvar for lagringstester, regresjonstester og dokumentasjon.
 
-### 1. Rett arbeidsflyten · P0
+### 1. Evidensrevisjon av eksisterende materiale · P0
+
+- [ ] Gjennomgå 64 rapporterte arkivbilder (12 halfling, 52 gnom) og senere prøverunder, koble eksakte originale jobber/prompter, skille observasjoner fra dokumentert tag-effekt. [Evidensplan](raseatlas-evidens.md).
+- [ ] Oppdater Raseatlas og Karakterbyggeren med underbygde positive og negative rasetags; bevar individuelle avvik og stilseparasjon. Bruk portrett, helfigur og kombinert ark som forskjellige vurderingsformål. Ikke påstå 3/4 fra samlet 9/12 eller usikre jobbkoblinger.
+- [ ] Verifiser kopiert prompt ved stilbytte og nye NPC-er for begge raser og alle tre utsnitt. Dokumenter reell treffprosent separat fra programtest. Ikke krev ny opplasting fra eier der kildene allerede er tilgjengelige.
+
+### 2. Rett arbeidsflyten · P0
 
 - [ ] **Første kontroll uten ny bildegenerering:** samme rase- og karakterfelt, stil A → B → av, lagre, åpne på nytt og kopier. Kontroller at samme faste positive/negative rasetags, anatomimål og individuelle referanse beholdes. Bare stilfeltene skal endres. Ikke endre brukerens faktiske data for å teste.
 - [ ] Reproduser om årsaken er dataarv eller visning; dersom kildedata er riktige, rydd presentasjonen og navigasjonen. Raseatlas definerer rasen, Stilverkstedet stilen, karakterkortet individet. Karakterbyggeren setter sammen, vurdering skjer separat. Én primær handling, tagger i sidepanel, tydelig kilde per promptblokk.
@@ -20,7 +26,7 @@ Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte
 - [ ] Slå ett positivt og ett negativt valg av og på. Kontroller at kun valgt tekst endres og at kopiert prompt samsvarer med forhåndsvisningen. Sjekk avbrutt lagring og tydelig bekreftelse etter vellykket lagring.
 - [ ] Kontroller Forhåndsvis V4 på Portrett + helfigur 2 etter ny innlasting mot sjekklisten i rapporten; tidligere originalprompt skal være uendret. Sammenlign aktiv kopiert produksjonsprompt (86 cm) med godkjent forhåndsvisning. Bekreft redigert 11 som Edit with prompt i faktisk MJ V9-felt og eksplisitt 3:2; kvadratisk anker kan ellers styre formatet. Stopp ved feil portrett, feil høyde, manglende eller motstridende valg. Ingen ny bildeproduksjon før dette er avklart.
 
-### 2. Ferdigstill Felix · P1 (på vent etter eiers korrigering)
+### 3. Ferdigstill Felix · P1 (på vent etter eiers korrigering)
 
 - [x] Runde 2 gjennomført med 12 bilder og eierens anatomipoeng. Referansen måtte korrigeres manuelt. KI-rapporter bevart; senere V177–178-kalibrering og runde 3 gjennomført, men fortsatt ingen godkjent helark.
 - [ ] Velg kropp fra de to eierforetrukne arkene 2 og 11. Sammenlign med godkjent ansiktsanker; ikke endre kroppen på grunnlag av feilkalibrert KI-score. Ikke bestill ny vurdering bare for å få KI til å samsvare med eier.
@@ -29,7 +35,7 @@ Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte
 - [ ] Ved én lokal feil foreslår KI en avgrenset redigering med engelsk editprompt. Behold førbilde, originalprompt, editprompt og resultat sammen. Ved gjentatt feil i alle serier endres én årsak om gangen.
 - [ ] Lars godkjenner ansikt og helfigur sammen før rustningen legges tilbake. Verifiser at begge kan hentes etter ny innlasting og at godkjent versjon kan spores tilbake til kjøringen. Arkiver bare godkjent materiale etter avtalt tilgang.
 
-### 3. Bekreft gjenbruk før flere karakterer · P2
+### 4. Bekreft gjenbruk før flere karakterer · P2
 
 - [ ] Opprett en annen halfling og deretter Tilda som gnom. Kontroller at personlige unntak, kinnskjegg, høyde og klær fra Felix ikke følger med. Bytt tilbake og sjekk at Felix er uendret.
 - [ ] Verifiser at KI skiller godkjente regler fra forslag og eksempler. Endring i atlas skal gi synlig differanse før eksisterende karakterer oppdateres.
