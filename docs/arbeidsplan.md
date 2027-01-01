@@ -12,7 +12,7 @@ Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte
 - [x] Vis karakterkort, valgbare rasetags, negative valg og forhåndsvisning. Samle fungerende bilder og originalprompter ved rasevalget.
 - [ ] **Neste oppgave for utvikler** — test i privat verksted på mobil og PC. Lim inn et prøvebilde med prompt i en testpost, lagre, last siden på nytt og kontroller koblingen. Gjenta med filvalg og dra og slipp på PC. Bekreft at eldre eksempler fortsatt finnes.
 - [ ] Slå ett positivt og ett negativt valg av og på. Kontroller at kun valgt tekst endres og at kopiert prompt samsvarer med forhåndsvisningen. Sjekk avbrutt lagring og tydelig bekreftelse etter vellykket lagring.
-- [ ] Kontroller Felix etter ny innlasting mot sjekklisten i rapporten. Stopp ved feil portrett, feil høyde, manglende eller motstridende valg. Ingen ny bildeproduksjon før dette er avklart.
+- [ ] Kontroller Felix etter ny innlasting mot sjekklisten i rapporten. Sammenlign aktiv kopiert produksjonsprompt (86 cm) med godkjent forhåndsvisning. Bekreft redigert 11 som Edit with prompt i faktisk MJ V9-felt og eksplisitt 3:2; kvadratisk anker kan ellers styre formatet. Stopp ved feil portrett, feil høyde, manglende eller motstridende valg. Ingen ny bildeproduksjon før dette er avklart.
 
 ### 2. Ferdigstill Felix · P1
 
