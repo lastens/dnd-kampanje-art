@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 161 · Kropp før feltantrekk (v167–170)
+
+**Status:** V170 publisert privat kl. 11:39 norsk tid. [Gjeldende kontrollrapport](status-felix.md) og [arbeidsplan](arbeidsplan.md).
+
+- Første helfigurprøve 1210 fullført etter eksplisitt gjeninnsending. Eier avviste kropp i KI-anbefalt bilde 12 (2/10 proporsjoner). Ikke godkjent.
+- Normalstore ører med diskret spiss, målrettede negative valg, paring av kinnskjegg og glatt hake, tagger i sidepanel og lokal edit på ett bilde. Programtester rapportert bestått; ikke visuelt godkjent.
+- Portrett + helfigur 2 rapportert lagret: ansiktsanker redigert 11, 86 cm, fem hodehøyder, enkel bekledning; tidligere runde bevart. Ingen MJ-resultat bekreftet.
+- Prioriter brukbar kroppssilhuett før rustning eller ansiktsendringer. Ved bom, bruk faktiske fungerende arkivbilder og eksakte originalprompter. Ingen ny release eller vurdering i dokumentasjonsøkten.
+
 ## 2027-01-01 · 160 · Innsending av karaktervurdering · v166
 
 - Feil meldt av Lars. Karakterkortets redigeringshistorikk brukte en udefinert variabel i PurposeStudio før køkallet. Tolv bilder var lagret, men ingen ny jobb var registrert.
