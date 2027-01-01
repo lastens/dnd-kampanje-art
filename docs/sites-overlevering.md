@@ -1,12 +1,13 @@
 # Overlevering til Iron · Legacy i ChatGPT Sites
 
-**1. januar 2027 · Privat Site v184. [Gjeldende status og neste kontroller](status-felix.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
+**1. januar 2027 · Privat Site v185. [Gjeldende status og neste kontroller](status-v185.md) · [Oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10)**
 
-**Start i eksisterende private Site «Legacy-verkstedet», versjon 184.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
+**Start i eksisterende private Site «Legacy-verkstedet», versjon 185.** Koden og private bilder ligger i det private miljøet; filene i `studio/` er historisk referanse. Behold samme tilgang, adresse og data. [Arbeidslogg](arbeidslogg.md) · [Oppdatert chat-instruks](chat-instruks-legacy.md).
 
 ### Gjeldende arbeidsrekkefølge
 
-- V184: V181 rapporterte 164 bilder gjennomgått, men ikke full originaljobbmatch. Skog-baseline 1272 ferdig: kort originalprompt led på synlige rasetrekk, ingen 3/4. Eier bestilte kun Thinking på begge prompter; nytt oppsett klart, resultater ikke bekreftet. Rapporter hver rase og felles treff per arm; sammenlign off/on og A/B separat. Se [evidensrapport](raseatlas-evidens.md). Ingen ny bildekjøring uten eksplisitt bestilling.
+- V185: Eier har satt videre atlasprøver på pause. Nye karakterprompter bruker få [PHB-grunntags](../atlas/race-basics-2024.json), valgt tegnestil og individuelle karaktertrekk. Portrett → godkjent portrett + helfigur → animasjoner for vinkler, uttrykk og actionposer. Historikk og Thinking A/B bevart; ikke start nye atlasprøver automatisk. Se [V185-status](status-v185.md).
+- Historikk på pause, V184: V181 rapporterte 164 bilder gjennomgått, men ikke full originaljobbmatch. Skog-baseline 1272 ferdig: kort originalprompt led på synlige rasetrekk, ingen 3/4. Eier bestilte kun Thinking på begge prompter; nytt oppsett klart, resultater ikke bekreftet. Rapporter hver rase og felles treff per arm; sammenlign off/on og A/B separat. Se [evidensrapport](raseatlas-evidens.md). Ingen ny bildekjøring uten eksplisitt bestilling.
 - Hele moodboardet er standard (60 % samme motivtype, 40 % felles stil). Bruk lagret historikk for sammenlignbare runder. Nye forsøk kan opprettes direkte fra læringsforslag; ingen automatisk regelgodkjenning. Ta med unike bilder og vis eventuelle duplikater.
 
 - Samlet stilanalyse bygger på det synlige moodboardet. Nye prøver blir i rundehistorikken. Originalprompter lagres ved input; selektiv import kan fylle manglende verdier uten å endre øvrig innhold. Både lokal sikkerhetskopi og brukerens synkroniserte Disk-mappe støttes. Før ny A/B-kjøring: bekreft faktisk prompt, jobb-ID og seed fra de to eksisterende jobbene.
