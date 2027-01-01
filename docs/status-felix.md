@@ -1,8 +1,14 @@
 # Felix · kontroll av første produksjonsløp
 
-1. januar 2027 · V178 publisert privat kl. 14:08 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
+1. januar 2027 · V180 publisert privat kl. 15:25 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
 
-## Gjeldende prioritet: arbeidsflyten i verkstedet
+## Gjeldende prioritet: V180 og evidensrevisjon av rasene
+
+Eier vil ha et verktøy for en hvilken som helst halfling eller gnom, ikke bare Felix. Minst tre av fire treff per komplett MJ-jobb er akseptansekravet. V180 rapporterer separat rase, stil, karakter og utsnitt; egne vurderingskriterier for portrett, helfigur og kombinert ark; eierpoeng over KI og per-jobb-treff. 51 automatiserte tester og 18 kombinasjoner rapportert bestått. Native publisering bekreftet; faktisk MJ-treff og visuell nettleserflyt fortsatt ubekreftet. ImageRAG ble gjennomgått via offentlig veiledning og eksisterende prosjektkode, ikke eierens private prosjekt, etter avtale.
+
+Eier har bestilt gjennomgang av **64 eksisterende arkivbilder og senere prøverunder med tilgjengelige faktiske originalprompter**. [Evidensrevisjon og akseptanse](raseatlas-evidens.md). Oppdater faste regler i begge verktøy på grunnlag av verifiserte kilder, uten flere opplastingsoppgaver for eier. Dette er en avgrenset ny arbeidsbestilling, ikke godkjenning av nye bildekjøringer eller parallell produksjon.
+
+## Historikk: arbeidsflyten i verkstedet
 
 Eier avviste videre bilde- og antrekksarbeid som neste steg. Oppgaven er å få en intuitiv, forutsigbar nettside med faste rasetags uavhengig av tegnestil. Produksjonsprøver, kroppsanker og nye betalte vurderinger settes på vent; bevar godkjent ansiktsanker, V4-standard og tidligere runder. Ikke tolk høye poeng som godkjenning.
 
