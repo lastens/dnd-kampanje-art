@@ -2,7 +2,7 @@
 
 [Hovedsak og oppgaver](https://github.com/lastens/dnd-kampanje-art/issues/1) · [Verkstedet](README.md) · [Gjennomgang](../docs/arbeidslogg-052.md)
 
-**Status 01.01.2027 · v182.** [Gjeldende status og akseptanse](../docs/status-felix.md). V182: V181 rapporterte 164 bilder gjennomgått og underbygde rasetags oppdatert, men ikke full originaljobbmatch. Kontrollert skogstest klargjort: kort norsk originalprompt mot 42 aktive tags, øvrige felter likt. Rapporter halfling, gnom og felles treff per arm; 3/4 i hver jobb er akseptanse. Se [evidensrapport](../docs/raseatlas-evidens.md). Programtester og tidligere skjermbilder er ikke A/B-resultat. Ingen ny bildekjøring uten eksplisitt bestilling. Ingen automatisk universell stilgodkjenning.
+**Status 01.01.2027 · v184.** [Gjeldende status og akseptanse](../docs/status-felix.md). V184: V181 rapporterte 164 bilder gjennomgått, men ikke full originaljobbmatch. Skog-baseline 1272 ferdig: kort originalprompt led på synlige rasetrekk, ingen 3/4. Eier bestilte kun Thinking på begge prompter; nytt oppsett klart, resultater ikke bekreftet. Rapporter hver rase og felles treff per arm; sammenlign off/on og A/B separat. Se [evidensrapport](../docs/raseatlas-evidens.md). Ingen ny bildekjøring uten eksplisitt bestilling. Ingen automatisk universell stilgodkjenning.
 
 **Historisk status 27.12.2026.** Arbeidsflyten er prøvd gjennom en hel runde i Chrome. Stabil stil på tvers av motivtyper og gjenbruk av godkjent stil gjenstår. Eksisterende kampanjereferanser og godkjente stilmaler ligger fast.
 
