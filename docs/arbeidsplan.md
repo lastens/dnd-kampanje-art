@@ -2,7 +2,7 @@
 
 ## Gjeldende arbeidsplan · 1. januar 2027
 
-**Første leveranse er én ferdig Felix Blackwood.** Ansiktet er godkjent. Portrett + helfigur 1 er fortsatt uprøvd. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
+**Første leveranse er én ferdig Felix Blackwood.** Ansiktet er godkjent. Portrett + helfigur 1 er vurdert, men kroppen er ikke godkjent. V170 har klargjort runde 2 med enkel bekledning for kroppskontroll. [Kontrollrapport og avvik](status-felix.md) · [Arbeidslogg](arbeidslogg.md)
 
 Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte kjøringer starter. Verkstedet skal hente data, bygge prompt, kontrollere avvik og foreslå neste handling. Utvikler har ansvar for lagringstester, regresjonstester og dokumentasjon.
 
@@ -12,14 +12,14 @@ Lars velger referanser, godkjenner visuelle resultater og bestemmer når betalte
 - [x] Vis karakterkort, valgbare rasetags, negative valg og forhåndsvisning. Samle fungerende bilder og originalprompter ved rasevalget.
 - [ ] **Neste oppgave for utvikler** — test i privat verksted på mobil og PC. Lim inn et prøvebilde med prompt i en testpost, lagre, last siden på nytt og kontroller koblingen. Gjenta med filvalg og dra og slipp på PC. Bekreft at eldre eksempler fortsatt finnes.
 - [ ] Slå ett positivt og ett negativt valg av og på. Kontroller at kun valgt tekst endres og at kopiert prompt samsvarer med forhåndsvisningen. Sjekk avbrutt lagring og tydelig bekreftelse etter vellykket lagring.
-- [ ] Kontroller Felix etter ny innlasting mot sjekklisten i rapporten. Sammenlign aktiv kopiert produksjonsprompt (86 cm) med godkjent forhåndsvisning. Bekreft redigert 11 som Edit with prompt i faktisk MJ V9-felt og eksplisitt 3:2; kvadratisk anker kan ellers styre formatet. Stopp ved feil portrett, feil høyde, manglende eller motstridende valg. Ingen ny bildeproduksjon før dette er avklart.
+- [ ] Kontroller Portrett + helfigur 2 etter ny innlasting mot sjekklisten i rapporten. Sammenlign aktiv kopiert produksjonsprompt (86 cm) med godkjent forhåndsvisning. Bekreft redigert 11 som Edit with prompt i faktisk MJ V9-felt og eksplisitt 3:2; kvadratisk anker kan ellers styre formatet. Stopp ved feil portrett, feil høyde, manglende eller motstridende valg. Ingen ny bildeproduksjon før dette er avklart.
 
 ### 2. Ferdigstill Felix · P1
 
-- [ ] Etter godkjenning av prompten kjører Lars tre serier à fire med samme grunnlag. Registrer faktisk prompt, referanse, innstillinger og 12 unike resultater i samme runde.
-- [ ] KI vurderer venstre ansikt mot ankeret, høyre helfigur mot kortet og likheten mellom dem. Vis beste kandidat, konkrete avvik og anbefalt handling. Skill synlige proporsjoner fra høyde som bare står i teksten.
+- [ ] Etter godkjenning av prompten: runde 2 kan motta tre serier à fire. Kontroller første tilgjengelige serie før flere bestilles. Registrer faktisk prompt, referanse, innstillinger og unike bilder. Ved feil kropp i alle kandidater: stopp og sammenlign med godkjent arkivbilde og originalprompt.
+- [ ] Høyre helfigur først: rundt fem hodehøyder, smale skuldre og brystkasse, slank torso og lemmer, voksne proporsjoner. Kropp er et akseptansekrav, ikke en score som kan oppveies av uttrykk. Deretter ansikt mot anker og samsvar mellom visningene. Skill synlige proporsjoner fra oppgitt høyde.
 - [ ] Ved én lokal feil foreslår KI en avgrenset redigering med engelsk editprompt. Behold førbilde, originalprompt, editprompt og resultat sammen. Ved gjentatt feil i alle serier endres én årsak om gangen.
-- [ ] Lars godkjenner ansikt og helfigur sammen. Verifiser at begge kan hentes etter ny innlasting og at godkjent versjon kan spores tilbake til kjøringen. Arkiver bare godkjent materiale etter avtalt tilgang.
+- [ ] Lars godkjenner ansikt og helfigur sammen før rustningen legges tilbake. Verifiser at begge kan hentes etter ny innlasting og at godkjent versjon kan spores tilbake til kjøringen. Arkiver bare godkjent materiale etter avtalt tilgang.
 
 ### 3. Bekreft gjenbruk før flere karakterer · P2
 
