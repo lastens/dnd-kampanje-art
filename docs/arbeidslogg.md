@@ -4,6 +4,16 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 157 · Fra stilprøver til karakterproduksjon (V131–152)
+
+**Status:** V152 publisert i eksisterende privat Site. [Gjeldende status og akseptanse](status-v152.md).
+
+- Prøvegalleri, moodboard-avhuking, eget rasegalleri med referanser/prøver/arkiv og import av chatserier. KI-forslag til anatomi godkjennes separat.
+- Runde 34 er avsluttet: P2 er foretrukket karakteroppskrift, B6/B7 samspillsreferanser; felles stil uendret. Felix først: godkjenn ansikt før helfigur, feltantrekk og utstyr. V150 rettet ordrett atlasarv for Felix, universell akseptanse gjenstår. Bardkontroll 1164 ble avbrutt uten lagret resultat. Fysisk iPhone og skylagring for V151 må kontrolleres.
+- Halflingens fungerende originalprompter er låst. Felix-portrett 3 bilde 3 fikk 4/10 på anatomi av eier; ikke godkjent referanse.
+- V146 lagringsbekreftelse; V148 karakterlæring gjennom lagrede eiergodkjente trekk, ikke omtrening av modellen.
+- Ingen automatisk API-omkjøring. Kun dokumentasjon oppdatert her, ingen brukerbilder eller kode endret.
+
 ## 2026-12-31 · 156 · Læring og flerfigurtest (v119–130)
 
 **Status:** v130 publisert på eksisterende privat Site. [Gjeldende status og akseptanse](status-v130.md).
