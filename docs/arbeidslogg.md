@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 170 · Kildefelter per karakterkandidat (v187)
+
+**Status:** V187 publisert privat kl. 23:22 norsk tid. [Leveranse og kontroll](status-v187.md).
+
+- Originalprompt og URL under hver opplastet karakterkandidat. Faktisk prompt kan bekreftes og følger KI-vurderingen. URL og prompt følger godkjent portrett til senere Edit. Frosne rapporter uendret.
+- Testet per-bilde kilde, avvisning av ugyldig URL, uendret kjøring, bevaring av frosset rapport, godkjent direkte MJ-referanse og reset ved erstatning av Repeat-bilder. Bygg og regresjoner bestått. Ingen reell KI/MJ-kjøring.
+
 ## 2027-01-01 · 169 · Repeat og portrettfavoritter (v186)
 
 **Status:** V186 publisert privat kl. 23:18 norsk tid. [Leveranse og kontroll](status-v186.md).
