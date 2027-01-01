@@ -1,6 +1,6 @@
 # Felix · kontroll av første produksjonsløp
 
-1. januar 2027 · V175 publisert privat kl. 12:31 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
+1. januar 2027 · V176 publisert privat kl. 13:30 norsk tid · [Arbeidsplan](arbeidsplan.md) · [Logg](arbeidslogg.md)
 
 ## Hva sviktet?
 
@@ -31,18 +31,36 @@ Raseatlaset hadde eksempler og karakteren hadde et godkjent ansikt. Det var like
 - Rasegrunnlag: [PHB 3.5-referanseoversikt](../atlas/phb-35.md). Bokas kropps- og hodestudier gir generell rasereferanse; 86 cm og fem hodehøyder er prosjektets karakter-/proporsjonsvalg, ikke en påstått PHB-regel. KI bruker tekstlig grunnlag; bokillustrasjonene er ikke lagt inn i vurderingskonteksten.
 - Bruk de eksisterende eierpoengene for å velge en brukbar kropp nå. Ikke krev at KI-scoren blir enig før eier kan godkjenne. Hvis eier senere bestiller kontroll av graderingen, hold et lite separat sammenligningssett utenfor læringseksemplene og skjul eierpoengene for gradereren. Ingen ny betalt vurdering bestilt i dette dokumentasjonsarbeidet.
 
+## V176: godkjent kampanjeanatomi V4
+
+Eier har godkjent V4 som rasestandard for halflinger. Den bygger på sammenligning av anatomistudier og eierens egen stiliserte målreferanse, ikke en påstått målregel fra PHB 3.5. Lockwood beholdes som kilde til generell anatomi. Hode og kropp er separate målark; bakre skalledybde er et stiplet anslag.
+
+| Mål | Gjeldende Legacy-mål |
+|---|---|
+| Høyde i hodehøyder | Ca. 5,1, uten hår |
+| Skritt til gulv | Ca. 40 % av total høyde |
+| Ørehøyde | Ca. 31 % av hodehøyden |
+| Form | Lett og slank ramme, smale skrånende skuldre, synlig slank hals og midje, korte slanke ben |
+| Hode | Myk avsmalnende kjeve, liten avrundet hake, normalstore ører med kort skråstilt spiss og avrundet flipp |
+
+Felix er fortsatt 86 cm. Kinnskjegg og glatt hake er individuelle trekk, ikke et universelt raseforbud. Nye prompter og vurderingsgrunnlag får V4-tekst; eldre runder har forhåndsvisning uten overskriving. V176 inkluderer silhuetter i Raseatlas, men **tegningene sendes ennå ikke til KI-vurderingen**. Målene er omtrentlige designmål, ikke sikre målinger fra perspektivbilder. Ved skjult skritt, krone eller såler: ikke påstå presise forhold.
+
+**Neste verifikasjon ved eksplisitt bestilling:** kontrollér faktisk evalueringspayload uten betalt API-kall. Kroppssilhuetten skal støtte kroppspoeng, skalle-/øresilhuetten rasetrekk og individuelt godkjent portrett karakterlikhet. Hold eierens poeng adskilt fra selvstendig vurdering; 6,7 % er bidraget fra ett vurdert eierkriterium i en bestemt samlet score, ikke påvirkningsgrad innen kroppskriteriet. Ark 2/11 versus 5 er allerede merkede eksempler og kan kun fungere som røykprøve, ikke blind test. Bruk et separat lite sammenligningssett uten eksempel- eller svarlekkasje hvis ny graderingskontroll bestilles.
+
+Målrettede V4-tester og simulert vurdering av 12 bilder rapportert bestått; fem eldre tester feiler som før. Visuell nettlesertest og reell MJ-bildeeffekt gjenstår. Ingen ny KI-kjøring eller ny release i dokumentasjonsøkten.
+
 ## Slik kontrolleres leveransen
 
 1. Åpne Raseatlaset og velg rase. Under «Bilder og prompter som virker» skal et bilde kunne kobles til originalprompt, kilde og notat. Et eksempel blir ikke automatisk en raseregel.
 2. Åpne Karakterbyggeren og velg Felix Blackwood, Portrett + helfigur 2. Kontroller karakterkortet og at redigert 11 er ansiktsanker. Ingen tallfestet alder skal gjettes.
-3. Åpne Rasetags og forhåndsvis anbefalingen. Kontroller voksen halfling, 86 cm, fem hodehøyder, smale skrånende skuldre, korte ben, mørkebrunt hår, blågrå øyne, skjevt smil, tydelig kinnskjegg, glatt hake og normalstore ører med liten spiss.
+3. Åpne Rasetags og forhåndsvis anbefalingen. Kontroller voksen halfling, 86 cm, ca. 5,1 hodehøyder uten hår, skritt til gulv ca. 40 %, smale skrånende skuldre, korte ben, mørkebrunt hår, blågrå øyne, skjevt smil, tydelig kinnskjegg, glatt hake og normalstore ører med liten spiss.
 4. Kontroller enkel linskjorte, smale bukser, ankelstøvler og tomme hender. Godkjenn kroppsbygningen før rustning, kappe og øvrig feltantrekk tilbakeføres.
 5. Kontroller portrett til venstre og helfigur til høyre, 3:2, gjeldende profil og V9. Én samlet `--no` skal dekke valgte utelukkelser uten å fjerne kinnskjegget. Ingen ekstra stilreferanse.
 6. Bruk først godkjent forhåndsvisning i aktiv prompt. Lagre, last på nytt og sammenlign kopiert tekst ordrett, inkludert 86 cm. Bekreft at redigert 11 faktisk er vedlagt i Midjourney V9 som **Edit with prompt**, ikke som inspirasjon eller V7 Omni Reference. Kontroller eksplisitt 3:2 i bildeinnstillingene eller `--ar 3:2` før innsending: Edit Model bruker ellers formatet fra første vedlagte bilde. En intern kobling er ikke bevis på at bildet er vedlagt der, og MJ-forhåndsvisning kan være deaktivert ved vedlegg. [Midjourneys dokumentasjon om Edit Model](https://docs.midjourney.com/hc/en-us/articles/48495453462797-Edit-Model).
 
 ## Visuell akseptanse
 
-Vurder høyre helfigur først: rundt fem hodehøyder, smale skrånende skuldre og brystkasse, slank torso, tynne armer/håndledd, korte slanke bein og proporsjonale hender/føtter. Kroppssilhuetten må aksepteres av Lars; mimikk, klær og kunstpoeng kan ikke kompensere for feil kropp. Hvis silhuetten bommer, stopp og sammenlign faktisk innsendt prompt med et fungerende arkivbilde og dets originale prompt. Ikke foreslå små ansiktsendringer på en avvist kropp. Bruk lokal edit bare for avgrensede feil på brukbar kandidat.
+Vurder høyre helfigur først: rundt 5,1 hodehøyder uten hår og 40 % skritt til gulv, smale skrånende skuldre og brystkasse, slank torso, tynne armer/håndledd, korte slanke bein og proporsjonale hender/føtter. Kroppssilhuetten må aksepteres av Lars; mimikk, klær og kunstpoeng kan ikke kompensere for feil kropp. Hvis silhuetten bommer, stopp og sammenlign faktisk innsendt prompt med et fungerende arkivbilde og dets originale prompt. Ikke foreslå små ansiktsendringer på en avvist kropp. Bruk lokal edit bare for avgrensede feil på brukbar kandidat.
 
 ## Testgrense
 
