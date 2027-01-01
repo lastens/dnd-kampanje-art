@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 167 · Skogstest og Thinking (v183–184)
+
+**Status:** V184 publisert privat kl. 16:48 norsk tid. [Evidensrapport](raseatlas-evidens.md).
+
+- Baseline 1272 ferdig: A rasetrekk 5,0/anatomi 3,25; B rasetrekk 3,25/anatomi uavklart. Ingen 3/4; utsnitt hindrer pålitelig høyde- og kroppskontroll.
+- Eier ba om kun Thinking på begge identiske prompter. V183 rapporterte bryter; V184 klargjort par. Samme V9/Legacy/3:2/seed; originalene bevart. Ingen nye resultatbilder verifisert.
+- Sammenlign off/on per prompt og A/B med Thinking fast; ikke endre framing samtidig. Ingen ny kjøring eller regelendring i dokumentasjonsøkten.
+
 ## 2027-01-01 · 166 · Arkivrevisjon og kontrollert skogstest (v181–182)
 
 **Status:** V182 publisert privat kl. 16:32 norsk tid. [Evidensrapport](raseatlas-evidens.md).
