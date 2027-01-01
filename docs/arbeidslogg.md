@@ -4,6 +4,15 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-01 · 162 · Anatomikriterier og eierens valg (v171–175)
+
+**Status:** V175 publisert privat kl. 12:31 norsk tid. [Felix kontrollrapport](status-felix.md).
+
+- Runde 2 (1228) ferdig etter eksplisitt fortsettelse med første gruppe bevart. Referansen ble rettet manuelt av eier. Automatisk MJ-overføring er ikke akseptert.
+- Ny blind vurdering av alle tolv med separat kroppsskala, rasetrekk, karaktertrekk og antrekk. Rapporter bevart. KI rangerte høyt og lavt vurderte kropper motsatt av eier; ikke bland resultatskalaene.
+- Eier foretrakk kropp 2 og 11 (9/10), ark 5 som moteksempel. Behold redigert portrett 11 fra portrettrunde 6. Langbeint forslag holdt tilbake; PHB 3.5-grunnlaget gir generell rasereferanse, ikke individuelle mål.
+- Neste: velg brukbar kropp etter eiers vurdering; ikke vent på KI-enighet. Ingen ny kjøring eller endring av stil i dokumentasjonsøkten.
+
 ## 2027-01-01 · 161 · Kropp før feltantrekk (v167–170)
 
 **Status:** V170 publisert privat kl. 11:39 norsk tid. [Gjeldende kontrollrapport](status-felix.md) og [arbeidsplan](arbeidsplan.md).
