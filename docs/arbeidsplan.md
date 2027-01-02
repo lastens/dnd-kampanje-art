@@ -2,7 +2,7 @@
 
 ## Gjeldende arbeidsplan · 1. januar 2027, 23:02
 
-**Eierens nye prioritet: tegnestil og ferdige karakterer. Raseatlasets videre forsknings- og prøverunder er satt på pause.** Behold alle eksisterende raser, måledata, godkjente referanser, historikk og V184 Thinking A/B; ikke start testen automatisk. Detaljerte atlasregler er oppslagsverk, ikke et obligatorisk promptlag eller en produksjonsport. V191 er publisert privat 2. januar kl. 10:14. [Leveranse og kontroller](status-v191.md).
+**Eierens nye prioritet: tegnestil og ferdige karakterer. Raseatlasets videre forsknings- og prøverunder er satt på pause.** Behold alle eksisterende raser, måledata, godkjente referanser, historikk og V184 Thinking A/B; ikke start testen automatisk. Detaljerte atlasregler er oppslagsverk, ikke et obligatorisk promptlag eller en produksjonsport. V192 er publisert privat 2. januar kl. 11:17. [Leveranse og kontroller](status-v192.md).
 
 ### 1. Enkelt rasegrunnlag
 
@@ -11,6 +11,8 @@
 - [ ] KI skal prioritere personens identitet, utseende og den valgte tegnestilen. Norsk inn, kort engelsk prompt ut. Ingen unødvendige negative eller dobbeltførte tags.
 
 ### 2. Portrett → portrett + helfigur → animasjon
+
+- [x] V192: enkel motivtekst som standard, stilreferanse adskilt fra motivord, ekstra regler kun ved valg. Draft for 24 kandidater, 1–4 valgte favoritter, eksakte originaler bevart. Identitet og stil må fortsatt godkjennes av eier. Ingen automatisk ny generering.
 
 - [x] V189–191: norske nedtrekksvalg og bevarte eldre beskrivelser; karakterkortets endringer skal oppdatere nye prompter for begge utsnitt. Fingerantall og håndanatomi hører til helfigur. Tidligere faktiske kjøringer og bildereferanser beholdes. [Kontroller og begrensninger](status-v191.md).
 
