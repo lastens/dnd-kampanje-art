@@ -4,6 +4,13 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-02 · 172 · Oversettelse med tomme karakterfelt (v189)
+
+**Status:** V189 publisert privat kl. 09:40 norsk tid. [Leveranse og kontroll](status-v189.md).
+
+- Send bare utfylte profilfelt til oversetteren; behold tomme felt og alle individuelle beskrivelser. Ingen ekstra modellkall eller endringer i lagret data.
+- Testet blandet språk, tomme hårfelt, begge språkretninger og avvisning av manglende utfylte felt. Build og regresjoner bestått; reell API-oversettelse gjenstår.
+
 ## 2027-01-01 · 171 · Eksakt Edit-kilde og stilmodell (v188)
 
 **Status:** V188 publisert privat kl. 23:30 norsk tid. [Leveranse og kontroll](status-v188.md).
