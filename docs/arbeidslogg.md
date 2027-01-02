@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-02 · 174 · Synkronisert karakterprompt og portrettutsnitt (v191)
+
+**Status:** V191 publisert privat kl. 10:14 norsk tid. [Leveranse og kontroll](status-v191.md).
+
+- «+ Ny karakter». Endret karakterkort oppdaterer nye prompter for begge utsnitt; hent fra kortet med egen knapp. Originale lagrede runder bevares.
+- Norsk menyvalg for kort, sammenpresset ansikt. Hånd-/fingeranatomi med i helfigur, utelatt fra portrett.
+- Bygg og regresjonstester bestått; visuell akseptanse gjenstår. Ingen ny KI/MJ-kjøring eller endring av brukerdata.
+
 ## 2027-01-02 · 173 · Karakterbygger med nedtrekksvalg (v190)
 
 **Status:** V190 publisert privat kl. 10:02 norsk tid. [Leveranse og kontroll](status-v190.md).
