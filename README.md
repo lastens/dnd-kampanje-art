@@ -1,6 +1,6 @@
 # dnd-kampanje-art
 
-**02.01.2027 · Privat Site v191 er publisert.** [Gjeldende status, arbeidsflyt og akseptanse](docs/status-v191.md) · [Arbeidsplan](docs/arbeidsplan.md) · [Arbeidslogg](docs/arbeidslogg.md) · [Åpen oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10). GitHub er dokumentasjon og historisk kildearkiv; produksjon er den eksisterende private Legacy-verkstedet i ChatGPT Sites. Pages og Supabase utvikles ikke videre. Ingen ny stil er endelig godkjent.
+**02.01.2027 · Privat Site v192 er publisert.** [Gjeldende status, arbeidsflyt og akseptanse](docs/status-v192.md) · [Arbeidsplan](docs/arbeidsplan.md) · [Arbeidslogg](docs/arbeidslogg.md) · [Åpen oppgave #10](https://github.com/lastens/dnd-kampanje-art/issues/10). GitHub er dokumentasjon og historisk kildearkiv; produksjon er den eksisterende private Legacy-verkstedet i ChatGPT Sites. Pages og Supabase utvikles ikke videre. Ingen ny stil er endelig godkjent.
 Stilguide, referansebilder og prompts til D&amp;D-kampanjen
 
 **Ny produksjonsretning:** stil først; enkle rasegrunnlag fra [PHB 2024](atlas/race-basics-2024.json), portrett, portrett + helfigur og animasjoner. Detaljert Raseatlas på pause.
