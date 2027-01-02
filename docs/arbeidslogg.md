@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-02 · 175 · Enkel motivprompt og Draft (v192)
+
+**Status:** V192 publisert privat kl. 11:17 norsk tid. [Leveranse og kontroll](status-v192.md).
+
+- Karakterkortets individuelle motivtekst, ikke automatisk klasse, ekstra rasetags eller lange negative lister. Med stilreferanse: høyst ett kort mediumord; detaljert oppskrift valgfri.
+- Draft gir 24 plasser i én jobb; eksakte kildefelter, godkjenning og vurdering av maks fire valgte kandidater bevart. Eldre Repeat og helfigur uendret.
+- Isolerte regresjoner og bygg bestått. Reell MJ-identitet og stiltreff gjenstår. Ingen nye godkjenninger, brukerdataendringer eller betalte kjøringer.
+
 ## 2027-01-02 · 174 · Synkronisert karakterprompt og portrettutsnitt (v191)
 
 **Status:** V191 publisert privat kl. 10:14 norsk tid. [Leveranse og kontroll](status-v191.md).
