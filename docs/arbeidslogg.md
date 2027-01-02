@@ -4,6 +4,14 @@
 
 Sett nyeste post øverst. Bruk dato i norsk tid og løpenummer. Skill gjennomført kontroll fra planlagte tester. Loggen er offentlig.
 
+## 2027-01-02 · 173 · Karakterbygger med nedtrekksvalg (v190)
+
+**Status:** V190 publisert privat kl. 10:02 norsk tid. [Leveranse og kontroll](status-v190.md).
+
+- Norske valg for yrke, ansikt/hår, kropp og antrekk. Fritekst ligger under valgfrie tillegg. Fast engelsk ordlyd for menyvalg sparer API-kall.
+- Eldre beskrivelser bevares; eier kan bytte til menyvalg per gruppe og tilbake. Ingen endring i lagrede data eller stiloppskrift.
+- Bygg og regresjoner bestått. Lokal preview stoppet ved eksisterende headerproblem, visuell akseptanse gjenstår.
+
 ## 2027-01-02 · 172 · Oversettelse med tomme karakterfelt (v189)
 
 **Status:** V189 publisert privat kl. 09:40 norsk tid. [Leveranse og kontroll](status-v189.md).
